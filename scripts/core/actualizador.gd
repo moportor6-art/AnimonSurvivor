@@ -29,7 +29,7 @@ func _init() -> void:
 	estado_guardado = _leer()
 	var activo: String = estado_guardado.get("activo", "")
 	# Vuelta atrás: el parche se activó pero el juego nunca confirmó un arranque correcto
-	if activo != "" and estado_guardado.get("pendiente", false) and int(estado_guardado.get("intentos", 0)) >= 1:
+	if activo != "" and estado_guardado.get("pendiente", false) and int(estado_guardado.get("intentos", 0)) >= 2:
 		aviso_arranque = "La versión %s no arrancó bien: se volvió a la anterior." % estado_guardado.get("activo_version", "?")
 		estado_guardado["saltar"] = estado_guardado.get("activo_version", "")
 		estado_guardado["activo"] = estado_guardado.get("previo", "")
