@@ -33,9 +33,9 @@ Desde la pausa o el menú: **Buscar actualización**. Baja solo un parche peque�
 
 Para publicar un parche (desde el repo):
 ```
-GODOT=/ruta/a/godot python3 tools/hacer_parche.py v0.3-base 0.3.1 salida --notas "Qué cambió"
+GODOT=/ruta/a/godot python3 tools/hacer_parche.py <commit_base> 0.3.1 salida --notas "Qué cambió"
 ```
-Luego se suben `salida/parche-0.3.1.pck` y `salida/manifiesto.json` a la carpeta `actualizador/` de la rama `builds`. Si cambia el motor, `project.godot` o el actualizador, hay que hacer APK/EXE nueva.
+`<commit_base>` es el de la APK/EXE instalada (está en `actualizador/base.json` de la rama `builds`). Luego se suben `salida/parche-0.3.1.pck` y `salida/manifiesto.json` a la carpeta `actualizador/` de la rama `builds`. Si cambia el motor, `project.godot` o el actualizador, hay que hacer APK/EXE nueva.
 
 ## Builds de prueba
 APK y Windows en la rama [`builds`](../../tree/builds).
