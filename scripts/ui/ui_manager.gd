@@ -6,6 +6,7 @@ signal modal_cerrado
 const Kit := preload("res://scripts/ui/ui_kit.gd")
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
 const HudEditor := preload("res://scripts/ui/hud_editor.gd")
+const Evolucion := preload("res://scripts/ui/evolucion.gd")
 
 var capa: CanvasLayer
 var panel: Control = null
@@ -60,6 +61,21 @@ func cerrar() -> void:
 		panel = null
 	_siguiente()
 
+# ---- escena de evolución (original adaptada)
+func pedir_evolucion(viejo: String, nuevo: String) -> void:
+	if not Opciones.g("escena_evolucion"):
+		return
+	pedir(_abrir_evolucion.bind(viejo, nuevo))
+
+func _abrir_evolucion(viejo: String, nuevo: String) -> void:
+	get_tree().paused = true
+	hud.joy.activo = false
+	var e = Evolucion.new()
+	panel = e
+	capa.add_child(e)
+	e.abrir(viejo, nuevo)
+	e.terminado.connect(cerrar)
+
 # ---- subida de nivel
 func pedir_subida() -> void:
 	pedir(_abrir_subida)
@@ -72,7 +88,10 @@ func _abrir_subida() -> void:
 	xp_sys.pendientes -= 1
 	var v := _abrir("¡Nivel %d!" % nivel_mostrado)
 	for op in upgrades.opciones():
-		Kit.boton(v, op["titulo"] + "\n" + op["desc"], _elegir.bind(op), 84)
+		var b := Kit.boton(v, op["titulo"] + "\n" + op["desc"], _elegir.bind(op), 84)
+		var ic := {"entrenar": "entrenar", "pv": "medicina", "regen": "medicina", "iman": "lumen", "multi": "importante"}
+		b.icon = Kit.tex(ic.get(op["clave"], "nivel"))
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 func _elegir(op: Dictionary) -> void:
 	upgrades.aplicar(op)
@@ -84,16 +103,31 @@ func pedir_captura(id: String, nv: int) -> void:
 
 func _abrir_captura(id: String, nv: int) -> void:
 	var v := _abrir("¡Capturaste a %s! (Nv %d)" % [Data.animon[id]["nombre"], nv])
-	var l := Kit.label(18)
-	l.text = "Tu equipo está lleno. ¿A quién reemplaza? (%s)" % Data.tipos_texto(id)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(l)
+	var h0 := HBoxContainer.new()
+	h0.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(h0)
+	var ic := TextureRect.new()
+	ic.texture = Data.icono(id)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.custom_minimum_size = Vector2(72, 72)
+	ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	h0.add_child(ic)
+	var l := RichTextLabel.new()
+	l.bbcode_enabled = true
+	l.fit_content = true
+	l.custom_minimum_size = Vector2(380, 0)
+	l.add_theme_font_size_override("normal_font_size", 18)
+	l.text = "%s · %s\nTu equipo está lleno. ¿A quién reemplaza?" % [Kit.bb_tipos(id), Data.ROL_NOMBRE[Data.rol(id)]]
+	h0.add_child(l)
 	var g := GridContainer.new()
 	g.columns = 2
 	v.add_child(g)
 	for m in companions.equipo:
-		var b := Kit.boton(g, "%s  Nv %d" % [Data.animon[m.id]["nombre"], m.nivel], _reemplazar.bind(m, id, nv), 52)
+		var b := Kit.boton(g, "%s  Nv %d" % [Data.animon[m.id]["nombre"], m.nivel], _reemplazar.bind(m, id, nv), 56)
 		b.custom_minimum_size.x = 260
+		b.icon = Data.icono(m.id)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	Kit.boton(v, "Liberarlo (+XP)", _liberar, 48)
 
 func _reemplazar(m, id: String, nv: int) -> void:
@@ -118,8 +152,9 @@ func abrir_pausa() -> void:
 	for m in companions.equipo:
 		var sk := []
 		for s in m.skills:
-			sk.append("%s (%s, %d)" % [s["nombre"], Data.tipo_nombre(int(s["tipo"])), int(s["poder"])])
-		t += "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n   %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Data.tipos_texto(m.id), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], " (debilitado)" if m.caido else "", ", ".join(sk)]
+			sk.append("%s %s %s %d" % [Kit.bb_categoria(int(s["categoria"])), "[img=16]res://assets/ui/tipos/%d.png[/img]" % int(s["tipo"]) if int(s["tipo"]) > 0 else "", s["nombre"], int(s["poder"])])
+		var icp: String = Data.animon[m.id].get("icono", "")
+		t += ("[img=26]%s[/img] " % icp if icp != "" else "") + "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n      %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Kit.bb_tipos(m.id, 16), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], " (debilitado)" if m.caido else "", "   ".join(sk)]
 	t += "\n[color=#ffd36b]" + companions.sinergias_texto() + "[/color]"
 	info.text = t
 	v.add_child(info)

@@ -1,5 +1,38 @@
 # Changelog de Animon Survivor
 
+## 0.6 — HUD e interfaz originales de LumenTale (llega como parche)
+
+### Recursos originales integrados (`assets/ui/`)
+Sacados de `team17_battle_scene_textures`, `game_ui_assets` y texturas generales del cliente:
+- **Iconos de los 13 tipos** (Fuego, Planta, Agua, Hielo, Chispa, Aura, Chakra, Roca, Virus, Digital, Demonio, Ancestral, Anómalo).
+- **Insignias de categoría** Físico, Especial y Estado.
+- **Barras:** `DataBox_Hp`, `DataBox_HpBG`, `HPBarBg`, `HUD_Standard_Bar` y `LargeHealthbar`.
+- **Avisos:** `SkillNotification`, `StatUp`/`StatDown`, `EffectivenessRing`, `NoEffect` y `Reflect`.
+- **Ranura del equipo** `Downbox_Slot`, **Holoken** (`Holoken_Fillable`, contorno), `Icona_Syncro`, `CircleOutline` y `CaughtIcon`.
+- **Iconos de menú** (entrenar, medicinas, Lumen, control, audio, deshacer, nivel).
+- **Logo de LumenTale** y el **retrato original de Trey** (expresión `Trey_Normal`).
+
+### Interfaz
+- **Estilo del original:** paneles y botones en paralelogramo con la paleta azul marino, crema y naranja del juego, en el menú, la pausa, las opciones y todas las ventanas.
+- **HUD:**
+  - Vida de Trey con su retrato y la barra original, que cambia de verde a rojo según la vida.
+  - XP con la barra estándar del original y nivel con la flecha original.
+  - Barra de jefe con la barra grande original.
+- **Equipo:** cada ranura usa la `Downbox_Slot` original y muestra el icono de tipo, el rol, el nivel, el icono del Animon y su barra de vida.
+- **Avisos de skill** (`SkillNotification`, pieza nueva editable en el editor de HUD): «Animon: Skill» con el icono del tipo cada vez que se usa una skill de apoyo o de estado, o se aprende una nueva.
+- **Indicadores de combate originales:**
+  - `StatUp`/`StatDown` con la stat afectada.
+  - Anillo de eficacia en golpes eficaces.
+  - Escudo `NoEffect` cuando casi no hace efecto y `Reflect` al reflejar daño.
+- **Captura:** animación con el Holoken original (contorno que gira y se llena).
+- **Escena de evolución:** el remolino Syncro, el destello y el cambio de icono, con la carta de la nueva forma de fondo. Se salta tocando la pantalla y se puede desactivar en Opciones › Gráficos. Es una adaptación 2D: el original usa una escena 3D.
+- **Pausa:** cada Animon con su icono, sus tipos con iconos, su rol y sus skills con insignia de categoría, icono de tipo y poder. También muestra las sinergias.
+- **Subida de nivel** con iconos (entrenar, medicinas, Lumen…). La **captura con equipo lleno** muestra el icono, los tipos y el rol del Animon nuevo, y el icono de cada miembro.
+- **Menú:** logo de LumenTale, tipos con iconos y rol del inicial, botones con iconos. Las pestañas de Opciones también llevan iconos.
+
+### Pruebas
+- `_test/smoke.gd` **58/58**. Capturas del menú, partida, subida de nivel, pausa, captura y evolución.
+
 ## 0.5 — IA táctica por rol y combate avanzado (llega como parche)
 
 ### IA táctica por rol

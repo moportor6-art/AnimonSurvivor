@@ -28,21 +28,15 @@ func abrir(pestana := "") -> void:
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	panel.custom_minimum_size = Vector2(760, 470)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.08, 0.15, 0.97)
-	sb.border_color = Color(1, 0.85, 0.4)
-	sb.set_border_width_all(3)
-	sb.set_corner_radius_all(14)
-	sb.set_content_margin_all(14)
-	panel.add_theme_stylebox_override("panel", sb)
+	panel.custom_minimum_size = Vector2(800, 480)
+	panel.add_theme_stylebox_override("panel", Kit.estilo_panel())
 	add_child(panel)
 	var v := VBoxContainer.new()
 	panel.add_child(v)
 	var t := Kit.label(30)
 	t.text = "Opciones"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.add_theme_color_override("font_color", Color(1, 0.9, 0.45))
+	t.add_theme_color_override("font_color", Kit.NARANJA)
 	v.add_child(t)
 	_tabs = TabContainer.new()
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -53,6 +47,9 @@ func abrir(pestana := "") -> void:
 	_controles()
 	_guardado()
 	_actualizador()
+	_tabs.add_theme_constant_override("icon_max_width", 22)
+	for par in [[0, "visto"], [1, "audio"], [2, "control"], [3, "deshacer"], [4, "lumen"]]:
+		_tabs.set_tab_icon(par[0], Kit.tex(par[1]))
 	Kit.boton(v, "Cerrar", cerrar, 48)
 	if pestana == "actualizador":
 		_tabs.current_tab = 4
@@ -112,6 +109,7 @@ func _graficos() -> void:
 	_opcion(v, "Límite de FPS", "fps_max", [30, 60, 120, 0], ["30", "60", "120", "Sin límite"])
 	_casilla(v, "Números de daño", "numeros_dano")
 	_casilla(v, "Mostrar FPS", "mostrar_fps")
+	_casilla(v, "Escena de evolución", "escena_evolucion")
 
 func _sonido() -> void:
 	var v := _pagina("Sonido")

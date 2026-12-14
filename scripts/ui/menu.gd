@@ -4,6 +4,7 @@ extends Control
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
 const HudEditor := preload("res://scripts/ui/hud_editor.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
+const Kit := preload("res://scripts/ui/ui_kit.gd")
 
 var _sel := "cadedro"
 var _info: RichTextLabel
@@ -32,11 +33,19 @@ func _ready() -> void:
 	add_child(m)
 	m.add_child(raiz)
 
+	# logo original de LumenTale
+	var logo := TextureRect.new()
+	logo.texture = Kit.tex("logo_lumentale")
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	logo.custom_minimum_size = Vector2(0, 54)
+	raiz.add_child(logo)
 	var titulo := Label.new()
 	titulo.text = "ANIMON SURVIVOR"
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titulo.add_theme_font_size_override("font_size", 52)
-	titulo.add_theme_color_override("font_color", Color(1, 0.9, 0.45))
+	titulo.add_theme_font_size_override("font_size", 40)
+	titulo.add_theme_color_override("font_color", Kit.NARANJA)
 	titulo.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.2))
 	titulo.add_theme_constant_override("outline_size", 10)
 	raiz.add_child(titulo)
@@ -66,6 +75,7 @@ func _ready() -> void:
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		b.toggle_mode = true
 		b.clip_contents = true
+		Kit.estilo_boton(b)
 		var carta := TextureRect.new()
 		carta.texture = Data.tex(a.get("carta", ""))
 		carta.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -89,6 +99,7 @@ func _ready() -> void:
 
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(380, 0)
+	panel.add_theme_stylebox_override("panel", Kit.estilo_panel())
 	cuerpo.add_child(panel)
 	var pv := VBoxContainer.new()
 	pv.add_theme_constant_override("separation", 10)
@@ -105,21 +116,27 @@ func _ready() -> void:
 	_start.custom_minimum_size = Vector2(0, 64)
 	_start.add_theme_font_size_override("font_size", 30)
 	_start.pressed.connect(_jugar)
+	Kit.estilo_boton(_start)
 	pv.add_child(_start)
 	var opc := Button.new()
 	opc.text = "Opciones"
 	opc.custom_minimum_size = Vector2(0, 44)
 	opc.pressed.connect(_abrir_opciones.bind(""))
+	Kit.estilo_boton(opc)
+	opc.icon = Kit.tex("control")
 	pv.add_child(opc)
 	var act := Button.new()
 	act.text = "Buscar actualización"
 	act.custom_minimum_size = Vector2(0, 44)
 	act.pressed.connect(_abrir_opciones.bind("actualizador"))
+	Kit.estilo_boton(act)
+	act.icon = Kit.tex("lumen")
 	pv.add_child(act)
 	var salir := Button.new()
 	salir.text = "Salir"
 	salir.custom_minimum_size = Vector2(0, 40)
 	salir.pressed.connect(func(): get_tree().quit())
+	Kit.estilo_boton(salir)
 	pv.add_child(salir)
 	_elegir(Data.starter if Data.STARTERS.has(Data.starter) else "cadedro")
 	Actualizador.confirmar_arranque()
@@ -132,7 +149,7 @@ func _elegir(id: String) -> void:
 		_botones[k].button_pressed = (k == id)
 	var a: Dictionary = Data.animon[id]
 	var st: Array = a["stats"]
-	var t := "[b]%s[/b]\n[color=#ffd36b]Tipo: %s[/color]\n\n" % [a["nombre"], Data.tipos_texto(id)]
+	var t := "[b]%s[/b]\n%s   [color=#%s]%s[/color]\n\n" % [a["nombre"], Kit.bb_tipos(id, 22), Data.ROL_COLOR[Data.rol(id)].to_html(false), Data.ROL_NOMBRE[Data.rol(id)]]
 	t += "PV %d · ATQ %d · DEF %d · ATQ.E %d · DEF.E %d · VEL %d\n\n" % [st[0], st[1], st[2], st[3], st[4], st[5]]
 	var cad := id
 	var evos := []

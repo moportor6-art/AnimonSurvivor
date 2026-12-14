@@ -11,15 +11,16 @@ const Joystick := preload("res://scripts/player/joystick.gd")
 ## Diseño por defecto: x, y = fracción de pantalla (esquina superior izquierda); w, h = tamaño base en px
 const DEFS := {
 	"xp": {"nombre": "Barra de experiencia", "x": 0.01, "y": 0.015, "w": -24, "h": 14},
-	"nivel": {"nombre": "Nivel", "x": 0.01, "y": 0.05, "w": 80, "h": 34},
-	"pv": {"nombre": "Vida de Trey", "x": 0.075, "y": 0.065, "w": 200, "h": 16},
+	"nivel": {"nombre": "Nivel", "x": 0.01, "y": 0.05, "w": 90, "h": 34},
+	"pv": {"nombre": "Vida de Trey", "x": 0.085, "y": 0.045, "w": 250, "h": 44},
 	"tiempo": {"nombre": "Tiempo", "x": 0.46, "y": 0.045, "w": 110, "h": 40},
 	"derrotados": {"nombre": "Derrotados", "x": 0.76, "y": 0.05, "w": 170, "h": 34},
 	"pausa": {"nombre": "Botón de pausa", "x": 0.945, "y": 0.045, "w": 56, "h": 44},
 	"jefe": {"nombre": "Barra de jefe", "x": 0.2, "y": 0.12, "w": 768, "h": 46},
 	"aviso": {"nombre": "Avisos", "x": 0.2, "y": 0.2, "w": 768, "h": 40},
-	"equipo": {"nombre": "Equipo", "x": 0.01, "y": 0.87, "w": 468, "h": 72},
+	"equipo": {"nombre": "Equipo", "x": 0.01, "y": 0.86, "w": 540, "h": 84},
 	"fps": {"nombre": "Contador de FPS", "x": 0.01, "y": 0.12, "w": 90, "h": 26},
+	"skills": {"nombre": "Avisos de skill", "x": 0.72, "y": 0.26, "w": 340, "h": 200},
 	"joystick": {"nombre": "Joystick fijo", "x": 0.06, "y": 0.6, "w": 180, "h": 180},
 }
 const BASE := {"esc": 1.0, "rot": 0.0, "op": 1.0, "oculto": false}
@@ -32,13 +33,14 @@ var lb_tiempo: Label
 var lb_nivel: Label
 var lb_kills: Label
 var lb_fps: Label
-var bar_xp: ProgressBar
-var bar_pv: ProgressBar
+var bar_xp: TextureProgressBar
+var bar_pv: TextureProgressBar
+var caja_skills: VBoxContainer
 var caja_equipo: HBoxContainer
 var banner: Label
 var _banner_t := 0.0
 var jefe_nombre: Label
-var jefe_barra: ProgressBar
+var jefe_barra: TextureProgressBar
 var _jefe = null
 
 func _ready() -> void:
@@ -69,12 +71,35 @@ func _llenar(p: Control, c: Control) -> void:
 	p.add_child(c)
 
 func _construir_contenido() -> void:
-	bar_xp = Kit.barra(Color(0.35, 0.75, 1.0))
+	bar_xp = Kit.barra_original(Color(0.35, 0.78, 1.0), 14, "barra_estandar")
+	bar_xp.texture_under = Kit.tex("barra_fondo")
+	bar_xp.tint_under = Color(0.25, 0.27, 0.35, 0.85)
 	_llenar(piezas["xp"], bar_xp)
+	var hn := HBoxContainer.new()
+	_llenar(piezas["nivel"], hn)
+	var flecha := TextureRect.new()
+	flecha.texture = Kit.tex("nivel")
+	flecha.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	flecha.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	flecha.custom_minimum_size = Vector2(22, 0)
+	flecha.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	hn.add_child(flecha)
 	lb_nivel = Kit.label(22)
-	_llenar(piezas["nivel"], lb_nivel)
-	bar_pv = Kit.barra(Color(0.95, 0.3, 0.35), 16)
-	_llenar(piezas["pv"], bar_pv)
+	hn.add_child(lb_nivel)
+	# vida de Trey: retrato original (expresión Trey_Normal) + barra DataBox_Hp
+	var hp := HBoxContainer.new()
+	_llenar(piezas["pv"], hp)
+	var ret := TextureRect.new()
+	ret.texture = Kit.tex("trey_retrato")
+	ret.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ret.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ret.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	ret.custom_minimum_size = Vector2(44, 44)
+	hp.add_child(ret)
+	bar_pv = Kit.barra_original(Color(0.4, 1, 0.3), 16)
+	bar_pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar_pv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hp.add_child(bar_pv)
 	lb_tiempo = Kit.label(30)
 	lb_tiempo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_llenar(piezas["tiempo"], lb_tiempo)
@@ -95,7 +120,8 @@ func _construir_contenido() -> void:
 	jefe_nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	jefe_nombre.add_theme_color_override("font_color", Color(1, 0.55, 0.55))
 	jv.add_child(jefe_nombre)
-	jefe_barra = Kit.barra(Color(0.85, 0.15, 0.25), 14)
+	jefe_barra = Kit.barra_original(Color(1.0, 0.3, 0.15), 16, "barra_grande")
+	jefe_barra.texture_under = Kit.tex("barra_fondo")
 	jv.add_child(jefe_barra)
 
 	banner = Kit.label(28)
@@ -110,6 +136,10 @@ func _construir_contenido() -> void:
 
 	lb_fps = Kit.label(16)
 	_llenar(piezas["fps"], lb_fps)
+
+	caja_skills = VBoxContainer.new()
+	caja_skills.add_theme_constant_override("separation", 4)
+	_llenar(piezas["skills"], caja_skills)
 
 	var aro := Control.new()
 	aro.draw.connect(_dibujar_aro.bind(aro))
@@ -193,39 +223,59 @@ func refrescar_equipo(equipo: Array) -> void:
 	_ranuras.clear()
 	for m in equipo:
 		var p := PanelContainer.new()
-		p.custom_minimum_size = Vector2(72, 72)
+		p.custom_minimum_size = Vector2(84, 80)
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.05, 0.07, 0.12, 0.75)
-		sb.border_color = Data.TIPO_COLOR[int(Data.animon[m.id]["tipos"][1])]
-		sb.set_border_width_all(2)
-		sb.set_corner_radius_all(8)
+		var sb := StyleBoxTexture.new()
+		sb.texture = Kit.tex("ranura")
+		sb.texture_margin_left = 30
+		sb.texture_margin_right = 30
+		sb.texture_margin_top = 8
+		sb.texture_margin_bottom = 8
+		sb.content_margin_left = 14
+		sb.content_margin_right = 12
+		sb.content_margin_top = 3
+		sb.content_margin_bottom = 4
+		sb.modulate_color = Color(1, 1, 1, 0.92)
 		p.add_theme_stylebox_override("panel", sb)
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", 0)
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(v)
+		var arriba := HBoxContainer.new()
+		arriba.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(arriba)
+		var tipo := TextureRect.new()
+		tipo.texture = Kit.icono_tipo(int(Data.animon[m.id]["tipos"][1]))
+		tipo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tipo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tipo.custom_minimum_size = Vector2(14, 14)
+		tipo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		tipo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		arriba.add_child(tipo)
+		var rol := Kit.label(11)
+		rol.text = Data.ROL_NOMBRE[m.rol]
+		rol.add_theme_color_override("font_color", Data.ROL_COLOR[m.rol])
+		rol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		arriba.add_child(rol)
+		var l := Kit.label(12)
+		l.text = "%d" % m.nivel
+		arriba.add_child(l)
 		var ic := TextureRect.new()
 		ic.texture = Data.icono(m.id)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		p.add_child(ic)
-		var l := Kit.label(15)
-		l.text = "Nv %d" % m.nivel
-		l.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		p.add_child(l)
-		var rol := Kit.label(12)
-		rol.text = Data.ROL_NOMBRE[m.rol]
-		rol.add_theme_color_override("font_color", Data.ROL_COLOR[m.rol])
-		rol.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		p.add_child(rol)
-		var barra := Kit.barra(Color(0.35, 0.95, 0.45), 6)
-		barra.size_flags_vertical = Control.SIZE_SHRINK_END
-		p.add_child(barra)
-		var caido := Kit.label(20)
+		ic.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		v.add_child(ic)
+		var caido := Kit.label(18)
 		caido.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		caido.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		caido.add_theme_color_override("font_color", Color(1, 0.5, 0.5))
-		p.add_child(caido)
+		caido.set_anchors_preset(Control.PRESET_FULL_RECT)
+		ic.add_child(caido)
+		var barra := Kit.barra_original(Color(0.4, 1, 0.3), 7)
+		v.add_child(barra)
 		caja_equipo.add_child(p)
 		_ranuras.append({"m": m, "icono": ic, "barra": barra, "caido": caido})
 	actualizar_equipo()
@@ -236,6 +286,7 @@ func actualizar_equipo() -> void:
 		var m = r["m"]
 		r["barra"].max_value = max(m.pv_max, 1.0)
 		r["barra"].value = m.pv
+		r["barra"].tint_progress = Kit.color_vida(m.pv / max(m.pv_max, 1.0))
 		r["icono"].modulate = Color(0.35, 0.35, 0.4) if m.caido else Color.WHITE
 		r["caido"].text = ("%d" % ceil(m.t_reanimar)) if m.caido else ""
 
@@ -247,6 +298,8 @@ func actualizar(delta: float, run, xp_sys, tamer) -> void:
 	bar_xp.value = xp_sys.xp
 	bar_pv.max_value = tamer.pv_max
 	bar_pv.value = tamer.pv
+	bar_pv.tint_progress = Kit.color_vida(tamer.pv / max(tamer.pv_max, 1.0))
+	_actualizar_avisos_skill(delta)
 	actualizar_equipo()
 	if piezas["fps"].visible:
 		lb_fps.text = "FPS %d" % Engine.get_frames_per_second()
@@ -264,6 +317,44 @@ func mostrar_banner(t: String) -> void:
 	banner.text = t
 	banner.modulate.a = 1.0
 	_banner_t = 3.0
+
+## Aviso original de skill (SkillNotification): icono de tipo + "Animon: Skill"
+func aviso_skill(id_animon: String, skill: Dictionary) -> void:
+	if caja_skills.get_child_count() >= 4:
+		caja_skills.get_child(0).queue_free()
+	var p := PanelContainer.new()
+	var sb := StyleBoxTexture.new()
+	sb.texture = Kit.tex("aviso_skill")
+	sb.texture_margin_left = 26
+	sb.texture_margin_right = 26
+	sb.set_content_margin_all(4)
+	sb.content_margin_left = 22
+	sb.modulate_color = Data.TIPO_COLOR[int(skill.get("tipo", 0))].lerp(Kit.NARANJA, 0.55)
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.set_meta("t", 2.4)
+	var h := HBoxContainer.new()
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.add_child(h)
+	var ic := TextureRect.new()
+	ic.texture = Kit.icono_tipo(int(skill.get("tipo", 0)))
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.custom_minimum_size = Vector2(22, 22)
+	ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	h.add_child(ic)
+	var l := Kit.label(16)
+	l.text = "%s: %s" % [Data.animon[id_animon]["nombre"], skill.get("nombre", "")]
+	h.add_child(l)
+	caja_skills.add_child(p)
+
+func _actualizar_avisos_skill(delta: float) -> void:
+	for c in caja_skills.get_children():
+		var t: float = c.get_meta("t", 0.0) - delta
+		c.set_meta("t", t)
+		c.modulate.a = clamp(t * 2.0, 0.0, 1.0)
+		if t <= 0.0:
+			c.queue_free()
 
 func mostrar_jefe(e, final: bool) -> void:
 	_jefe = e

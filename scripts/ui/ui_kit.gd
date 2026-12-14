@@ -29,14 +29,7 @@ static func boton(padre: Container, texto: String, f: Callable, alto := 64) -> B
 	b.text = texto
 	b.custom_minimum_size = Vector2(0, alto)
 	b.add_theme_font_size_override("font_size", 20)
-	for estado in [["normal", Color(0.14, 0.18, 0.3), Color(0.35, 0.42, 0.6)], ["hover", Color(0.2, 0.25, 0.4), Color(1, 0.85, 0.4)], ["pressed", Color(0.3, 0.26, 0.12), Color(1, 0.85, 0.4)], ["focus", Color(0, 0, 0, 0), Color(1, 0.85, 0.4)]]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = estado[1]
-		sb.border_color = estado[2]
-		sb.set_border_width_all(2)
-		sb.set_corner_radius_all(8)
-		sb.set_content_margin_all(6)
-		b.add_theme_stylebox_override(estado[0], sb)
+	estilo_boton(b)
 	if padre is HBoxContainer or padre is GridContainer:
 		# en filas: una sola línea y repartir el ancho (con autowrap el botón colapsa a ancho 0)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -52,19 +45,102 @@ static func panel_modal(titulo: String) -> Array:
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	panel.custom_minimum_size = Vector2(560, 0)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.08, 0.15, 0.95)
-	sb.border_color = Color(1, 0.85, 0.4)
-	sb.set_border_width_all(3)
-	sb.set_corner_radius_all(14)
-	sb.set_content_margin_all(18)
-	panel.add_theme_stylebox_override("panel", sb)
+	panel.add_theme_stylebox_override("panel", estilo_panel())
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
 	var l := label(32)
 	l.text = titulo
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_color", Color(1, 0.9, 0.45))
+	l.add_theme_color_override("font_color", NARANJA)
 	v.add_child(l)
 	return [panel, v]
+
+
+# ---------------------------------------------------------------- estilo original de LumenTale
+## Paleta de la interfaz original: azul marino, crema y naranja; formas en paralelogramo
+const MARINO := Color(0.043, 0.063, 0.125)
+const CREMA := Color(0.91, 0.925, 0.85)
+const NARANJA := Color(1.0, 0.42, 0.0)
+const INCLINACION := Vector2(-0.12, 0)
+
+static func estilo_panel() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(MARINO, 0.95)
+	sb.border_color = CREMA
+	sb.set_border_width_all(2)
+	sb.border_width_left = 6
+	sb.border_color = CREMA
+	sb.skew = INCLINACION * 0.5
+	sb.set_content_margin_all(18)
+	sb.content_margin_left = 34
+	sb.content_margin_right = 34
+	sb.shadow_color = Color(0, 0, 0, 0.45)
+	sb.shadow_size = 8
+	return sb
+
+static func estilo_boton(b: Button) -> void:
+	for estado in [["normal", Color(0.12, 0.15, 0.26), CREMA * Color(1, 1, 1, 0.35)], ["hover", Color(0.18, 0.2, 0.32), NARANJA], ["pressed", Color(NARANJA, 0.85), NARANJA], ["focus", Color(0, 0, 0, 0), NARANJA], ["disabled", Color(0.1, 0.1, 0.14), Color(0.3, 0.3, 0.35)]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = estado[1]
+		sb.border_color = estado[2]
+		sb.set_border_width_all(2)
+		sb.skew = INCLINACION
+		sb.set_content_margin_all(6)
+		sb.content_margin_left = 16
+		sb.content_margin_right = 16
+		b.add_theme_stylebox_override(estado[0], sb)
+	b.add_theme_color_override("font_color", CREMA)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", MARINO)
+	b.add_theme_constant_override("icon_max_width", 40)
+	for c in ["icon_normal_color", "icon_hover_color", "icon_focus_color"]:
+		b.add_theme_color_override(c, CREMA)
+	b.add_theme_color_override("icon_pressed_color", MARINO)
+
+static func tex(n: String) -> Texture2D:
+	return load("res://assets/ui/hud/%s.png" % n)
+
+static func icono_tipo(t: int) -> Texture2D:
+	if t < 1 or t > 13:
+		return null
+	return load("res://assets/ui/tipos/%d.png" % t)
+
+## Etiqueta BBCode con el icono original del tipo
+static func bb_tipo(t: int, alto := 20) -> String:
+	if t < 1 or t > 13:
+		return Data.tipo_nombre(t)
+	return "[img=%d]res://assets/ui/tipos/%d.png[/img] %s" % [alto, t, Data.tipo_nombre(t)]
+
+static func bb_tipos(id: String, alto := 20) -> String:
+	var t: Array = Data.animon[id]["tipos"]
+	var s := bb_tipo(int(t[0]), alto)
+	if int(t[1]) != int(t[0]) and int(t[1]) > 0:
+		s += "  " + bb_tipo(int(t[1]), alto)
+	return s
+
+## Insignia original de categoría (0 físico, 1 especial, 2 estado)
+static func bb_categoria(c: int, alto := 14) -> String:
+	return "[img=%dx%d]res://assets/ui/hud/cat_%d.png[/img]" % [int(alto * 3.77), alto, clamp(c, 0, 2)]
+
+## Barra con las texturas originales (DataBox_Hp sobre HPBarBg)
+static func barra_original(col: Color, alto := 14, progreso := "barra_vida") -> TextureProgressBar:
+	var b := TextureProgressBar.new()
+	b.texture_under = tex("barra_vida_fondo")
+	b.texture_progress = tex(progreso)
+	b.nine_patch_stretch = true
+	b.stretch_margin_left = 3
+	b.stretch_margin_right = 3
+	b.stretch_margin_top = 2
+	b.stretch_margin_bottom = 2
+	b.tint_progress = col
+	b.custom_minimum_size = Vector2(0, alto)
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.step = 0.0
+	return b
+
+## Color de vida como en el original: verde → amarillo → rojo
+static func color_vida(f: float) -> Color:
+	if f > 0.5:
+		return Color(0.75, 1.0, 0.25).lerp(Color(0.35, 0.95, 0.3), (f - 0.5) * 2.0)
+	return Color(1.0, 0.25, 0.2).lerp(Color(1.0, 0.85, 0.2), f * 2.0)

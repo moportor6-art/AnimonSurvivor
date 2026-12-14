@@ -45,6 +45,7 @@ func dano_a_companion(e, m) -> void:
 	if Opciones.g("numeros_dano"):
 		fx.texto(m.global_position + Vector2(randf_range(-5, 5), -30), str(int(d)), Color(1, 0.4, 0.4) if mt <= 1.0 else Color(1, 0.2, 0.9), 0.5)
 	if reflejado > 0.0 and e.activo:
+		fx.icono(m.global_position + Vector2(0, -34), "refleja", Color(0.6, 0.9, 1), 0.5, 0.16)
 		golpear(e, reflejado, e.tipo_ataque, (e.global_position - m.global_position).normalized())
 
 ## Golpe a un enemigo. s/autor: skill y Animon que la usó (para críticos y efectos originales)
@@ -67,6 +68,11 @@ func golpear(e, d: float, tipo: int, dir: Vector2, s := {}, autor = null) -> voi
 			critico = true
 			total *= float(C["dano"]) * autor.estados.mult(Estados.CRIT)
 	var muere: bool = e.herir(total, dir)
+	# indicadores originales de eficacia
+	if mt > 1.0 and randf() < 0.35:
+		fx.anillo(e.global_position + Vector2(0, -12 * e.scale.y), Data.TIPO_COLOR[tipo])
+	elif mt <= 0.25 and randf() < 0.35:
+		fx.icono(e.global_position + Vector2(0, -30), "sin_efecto", Color.WHITE, 0.6, 0.18)
 	if Opciones.g("numeros_dano"):
 		var col := Color.WHITE
 		if critico:
@@ -114,7 +120,8 @@ func aplicar_efectos(s: Dictionary, autor, obj, dano_hecho := 0.0) -> void:
 				if n == 0.0:
 					continue
 				dest.estados.agregar("stat", n, _turnos(ef, float(E["stat_turnos_defecto"])), n > 0.0, int(ef.get("Stat", 0)))
-				_aviso_estado(dest, "%s%s" % [Estados.texto_bits(int(ef.get("Stat", 0))), "▲" if n > 0.0 else "▼"], n > 0.0)
+				if Opciones.g("numeros_dano"):
+					fx.icono(dest.global_position + Vector2(0, -40), "stat_sube" if n > 0.0 else "stat_baja", Color.WHITE, 0.8, 0.32, Estados.texto_bits(int(ef.get("Stat", 0))))
 			"ApplyEoT":
 				if int(ef.get("EffectType", 0)) == 1:
 					var por_turno: float = max(dano_hecho, 1.0) * float(E["dot_factor"])

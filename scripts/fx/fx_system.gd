@@ -30,7 +30,32 @@ func texto(pos: Vector2, t: String, color: Color, dur := 0.55) -> void:
 	var fx = _iniciar(pos, "texto", color, dur)
 	fx.texto = t
 
+func icono(pos: Vector2, nombre: String, color := Color.WHITE, dur := 0.7, escala := 0.35, t := "") -> void:
+	if textos_activos >= Config.i("fx", "max_textos"):
+		return
+	textos_activos += 1
+	var fx = _iniciar(pos, "icono", color, dur)
+	fx.textura = _tex(nombre)
+	fx.escala = escala
+	fx.texto = t
+
+func anillo(pos: Vector2, color: Color) -> void:
+	var fx = _iniciar(pos, "anillo", color, 0.35)
+	fx.textura = _tex("eficacia")
+	fx.escala = 0.45
+
+func captura(pos: Vector2, color := Color(1, 0.6, 0.2)) -> void:
+	var fx = _iniciar(pos, "captura", color, 1.0)
+	fx.textura = _tex("holoken_contorno")
+	fx.textura2 = _tex("holoken_lleno")
+
+var _texturas := {}
+func _tex(n: String) -> Texture2D:
+	if not _texturas.has(n):
+		_texturas[n] = load("res://assets/ui/hud/%s.png" % n)
+	return _texturas[n]
+
 func terminado(fx) -> void:
-	if fx.tipo == "texto":
+	if fx.tipo == "texto" or fx.tipo == "icono":
 		textos_activos -= 1
 	_pool.liberar(fx)

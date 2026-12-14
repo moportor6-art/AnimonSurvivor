@@ -8,6 +8,7 @@ const DEFECTO := {
 	"fps_max": 60,
 	"numeros_dano": true,
 	"mostrar_fps": false,
+	"escena_evolucion": true,
 	"vol_musica": 0.8,
 	"vol_efectos": 0.8,
 	"joy_modo": "flotante",  # flotante | fijo

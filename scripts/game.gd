@@ -110,12 +110,12 @@ func _conectar() -> void:
 	capture.necesita_eleccion.connect(func(id, nv): ui.pedir_captura(id, nv))
 	capture.xp_compensacion.connect(func(v): xp_sys.ganar(v))
 	companions.equipo_cambiado.connect(func(): hud.refrescar_equipo(companions.equipo))
-	companions.evoluciono.connect(func(a, b): hud.mostrar_banner("¡%s evolucionó a %s!" % [Data.animon[a]["nombre"], Data.animon[b]["nombre"]]))
-	companions.aprendio.connect(func(m, s): fx.texto(m.global_position + Vector2(0, -50), s["nombre"] + "!", Data.TIPO_COLOR[int(s["tipo"])], 1.2))
+	companions.evoluciono.connect(_al_evolucionar)
 	companions.cayo.connect(func(m): hud.mostrar_banner("¡%s quedó debilitado!" % Data.animon[m.id]["nombre"]))
 	companions.reanimado.connect(func(m): hud.mostrar_banner("¡%s volvió al combate!" % Data.animon[m.id]["nombre"]))
 	companions.emergencia.connect(_al_emergencia)
-	companions.uso_apoyo.connect(func(m, s, _o): fx.texto(m.global_position + Vector2(0, -56), s["nombre"], Data.ROL_COLOR[m.rol], 0.9))
+	companions.uso_apoyo.connect(func(m, s, _o): hud.aviso_skill(m.id, s))
+	companions.aprendio.connect(func(m, s): hud.aviso_skill(m.id, s))
 	waves.aviso.connect(hud.mostrar_banner)
 	waves.jefe_aparecio.connect(hud.mostrar_jefe)
 	hud.pausa_pedida.connect(ui.abrir_pausa)
@@ -165,6 +165,7 @@ func _al_recoger(tipo: String, valor: float, especie: String, nv: int) -> void:
 			tamer.curar(valor)
 			fx.texto(tamer.global_position + Vector2(0, -70), "+%d PV" % int(valor), Color(0.4, 1, 0.5), 0.9)
 		"bilia":
+			fx.captura(tamer.global_position + Vector2(0, -40), Data.TIPO_COLOR[int(Data.animon[especie]["tipos"][1])])
 			capture.procesar(especie, nv)
 	if ui.abierto():
 		loot.bloqueado = true
@@ -173,6 +174,10 @@ func _al_subir_nivel(_n: int) -> void:
 	companions.subir_todos(1)
 	ui.pedir_subida()
 	loot.bloqueado = true
+
+func _al_evolucionar(a: String, b: String) -> void:
+	hud.mostrar_banner("¡%s evolucionó a %s!" % [Data.animon[a]["nombre"], Data.animon[b]["nombre"]])
+	ui.pedir_evolucion(a, b)
 
 ## Modo emergencia: todos los Animon debilitados, Trey sobrevive solo (más rápido)
 func _al_emergencia(activa: bool) -> void:
