@@ -1,5 +1,5 @@
 extends Node2D
-## Objetos en el suelo: experiencia (Lumen), Bilia (captura) y curación.
+## Objeto en el suelo: experiencia (Lumen), Bilia (captura) o curación. Reutilizable por pool.
 
 var tipo := "xp"  # xp | bilia | cura
 var valor := 1.0
@@ -12,20 +12,35 @@ var _t := 0.0
 func _ready() -> void:
 	_spr = Sprite2D.new()
 	_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(_spr)
+
+func setup(p_tipo: String, p_valor: float, p_especie := "", p_nivel := 1) -> void:
+	tipo = p_tipo
+	valor = p_valor
+	especie = p_especie
+	nivel = p_nivel
+	atraido = false
+	_t = randf() * 6.0
+	_spr.rotation = 0.0
+	_spr.modulate = Color.WHITE
 	match tipo:
 		"xp":
 			_spr.texture = Data.tex("res://assets/items/exp.png")
-			_spr.scale = Vector2.ONE * (0.32 if valor < 5 else 0.48)
-			if valor >= 20:
-				_spr.modulate = Color(1.0, 0.8, 0.3)
+			_actualizar_xp()
 		"bilia":
 			_spr.texture = Data.tex("res://assets/items/bilia.png")
 			_spr.scale = Vector2.ONE * 0.38
 		"cura":
 			_spr.texture = Data.tex("res://assets/items/heal.png")
 			_spr.scale = Vector2.ONE * 0.55
-	add_child(_spr)
-	_t = randf() * 6.0
+
+func sumar_xp(v: float) -> void:
+	valor += v
+	_actualizar_xp()
+
+func _actualizar_xp() -> void:
+	_spr.scale = Vector2.ONE * (0.32 if valor < 5 else 0.48)
+	_spr.modulate = Color(1.0, 0.8, 0.3) if valor >= 20 else Color.WHITE
 
 func _process(delta: float) -> void:
 	_t += delta

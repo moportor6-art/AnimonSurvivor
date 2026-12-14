@@ -1,9 +1,8 @@
 extends Node
 ## Datos globales: Animon, tipos y utilidades compartidas.
 
-const VERSION := "0.1"
+const VERSION := "0.2"
 const STARTERS := ["cadedro", "tamboad", "smellwing", "crocobit", "sapsy", "rushog"]
-const MAX_EQUIPO := 6
 const TIPO_COLOR := [
 	Color(0.85, 0.85, 0.85), # Neutro
 	Color(1.0, 0.55, 0.25),  # Chakra
@@ -110,11 +109,11 @@ func mult_tipo(tipo_ataque: int, defensor_id: String) -> float:
 	if i >= w.size():
 		return 1.0
 	match int(w[i]):
-		0: return 2.0
-		1: return 0.5
-		2: return 0.25
-		4: return 3.0
-	return 1.0
+		0: return Config.f("tipos", "debil")
+		1: return Config.f("tipos", "resiste")
+		2: return Config.f("tipos", "casi_inmune")
+		4: return Config.f("tipos", "muy_debil")
+	return Config.f("tipos", "neutral")
 
 func linea(id: String) -> String:
 	return animon[id].get("linea", id)
@@ -127,13 +126,13 @@ func es_raiz(id: String) -> bool:
 	return true
 
 ## Skills de daño aprendidas hasta un nivel (las 2 más fuertes)
-func skills_activas(id: String, nivel: int) -> Array:
+func skills_activas(id: String, nivel: int, cuantas := 2) -> Array:
 	var aprendidas := []
 	for s in animon[id]["skills"]:
 		if int(s["nivel"]) <= nivel and int(s["poder"]) > 0:
 			aprendidas.append(s)
 	aprendidas.sort_custom(func(a, b): return int(a["poder"]) > int(b["poder"]))
-	return aprendidas.slice(0, 2)
+	return aprendidas.slice(0, cuantas)
 
 func poder_total(id: String) -> int:
 	var s := 0

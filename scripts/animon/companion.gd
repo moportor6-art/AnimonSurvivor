@@ -1,9 +1,10 @@
 extends Node2D
-## Animon del equipo: sigue a Trey y ataca automáticamente con sus skills.
+## AnimonBase: un Animon del equipo (estado, animación y movimiento).
+## El daño y los enfriamientos los calcula CombatManager.
 
 var id := ""
 var nivel := 1
-var slot := 0
+var bonus_cap := 0
 var cds: Array = [0.0, 0.0]
 var skills: Array = []
 var _spr: AnimatedSprite2D
@@ -22,26 +23,21 @@ func setup(especie: String, nv: int) -> void:
 	refrescar_skills()
 
 func refrescar_skills() -> void:
-	skills = Data.skills_activas(id, nivel)
+	skills = Data.skills_activas(id, nivel, Config.i("equipo", "skills_activas"))
 	if skills.is_empty():
-		# respaldo: placaje genérico
+		# respaldo si aún no aprende ninguna skill de daño
 		skills = [{"nombre": "Placaje", "tipo": 0, "poder": 40, "categoria": 1, "aoe": 0, "coste": 1}]
+	while cds.size() < skills.size():
+		cds.append(0.0)
 
 func stat(i: int) -> float:
 	return float(Data.animon[id]["stats"][i])
 
-func cooldown(s: Dictionary, mult: float) -> float:
-	var base := 1.15 - stat(5) / 220.0
-	base *= 1.0 + 0.12 * (float(s.get("coste", 1)) - 1.0)
-	return clamp(base, 0.35, 2.0) * mult
-
-func dano(s: Dictionary, mult: float) -> float:
-	var atk := stat(1) if int(s["categoria"]) != 2 else stat(3)
-	var stab := 1.0
-	for t in Data.animon[id]["tipos"]:
-		if int(t) == int(s["tipo"]) and int(t) > 0:
-			stab = 1.25
-	return float(s["poder"]) * (0.65 + nivel * 0.085) * (atk / 65.0) * stab * mult
+func tiene_tipo(t: int) -> bool:
+	for x in Data.animon[id]["tipos"]:
+		if int(x) == t and t > 0:
+			return true
+	return false
 
 func mover_hacia(obj: Vector2, delta: float) -> void:
 	var d := obj - global_position

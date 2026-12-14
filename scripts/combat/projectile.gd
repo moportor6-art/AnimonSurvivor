@@ -1,5 +1,5 @@
 extends Node2D
-## Proyectil de skill (color según el tipo).
+## Proyectil de skill (color según el tipo). Reutilizable por pool.
 
 var vel := Vector2.ZERO
 var dano := 10.0
@@ -10,11 +10,14 @@ var vida := 1.6
 var radio := 7.0
 var color := Color.WHITE
 var golpeados := {}
-var autor := ""
 var _t := 0.0
 
 func _ready() -> void:
 	z_index = 1
+
+func reiniciar() -> void:
+	golpeados.clear()
+	_t = 0.0
 
 func _process(delta: float) -> void:
 	position += vel * delta

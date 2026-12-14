@@ -4,14 +4,15 @@ config_version=5
 [application]
 
 config/name="Animon Survivor"
-config/version="0.1"
+config/version="0.2"
 run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://icon.png"
 
 [autoload]
 
-Data="*res://scripts/data.gd"
+Config="*res://scripts/core/config.gd"
+Data="*res://scripts/core/data.gd"
 
 [display]
 

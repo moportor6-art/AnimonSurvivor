@@ -1,5 +1,5 @@
 extends Node2D
-## Trey: movimiento en 8 direcciones con su sprite original de carrera.
+## TamerController: Trey, movimiento en 8 direcciones con su sprite original de carrera.
 
 signal murio
 
@@ -18,6 +18,9 @@ var _ultimo_trail := Vector2.INF
 
 # columnas de la hoja: 0 arriba,1 abajo,2 izq,3 der,4 abajo-izq,5 arriba-izq,6 arriba-der,7 abajo-der
 func _ready() -> void:
+	velocidad = Config.f("tamer", "velocidad")
+	pv_max = Config.f("tamer", "pv")
+	pv = pv_max
 	_spr = Sprite2D.new()
 	_spr.texture = Data.tex("res://assets/trey/trey_run.png")
 	_spr.hframes = 8
@@ -63,11 +66,14 @@ func _dir_col(v: Vector2) -> int:
 	var sector := int(round(a / 45.0)) % 8
 	return [3, 7, 1, 4, 2, 5, 0, 6][sector]
 
+func curar(v: float) -> void:
+	pv = min(pv_max, pv + v)
+
 func recibir_dano(d: float) -> void:
 	if invuln > 0.0 or pv <= 0.0:
 		return
 	pv -= d
-	invuln = 0.6
+	invuln = Config.f("tamer", "invuln_seg")
 	if pv <= 0.0:
 		pv = 0.0
 		murio.emit()

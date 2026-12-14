@@ -1,0 +1,189 @@
+{
+ "partida": {
+  "duracion_seg": 1800,
+  "jefes_seg": [
+   600,
+   1200,
+   1800
+  ],
+  "horda_primera_seg": 75,
+  "horda_cada_seg": 60,
+  "horda_cantidad": 22,
+  "horda_cantidad_por_min": 0.8,
+  "elites_desde_seg": 300,
+  "elite_cada_seg": 40,
+  "elite_cada_seg_min": 15,
+  "elite_reduccion_por_min": 0.8
+ },
+ "tamer": {
+  "pv": 100,
+  "velocidad": 120,
+  "invuln_seg": 0.6,
+  "zoom_camara": 1.8
+ },
+ "equipo": {
+  "max": 6,
+  "nivel_inicial": 5,
+  "distancia_formacion": 26,
+  "rango_ataque": 300,
+  "skills_activas": 2,
+  "nivel_max_base": 6,
+  "nivel_max_por_min": 2.2
+ },
+ "skills": {
+  "cd_base": 1.15,
+  "cd_por_velocidad": 220,
+  "cd_por_coste": 0.12,
+  "cd_min": 0.35,
+  "cd_max": 2.0,
+  "dano_base": 0.65,
+  "dano_por_nivel": 0.085,
+  "atk_referencia": 65,
+  "stab": 1.25,
+  "vel_proyectil": 360,
+  "vida_proyectil": 1.6,
+  "radio_proyectil": 6,
+  "radio_proyectil_area": 8.5,
+  "area_radio": 52,
+  "area_factor_dano": 0.85,
+  "dispersion_multi": 0.22,
+  "variacion_dano": 0.1
+ },
+ "tipos": {
+  "debil": 2.0,
+  "resiste": 0.5,
+  "casi_inmune": 0.25,
+  "neutral": 1.0,
+  "muy_debil": 3.0
+ },
+ "enemigos": {
+  "pv_base": 0.4,
+  "pv_por_nivel": 0.5,
+  "vel_base": 40,
+  "vel_por_stat": 0.3,
+  "vel_por_nivel": 0.35,
+  "dano_base": 5,
+  "dano_por_nivel": 0.35,
+  "nivel_por_min": 2.2,
+  "objetivo_base": 18,
+  "objetivo_por_min": 14,
+  "max_activos": 500,
+  "especies_inicio": 6,
+  "especies_por_min": 1.6,
+  "distancia_despawn": 1300,
+  "empuje_golpe": 140,
+  "radio_base": 12,
+  "celda_grid": 48,
+  "spawn_por_seg_base": 6,
+  "spawn_por_seg_por_min": 1.5
+ },
+ "elite": {
+  "pv_mult": 6.0,
+  "dano_mult": 1.5,
+  "vel_mult": 1.1,
+  "escala": 1.4,
+  "niveles_extra": 3,
+  "gemas": 5,
+  "prob_bilia": 0.35,
+  "prob_cura": 0.5
+ },
+ "jefe": {
+  "pv_mult": 45.0,
+  "dano_mult": 2.0,
+  "vel_mult": 0.85,
+  "escala": 2.2,
+  "niveles_extra": 6,
+  "gemas": 12,
+  "candidatos_fuertes": 10
+ },
+ "xp": {
+  "base": 5,
+  "por_nivel": 5,
+  "exponente": 1.75,
+  "gema_base": 1.0,
+  "gema_por_nivel": 0.05,
+  "max_gemas": 180,
+  "iman": 70,
+  "iman_bilia_mult": 2.0,
+  "vel_atraccion": 420,
+  "radio_recoger": 14
+ },
+ "captura": {
+  "factor": 0.045,
+  "compasion_seg": 25,
+  "max_bilias_suelo": 3,
+  "xp_si_repetido": 10,
+  "xp_al_liberar": 15,
+  "nivel_minimo_vs_promedio": 2
+ },
+ "curacion": {
+  "prob_comun": 0.008,
+  "cura_comun": 25,
+  "cura_elite": 30,
+  "cura_jefe": 40
+ },
+ "mejoras": {
+  "dano": {
+   "t": "Furia",
+   "d": "+15% de daño a todo el equipo",
+   "max": 8,
+   "valor": 0.15
+  },
+  "cd": {
+   "t": "Ritmo de combate",
+   "d": "Las skills se recargan 10% más rápido",
+   "max": 6,
+   "valor": 0.9
+  },
+  "multi": {
+   "t": "Ráfaga",
+   "d": "+1 proyectil por skill",
+   "max": 3,
+   "valor": 1
+  },
+  "area": {
+   "t": "Expansión",
+   "d": "+25% de área en skills de área",
+   "max": 5,
+   "valor": 0.25
+  },
+  "iman": {
+   "t": "Atracción de Lumen",
+   "d": "+40% de radio para recoger",
+   "max": 4,
+   "valor": 1.4
+  },
+  "perfora": {
+   "t": "Perforación",
+   "d": "Los proyectiles atraviesan +1 enemigo",
+   "max": 3,
+   "valor": 1
+  },
+  "vel": {
+   "t": "Zapatillas de Trey",
+   "d": "+10% de velocidad de movimiento",
+   "max": 4,
+   "valor": 1.1
+  },
+  "pv": {
+   "t": "Resistencia",
+   "d": "+20 PV máximos y curación completa",
+   "max": 5,
+   "valor": 20
+  },
+  "regen": {
+   "t": "Respiro",
+   "d": "Regeneras 0.6 PV por segundo",
+   "max": 3,
+   "valor": 0.6
+  },
+  "entrenar": {
+   "t": "Entrenar a %s",
+   "d": "+%d niveles: nuevas skills y evolución",
+   "niveles": 3
+  }
+ },
+ "fx": {
+  "max_textos": 60
+ }
+}

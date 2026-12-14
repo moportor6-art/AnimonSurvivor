@@ -1,5 +1,7 @@
 extends Node2D
-## Onda expansiva / destello / texto flotante.
+## Onda expansiva o texto flotante (reutilizable por pool).
+
+static var FUENTE: Font
 
 var tipo := "onda"
 var color := Color.WHITE
@@ -7,23 +9,29 @@ var radio := 40.0
 var dur := 0.35
 var texto := ""
 var _t := 0.0
-static var FUENTE: Font
+var _sistema
 
 func _ready() -> void:
 	z_index = 2
 	if FUENTE == null:
 		FUENTE = load("res://assets/fonts/SairaCondensed-Bold.ttf")
 
+func reiniciar(sistema) -> void:
+	_sistema = sistema
+	_t = 0.0
+	queue_redraw()
+
 func _process(delta: float) -> void:
 	_t += delta
 	if tipo == "texto":
 		position.y -= 30.0 * delta
 	if _t >= dur:
-		queue_free()
+		_sistema.terminado(self)
+		return
 	queue_redraw()
 
 func _draw() -> void:
-	var k := _t / dur
+	var k: float = clamp(_t / dur, 0.0, 1.0)
 	if tipo == "onda":
 		draw_circle(Vector2.ZERO, radio * k, Color(color, 0.25 * (1.0 - k)))
 		draw_arc(Vector2.ZERO, radio * k, 0, TAU, 40, Color(color, 1.0 - k), 3.0)

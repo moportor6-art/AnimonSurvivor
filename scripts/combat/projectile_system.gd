@@ -1,0 +1,75 @@
+extends Node
+## ProjectileSystem: dispara, mueve (pool) y resuelve colisiones de proyectiles contra enemigos.
+
+const Projectile := preload("res://scripts/combat/projectile.gd")
+const Pool := preload("res://scripts/core/pool.gd")
+
+var activos: Array = []
+var combat
+var spawner
+var fx
+var upgrades
+var _pool
+
+func setup(mundo: Node2D, p_combat, p_spawner, p_fx, p_upgrades) -> void:
+	combat = p_combat
+	spawner = p_spawner
+	fx = p_fx
+	upgrades = p_upgrades
+	_pool = Pool.new(func(): return Projectile.new(), mundo)
+
+func disparar(origen, s: Dictionary, obj, dano: float) -> void:
+	var S := Config.seccion("skills")
+	var mods: Dictionary = upgrades.mods
+	var base_dir: Vector2 = (obj.global_position + Vector2(0, -10) - origen.global_position).normalized()
+	var n := 1 + int(mods["multi"])
+	var area := 0.0
+	if int(s.get("aoe", 0)) > 0:
+		area = float(S["area_radio"]) * float(mods["area"])
+	for i in n:
+		var ang: float = (i - (n - 1) / 2.0) * float(S["dispersion_multi"])
+		var p = _pool.obtener()
+		p.reiniciar()
+		p.global_position = origen.global_position + Vector2(0, -12)
+		p.vel = base_dir.rotated(ang) * float(S["vel_proyectil"]) * float(mods["vel_proy"])
+		p.tipo = int(s["tipo"])
+		p.color = Data.TIPO_COLOR[p.tipo]
+		p.dano = dano
+		p.perfora = 0 if area > 0.0 else int(mods["perfora"])
+		p.area = area
+		p.radio = float(S["radio_proyectil"]) if area == 0.0 else float(S["radio_proyectil_area"])
+		p.vida = float(S["vida_proyectil"])
+		activos.append(p)
+
+func actualizar() -> void:
+	var vivos := []
+	for p in activos:
+		if p.vida <= 0.0:
+			_pool.liberar(p)
+			continue
+		var muerto := false
+		for e in spawner.consultar(p.global_position + Vector2(0, 10), p.radio):
+			if not e.activo or p.golpeados.has(e):
+				continue
+			if p.area > 0.0:
+				_explosion(p)
+				muerto = true
+				break
+			combat.golpear(e, p.dano, p.tipo, p.vel.normalized())
+			p.golpeados[e] = true
+			if p.perfora <= 0:
+				muerto = true
+				break
+			p.perfora -= 1
+		if muerto:
+			_pool.liberar(p)
+		else:
+			vivos.append(p)
+	activos = vivos
+
+func _explosion(p) -> void:
+	fx.onda(p.global_position, p.color, p.area)
+	var factor := Config.f("skills", "area_factor_dano")
+	for e in spawner.consultar(p.global_position + Vector2(0, 10), p.area):
+		if e.activo:
+			combat.golpear(e, p.dano * factor, p.tipo, (e.global_position - p.global_position).normalized())
