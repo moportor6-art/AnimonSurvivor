@@ -94,6 +94,7 @@ func _crear_sistemas() -> void:
 	upgrades.setup(tamer, companions)
 	projectiles.setup(mundo, combat, spawner, fx, upgrades)
 	companions.setup(mundo, tamer, combat, projectiles, spawner, upgrades, run)
+	spawner.conectar(companions, combat)
 	capture.setup(run, companions)
 	loot.setup(mundo, tamer, upgrades, capture)
 	ui.setup(hud, upgrades, capture, companions, xp_sys, run, hud)
@@ -110,6 +111,10 @@ func _conectar() -> void:
 	companions.equipo_cambiado.connect(func(): hud.refrescar_equipo(companions.equipo))
 	companions.evoluciono.connect(func(a, b): hud.mostrar_banner("¡%s evolucionó a %s!" % [Data.animon[a]["nombre"], Data.animon[b]["nombre"]]))
 	companions.aprendio.connect(func(m, s): fx.texto(m.global_position + Vector2(0, -50), s["nombre"] + "!", Data.TIPO_COLOR[int(s["tipo"])], 1.2))
+	companions.cayo.connect(func(m): hud.mostrar_banner("¡%s quedó debilitado!" % Data.animon[m.id]["nombre"]))
+	companions.reanimado.connect(func(m): hud.mostrar_banner("¡%s volvió al combate!" % Data.animon[m.id]["nombre"]))
+	companions.emergencia.connect(_al_emergencia)
+	companions.uso_apoyo.connect(func(m, s, _o): fx.texto(m.global_position + Vector2(0, -56), s["nombre"], Data.ROL_COLOR[m.rol], 0.9))
 	waves.aviso.connect(hud.mostrar_banner)
 	waves.jefe_aparecio.connect(hud.mostrar_jefe)
 	hud.pausa_pedida.connect(ui.abrir_pausa)
@@ -167,6 +172,15 @@ func _al_subir_nivel(_n: int) -> void:
 	companions.subir_todos(1)
 	ui.pedir_subida()
 	loot.bloqueado = true
+
+## Modo emergencia: todos los Animon debilitados, Trey sobrevive solo (más rápido)
+func _al_emergencia(activa: bool) -> void:
+	var m := Config.f("supervivencia", "emergencia_vel_mult")
+	if activa:
+		tamer.velocidad *= m
+		hud.mostrar_banner("¡Modo emergencia! Sobrevive hasta que tu equipo se recupere")
+	else:
+		tamer.velocidad /= m
 
 func _al_terminar(victoria: bool) -> void:
 	ui.abrir_fin(victoria)

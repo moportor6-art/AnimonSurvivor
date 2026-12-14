@@ -185,5 +185,35 @@
  },
  "fx": {
   "max_textos": 60
+ },
+ "supervivencia": {
+  "pv_base": 1.0,
+  "pv_por_nivel": 0.12,
+  "def_referencia": 120,
+  "def_peso": 0.8,
+  "invuln_seg": 0.5,
+  "reanimar_seg": 30,
+  "reanimar_cerca_mult": 4.0,
+  "radio_reanimar": 46,
+  "vida_reanimar": 0.4,
+  "max_reanimaciones": -1,
+  "proteccion_reanimar_seg": 2.5,
+  "emergencia_vel_mult": 1.15,
+  "barra_vida_mundo": true,
+  "radio_contacto": 16
+ },
+ "roles": {
+  "umbral_tanque": 0.56,
+  "tanque_reduccion": 0.8,
+  "provocar_pasivo_radio": 70,
+  "provocar_skill_radio": 160,
+  "provocar_skill_seg_por_turno": 3.0,
+  "cura_umbral": 0.7,
+  "cura_propia_umbral": 0.5,
+  "apoyo_cd_base": 7.0,
+  "apoyo_cd_por_cd": 0.3,
+  "cura_fija_por_nivel": 0.08,
+  "escudo_umbral": 0.6,
+  "escudo_dur_seg": 8.0
  }
 }

@@ -10,11 +10,17 @@ var total_creados := 0
 var grid
 var mundo: Node2D
 var tamer
+var companions
+var combat
 var _pool
 
 func setup(p_mundo: Node2D, p_tamer) -> void:
 	mundo = p_mundo
 	tamer = p_tamer
+
+func conectar(p_companions, p_combat) -> void:
+	companions = p_companions
+	combat = p_combat
 	grid = Grid.new(Config.f("enemigos", "celda_grid"))
 	_pool = Pool.new(func(): return Enemy.new(), mundo)
 
@@ -40,14 +46,28 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 	grid.limpiar()
 	var pj: Vector2 = tamer.global_position
 	var despawn := Config.f("enemigos", "distancia_despawn")
+	var contacto := Config.f("supervivencia", "radio_contacto")
+	var provoc: Array = companions.provocadores() if companions else []
+	var vivos: Array = companions.activos() if companions else []
 	for e in activos:
-		e.paso(pj, delta)
+		if not e.activo:
+			continue
+		# objetivo: Trey, salvo que un tanque/provocador lo atraiga
+		var obj := pj
+		for p in provoc:
+			if e.global_position.distance_to(p[0].global_position) <= p[1]:
+				obj = p[0].global_position
+				break
+		e.paso(obj, delta)
 		grid.insertar(e, e.global_position)
 		var d: float = e.global_position.distance_to(pj)
 		if d < e.radio + 10.0:
 			tamer.recibir_dano(e.dano_contacto)
 		elif d > despawn and not e.es_jefe():
 			e.global_position = reubicar.call()
+		for m in vivos:
+			if not m.caido and m.invuln <= 0.0 and e.global_position.distance_to(m.global_position) < e.radio + contacto:
+				combat.dano_a_companion(e, m)
 	_separar()
 
 func _separar() -> void:

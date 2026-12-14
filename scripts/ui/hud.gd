@@ -185,9 +185,12 @@ func centro_joystick() -> Vector2:
 func radio_joystick() -> float:
 	return piezas["joystick"].size.x * 0.5 * piezas["joystick"].scale.x
 
+var _ranuras: Array = []
+
 func refrescar_equipo(equipo: Array) -> void:
 	for c in caja_equipo.get_children():
 		c.queue_free()
+	_ranuras.clear()
 	for m in equipo:
 		var p := PanelContainer.new()
 		p.custom_minimum_size = Vector2(72, 72)
@@ -207,10 +210,34 @@ func refrescar_equipo(equipo: Array) -> void:
 		p.add_child(ic)
 		var l := Kit.label(15)
 		l.text = "Nv %d" % m.nivel
-		l.size_flags_vertical = Control.SIZE_SHRINK_END
+		l.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		p.add_child(l)
+		var rol := Kit.label(12)
+		rol.text = Data.ROL_NOMBRE[m.rol]
+		rol.add_theme_color_override("font_color", Data.ROL_COLOR[m.rol])
+		rol.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		p.add_child(rol)
+		var barra := Kit.barra(Color(0.35, 0.95, 0.45), 6)
+		barra.size_flags_vertical = Control.SIZE_SHRINK_END
+		p.add_child(barra)
+		var caido := Kit.label(20)
+		caido.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		caido.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		caido.add_theme_color_override("font_color", Color(1, 0.5, 0.5))
+		p.add_child(caido)
 		caja_equipo.add_child(p)
+		_ranuras.append({"m": m, "icono": ic, "barra": barra, "caido": caido})
+	actualizar_equipo()
+
+## Vida de cada Animon y cuenta atrás de reanimación (cada cuadro)
+func actualizar_equipo() -> void:
+	for r in _ranuras:
+		var m = r["m"]
+		r["barra"].max_value = max(m.pv_max, 1.0)
+		r["barra"].value = m.pv
+		r["icono"].modulate = Color(0.35, 0.35, 0.4) if m.caido else Color.WHITE
+		r["caido"].text = ("%d" % ceil(m.t_reanimar)) if m.caido else ""
 
 func actualizar(delta: float, run, xp_sys, tamer) -> void:
 	lb_tiempo.text = run.texto_tiempo()
@@ -220,6 +247,7 @@ func actualizar(delta: float, run, xp_sys, tamer) -> void:
 	bar_xp.value = xp_sys.xp
 	bar_pv.max_value = tamer.pv_max
 	bar_pv.value = tamer.pv
+	actualizar_equipo()
 	if piezas["fps"].visible:
 		lb_fps.text = "FPS %d" % Engine.get_frames_per_second()
 	if _banner_t > 0.0:

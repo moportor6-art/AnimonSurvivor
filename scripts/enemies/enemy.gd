@@ -11,6 +11,7 @@ var dano_contacto := 8.0
 var radio := 12.0
 var empuje := Vector2.ZERO
 var activo := false
+var tipo_ataque := 0
 var _spr: AnimatedSprite2D
 var _golpe := 0.0
 var _t := 0.0
@@ -40,6 +41,9 @@ func setup(especie: String, nv: int, p_clase := "normal") -> void:
 	scale = Vector2(esc, esc)
 	pv = pv_max
 	radio = float(E["radio_base"]) * esc
+	# tipo de su ataque = el de su skill de daño más fuerte a su nivel (dato original)
+	var sk: Array = Data.skills_activas(id, nv, 1)
+	tipo_ataque = int(sk[0]["tipo"]) if not sk.is_empty() else 0
 	empuje = Vector2.ZERO
 	_golpe = 0.0
 	_spr.sprite_frames = Data.frames(id)
@@ -72,6 +76,8 @@ func _draw() -> void:
 		draw_rect(Rect2(-w / 2, 5, w * pv / pv_max, 3), Color(1, 0.8, 0.25))
 
 func paso(obj: Vector2, delta: float) -> void:
+	if not activo:
+		return
 	var d := obj - global_position
 	var v := d.normalized() * vel + empuje
 	empuje = empuje.move_toward(Vector2.ZERO, 600.0 * delta)

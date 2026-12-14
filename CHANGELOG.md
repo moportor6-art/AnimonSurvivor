@@ -1,5 +1,38 @@
 # Changelog de Animon Survivor
 
+## 0.4 — Supervivencia individual y roles (llega como parche)
+
+### Funcionalidades
+- **Vida propia por Animon**, calculada con su stat original de PV y su nivel. Los enemigos que lo tocan le hacen daño con el **tipo de su skill más fuerte** (dato original) contra las **debilidades originales** del Animon, reducido por su **DEF** original.
+- **Debilitado:** con 0 PV el Animon deja de atacar y de seguir a Trey, sale de la formación y queda en el suelo en gris con un anillo de reanimación. Las hojas de overworld no traen animación de derrota, así que se usa el sprite quieto en gris.
+- **Reanimación configurable:** se recupera sola en 30 s, x4 más rápido si Trey se acerca. Vuelve con 40% de vida y 2.5 s de protección. El máximo de reanimaciones también es configurable.
+- **Modo emergencia:** si caen todos, la partida sigue con Trey solo (+15% de velocidad) hasta que alguno vuelva. Solo hay derrota cuando muere Trey.
+- **Roles** deducidos de las **skills originales** de cada especie:
+  - Sanador: conoce curas a aliados con `ChangeHP`, como Masaje, Analgésico, Ibuprofeno o Hidroterapia.
+  - Tanque: conoce Atracción (`TauntEffect`) o Aegis/Magna Parma (`ShieldEffect`), o tiene mucha PV+DEF+DEF.E.
+  - Especialista: conoce debilitamientos (`ChangeStat`, `ApplyEoT`, `DispelEffect`) sobre enemigos.
+  - Atacante: el resto.
+- **Skills de apoyo originales en uso automático:**
+  - Curas a aliados, incluido Trey, al más herido. El % de vida sale del `Amount` original.
+  - Curas propias.
+  - Escudos (`ShieldEffect`: fuerza, mitigación y reflejo originales).
+  - Provocar (Atracción): atrae a los enemigos cercanos.
+  - Enfriamiento según el `CD` original de cada skill.
+- **Tanques protegen a Trey:** los enemigos cerca de un tanque lo persiguen a él. Además los tanques reciben menos daño.
+- **Formación por roles:** tanques al frente, atacantes y especialistas a los lados, sanadores atrás. Gira según hacia dónde camina Trey y nadie se encima.
+- **HUD del equipo:** barra de vida, rol y cuenta atrás de reanimación por Animon, más una barrita de vida sobre cada uno.
+- Nuevas secciones `supervivencia` y `roles` en `balance.json`.
+
+### Datos
+- `data/animon.json` ahora incluye por skill el objetivo, el CD y los **efectos originales** (`ChangeHP`, `ShieldEffect`, `TauntEffect`, `ChangeStat`, `ApplyEoT`, etc.).
+
+### Pruebas
+- `_test/smoke.gd`: **45/45 correctas**. Se suman: roles de 4 especies, vida propia, daño enemigo, caída sin fin de partida, salida de la formación, reanimación con vida parcial, modo emergencia de entrada y salida, curación del sanador con su skill original y provocación del tanque.
+- Simulaciones: quedándose quieto, el equipo cae y Trey muere en el minuto 2:14 (una horda lo rodea). Moviéndose, el equipo aguanta 10 minutos.
+
+### Limitaciones
+- Los cambios de stats (`ChangeStat`) y los daños por turno (`ApplyEoT`) de las skills se aplican en la 0.5 (efectos de estado).
+
 ## 0.3 — Actualizador por parches, Opciones y editor de HUD
 
 ### Funcionalidades

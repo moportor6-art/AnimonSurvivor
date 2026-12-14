@@ -22,6 +22,20 @@ func cooldown_skill(m, s: Dictionary, mods: Dictionary) -> float:
 	base *= 1.0 + float(S["cd_por_coste"]) * (float(s.get("coste", 1)) - 1.0)
 	return clamp(base, float(S["cd_min"]), float(S["cd_max"])) * float(mods["cd"])
 
+## Daño de un enemigo a un Animon: tipo del ataque original vs debilidades del Animon y su DEF
+func dano_a_companion(e, m) -> void:
+	var S := Config.seccion("supervivencia")
+	var mt: float = Data.mult_tipo(e.tipo_ataque, m.id)
+	var defensa: float = float(S["def_referencia"]) / (float(S["def_referencia"]) + m.stat(2) * float(S["def_peso"]))
+	var d: float = e.dano_contacto * mt * defensa
+	if m.rol == "tanque":
+		d *= Config.f("roles", "tanque_reduccion")
+	var reflejado: float = m.recibir_dano(d)
+	if Opciones.g("numeros_dano"):
+		fx.texto(m.global_position + Vector2(randf_range(-5, 5), -30), str(int(d)), Color(1, 0.4, 0.4) if mt <= 1.0 else Color(1, 0.2, 0.9), 0.5)
+	if reflejado > 0.0 and e.activo:
+		golpear(e, reflejado, e.tipo_ataque, (e.global_position - m.global_position).normalized())
+
 func golpear(e, d: float, tipo: int, dir: Vector2) -> void:
 	if not e.activo or e.pv <= 0.0:
 		return

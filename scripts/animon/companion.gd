@@ -1,18 +1,40 @@
 extends Node2D
-## AnimonBase: un Animon del equipo (estado, animación y movimiento).
-## El daño y los enfriamientos los calcula CombatManager.
+## AnimonBase: un Animon del equipo (estado, vida, animación y movimiento).
+## El daño y los enfriamientos los calcula CombatManager; el comportamiento, CompanionManager.
+
+signal cayo(companion)
+signal reanimado(companion)
 
 var id := ""
 var nivel := 1
 var bonus_cap := 0
+var rol := "atacante"
 var cds: Array = [0.0, 0.0]
 var skills: Array = []
+var apoyo := {}
+var cd_apoyo := 3.0
+# supervivencia
+var pv := 1.0
+var pv_max := 1.0
+var caido := false
+var t_reanimar := 0.0
+var reanimaciones := 0
+var invuln := 0.0
+var escudo := 0.0
+var escudo_max := 0.0
+var escudo_mitig := 0.0
+var escudo_reflejo := 0.0
+var escudo_t := 0.0
+var provocando := 0.0
 var _spr: AnimatedSprite2D
 var _flash := 0.0
+var _golpe := 0.0
 
 func setup(especie: String, nv: int) -> void:
+	var frac := pv / pv_max if pv_max > 0.0 else 1.0
 	id = especie
 	nivel = nv
+	rol = Data.rol(id)
 	if _spr == null:
 		_spr = AnimatedSprite2D.new()
 		_spr.centered = false
@@ -20,15 +42,25 @@ func setup(especie: String, nv: int) -> void:
 	_spr.sprite_frames = Data.frames(id)
 	_spr.offset = Data.offset(id)
 	_spr.play("down")
+	calcular_pv(frac if not caido else 0.0)
 	refrescar_skills()
 
+func calcular_pv(frac := 1.0) -> void:
+	var S := Config.seccion("supervivencia")
+	pv_max = stat(0) * (float(S["pv_base"]) + nivel * float(S["pv_por_nivel"]))
+	pv = pv_max * clamp(frac, 0.0, 1.0)
+
 func refrescar_skills() -> void:
+	var frac := pv / pv_max if pv_max > 0.0 else 1.0
+	if not caido:
+		calcular_pv(frac)
 	skills = Data.skills_activas(id, nivel, Config.i("equipo", "skills_activas"))
 	if skills.is_empty():
 		# respaldo si aún no aprende ninguna skill de daño
 		skills = [{"nombre": "Placaje", "tipo": 0, "poder": 40, "categoria": 1, "aoe": 0, "coste": 1}]
 	while cds.size() < skills.size():
 		cds.append(0.0)
+	apoyo = Data.skills_apoyo(id, nivel)
 
 func stat(i: int) -> float:
 	return float(Data.animon[id]["stats"][i])
@@ -39,7 +71,68 @@ func tiene_tipo(t: int) -> bool:
 			return true
 	return false
 
+func activo() -> bool:
+	return not caido
+
+func frac_pv() -> float:
+	return pv / pv_max if pv_max > 0.0 else 0.0
+
+## Devuelve el daño que no absorbió el escudo (para reflejar)
+func recibir_dano(d: float) -> float:
+	if caido or invuln > 0.0:
+		return 0.0
+	var reflejado := 0.0
+	if escudo > 0.0:
+		var absorbe: float = min(escudo, d * (escudo_mitig / 100.0 if escudo_mitig > 0.0 else 1.0))
+		escudo -= absorbe
+		reflejado = absorbe * escudo_reflejo
+		d -= absorbe
+	pv -= d
+	invuln = Config.f("supervivencia", "invuln_seg")
+	_golpe = 0.1
+	if pv <= 0.0:
+		caer()
+	return reflejado
+
+func curar(v: float) -> void:
+	if caido:
+		return
+	pv = min(pv_max, pv + v)
+
+func poner_escudo(cant: float, mitig: float, reflejo: float, dur: float) -> void:
+	escudo = max(escudo, cant)
+	escudo_max = escudo
+	escudo_mitig = mitig
+	escudo_reflejo = reflejo
+	escudo_t = dur
+
+func caer() -> void:
+	pv = 0.0
+	caido = true
+	escudo = 0.0
+	provocando = 0.0
+	t_reanimar = Config.f("supervivencia", "reanimar_seg")
+	_spr.stop()
+	_spr.frame = 0
+	cayo.emit(self)
+	queue_redraw()
+
+func puede_reanimarse() -> bool:
+	var mx := Config.i("supervivencia", "max_reanimaciones")
+	return mx < 0 or reanimaciones < mx
+
+func reanimar(frac: float) -> void:
+	caido = false
+	reanimaciones += 1
+	calcular_pv(frac)
+	invuln = Config.f("supervivencia", "proteccion_reanimar_seg")
+	_spr.play("down")
+	destello()
+	reanimado.emit(self)
+
 func mover_hacia(obj: Vector2, delta: float) -> void:
+	if caido:
+		return
 	var d := obj - global_position
 	var dist := d.length()
 	if dist > 2.0:
@@ -63,8 +156,41 @@ func destello() -> void:
 	_flash = 0.6
 
 func _process(delta: float) -> void:
-	if _flash > 0.0:
+	if invuln > 0.0:
+		invuln -= delta
+	if escudo_t > 0.0:
+		escudo_t -= delta
+		if escudo_t <= 0.0:
+			escudo = 0.0
+	if provocando > 0.0:
+		provocando -= delta
+	if caido:
+		# sin animación de derrota en las hojas de overworld: sprite quieto en gris (ver CHANGELOG 0.4)
+		_spr.modulate = Color(0.45, 0.45, 0.5, 0.75)
+	elif _flash > 0.0:
 		_flash -= delta
 		_spr.modulate = Color(1, 1, 1).lerp(Color(3, 3, 3), _flash / 0.6)
+	elif _golpe > 0.0:
+		_golpe -= delta
+		_spr.modulate = Color(2.5, 0.6, 0.6)
 	else:
-		_spr.modulate = Color(1, 1, 1)
+		_spr.modulate = Color(1, 1, 1, 0.55 if invuln > 0.6 else 1.0)
+	queue_redraw()
+
+func _draw() -> void:
+	draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.45))
+	draw_circle(Vector2.ZERO, 11, Color(0, 0, 0, 0.25))
+	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+	if provocando > 0.0:
+		draw_arc(Vector2(0, -2), Config.f("roles", "provocar_skill_radio") * 0.25, 0, TAU, 32, Color(1, 0.35, 0.3, 0.6), 2)
+	if escudo > 0.0:
+		draw_circle(Vector2(0, -16), 20, Color(0.5, 0.8, 1, 0.18))
+		draw_arc(Vector2(0, -16), 20, 0, TAU, 32, Color(0.6, 0.9, 1, 0.7), 2)
+	if caido:
+		var k: float = 1.0 - t_reanimar / max(Config.f("supervivencia", "reanimar_seg"), 0.01)
+		draw_arc(Vector2(0, -14), 14, -PI / 2, -PI / 2 + TAU * k, 32, Color(0.5, 1, 0.6, 0.9), 3)
+		draw_arc(Vector2(0, -14), 14, 0, TAU, 32, Color(1, 1, 1, 0.2), 1)
+	elif Config.g("supervivencia", "barra_vida_mundo", true) and pv < pv_max:
+		var w := 26.0
+		draw_rect(Rect2(-w / 2, 4, w, 3), Color(0, 0, 0, 0.7))
+		draw_rect(Rect2(-w / 2, 4, w * frac_pv(), 3), Data.ROL_COLOR[rol].lerp(Color(0.3, 1, 0.4), 0.5))

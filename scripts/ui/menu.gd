@@ -163,7 +163,7 @@ func _editar_hud(o) -> void:
 	h.bar_pv.value = 80
 	var muestra := []
 	for id in Data.STARTERS:
-		muestra.append({"id": id, "nivel": 10})
+		muestra.append({"id": id, "nivel": 10, "rol": Data.rol(id), "pv": 70.0, "pv_max": 100.0, "caido": id == "sapsy", "t_reanimar": 12.0})
 	h.refrescar_equipo(muestra)
 	var e = HudEditor.new()
 	add_child(e)

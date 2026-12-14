@@ -145,3 +145,79 @@ func icono(id: String) -> Texture2D:
 	if p != "":
 		return tex(p)
 	return frames(id).get_frame_texture("down", 0)
+
+# ---------------------------------------------------------------- roles y skills de apoyo (datos originales)
+var _roles := {}
+
+## Skill de daño o de apoyo según sus efectos originales
+static func es_curacion(s: Dictionary) -> bool:
+	for e in s.get("efectos", []):
+		if e.get("clase", "") == "ChangeHP" and float(e.get("Amount", 0)) > 0.0:
+			return true
+	return false
+
+static func tiene_efecto(s: Dictionary, clases: Array) -> bool:
+	for e in s.get("efectos", []):
+		if clases.has(e.get("clase", "")):
+			return true
+	return false
+
+static func efecto(s: Dictionary, clase: String) -> Dictionary:
+	for e in s.get("efectos", []):
+		if e.get("clase", "") == clase:
+			return e
+	return {}
+
+## Rol del Animon a partir de su pool original de skills y sus stats:
+## sanador (cura a aliados) > tanque (provocar/escudo a aliados o mucha resistencia) > especialista (debilita) > atacante
+func rol(id: String) -> String:
+	if _roles.has(id):
+		return _roles[id]
+	var sk: Array = animon[id]["skills"]
+	var st: Array = animon[id]["stats"]
+	var total := 0.0
+	for v in st:
+		total += float(v)
+	var resistencia: float = (float(st[0]) + float(st[2]) + float(st[4])) / max(total, 1.0)
+	var r := "atacante"
+	var cura := false
+	var tanque := false
+	var especial := false
+	for s in sk:
+		if int(s["categoria"]) != 2:
+			continue
+		if es_curacion(s) and [1, 3].has(int(s["objetivo"])):
+			cura = true
+		if tiene_efecto(s, ["TauntEffect"]) or (tiene_efecto(s, ["ShieldEffect"]) and int(s["objetivo"]) == 1):
+			tanque = true
+		if int(s["objetivo"]) == 0 and tiene_efecto(s, ["ChangeStat", "ApplyEoT", "DispelEffect"]):
+			especial = true
+	if cura:
+		r = "sanador"
+	elif tanque or resistencia >= Config.f("roles", "umbral_tanque"):
+		r = "tanque"
+	elif especial:
+		r = "especialista"
+	_roles[id] = r
+	return r
+
+## Skills de apoyo aprendidas hasta un nivel: curar aliados, curarse, escudos y provocar
+func skills_apoyo(id: String, nivel: int) -> Dictionary:
+	var res := {"cura_aliados": [], "cura_propia": [], "escudo_aliado": [], "escudo_propio": [], "provocar": []}
+	for s in animon[id]["skills"]:
+		if int(s["nivel"]) > nivel or int(s["categoria"]) != 2:
+			continue
+		var obj := int(s["objetivo"])
+		if es_curacion(s):
+			if obj == 1 or obj == 3:
+				res["cura_aliados"].append(s)
+			elif obj == 4:
+				res["cura_propia"].append(s)
+		if tiene_efecto(s, ["ShieldEffect"]):
+			res["escudo_aliado" if obj == 1 else "escudo_propio"].append(s)
+		if tiene_efecto(s, ["TauntEffect"]):
+			res["provocar"].append(s)
+	return res
+
+const ROL_NOMBRE := {"atacante": "Atacante", "tanque": "Tanque", "sanador": "Sanador", "especialista": "Especialista"}
+const ROL_COLOR := {"atacante": Color(1, 0.45, 0.35), "tanque": Color(0.45, 0.7, 1), "sanador": Color(0.45, 1, 0.55), "especialista": Color(0.85, 0.55, 1)}
