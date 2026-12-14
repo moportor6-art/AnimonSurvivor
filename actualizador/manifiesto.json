@@ -1,0 +1,16 @@
+{
+ "version": "0.3",
+ "base_apk": "0.3",
+ "nativo": "4.3-stable (official)|p1",
+ "fecha": "2026-12-14",
+ "notas": "Actualizador por parches, Opciones y editor de HUD",
+ "parche": null,
+ "apk": {
+  "version": "0.3",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.3/AnimonSurvivor-0.3.apk"
+ },
+ "windows": {
+  "version": "0.3",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.3/AnimonSurvivor-0.3-windows.zip"
+ }
+}
