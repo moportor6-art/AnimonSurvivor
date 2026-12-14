@@ -1,5 +1,50 @@
 # Changelog de Animon Survivor
 
+## 0.3 — Actualizador por parches, Opciones y editor de HUD
+
+### Funcionalidades
+- **Actualizador** (`scripts/core/actualizador.gd`, primer autoload):
+  - Botón «Buscar actualización» en la pausa, en el menú principal y en Opciones › Actualizador.
+  - Descarga solo un **parche `.pck`** con los archivos cambiados desde la APK/EXE base. Un cambio de balance más un script pesa unos 38 KB.
+  - Manifiesto en la rama `builds` (`actualizador/manifiesto.json`), sin depender de Releases.
+  - Verificación **SHA-256** antes de activar; una descarga dañada no se instala.
+  - **Huella nativa** (versión de Godot + protocolo): si cambia el motor, avisa y abre la descarga del juego completo.
+  - **Vuelta atrás automática** si el parche no llega al menú en 2 arranques. Botón «Volver al contenido de la APK».
+  - En PC se reinicia solo; en Android pide cerrar y abrir el juego.
+- **Opciones** (`scripts/ui/opciones_ui.gd`, `scripts/core/opciones.gd`) con pestañas:
+  - Gráficos: límite de FPS, números de daño y contador de FPS.
+  - Sonido: volúmenes que ya quedan guardados para la 1.0.
+  - Controles: joystick flotante o fijo, lado, tamaño y perfil de HUD.
+  - Guardado y Actualizador.
+  - Todo se guarda en `user://opciones.json`.
+- **HUD por piezas** (`scripts/ui/hud.gd`): XP, nivel, PV, tiempo, derrotados, pausa, barra de jefe, avisos, equipo, FPS y joystick fijo, todas independientes.
+- **Editor de HUD** (`scripts/ui/hud_editor.gd`), desde la pausa, desde Opciones o desde el menú principal (con un HUD de muestra):
+  - Mover arrastrando, tamaño, giro, opacidad, ocultar y mostrar.
+  - Perfil táctil y perfil de PC.
+  - Preajustes Zurdo, Compacto, Grande y Transparente.
+  - 3 diseños propios, deshacer y restablecer pieza o todo.
+- **Joystick fijo** opcional, colocado con el editor; el flotante puede ir a la izquierda o a la derecha.
+- Botones con estilo propio en toda la interfaz.
+- APK con permiso de internet (necesario para el actualizador).
+
+### Herramienta nueva
+- `tools/hacer_parche.py <ref_de_la_apk> <versión> <salida>`: genera el `.pck` con solo lo cambiado y el manifiesto. Se niega a parchear `project.godot`, `export_presets.cfg` o el propio actualizador, porque esos cambios necesitan APK/EXE nueva.
+
+### Pruebas realizadas
+- `_test/smoke.gd`: **32/32 correctas**. A las 15 de la 0.2 se suman:
+  - Opciones desde la pausa y editor de HUD (escalar, preajuste Zurdo, deshacer, arrastrar, ocultar, guardar en disco, que la pausa siga intacta).
+  - Actualizador: comparar versiones; decidir entre al día, disponible y juego completo; rechazar un SHA incorrecto; instalar uno correcto; volver a la APK.
+- **Ciclo real de parche** sobre la versión exportada:
+  1. Generar un parche 0.3.1 (balance + script del menú, 38 KB) e instalarlo desde la base 0.3.
+  2. Arrancar: carga la 0.3.1, el menú parcheado confirma el arranque y la vida de Trey cambia a 150 (balance parcheado).
+  3. Simular 2 arranques fallidos: vuelve solo a la 0.3 y marca la 0.3.1 para omitirla.
+- Capturas de la pausa, el editor y las opciones.
+
+### Limitaciones
+- El primer actualizador viene en la APK/EXE 0.3: hay que instalarla una vez.
+- La descarga HTTPS se probó con la lógica y con el archivo real, pero no desde un teléfono.
+- En Android no se puede reiniciar la app sola: hay que cerrarla y abrirla.
+
 ## 0.2 — Arquitectura y fundación técnica
 
 ### Funcionalidades

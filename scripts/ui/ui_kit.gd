@@ -29,7 +29,19 @@ static func boton(padre: Container, texto: String, f: Callable, alto := 64) -> B
 	b.text = texto
 	b.custom_minimum_size = Vector2(0, alto)
 	b.add_theme_font_size_override("font_size", 20)
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for estado in [["normal", Color(0.14, 0.18, 0.3), Color(0.35, 0.42, 0.6)], ["hover", Color(0.2, 0.25, 0.4), Color(1, 0.85, 0.4)], ["pressed", Color(0.3, 0.26, 0.12), Color(1, 0.85, 0.4)], ["focus", Color(0, 0, 0, 0), Color(1, 0.85, 0.4)]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = estado[1]
+		sb.border_color = estado[2]
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(8)
+		sb.set_content_margin_all(6)
+		b.add_theme_stylebox_override(estado[0], sb)
+	if padre is HBoxContainer or padre is GridContainer:
+		# en filas: una sola línea y repartir el ancho (con autowrap el botón colapsa a ancho 0)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	else:
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.pressed.connect(f)
 	padre.add_child(b)
 	return b

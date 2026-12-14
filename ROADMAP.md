@@ -17,8 +17,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 |---|---|---|
 | 0.1 | Prototipo jugable: Trey, seguimiento, enemigos, skills reales como armas, tipos, Bilias, evoluciones, mejoras, hordas y jefes | ✅ |
 | 0.2 | Arquitectura modular, `balance.json`, pooling, grid espacial, élites, barra de jefe, partida de 30 min | ✅ |
-| **0.3** | **URGENTE · Actualizador por parches + Opciones + Editor de HUD** (detalle abajo) | ⏳ siguiente |
-| 0.4 | Supervivencia individual: vida/defensa de cada Animon, incapacitación, reanimación configurable, modo emergencia. Roles (atacante, tanque, sanador, especialista) y formación. Barras de vida por Animon | |
+| **0.3** | **URGENTE · Actualizador por parches + Opciones + Editor de HUD** (detalle abajo) | ✅ |
+| 0.4 | Supervivencia individual: vida/defensa de cada Animon, incapacitación, reanimación configurable, modo emergencia. Roles (atacante, tanque, sanador, especialista) y formación. Barras de vida por Animon | ⏳ siguiente |
 | 0.5 | Combate avanzado: efectos de estado (`Effects`/`IsDoT`), críticos, skills de apoyo (poder 0), sinergias elementales. Números de daño con estilo propio | |
 | 0.6 | Objetos y consumibles de LumenTale (auto-heal, Dispel, Repel, comida/recetas), cofres, HUD de objetos | |
 | 0.7 | Progresión y meta-progresión: mejoras por categoría, quirks originales, evolución de skills por datos. **Tienda permanente** con la moneda de las partidas. **Logros y desbloqueos** (iniciales, mapas). **Animonpedia** con bonos por capturar y derrotar especies | |
@@ -29,7 +29,7 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
 
-## 0.3 en detalle (urgente)
+## 0.3 en detalle (hecha)
 
 ### Actualizador por parches (estilo Ragnarok Survivor, adaptado a Godot)
 - Botón **«Buscar actualización»** en el menú de pausa y en Opciones › Actualizador. Muestra versión instalada, versión disponible, tamaño y progreso.
