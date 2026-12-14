@@ -1,7 +1,6 @@
 extends Node
 ## Datos globales: Animon, tipos y utilidades compartidas.
 
-const VERSION := "0.2"
 const STARTERS := ["cadedro", "tamboad", "smellwing", "crocobit", "sapsy", "rushog"]
 const TIPO_COLOR := [
 	Color(0.85, 0.85, 0.85), # Neutro

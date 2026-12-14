@@ -1,0 +1,71 @@
+extends Node
+## Opciones del jugador (user://opciones.json): gráficos, sonido, controles y diseño del HUD.
+
+signal cambiadas
+
+const ARCHIVO := "user://opciones.json"
+const DEFECTO := {
+	"fps_max": 60,
+	"numeros_dano": true,
+	"mostrar_fps": false,
+	"vol_musica": 0.8,
+	"vol_efectos": 0.8,
+	"joy_modo": "flotante",  # flotante | fijo
+	"joy_lado": "izquierda",  # izquierda | derecha (zona del joystick flotante)
+	"joy_tam": 1.0,
+	"perfil_forzado": "",     # "" = automático (táctil/pc), o "tactil" / "pc"
+	"hud": {"tactil": {}, "pc": {}},
+	"disenos": [{}, {}, {}],
+}
+
+var datos := {}
+
+func _ready() -> void:
+	cargar()
+
+func cargar() -> void:
+	datos = DEFECTO.duplicate(true)
+	if FileAccess.file_exists(ARCHIVO):
+		var f := FileAccess.open(ARCHIVO, FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			for k in d:
+				datos[k] = d[k]
+	if not datos["hud"].has("tactil"):
+		datos["hud"]["tactil"] = {}
+	if not datos["hud"].has("pc"):
+		datos["hud"]["pc"] = {}
+	aplicar()
+
+func guardar(emitir := true) -> void:
+	var f := FileAccess.open(ARCHIVO, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(datos, " "))
+	aplicar()
+	if emitir:
+		cambiadas.emit()
+
+func g(k: String):
+	return datos.get(k, DEFECTO.get(k))
+
+func poner(k: String, v) -> void:
+	datos[k] = v
+	guardar()
+
+func aplicar() -> void:
+	Engine.max_fps = int(datos["fps_max"])
+
+func restablecer() -> void:
+	datos = DEFECTO.duplicate(true)
+	guardar()
+
+func perfil() -> String:
+	var forz: String = datos.get("perfil_forzado", "")
+	if forz != "":
+		return forz
+	return "tactil" if DisplayServer.is_touchscreen_available() else "pc"
+
+func hud_perfil(p := "") -> Dictionary:
+	if p == "":
+		p = perfil()
+	return datos["hud"][p]

@@ -4,6 +4,8 @@ extends Node
 signal modal_cerrado
 
 const Kit := preload("res://scripts/ui/ui_kit.gd")
+const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
+const HudEditor := preload("res://scripts/ui/hud_editor.gd")
 
 var capa: CanvasLayer
 var panel: Control = null
@@ -121,7 +123,36 @@ func abrir_pausa() -> void:
 	info.text = t
 	v.add_child(info)
 	Kit.boton(v, "Continuar", cerrar, 56)
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	for par in [["Opciones", abrir_opciones.bind("")], ["Editar HUD", abrir_editor], ["Buscar actualización", abrir_opciones.bind("actualizador")]]:
+		var b := Kit.boton(h, par[0], par[1], 48)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Kit.boton(v, "Volver al menú", _al_menu, 48)
+
+# ---- opciones y editor de HUD
+func abrir_opciones(pestana := "") -> void:
+	var o = OpcionesUI.new()
+	add_child(o)
+	o.abrir(pestana)
+	o.editar_hud.connect(_editar_desde_opciones.bind(o))
+
+func _editar_desde_opciones(o) -> void:
+	o.cerrar()
+	abrir_editor()
+
+func abrir_editor() -> void:
+	if panel:
+		panel.visible = false
+	var e = HudEditor.new()
+	add_child(e)
+	e.abrir(hud)
+	e.cerrado.connect(_al_cerrar_editor)
+
+func _al_cerrar_editor() -> void:
+	if panel:
+		panel.visible = true
+		get_tree().paused = true
 
 # ---- fin
 func abrir_fin(victoria: bool) -> void:

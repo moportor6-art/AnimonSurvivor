@@ -1,5 +1,9 @@
 extends Control
-## Menú principal: elegir Animon inicial.
+## Menú principal: elegir Animon inicial, opciones y actualizador.
+
+const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
+const HudEditor := preload("res://scripts/ui/hud_editor.gd")
+const Hud := preload("res://scripts/ui/hud.gd")
 
 var _sel := "cadedro"
 var _info: RichTextLabel
@@ -37,7 +41,7 @@ func _ready() -> void:
 	titulo.add_theme_constant_override("outline_size", 10)
 	raiz.add_child(titulo)
 	var sub := Label.new()
-	sub.text = "Fangame de LumenTale: Memories of Trey  ·  v" + Data.VERSION + "  ·  Elige tu Animon inicial"
+	sub.text = "Fangame de LumenTale: Memories of Trey  ·  v" + Actualizador.version_actual + "  ·  Elige tu Animon inicial"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 18)
 	sub.modulate = Color(0.85, 0.9, 1)
@@ -102,12 +106,25 @@ func _ready() -> void:
 	_start.add_theme_font_size_override("font_size", 30)
 	_start.pressed.connect(_jugar)
 	pv.add_child(_start)
+	var opc := Button.new()
+	opc.text = "Opciones"
+	opc.custom_minimum_size = Vector2(0, 44)
+	opc.pressed.connect(_abrir_opciones.bind(""))
+	pv.add_child(opc)
+	var act := Button.new()
+	act.text = "Buscar actualización"
+	act.custom_minimum_size = Vector2(0, 44)
+	act.pressed.connect(_abrir_opciones.bind("actualizador"))
+	pv.add_child(act)
 	var salir := Button.new()
 	salir.text = "Salir"
 	salir.custom_minimum_size = Vector2(0, 40)
 	salir.pressed.connect(func(): get_tree().quit())
 	pv.add_child(salir)
 	_elegir(Data.starter if Data.STARTERS.has(Data.starter) else "cadedro")
+	Actualizador.confirmar_arranque()
+	if Actualizador.aviso_arranque != "":
+		sub.text = Actualizador.aviso_arranque
 
 func _elegir(id: String) -> void:
 	_sel = id
@@ -127,6 +144,31 @@ func _elegir(id: String) -> void:
 		t += "[color=#9fe39f]Evoluciona: " + " → ".join(evos) + "[/color]\n\n"
 	t += "[i]" + str(a["desc"]) + "[/i]"
 	_info.text = t
+
+func _abrir_opciones(pestana: String) -> void:
+	var o = OpcionesUI.new()
+	add_child(o)
+	o.abrir(pestana)
+	o.editar_hud.connect(_editar_hud.bind(o))
+
+## Editor de HUD desde el menú: HUD de muestra sobre el fondo del menú
+func _editar_hud(o) -> void:
+	o.cerrar()
+	var h = Hud.new()
+	add_child(h)
+	h.lb_tiempo.text = "12:34"
+	h.lb_nivel.text = "Nv 12"
+	h.lb_kills.text = "Derrotados: 345"
+	h.bar_xp.value = 60
+	h.bar_pv.value = 80
+	var muestra := []
+	for id in Data.STARTERS:
+		muestra.append({"id": id, "nivel": 10})
+	h.refrescar_equipo(muestra)
+	var e = HudEditor.new()
+	add_child(e)
+	e.abrir(h)
+	e.cerrado.connect(h.queue_free)
 
 func _jugar() -> void:
 	Data.starter = _sel

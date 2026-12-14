@@ -34,7 +34,8 @@ func golpear(e, d: float, tipo: int, dir: Vector2) -> void:
 		col = Color(1, 0.75, 0.2)
 	elif mt < 1.0:
 		col = Color(0.6, 0.6, 0.65)
-	fx.texto(e.global_position + Vector2(randf_range(-6, 6), -24 * e.scale.y), str(int(total)), col)
+	if Opciones.g("numeros_dano"):
+		fx.texto(e.global_position + Vector2(randf_range(-6, 6), -24 * e.scale.y), str(int(total)), col)
 	if muere:
 		var info := {"id": e.id, "nivel": e.nivel, "clase": e.clase, "pos": e.global_position, "enemigo": e}
 		enemigo_derrotado.emit(info)
