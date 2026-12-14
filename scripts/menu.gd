@@ -1,0 +1,133 @@
+extends Control
+## Menú principal: elegir Animon inicial.
+
+var _sel := "cadedro"
+var _info: RichTextLabel
+var _botones := {}
+var _start: Button
+
+func _ready() -> void:
+	var fondo := TextureRect.new()
+	fondo.texture = Data.tex("res://assets/ground/grass.png")
+	fondo.stretch_mode = TextureRect.STRETCH_TILE
+	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fondo.modulate = Color(0.45, 0.5, 0.45)
+	add_child(fondo)
+	var oscuro := ColorRect.new()
+	oscuro.color = Color(0.03, 0.05, 0.1, 0.55)
+	oscuro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(oscuro)
+
+	var raiz := VBoxContainer.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_theme_constant_override("separation", 10)
+	var m := MarginContainer.new()
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for k in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		m.add_theme_constant_override(k, 24)
+	add_child(m)
+	m.add_child(raiz)
+
+	var titulo := Label.new()
+	titulo.text = "ANIMON SURVIVOR"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_size_override("font_size", 52)
+	titulo.add_theme_color_override("font_color", Color(1, 0.9, 0.45))
+	titulo.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.2))
+	titulo.add_theme_constant_override("outline_size", 10)
+	raiz.add_child(titulo)
+	var sub := Label.new()
+	sub.text = "Fangame de LumenTale: Memories of Trey  ·  v" + Data.VERSION + "  ·  Elige tu Animon inicial"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 18)
+	sub.modulate = Color(0.85, 0.9, 1)
+	raiz.add_child(sub)
+
+	var cuerpo := HBoxContainer.new()
+	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cuerpo.add_theme_constant_override("separation", 18)
+	raiz.add_child(cuerpo)
+
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	cuerpo.add_child(grid)
+	for id in Data.STARTERS:
+		var a: Dictionary = Data.animon[id]
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(170, 240)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		b.toggle_mode = true
+		b.clip_contents = true
+		var carta := TextureRect.new()
+		carta.texture = Data.tex(a.get("carta", ""))
+		carta.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		carta.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		carta.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		carta.set_anchors_preset(Control.PRESET_FULL_RECT)
+		carta.offset_left = 6; carta.offset_top = 6; carta.offset_right = -6; carta.offset_bottom = -34
+		carta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(carta)
+		var n := Label.new()
+		n.text = a["nombre"]
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		n.offset_top = -32
+		n.add_theme_font_size_override("font_size", 20)
+		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(n)
+		b.pressed.connect(_elegir.bind(id))
+		grid.add_child(b)
+		_botones[id] = b
+
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(380, 0)
+	cuerpo.add_child(panel)
+	var pv := VBoxContainer.new()
+	pv.add_theme_constant_override("separation", 10)
+	panel.add_child(pv)
+	_info = RichTextLabel.new()
+	_info.bbcode_enabled = true
+	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_info.add_theme_font_override("normal_font", load("res://assets/fonts/SairaCondensed-Medium.ttf"))
+	_info.add_theme_font_size_override("normal_font_size", 18)
+	_info.add_theme_font_size_override("bold_font_size", 26)
+	pv.add_child(_info)
+	_start = Button.new()
+	_start.text = "¡A JUGAR!"
+	_start.custom_minimum_size = Vector2(0, 64)
+	_start.add_theme_font_size_override("font_size", 30)
+	_start.pressed.connect(_jugar)
+	pv.add_child(_start)
+	var salir := Button.new()
+	salir.text = "Salir"
+	salir.custom_minimum_size = Vector2(0, 40)
+	salir.pressed.connect(func(): get_tree().quit())
+	pv.add_child(salir)
+	_elegir(Data.starter if Data.STARTERS.has(Data.starter) else "cadedro")
+
+func _elegir(id: String) -> void:
+	_sel = id
+	for k in _botones:
+		_botones[k].button_pressed = (k == id)
+	var a: Dictionary = Data.animon[id]
+	var st: Array = a["stats"]
+	var t := "[b]%s[/b]\n[color=#ffd36b]Tipo: %s[/color]\n\n" % [a["nombre"], Data.tipos_texto(id)]
+	t += "PV %d · ATQ %d · DEF %d · ATQ.E %d · DEF.E %d · VEL %d\n\n" % [st[0], st[1], st[2], st[3], st[4], st[5]]
+	var cad := id
+	var evos := []
+	while Data.animon[cad]["evoluciona"].size() > 0:
+		var e: Dictionary = Data.animon[cad]["evoluciona"][0]
+		evos.append("%s (Nv %d)" % [Data.animon[e["a"]]["nombre"], int(e["nivel"])])
+		cad = e["a"]
+	if evos.size() > 0:
+		t += "[color=#9fe39f]Evoluciona: " + " → ".join(evos) + "[/color]\n\n"
+	t += "[i]" + str(a["desc"]) + "[/i]"
+	_info.text = t
+
+func _jugar() -> void:
+	Data.starter = _sel
+	get_tree().change_scene_to_file("res://scenes/game.tscn")
