@@ -1,20 +1,20 @@
 {
- "version": "0.5",
+ "version": "0.6",
  "base_apk": "0.3",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-14",
- "notas": "0.5: IA táctica por rol, skills de contacto, efectos de estado originales, críticos y sinergias",
+ "notas": "0.6: HUD e interfaz originales de LumenTale (iconos de tipo, barras, avisos de skill, captura con Holoken, escena de evolución)",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.5.pck",
-  "tam": 349008,
-  "sha256": "7ab6c869ad1e358db8640ca9c6b1194f0ee97d1bad933b4cc86ecce5c0bdce52"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.6.pck",
+  "tam": 784816,
+  "sha256": "6b6f0885b785a4d1c683479fff1218ce1cdb043e86663385c6494d7c8229bf2a"
  },
  "apk": {
-  "version": "0.5",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.5/AnimonSurvivor-0.5.apk"
+  "version": "0.6",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.6/AnimonSurvivor-0.6.apk"
  },
  "windows": {
-  "version": "0.5",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.5/AnimonSurvivor-0.5-windows.zip"
+  "version": "0.6",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.6/AnimonSurvivor-0.6-windows.zip"
  }
 }
