@@ -19,12 +19,13 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | 0.2 | Arquitectura modular, `balance.json`, pooling, grid espacial, élites, barra de jefe, partida de 30 min | ✅ |
 | **0.3** | **URGENTE · Actualizador por parches + Opciones + Editor de HUD** (detalle abajo) | ✅ |
 | 0.4 | Supervivencia individual: vida/defensa de cada Animon, incapacitación, reanimación configurable, modo emergencia. Roles (atacante, tanque, sanador, especialista) y formación. Barras de vida por Animon | ✅ |
-| 0.5 | Combate avanzado: efectos de estado (`Effects`/`IsDoT`), críticos, skills de apoyo (poder 0), sinergias elementales. Números de daño con estilo propio | ⏳ siguiente |
-| 0.6 | Objetos y consumibles de LumenTale (auto-heal, Dispel, Repel, comida/recetas), cofres, HUD de objetos | |
-| 0.7 | Progresión y meta-progresión: mejoras por categoría, quirks originales, evolución de skills por datos. **Tienda permanente** con la moneda de las partidas. **Logros y desbloqueos** (iniciales, mapas). **Animonpedia** con bonos por capturar y derrotar especies | |
-| 0.8 | Enemigos: arquetipos (rápido, resistente, curandero, a distancia con sus skills, explosivo, invocador). **Comportamientos**: manadas, ladrones que roban gemas y huyen, los que huyen heridos, pasivos. Élites con habilidades, jefes con fases (`BossData`). **Segador**: enemigo imparable si pasas del tiempo del mapa | |
-| 0.9 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar | |
-| 0.10 | Motor de eventos: intérprete de los grafos originales (diálogos, mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales | |
+| **0.5** | **IA táctica por rol + combate avanzado**: los Animon se separan según su rol y salen a pelear, y junto a Trey solo se quedan los necesarios (detalle abajo). Efectos de estado originales (`ChangeStat`, `ApplyEoT`, `DispelEffect`, `DrainEffect`, `ChangeIncomingDamageEffect`), críticos, sinergias elementales. Skills de contacto (`IsContact`) cuerpo a cuerpo y el resto a distancia | ⏳ siguiente |
+| **0.6** | **HUD e interfaz originales de LumenTale** (detalle abajo): barras, marcos, iconos de tipo y categoría, avisos de skill, eficacia, StatUp/StatDown, barra de jefe y escena de evolución originales | |
+| 0.7 | Objetos y consumibles de LumenTale (auto-heal, Dispel, Repel, comida/recetas), cofres, HUD de objetos con la bolsa original | |
+| 0.8 | Progresión y meta-progresión: mejoras por categoría, quirks originales, evolución de skills por datos. **Tienda permanente** con la moneda de las partidas. **Logros y desbloqueos** (iniciales, mapas). **Animonpedia** con bonos por capturar y derrotar especies | |
+| 0.9 | Enemigos: arquetipos (rápido, resistente, curandero, a distancia con sus skills, explosivo, invocador). **Comportamientos**: manadas, ladrones que roban gemas y huyen, los que huyen heridos, pasivos. Élites con habilidades, jefes con fases (`BossData`). **Segador**: enemigo imparable si pasas del tiempo del mapa | |
+| 0.10 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar | |
+| 0.11 | Motor de eventos: intérprete de los grafos originales (diálogos, mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales | |
 | 1.0 | Capítulo 1 completo con historia y cinemáticas. Audio (música, gritos de Animon, sonidos de skills). Soporte de mando. HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
@@ -49,20 +50,40 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 - Un perfil por dispositivo (táctil / PC), preajustes (**Zurdo, Compacto, Grande, Transparente**) y **3 diseños propios**.
 - Deshacer, restablecer y vista previa en vivo sobre una partida congelada.
 
+## 0.5 en detalle: IA táctica por rol
+Los Animon dejan de ir todos pegados a Trey. Cada rol tiene su comportamiento, y todas las distancias se configuran en `balance.json`:
+- **Atacantes:** salen a cazar al enemigo más cercano dentro de un radio de caza alrededor de Trey. Las skills de contacto (`IsContact` original) se usan cuerpo a cuerpo y las demás a distancia, cada una a su alcance ideal.
+- **Especialistas:** buscan grupos y élites para aplicarles sus debilitamientos originales, y luego se reposicionan.
+- **Tanques:** uno se queda como escolta de Trey, interponiéndose entre él y la horda más cercana. Los demás van a por élites y jefes para atraerlos con Atracción.
+- **Sanadores:** se quedan cerca de Trey y van hacia el aliado herido para curarlo.
+- **Correa:** nadie se aleja de Trey más de lo configurado. Si Trey se aleja, si tienen poca vida o si no hay enemigos, vuelven a la formación.
+- **Junto a Trey solo los necesarios:** el escolta y los sanadores. El resto pelea en su zona.
+- Separación entre Animon para que no se encimen.
+
+## 0.6 en detalle: interfaz original
+Recursos encontrados en el cliente: `team17_battle_scene_textures`, `game_ui_assets/prefabs` (23 ventanas) y los iconos de `game_ui_assets`.
+- **Iconos de tipo** (Fuego, Planta, Agua, Hielo, Chispa, Aura, Chakra, Roca, Virus, Digital, Demonio, Ancestral, Anómalo), **esencias** (`EmoTypes`) y **categoría** (Físico / Especial / Estado) en el HUD, la pausa, la captura y la Animonpedia.
+- **Barras originales:** `HPBar_Color`, `SmallHealthbar`, `LargeHealthbar`, `DataBox_Hp`, `HUD_Standard_Bar` y `BossBar_Gradient`.
+- **Avisos originales:** `SkillNotification` (skill usada), `EffectivenessRing` (eficaz o resistido), `StatUp` / `StatDown` y `StatusOverlay`.
+- **Marcos y ventanas:** `DataBox`, `InspectWindow`, `SkillInfo` y las páginas de Animon, bolsa, sistema y mapa.
+- **Escena de evolución original** (`evolutionscene`) y animación de captura con Holoken (`Holoken_*`, `holokenpoweranimation`).
+- **Fuentes del juego:** SairaCondensed y LumenTypesAlpha (glifos de tipos).
+- El editor de HUD sigue funcionando con las piezas nuevas.
+
 ## Tomado de Ragnarok Survivor (y dónde entra)
 | Función de RO Survivor | Versión |
 |---|---|
 | Actualizador con parches, huella nativa y vuelta atrás | 0.3 |
 | Opciones con pestañas y editor de HUD con perfiles y preajustes | 0.3 |
-| Logros, desbloqueos en cadena y bestiario con bonos (→ Animonpedia) | 0.7 |
-| Mejoras permanentes con moneda (Kafra → tienda de Lumen) | 0.7 |
-| Comportamientos de monstruos (manadas, ladrones, los que huyen, invocadores) | 0.8 |
-| Segador (enemigo imparable al pasarse del tiempo) | 0.8 |
-| Hora del día, clima y elemento por mapa | 0.9 |
-| Minimapa y flecha guía | 0.9 |
-| Guardado con ranuras, respaldo y exportar/importar | 0.9 |
-| Guardar y salir a mitad de partida | 0.9 |
-| Tutorial inicial | 0.10 |
+| Logros, desbloqueos en cadena y bestiario con bonos (→ Animonpedia) | 0.8 |
+| Mejoras permanentes con moneda (Kafra → tienda de Lumen) | 0.8 |
+| Comportamientos de monstruos (manadas, ladrones, los que huyen, invocadores) | 0.9 |
+| Segador (enemigo imparable al pasarse del tiempo) | 0.9 |
+| Hora del día, clima y elemento por mapa | 0.10 |
+| Minimapa y flecha guía | 0.10 |
+| Guardado con ranuras, respaldo y exportar/importar | 0.10 |
+| Guardar y salir a mitad de partida | 0.10 |
+| Tutorial inicial | 0.11 |
 | Simulador de balance con bot (`_test/bal.gd` → `tools/simular`) | ya existe; se formaliza en 0.4 |
 
 No se toman: casino, temporadas, modo clásico MMO ni monturas, porque no encajan con LumenTale.
