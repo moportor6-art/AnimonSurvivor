@@ -2,6 +2,8 @@ extends Node2D
 ## AnimonBase: un Animon del equipo (estado, vida, animación y movimiento).
 ## El daño y los enfriamientos los calcula CombatManager; el comportamiento, CompanionManager.
 
+const Estados := preload("res://scripts/combat/estados.gd")
+
 signal cayo(companion)
 signal reanimado(companion)
 
@@ -12,6 +14,11 @@ var rol := "atacante"
 var cds: Array = [0.0, 0.0]
 var skills: Array = []
 var apoyo := {}
+var estado_skills := {}
+var estados = Estados.new()
+var objetivo = null
+var modo := "formacion"
+var t_decidir := 0.0
 var cd_apoyo := 3.0
 # supervivencia
 var pv := 1.0
@@ -61,6 +68,7 @@ func refrescar_skills() -> void:
 	while cds.size() < skills.size():
 		cds.append(0.0)
 	apoyo = Data.skills_apoyo(id, nivel)
+	estado_skills = Data.skills_estado(id, nivel)
 
 func stat(i: int) -> float:
 	return float(Data.animon[id]["stats"][i])
@@ -94,6 +102,11 @@ func recibir_dano(d: float) -> float:
 		caer()
 	return reflejado
 
+## Usada por el sistema de estados (recoil, drenar) y daño por turno
+func velocidad() -> float:
+	var I := Config.seccion("ia")
+	return (float(I["vel_base"]) + stat(5) * float(I["vel_por_agi"])) * estados.mult(Estados.AGI)
+
 func curar(v: float) -> void:
 	if caido:
 		return
@@ -111,6 +124,8 @@ func caer() -> void:
 	caido = true
 	escudo = 0.0
 	provocando = 0.0
+	estados.limpiar()
+	objetivo = null
 	t_reanimar = Config.f("supervivencia", "reanimar_seg")
 	_spr.stop()
 	_spr.frame = 0
@@ -130,13 +145,13 @@ func reanimar(frac: float) -> void:
 	destello()
 	reanimado.emit(self)
 
-func mover_hacia(obj: Vector2, delta: float) -> void:
+func mover_hacia(obj: Vector2, delta: float, vel_max := 420.0) -> void:
 	if caido:
 		return
 	var d := obj - global_position
 	var dist := d.length()
 	if dist > 2.0:
-		var vel: float = clamp(dist * 4.0, 0.0, 420.0)
+		var vel: float = clamp(dist * 4.0, 0.0, vel_max)
 		var paso := d.normalized() * vel * delta
 		if paso.length() > dist:
 			paso = d
@@ -156,6 +171,10 @@ func destello() -> void:
 	_flash = 0.6
 
 func _process(delta: float) -> void:
+	if not caido and not estados.lista.is_empty():
+		var dot: float = estados.actualizar(delta)
+		if dot > 0.0:
+			pv = max(1.0, pv - dot)
 	if invuln > 0.0:
 		invuln -= delta
 	if escudo_t > 0.0:

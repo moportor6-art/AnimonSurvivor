@@ -39,6 +39,8 @@ func disparar(origen, s: Dictionary, obj, dano: float) -> void:
 		p.area = area
 		p.radio = float(S["radio_proyectil"]) if area == 0.0 else float(S["radio_proyectil_area"])
 		p.vida = float(S["vida_proyectil"])
+		p.skill = s
+		p.autor = origen
 		activos.append(p)
 
 func actualizar() -> void:
@@ -55,7 +57,7 @@ func actualizar() -> void:
 				_explosion(p)
 				muerto = true
 				break
-			combat.golpear(e, p.dano, p.tipo, p.vel.normalized())
+			combat.golpear(e, p.dano, p.tipo, p.vel.normalized(), p.skill, _autor_valido(p))
 			p.golpeados[e] = true
 			if p.perfora <= 0:
 				muerto = true
@@ -72,4 +74,21 @@ func _explosion(p) -> void:
 	var factor := Config.f("skills", "area_factor_dano")
 	for e in spawner.consultar(p.global_position + Vector2(0, 10), p.area):
 		if e.activo:
-			combat.golpear(e, p.dano * factor, p.tipo, (e.global_position - p.global_position).normalized())
+			combat.golpear(e, p.dano * factor, p.tipo, (e.global_position - p.global_position).normalized(), p.skill, _autor_valido(p))
+
+func _autor_valido(p):
+	return p.autor if is_instance_valid(p.autor) and not p.autor.caido else null
+
+## Golpe cuerpo a cuerpo (skills de contacto originales): sin proyectil
+func contacto(m, s: Dictionary, obj, dano: float) -> void:
+	var dir: Vector2 = (obj.global_position - m.global_position).normalized()
+	var col: Color = Data.TIPO_COLOR[int(s["tipo"])]
+	if int(s.get("aoe", 0)) > 0:
+		var r: float = Config.f("skills", "area_radio") * float(upgrades.mods["area"])
+		fx.onda(obj.global_position, col, r)
+		for e in spawner.consultar(obj.global_position + Vector2(0, 10), r):
+			if e.activo:
+				combat.golpear(e, dano * Config.f("skills", "area_factor_dano"), int(s["tipo"]), dir, s, m)
+	else:
+		fx.onda(obj.global_position + Vector2(0, -10), col, 18.0)
+		combat.golpear(obj, dano, int(s["tipo"]), dir, s, m)

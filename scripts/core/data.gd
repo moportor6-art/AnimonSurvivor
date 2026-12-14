@@ -221,3 +221,18 @@ func skills_apoyo(id: String, nivel: int) -> Dictionary:
 
 const ROL_NOMBRE := {"atacante": "Atacante", "tanque": "Tanque", "sanador": "Sanador", "especialista": "Especialista"}
 const ROL_COLOR := {"atacante": Color(1, 0.45, 0.35), "tanque": Color(0.45, 0.7, 1), "sanador": Color(0.45, 1, 0.55), "especialista": Color(0.85, 0.55, 1)}
+
+## Skills de estado (categoría 2) que mejoran aliados o debilitan enemigos según sus efectos originales
+func skills_estado(id: String, nivel: int) -> Dictionary:
+	var res := {"mejora": [], "debilita": []}
+	for s in animon[id]["skills"]:
+		if int(s["nivel"]) > nivel or int(s["categoria"]) != 2 or es_curacion(s):
+			continue
+		if tiene_efecto(s, ["ShieldEffect", "TauntEffect"]):
+			continue
+		var obj := int(s["objetivo"])
+		if obj == 0 and tiene_efecto(s, ["ChangeStat", "ApplyEoT", "DispelEffect", "ChangeIncomingDamageEffect", "ChangeSPEffect"]):
+			res["debilita"].append(s)
+		elif obj != 0 and tiene_efecto(s, ["ChangeStat", "ApplyEoT", "ChangeOutgoingDamageEffect", "ChangeCritChanceEffect", "ChangeHealing", "ChangeSPEffect"]):
+			res["mejora"].append(s)
+	return res

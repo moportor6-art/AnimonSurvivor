@@ -1,6 +1,8 @@
 extends Node2D
 ## EnemyBase: Animon salvaje configurable por datos (normal, élite o jefe). Reutilizable por pool.
 
+const Estados := preload("res://scripts/combat/estados.gd")
+
 var id := ""
 var nivel := 1
 var clase := "normal"  # normal | elite | jefe
@@ -12,6 +14,7 @@ var radio := 12.0
 var empuje := Vector2.ZERO
 var activo := false
 var tipo_ataque := 0
+var estados = Estados.new()
 var _spr: AnimatedSprite2D
 var _golpe := 0.0
 var _t := 0.0
@@ -26,6 +29,7 @@ func setup(especie: String, nv: int, p_clase := "normal") -> void:
 	nivel = nv
 	clase = p_clase
 	activo = true
+	estados.limpiar()
 	var st: Array = Data.animon[id]["stats"]
 	var E := Config.seccion("enemigos")
 	pv_max = float(st[0]) * (float(E["pv_base"]) + nv * float(E["pv_por_nivel"]))
@@ -79,7 +83,7 @@ func paso(obj: Vector2, delta: float) -> void:
 	if not activo:
 		return
 	var d := obj - global_position
-	var v := d.normalized() * vel + empuje
+	var v := d.normalized() * vel * estados.mult(Estados.AGI) + empuje
 	empuje = empuje.move_toward(Vector2.ZERO, 600.0 * delta)
 	global_position += v * delta
 	var an := "down"

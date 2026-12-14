@@ -95,6 +95,7 @@ func _crear_sistemas() -> void:
 	projectiles.setup(mundo, combat, spawner, fx, upgrades)
 	companions.setup(mundo, tamer, combat, projectiles, spawner, upgrades, run)
 	spawner.conectar(companions, combat)
+	combat.companions = companions
 	capture.setup(run, companions)
 	loot.setup(mundo, tamer, upgrades, capture)
 	ui.setup(hud, upgrades, capture, companions, xp_sys, run, hud)

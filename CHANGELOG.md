@@ -1,5 +1,44 @@
 # Changelog de Animon Survivor
 
+## 0.5 — IA táctica por rol y combate avanzado (llega como parche)
+
+### IA táctica por rol
+Los Animon ya no van todos pegados a Trey. Cada uno decide qué hacer varias veces por segundo:
+- **Atacantes:** salen a cazar al enemigo más cercano dentro del radio de caza (320 px alrededor de Trey).
+- **Especialistas:** van a por élites y jefes; si no hay, buscan el centro del grupo más denso para debilitarlo.
+- **Tanques:** el de más vida es el **escolta** y se pone entre Trey y el enemigo más cercano. Los demás tanques van a por élites, jefes o la horda.
+- **Sanadores:** se quedan en la formación y van hacia el aliado herido para curarlo.
+- **Correa:** nadie se aleja de Trey más de 380 px. Con menos de 30% de vida, el Animon vuelve a la formación.
+- **Junto a Trey solo quedan los necesarios:** el escolta, los sanadores y quien se esté retirando.
+- Velocidad propia de cada Animon según su AGI original, y separación entre ellos para que no se encimen.
+
+### Combate avanzado con datos originales
+- **Skills de contacto** (campo `IsContact` del juego): se usan cuerpo a cuerpo, sin proyectil, así que el Animon tiene que acercarse. El resto se dispara a distancia.
+- **Categoría original corregida:** 0 = físico (usa ATQ y la DEF del enemigo), 1 = especial (usa ATQ.E y DEF.E), 2 = estado.
+- **Efectos de estado originales** (`scripts/combat/estados.gd`), con 1 turno del original = 2 s:
+  - `ChangeStat`: subidas y bajadas por etapas de ATQ, DEF, ATQ.E, DEF.E, AGI y daño crítico (bits del original; −1 = todas). Ejemplos: Ascua baja DEF, Filo sube ATQ, Lágrima baja AGI, Nostalgia baja DEF y DEF.E, Entrenamiento sube ATQ, DEF, AGI y crítico.
+  - `ApplyEoT` tipo 1: daño por turno (Aguacero, Aguas revueltas).
+  - `ChangeIncomingDamageEffect` (vulnerable), `ChangeOutgoingDamageEffect` (potencia), `ChangeHealing` (curación aumentada).
+  - `DrainEffect` (Absorción roba vida), `RecoilEffect` (retroceso con su tope original), `DispelEffect` (quita mejoras o males).
+  - `ChangeCritChanceEffect`: Agua con gas siempre es crítico.
+  - Las curas que bajan stats (Analgésico, Ibuprofeno) aplican también su penalización original.
+- **Skills de estado en uso automático:** las de debilitar (objetivo enemigo) sobre el objetivo de la IA, en área si la skill lo es; las de mejora (propias, a un aliado o a todos) cuando hay combate cerca.
+- **Críticos:** 6% de base, x1.5 de daño, modificados por la etapa de CRÍT. Se muestran como «¡123!» en amarillo.
+- **Efectos de los enemigos:** su AGI cambia su velocidad, su ATQ cambia su daño de contacto y su DEF el daño que reciben.
+
+### Adaptaciones survivor (no son del original, están marcadas)
+- **Sinergias de tipo:** con 2 o más Animon activos que comparten tipo, ese tipo gana +10% de daño por miembro extra (máximo +40%). Se ven en la pausa.
+- **PH (puntos de habilidad):** los efectos que recuperan PH (`ApplyEoT` tipo 0, `ChangeSPEffect`) se traducen en recargar las skills un 30% más rápido. Los efectos que quitan PH a enemigos no tienen equivalente y se ignoran.
+
+### Pruebas
+- `_test/smoke.gd`: **58/58 correctas**. Se suman:
+  - Ascua baja DEF y eso aumenta el daño recibido.
+  - Aguacero aplica daño por turno y el daño por turno hace tick.
+  - Absorción drena vida; Agua con gas siempre es crítico.
+  - Filo sube ATQ y Dispel lo quita.
+  - Atacantes y especialistas salen a combatir; el sanador se queda; hay escolta; nadie pasa la correa; las sinergias se calculan.
+- Simulación de 7 minutos con un bot que esquiva de cerca: el equipo combate separado, cae y se reanima (7 caídas) y Trey sobrevive. Unos 200 derrotados por minuto y menos de 1 ms de lógica.
+
 ## 0.4 — Supervivencia individual y roles (llega como parche)
 
 ### Funcionalidades

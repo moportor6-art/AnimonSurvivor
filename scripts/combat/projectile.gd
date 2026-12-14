@@ -10,6 +10,8 @@ var vida := 1.6
 var radio := 7.0
 var color := Color.WHITE
 var golpeados := {}
+var skill := {}
+var autor = null
 var _t := 0.0
 
 func _ready() -> void:

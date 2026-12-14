@@ -59,6 +59,12 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 				obj = p[0].global_position
 				break
 		e.paso(obj, delta)
+		if not e.estados.lista.is_empty():
+			var dot: float = e.estados.actualizar(delta)
+			if dot > 0.0:
+				combat.golpear_directo(e, dot)
+				if not e.activo:
+					continue
 		grid.insertar(e, e.global_position)
 		var d: float = e.global_position.distance_to(pj)
 		if d < e.radio + 10.0:

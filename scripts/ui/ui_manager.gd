@@ -119,7 +119,8 @@ func abrir_pausa() -> void:
 		var sk := []
 		for s in m.skills:
 			sk.append("%s (%s, %d)" % [s["nombre"], Data.tipo_nombre(int(s["tipo"])), int(s["poder"])])
-		t += "[b]%s[/b] Nv %d · %s\n   %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Data.tipos_texto(m.id), ", ".join(sk)]
+		t += "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n   %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Data.tipos_texto(m.id), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], " (debilitado)" if m.caido else "", ", ".join(sk)]
+	t += "\n[color=#ffd36b]" + companions.sinergias_texto() + "[/color]"
 	info.text = t
 	v.add_child(info)
 	Kit.boton(v, "Continuar", cerrar, 56)

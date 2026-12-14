@@ -66,6 +66,7 @@ func agregar(id: String, nv: int):
 	equipo.append(m)
 	m.destello()
 	_revisar_emergencia()
+	recalcular_sinergias()
 	equipo_cambiado.emit()
 	return m
 
@@ -76,8 +77,10 @@ func reemplazar(m, id: String, nv: int) -> void:
 	m.setup(id, nv)
 	m.calcular_pv(1.0)
 	m.reanimaciones = 0
+	m.estados.limpiar()
 	m.destello()
 	_revisar_emergencia()
+	recalcular_sinergias()
 	equipo_cambiado.emit()
 
 func linea_en_equipo(id: String) -> bool:
@@ -120,6 +123,7 @@ func subir(m, n: int) -> void:
 			var viejo: String = m.id
 			m.setup(e["a"], m.nivel)
 			m.destello()
+			recalcular_sinergias()
 			evoluciono.emit(viejo, m.id)
 			break
 	m.refrescar_skills()
@@ -137,29 +141,167 @@ func subir_todos(n: int) -> void:
 		subir(m, n)
 
 # ---------------------------------------------------------------- bucle
+var escolta = null
+var _sinergias := {}
+
 func actualizar(delta: float) -> void:
-	_formacion(delta)
-	var rango := Config.f("equipo", "rango_ataque")
+	_elegir_escolta()
+	var en_formacion := []
 	for m in equipo:
 		if m.caido:
 			_reanimacion(m, delta)
 			continue
-		for k in m.skills.size():
-			m.cds[k] -= delta
-			if m.cds[k] > 0.0:
-				continue
-			var obj = spawner.cercano(m.global_position, rango)
-			if obj == null:
-				m.cds[k] = 0.15
-				continue
-			var s: Dictionary = m.skills[k]
-			projectiles.disparar(m, s, obj, combat.dano_skill(m, s, upgrades.mods))
-			m.cds[k] = combat.cooldown_skill(m, s, upgrades.mods)
+		m.t_decidir -= delta
+		if m.t_decidir <= 0.0:
+			m.t_decidir = Config.f("ia", "decidir_cada_seg")
+			_decidir(m)
+		if m.modo == "formacion":
+			en_formacion.append(m)
+		else:
+			_mover_tactico(m, delta)
+		_atacar(m, delta)
 		m.cd_apoyo -= delta
 		if m.cd_apoyo <= 0.0:
 			_apoyo(m)
+	_formacion(en_formacion, delta)
+	_separar()
 
-func _formacion(delta: float) -> void:
+## IA TÁCTICA POR ROL: decide modo y objetivo de cada Animon
+func _decidir(m) -> void:
+	var I := Config.seccion("ia")
+	var pt: Vector2 = tamer.global_position
+	var lejos: bool = m.global_position.distance_to(pt) > float(I["correa"])
+	if lejos or m.frac_pv() < float(I["retirada_umbral"]):
+		m.modo = "formacion"
+		m.objetivo = null
+		return
+	var caza := float(I["radio_caza"])
+	match m.rol:
+		"sanador":
+			var herido = _mas_herido(Config.f("roles", "cura_umbral"), false)
+			if herido != null and herido != m and herido.global_position.distance_to(pt) < float(I["correa"]):
+				m.modo = "auxilio"
+				m.objetivo = herido
+			else:
+				m.modo = "formacion"
+				m.objetivo = null
+		"tanque":
+			if m == escolta:
+				m.modo = "escolta"
+				m.objetivo = spawner.cercano(pt, caza)
+			else:
+				var duro = _mas_duro(pt, caza)
+				m.objetivo = duro if duro != null else spawner.cercano(pt, caza * 0.7)
+				m.modo = "combate" if m.objetivo != null else "formacion"
+		"especialista":
+			var duro = _mas_duro(pt, caza)
+			m.objetivo = duro if duro != null else _grupo(pt, caza)
+			m.modo = "combate" if m.objetivo != null else "formacion"
+		_:
+			m.objetivo = spawner.cercano(pt, caza)
+			m.modo = "combate" if m.objetivo != null else "formacion"
+
+func _mover_tactico(m, delta: float) -> void:
+	var I := Config.seccion("ia")
+	var pt: Vector2 = tamer.global_position
+	var obj = m.objetivo
+	var destino := pt
+	match m.modo:
+		"escolta":
+			var dir := Vector2.RIGHT.rotated(_angulo)
+			if obj != null and is_instance_valid(obj) and obj.activo:
+				dir = (obj.global_position - pt).normalized()
+			destino = pt + dir * float(I["escolta_dist"])
+		"auxilio":
+			if obj == null or not is_instance_valid(obj) or obj.caido:
+				m.modo = "formacion"
+				return
+			destino = obj.global_position + (pt - obj.global_position).normalized() * 22.0
+		_:
+			if obj == null or not is_instance_valid(obj) or not obj.activo:
+				m.modo = "formacion"
+				m.objetivo = null
+				return
+			var ideal: float = obj.radio + 6.0 if _prefiere_contacto(m) else float(I["distancia_ideal"])
+			var desde: Vector2 = (m.global_position - obj.global_position)
+			if desde.length() < 1.0:
+				desde = Vector2.RIGHT
+			destino = obj.global_position + desde.normalized() * ideal
+	# correa: nunca más lejos de Trey que lo configurado
+	var correa := float(I["correa"])
+	if destino.distance_to(pt) > correa:
+		destino = pt + (destino - pt).normalized() * correa
+	m.mover_hacia(destino, delta, m.velocidad())
+
+func _prefiere_contacto(m) -> bool:
+	return not m.skills.is_empty() and int(m.skills[0].get("contacto", 0)) == 1
+
+## Ataque automático con las 2 skills de daño: contacto cuerpo a cuerpo, el resto a distancia
+func _atacar(m, delta: float) -> void:
+	var rango := Config.f("equipo", "rango_ataque")
+	var alc := Config.f("ia", "alcance_contacto")
+	for k in m.skills.size():
+		m.cds[k] -= delta
+		if m.cds[k] > 0.0:
+			continue
+		var s: Dictionary = m.skills[k]
+		var obj = null
+		if int(s.get("contacto", 0)) == 1:
+			obj = spawner.cercano(m.global_position, alc + 24.0)
+			if obj != null and m.global_position.distance_to(obj.global_position) > alc + obj.radio:
+				obj = null
+		else:
+			obj = m.objetivo if (m.objetivo != null and is_instance_valid(m.objetivo) and m.objetivo.has_method("es_jefe") and m.objetivo.activo and m.global_position.distance_to(m.objetivo.global_position) <= rango) else spawner.cercano(m.global_position, rango)
+		if obj == null:
+			m.cds[k] = 0.15
+			continue
+		var dano: float = combat.dano_skill(m, s, upgrades.mods)
+		if int(s.get("contacto", 0)) == 1:
+			projectiles.contacto(m, s, obj, dano)
+		else:
+			projectiles.disparar(m, s, obj, dano)
+		m.cds[k] = combat.cooldown_skill(m, s, upgrades.mods)
+
+func _elegir_escolta() -> void:
+	if escolta != null and is_instance_valid(escolta) and not escolta.caido and escolta.rol == "tanque":
+		return
+	escolta = null
+	var mejor := 0.0
+	for m in equipo:
+		if not m.caido and m.rol == "tanque" and m.pv_max > mejor:
+			mejor = m.pv_max
+			escolta = m
+
+## Élite o jefe más cercano a Trey dentro del radio
+func _mas_duro(pt: Vector2, radio: float):
+	var mejor = null
+	var md := radio
+	for e in spawner.consultar(pt, radio):
+		if e.activo and e.clase != "normal":
+			var d: float = e.global_position.distance_to(pt)
+			if d < md:
+				md = d
+				mejor = e
+	return mejor
+
+## Enemigo con más vecinos (centro de un grupo) cerca de Trey
+func _grupo(pt: Vector2, radio: float):
+	var cand: Array = spawner.consultar(pt, radio)
+	if cand.is_empty():
+		return null
+	cand.shuffle()
+	var mejor = null
+	var mv := -1
+	var r := Config.f("ia", "buscar_grupo_radio")
+	for i in min(12, cand.size()):
+		var e = cand[i]
+		var n: int = spawner.consultar(e.global_position, r).size()
+		if n > mv:
+			mv = n
+			mejor = e
+	return mejor
+
+func _formacion(lista: Array, delta: float) -> void:
 	var d: Vector2 = tamer.dir_input
 	if d.length() > 0.2:
 		_angulo = lerp_angle(_angulo, d.angle(), clamp(delta * 4.0, 0.0, 1.0))
@@ -167,16 +309,58 @@ func _formacion(delta: float) -> void:
 	for g in HUECOS:
 		libres[g] = HUECOS[g].duplicate()
 	var asignados := {}
-	# los roles con hueco preferido eligen primero
 	for pasada in 3:
-		for m in equipo:
-			if m.caido or asignados.has(m):
+		for m in lista:
+			if asignados.has(m):
 				continue
 			var grupo: String = ORDEN_ROL[m.rol][pasada]
 			if not libres[grupo].is_empty():
 				asignados[m] = libres[grupo].pop_front()
 	for m in asignados:
-		m.mover_hacia(tamer.global_position + asignados[m].rotated(_angulo), delta)
+		m.mover_hacia(tamer.global_position + asignados[m].rotated(_angulo), delta, max(m.velocidad() * 1.6, 260.0))
+
+## Separación entre Animon para que no se encimen
+func _separar() -> void:
+	var sep := Config.f("ia", "separacion")
+	var act := activos()
+	for i in act.size():
+		for j in range(i + 1, act.size()):
+			var a = act[i]
+			var b = act[j]
+			var dv: Vector2 = a.global_position - b.global_position
+			var dist := dv.length()
+			if dist < sep and dist > 0.01:
+				var emp := dv / dist * (sep - dist) * 0.5
+				a.global_position += emp
+				b.global_position -= emp
+
+# ---------------------------------------------------------------- sinergias de tipo
+## Adaptación survivor (no es del original): 2+ Animon activos que comparten tipo dan bonus de daño a ese tipo
+func recalcular_sinergias() -> void:
+	var S := Config.seccion("sinergias")
+	var cuenta := {}
+	for m in activos():
+		var vistos := {}
+		for t in Data.animon[m.id]["tipos"]:
+			var ti := int(t)
+			if ti > 0 and not vistos.has(ti):
+				vistos[ti] = true
+				cuenta[ti] = cuenta.get(ti, 0) + 1
+	_sinergias.clear()
+	for t in cuenta:
+		if cuenta[t] >= int(S["minimo"]):
+			_sinergias[t] = min(float(S["max_bonus"]), (cuenta[t] - 1) * float(S["por_miembro"]))
+
+func sinergia(tipo: int) -> float:
+	return 1.0 + float(_sinergias.get(tipo, 0.0))
+
+func sinergias_texto() -> String:
+	if _sinergias.is_empty():
+		return "Sin sinergias (junta 2 o más Animon del mismo tipo)"
+	var p := []
+	for t in _sinergias:
+		p.append("%s +%d%%" % [Data.tipo_nombre(t), int(_sinergias[t] * 100.0)])
+	return "Sinergias: " + ", ".join(p)
 
 func _reanimacion(m, delta: float) -> void:
 	if not m.puede_reanimarse():
@@ -237,11 +421,48 @@ func _apoyo(m) -> void:
 		uso_apoyo.emit(m, s, m)
 		usada = true
 		usada_s = s
+	# 5) debilitar enemigos con skills de estado originales
+	if not usada and not m.estado_skills["debilita"].is_empty():
+		var obj = m.objetivo if (m.objetivo != null and is_instance_valid(m.objetivo) and m.objetivo.has_method("es_jefe") and m.objetivo.activo) else spawner.cercano(m.global_position, Config.f("equipo", "rango_ataque"))
+		if obj != null:
+			var s: Dictionary = m.estado_skills["debilita"][randi() % m.estado_skills["debilita"].size()]
+			_usar_estado(m, s, [obj])
+			usada = true
+			usada_s = s
+	# 6) mejorar aliados con skills de estado originales cuando hay combate cerca
+	if not usada and not m.estado_skills["mejora"].is_empty() and spawner.cercano(tamer.global_position, Config.f("ia", "radio_caza")) != null:
+		var s: Dictionary = m.estado_skills["mejora"][randi() % m.estado_skills["mejora"].size()]
+		var objs := [m]
+		match int(s["objetivo"]):
+			1:
+				var act := activos()
+				objs = [act[randi() % act.size()]]
+			3:
+				objs = activos()
+		_usar_estado(m, s, objs)
+		usada = true
+		usada_s = s
 	# enfriamiento: base + CD original de la skill usada
 	if usada:
 		m.cd_apoyo = float(R["apoyo_cd_base"]) * (1.0 + float(usada_s.get("cd", 0)) * float(R["apoyo_cd_por_cd"]))
 	else:
 		m.cd_apoyo = 1.0
+
+## Usa una skill de estado: aplica sus efectos originales a cada objetivo (y en área si la skill es AoE)
+func _usar_estado(m, s: Dictionary, objs: Array) -> void:
+	var lista := objs.duplicate()
+	if int(s.get("aoe", 0)) > 0 and not objs.is_empty() and objs[0].has_method("es_jefe"):
+		lista = spawner.consultar(objs[0].global_position, Config.f("estados", "radio_area_apoyo"))
+	for o in lista:
+		combat.aplicar_efectos(s, m, o)
+	if not objs.is_empty():
+		combat.fx.onda(objs[0].global_position + Vector2(0, -10), Data.TIPO_COLOR[int(s["tipo"])], 28.0)
+	uso_apoyo.emit(m, s, objs[0] if not objs.is_empty() else m)
+
+func _sin_curas(s: Dictionary) -> Dictionary:
+	var c := s.duplicate()
+	c["efectos"] = s.get("efectos", []).filter(func(e): return e.get("clase", "") != "ChangeHP")
+	return c
 
 ## Aliado (Animon activo o Trey) con menor % de vida por debajo del umbral
 func _mas_herido(umbral: float, incluir_tamer := true):
@@ -269,7 +490,10 @@ func _curar(m, s: Dictionary, obj) -> void:
 		else:
 			total += amount * (1.0 + m.nivel * Config.f("roles", "cura_fija_por_nivel"))
 		break
+	total *= m.estados.producto("curacion")
 	obj.curar(total)
+	if obj != tamer:
+		combat.aplicar_efectos(_sin_curas(s), m, obj)
 	combat.fx.texto(obj.global_position + Vector2(0, -44), "+%d" % int(total), Color(0.45, 1, 0.55), 0.8)
 
 ## Escudo según ShieldEffect original (fuerza % de vida, mitigación % y reflejo)
@@ -295,11 +519,13 @@ func provocadores() -> Array:
 	return res
 
 func _al_caer(m) -> void:
+	recalcular_sinergias()
 	cayo.emit(m)
 	_revisar_emergencia()
 	equipo_cambiado.emit()
 
 func _al_reanimar(m) -> void:
+	recalcular_sinergias()
 	reanimado.emit(m)
 	_revisar_emergencia()
 	equipo_cambiado.emit()

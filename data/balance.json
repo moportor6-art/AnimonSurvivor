@@ -215,5 +215,37 @@
   "cura_fija_por_nivel": 0.08,
   "escudo_umbral": 0.6,
   "escudo_dur_seg": 8.0
+ },
+ "ia": {
+  "radio_caza": 320,
+  "correa": 380,
+  "retirada_umbral": 0.3,
+  "distancia_ideal": 120,
+  "alcance_contacto": 34,
+  "vel_base": 120,
+  "vel_por_agi": 0.8,
+  "separacion": 26,
+  "escolta_dist": 40,
+  "decidir_cada_seg": 0.35,
+  "buscar_grupo_radio": 50
+ },
+ "estados": {
+  "seg_por_turno": 2.0,
+  "etapa_mult": 0.2,
+  "etapas_max": 4,
+  "stat_turnos_defecto": 4,
+  "dot_factor": 0.35,
+  "prisa_mult": 1.3,
+  "vulnerable_turnos_defecto": 1,
+  "radio_area_apoyo": 70
+ },
+ "criticos": {
+  "prob": 0.06,
+  "dano": 1.5
+ },
+ "sinergias": {
+  "minimo": 2,
+  "por_miembro": 0.1,
+  "max_bonus": 0.4
  }
 }
