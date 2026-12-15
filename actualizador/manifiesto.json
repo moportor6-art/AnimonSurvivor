@@ -1,13 +1,13 @@
 {
- "version": "0.14.1",
+ "version": "0.16",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Sin muros invisibles en puentes, escaleras y plazas; el clima dura un rato y se despeja; niebla más tenue y opción de intensidad del clima",
+ "notas": "0.16: 8 personajes jugables, 20 misiones por mapa, 6 desafíos, logros nuevos y Zona 01 ampliada con las islas del norte",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.14.1.pck",
-  "tam": 34443472,
-  "sha256": "c93a32cab4d06a74ab990cdaecb593c5ac13aa7200d47b4faee6cf259eed0b5c"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.16.pck",
+  "tam": 64491504,
+  "sha256": "bcf9da2193cc2917fc8808f9834e2481f031700594e54733b84648952dda7103"
  },
  "apk": {
   "version": "0.12",
