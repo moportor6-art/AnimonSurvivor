@@ -1,10 +1,14 @@
 {
- "version": "0.12",
+ "version": "0.13",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-15",
- "notas": "0.12: audio original de LumenTale (música de cada zona de día y de noche, jefes, ambientes y clima, gritos, sonidos de skills, Holoken e interfaz). Requiere bajar el juego completo una vez.",
- "parche": null,
+ "fecha": "2026-12-14",
+ "notas": "0.13: animaciones originales de las skills (169 efectos de partículas con sus texturas, 498 de 543 skills con la suya), calidad configurable en Opciones",
+ "parche": {
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.13.pck",
+  "tam": 3729248,
+  "sha256": "3fe67e4445182e3062483977db6653cc6dd4e8a06dbe8163379bc7f30369608b"
+ },
  "apk": {
   "version": "0.12",
   "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/0.12/AnimonSurvivor-0.12.apk"
