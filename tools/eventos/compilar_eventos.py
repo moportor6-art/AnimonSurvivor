@@ -76,7 +76,7 @@ ADATA = {a['m_Name']: a for a in json.load(open('/home/claude/extract/db/AnimonD
 def especie(nombre):
     n = (nombre or '').lower()
     return n if n in NUESTRAS else ''
-SUST = {'Iotamor': 'fulgaze', 'Pymant': 'lobstrike'}  # mismo tipo elemental (no tienen sprite 2D)
+SUST = {}  # 0.20: Iotamor y Pymant ya tienen sus sprites (tools/personajes/jefes_historia.py); antes: fulgaze y lobstrike
 def sustituta(nombre):
     if nombre in SUST: return SUST[nombre]
     a = ADATA.get(nombre)

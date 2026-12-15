@@ -269,6 +269,21 @@ func actualizar_objetos() -> void:
 func _input(event: InputEvent) -> void:
 	if modo_edicion or get_tree().paused:
 		return
+	# 0.20: mando. A, X e Y: habilidades de Trey; LB: curar; RB: revivir; Select: objetos automáticos
+	if event is InputEventJoypadButton and event.pressed:
+		var b: Button = null
+		var act: Array = _slots_act.keys()
+		match event.button_index:
+			JOY_BUTTON_A: b = _slots_act[act[0]] if act.size() > 0 else null
+			JOY_BUTTON_X: b = _slots_act[act[1]] if act.size() > 1 else null
+			JOY_BUTTON_Y: b = _slots_act[act[2]] if act.size() > 2 else null
+			JOY_BUTTON_LEFT_SHOULDER: b = _slots.get("cura")
+			JOY_BUTTON_RIGHT_SHOULDER: b = _slots.get("revivir")
+			JOY_BUTTON_BACK: b = _btn_auto
+		if b != null and b.is_visible_in_tree() and not b.disabled:
+			b.pressed.emit()
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventScreenTouch and event.pressed and event.index > 0:
 		for b in _slots.values() + [_btn_auto] + _slots_act.values():
 			if b != null and b.is_visible_in_tree() and not b.disabled and b.get_global_rect().has_point(event.position):

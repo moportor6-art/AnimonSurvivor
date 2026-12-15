@@ -4,10 +4,10 @@ Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios
 
 Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego usa **dinero del juego**. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
 
-**Versión actual: 0.19** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 0.20** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
-- Mueve a **Trey** con WASD/flechas (PC) o con el joystick táctil. Elige la zona en el **mapa original de Talea**.
+- Mueve a **Trey** con WASD/flechas (PC), con el joystick táctil o con un **mando** (A acepta, B vuelve, Start pausa; A/X/Y habilidades, LB cura, RB revive). Elige la zona en el **mapa original de Talea**.
 - Tu equipo de Animon (hasta 6) lo sigue y **ataca solo** con sus skills reales (poder, tipo, categoría, área, coste, efectos de estado), con IA por rol (atacante, tanque, sanador, especialista).
 - Trey ataca con su **Holoken** (el "yo-yo" de los Lumen) y sus 13 poderes por tipo; tiene objetos activos: **Holotabla** (patinete holográfico de velocidad), Codificador de EXP, Reliquia mística, modo bilia.
 - Recoge **Lumen (EXP)**, sube de nivel, elige mejoras. **Captura** Animon con Bilias (incluidos **perdidos** y formas alternativas). Con el equipo lleno, el **cambio inteligente** decide a quién reemplazar.

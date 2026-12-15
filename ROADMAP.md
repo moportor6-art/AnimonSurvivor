@@ -39,7 +39,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **0.18.1** | **Rebalanceo de economía y jefes** (pedido; detalle abajo): el dinero está desproporcionado (con solo una partida completa de 30 min y otra de 10 min se llena toda la tienda) y los jefes duran 2–3 segundos. Dinero por partida, precios y escalado de la tienda, vida y defensa de los jefes por estrellas y nivel del equipo, fases que no se salten | ✅ |
 | 0.18.2 | **Mapas en 3D, acabado** (con las capturas de `docs/referencias_3d/`): agua animada con espuma en las orillas, sombras suaves, Trey tapado por lo que tenga delante (árboles y acantilados), hierba original más densa, minimapa a juego, revisar zonas recortadas | ✅ |
 | 0.19 | **Eventos en el mapa**: tiendas y clubs Lumen (`ProductDatabase`) dentro de las partidas, beneficios temporales de los campamentos, candados ancestrales y teletransportes, Flauta mística, periódico e imágenes de historia (`ShowPicture`) | ✅ |
-| 1.0 | Capítulo 1 completo con historia, diálogos, misiones y cinemáticas originales. Soporte de mando. HUD final. Versión estable | |
+| **0.20** | **Soporte de mando** (moverse, menús, pausa y habilidades con el mando, por código para que llegue por parche) e **Iotamor y Pymant** con sus sprites, tipos, características y skills originales | ✅ |
+| 1.0 | Capítulo 1 completo con historia, diálogos, misiones y cinemáticas originales. (mando hecho en 0.20). HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
 
@@ -54,9 +55,9 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 ## 0.17 en detalle: historia y eventos originales (hecha)
 - **Extracción:** `tools/eventos/compilar_eventos.py` convierte los grafos `MAIN_0 … NEW_Main_24` (y el documental de la tele) a `data/eventos/*.json`, con el texto en español (por GUID de localización y, si falta, por la línea italiana), los mugshots, la música y los sonidos Wwise. `data/historia_datos.json` guarda el orden de escenas, las 6 misiones originales del capítulo, los tutoriales y los paneles de la intro.
 - **Motor** (`scripts/historia/cinematica.gd`): diálogo con la caja original (placa de nombre y mugshot), máquina de escribir, opciones, fundidos, esperas, música, sonidos, sacudida, variables globales/locales, ramas, tutoriales con sus imágenes, flashbacks, arranque, misiones y combates. Botones **Auto** y **Saltar escena**.
-- **Combates de historia:** salvajes y jefes del original sobre los mapas horneados; los jefes sin sprite 2D (Iotamor, Pymant) los representa un Animon del mismo tipo. Al ganar sigue la historia; al perder se puede reintentar.
+- **Combates de historia:** salvajes y jefes del original sobre los mapas horneados; Iotamor y Pymant con sus sprites originales (0.20). Al ganar sigue la historia; al perder se puede reintentar.
 - **Lumen** (`data/lumen.json`, `scripts/progression/lumen_encuentros.gd`): 66 rivales con sus sprites, equipos y frases, y 14 campamentos de escuadrón (`SquadronData`) con logo, capitán y miembros. Rivales a los 3, 7, 12, 18 y 24 min; un campamento por mapa marcado en el minimapa.
-- **Pendiente:** tiendas en el mapa, periódico e imágenes sueltas (`ShowPicture`), tutoriales de combate por turnos (no aplican), sprites propios de Iotamor y Pymant.
+- **Pendiente:** tiendas en el mapa, periódico e imágenes sueltas (`ShowPicture`), tutoriales de combate por turnos (no aplican).
 
 ## 0.16 en detalle: mapas a fondo (hecha)
 - **Auditoría de colisiones:** `_test/colisiones.gd` recorre todos los mapas con carpeta: superficie transitable mínima, todo lo transitable alcanzable a pie desde el inicio y ninguna barrera al abrir el último sector. Las rejillas se generan con `tools/hornear/colision2.py` (continuidad de altura, colliders invisibles ignorados).

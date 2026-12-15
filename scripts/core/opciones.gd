@@ -39,6 +39,10 @@ func _ready() -> void:
 	var a = load("res://scripts/ui/arrastre.gd").new()
 	a.name = "Arrastre"
 	add_child(a)
+	# 0.20: soporte de mando
+	var m = load("res://scripts/core/mando.gd").new()
+	m.name = "Mando"
+	add_child(m)
 
 func cargar() -> void:
 	datos = DEFECTO.duplicate(true)

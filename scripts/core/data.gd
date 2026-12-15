@@ -40,7 +40,8 @@ func _ready() -> void:
 	tipos = d["tipos"]
 	for a in d["animon"]:
 		animon[a["id"]] = a
-		lista.append(a)
+		if not a.get("solo_historia", false):  # 0.20: Iotamor y Pymant solo salen en su combate de historia
+			lista.append(a)
 	_heredar_skills()
 	if FileAccess.file_exists("res://data/mapas.json"):
 		mapas_extra = JSON.parse_string(FileAccess.get_file_as_string("res://data/mapas.json"))

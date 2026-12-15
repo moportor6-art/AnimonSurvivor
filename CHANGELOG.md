@@ -1,5 +1,32 @@
 # Changelog de Animon Survivor
 
+## 0.20 — Soporte de mando, Iotamor y Pymant (llega como parche)
+
+### Mando
+- El **stick izquierdo** y la **cruceta** mueven a Trey y recorren los menús.
+- **A** acepta, **B** vuelve, **Start** abre la pausa.
+- En partida:
+  - **A, X e Y**: las habilidades de Trey (Holotabla, Codificador de EXP, Moka de Ales…), en el orden del HUD.
+  - **LB**: curar con la bolsa.
+  - **RB**: revivir.
+  - **Select**: uso automático de objetos.
+- **Todos los menús** se manejan con el mando sin cambiar cada pantalla: al tocar el mando se enfoca el primer botón de la ventana abierta más reciente.
+- Todo va por código (`scripts/core/mando.gd`, cargado desde Opciones) para que llegue por parche sin tocar `project.godot`. El táctil y el teclado siguen igual.
+
+### Iotamor y Pymant con sus sprites originales
+- Los dos jefes del capítulo 1 ya no los representa otro Animon. Tienen sus **sprites originales** (andar en 4 direcciones, 6 fotogramas) y su icono.
+- También sus **tipos, características, índice de captura, debilidades y skills originales** (`FormData`):
+  - Iotamor: Roca/Demonio.
+  - Pymant: Anómalo/Chakra.
+- Sus combates de historia (`MAIN_15_BR_IotamorBossBattle`, `MAIN_17_BID_BossPymant`) los usan con su música de jefe.
+- No salen en las hordas normales (`solo_historia`), pero sí en la Animonpedia.
+- Herramienta: `tools/personajes/jefes_historia.py`.
+
+### Pruebas
+- Nueva `tools/pruebas/mando_prueba.gd`, sin fallos. Comprueba que A y Start están en el mapa de entrada, el foco en el menú principal y en la pausa, el stick para mover a Trey y que Start abre la pausa.
+- Iotamor y Pymant aparecen como jefes con su vida y sus skills, sin errores.
+- `eventos_mapa_prueba.gd` en la Zona 18 sin fallos.
+
 ## 0.19 — Eventos en el mapa (llega como parche)
 
 Datos sacados del cliente original: acciones `ShopAction` de los grafos de eventos, `CampData`, los modelos `SM_Potere_Holoken_Antico_Pedana` y `SM_Potere_Holoken_Anomalo_Teleport`, y los textos en español de la localización oficial. Herramienta: `tools/eventos/compilar_mapa.py`.
