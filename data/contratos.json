@@ -7,7 +7,8 @@
   {"id": "kapan", "nombre": "Kapan", "titulo": "Científico de Borgo Iride", "desc": "Sabio: +25 % de experiencia y +15 % de probabilidad de Bilia.", "pasiva": {"xp": 1.25, "captura": 1.15}, "desbloqueo": {"misiones": 8}, "escala": 1.0},
   {"id": "niki", "nombre": "Niki", "titulo": "Lumen rival", "desc": "Implacable: +15 % de daño del equipo, pero −15 % de PV.", "pasiva": {"dano": 0.15, "pv": 0.85}, "desbloqueo": {"mision": "r14_sobrevivir"}, "escala": 1.0},
   {"id": "bash", "nombre": "Bash", "titulo": "Lumen de Voltar", "desc": "Cazador: +5 % de velocidad y +50 % de radio para recoger.", "pasiva": {"vel": 1.05, "iman": 1.5}, "desbloqueo": {"mision": "r14_horda"}, "escala": 1.0},
-  {"id": "blanco", "nombre": "Blanco", "titulo": "Líder enigmático", "desc": "Dominante: +20 % de daño del equipo y +10 % de PV.", "pasiva": {"dano": 0.2, "pv": 1.1}, "desbloqueo": {"desafios": 3}, "escala": 1.0}
+  {"id": "blanco", "nombre": "Blanco", "titulo": "Líder enigmático", "desc": "Dominante: +20 % de daño del equipo y +10 % de PV.", "pasiva": {"dano": 0.2, "pv": 1.1}, "desbloqueo": {"desafios": 3}, "escala": 1.0},
+  {"id": "nada", "nombre": "Nada", "titulo": "Manipula el Anivis", "desc": "Afín al Anivis: +10 % de daño del equipo y +10 % de experiencia.", "pasiva": {"dano": 0.1, "xp": 1.1}, "desbloqueo": {"misiones": 12}, "escala": 1.0, "habilidad": "anivis", "habilidad_desc": "Manipular Anivis: da forma al Anivis con cualquier poder elemental; activa los objetos del mapa cercanos sin el poder de su tipo y lanza una onda que daña y empuja."}
  ],
  "misiones": {
   "campo": [
@@ -16,8 +17,8 @@
    {"id": "c_evoluciones", "nombre": "Crecer juntos", "desc": "Consigue 2 evoluciones en una partida.", "tipo": "evoluciones", "cantidad": 2, "dinero": 80}
   ],
   "ruta1": [
-   {"id": "r1_smellwing", "nombre": "Los Smellwing del río", "desc": "Derrota 40 Smellwing en una partida (los mismos que persiguen a Ales en la historia).", "tipo": "derrotar", "especie": "smellwing", "cantidad": 40, "dinero": 100},
-   {"id": "r1_capturas", "nombre": "Primer equipo", "desc": "Captura 3 Animon en una partida.", "tipo": "capturas", "cantidad": 3, "dinero": 60},
+   {"id": "r1_smellwing", "nombre": "Bribones de la basura", "desc": "Los Smellwing están robando la basura de Pueblo Iris: derrota 40 en una partida.", "tipo": "derrotar", "especie": "smellwing", "cantidad": 40, "dinero": 100},
+   {"id": "r1_perdido", "nombre": "Animon perdido", "desc": "Un hombre afirma que hay un Animon distinto al resto de los de su especie: derrota o captura un Animon perdido en la Zona 01.", "tipo": "perdido", "cantidad": 1, "dinero": 120}, {"id": "r1_capturas", "nombre": "Primer equipo", "desc": "Captura 3 Animon en una partida.", "tipo": "capturas", "cantidad": 3, "dinero": 60},
    {"id": "r1_sobrevivir", "nombre": "Puentes del centro", "desc": "Sobrevive 8 minutos en la Zona 01.", "tipo": "sobrevivir", "cantidad": 8, "dinero": 80},
    {"id": "r1_jefe", "nombre": "Señor del río", "desc": "Derrota a un jefe en la Zona 01.", "tipo": "jefe", "cantidad": 1, "dinero": 120},
    {"id": "r1_sin_objetos", "nombre": "Sin ayuda", "desc": "Supera el desafío «Sin objetos» en la Zona 01.", "tipo": "desafio", "desafio": "sin_objetos", "dinero": 160}

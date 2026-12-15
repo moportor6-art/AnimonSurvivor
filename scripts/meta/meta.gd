@@ -98,6 +98,30 @@ static func extra(id: String) -> int:
 	var t := def_tienda(id)
 	return nivel(id) * int(t.get("valor", 0)) if not t.is_empty() else 0
 
+# ---------------------------------------------------------------- afecto (1.0, BaseAffection del original)
+## Puntos de afecto de una especie: suben al pelear juntos (minutos en el equipo y victorias)
+static func afecto(id: String) -> int:
+	_asegurar()
+	return int(datos.get("afecto", {}).get(id, 0))
+
+## Nivel de afecto 0-5 (balance.json > afecto > umbrales)
+static func nivel_afecto(id: String) -> int:
+	var u: Array = Config.g("afecto", "umbrales", [10, 40, 90, 160, 250])
+	var p := afecto(id)
+	var n := 0
+	for x in u:
+		if p >= int(x):
+			n += 1
+	return n
+
+static func sumar_afecto(id: String, n: int) -> int:
+	_asegurar()
+	if not datos.has("afecto"):
+		datos["afecto"] = {}
+	var antes := nivel_afecto(id)
+	datos["afecto"][id] = afecto(id) + n
+	return nivel_afecto(id) - antes
+
 # ---------------------------------------------------------------- contadores, Animonpedia
 static func contador(k: String) -> int:
 	_asegurar()

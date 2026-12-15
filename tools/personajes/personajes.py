@@ -1,5 +1,6 @@
 # Extrae sprites de personajes del overworld original y arma una hoja por personaje:
-# filas: andar abajo, arriba, izquierda, derecha, reposo abajo, arriba, izquierda, derecha
+# filas: andar abajo, arriba, izquierda, derecha, reposo abajo, arriba, izquierda, derecha (+ poder abajo, arriba, izq, der si lo tiene)
+# Uso: python3 personajes.py <salida> [ids,separados,por,comas]
 import sys, os, json, collections
 exec(open('/home/claude/bake/explore.py').read().split('if __name__')[0])
 import UnityPy
@@ -12,6 +13,8 @@ P={
  'niki':  {'walk':['Niki/SP_Niki_Walk_front','Niki/SP_Niki_Walk_back','Niki/SP_Niki_Walk_left','Niki/SP_Niki_Walk_right'],'idle':['Niki/SP_Niki_Idle_front','Niki/SP_Niki_Idle_back','Niki/SP_Niki_Idle_left','Niki/SP_Niki_Idle_right']},
  'kapan': {'walk':['Kapan/Kapan_walk_front','Kapan/Kapan_walk_back','Kapan/Kapan_walk_left','Kapan/Kapan_walk_right'],'idle':['Kapan/KAPAN_IDLE_FRONT','Kapan/KAPAN_IDLE_BACK','Kapan/KAPAN_IDLE_LEFT','Kapan/KAPAN_IDLE_RIGHT']},
  'blanco':{'walk':['Blanco/BLANCO_WALK_FRONT','Blanco/BLANCO_WALK_BACK','Blanco/BLANCO_WALK_LEFT','Blanco/BLANCO_WALK_RIGHT'],'idle':['Blanco/BLANCO_IDLE_front','Blanco/BLANCO_IDLE_back','Blanco/BLANCO_IDLE_left','Blanco/BLANCO_IDLE_right']},
+ 'nada':  {'walk':['Nada/NADA_WALK_FRONT','Nada/NADA_WALK_BACK','Nada/NADA_WALK_LEFT','Nada/NADA_WALK_RIGHT'],'idle':['Nada/NADA_IDLE_front','Nada/NADA_IDLE_back','Nada/NADA_IDLE_left','Nada/NADA_IDLE_right'],
+          'poder':['Nada/Nada_Powers_Front','Nada/Nada_Powers_Back','Nada/Nada_Powers_SideL','Nada/Nada_Powers_SideR']},  # 0.20+/1.0
  'bash':  {'walk':['Voltar/Bash/SP_Bash_Walk_front','Voltar/Bash/SP_Bash_Walk_back','Voltar/Bash/SP_Bash_Walk_left','Voltar/Bash/SP_Bash_Walk_right'],'idle':['Voltar/Bash/SP_Bash_Idle_front','Voltar/Bash/SP_Bash_Idle_back','Voltar/Bash/SP_Bash_Idle_left','Voltar/Bash/SP_Bash_Idle_right']},
 }
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
@@ -48,8 +51,10 @@ def frames(rel):
         pv=s.m_Pivot if hasattr(s,'m_Pivot') else None
         res.append((c,(pv.x,pv.y) if pv else (0.5,0.0)))
     return res
+SOLO=sys.argv[2].split(',') if len(sys.argv)>2 else list(P)
 for pid,d in P.items():
-    filas=[frames(r) for r in d['walk']]+[frames(r) for r in d['idle']]
+    if pid not in SOLO: continue
+    filas=[frames(r) for r in d['walk']]+[frames(r) for r in d['idle']]+([frames(r) for r in d['poder']] if 'poder' in d else [])
     # faltantes: reposo = primer frame de andar; izquierda/derecha = espejo
     for i in range(4):
         if filas[4+i] is None and filas[i]: filas[4+i]=[filas[i][0]]
@@ -57,7 +62,7 @@ for pid,d in P.items():
         if filas[a] is None and filas[b]: filas[a]=[(f.transpose(Image.FLIP_LEFT_RIGHT),(1-p[0],p[1])) for f,p in filas[b]]
     cw=max(f.width for fl in filas if fl for f,_ in fl); ch=max(f.height for fl in filas if fl for f,_ in fl)
     nc=max(len(fl) for fl in filas if fl)
-    sheet=Image.new('RGBA',(cw*nc,ch*8),(0,0,0,0))
+    sheet=Image.new('RGBA',(cw*nc,ch*len(filas)),(0,0,0,0))
     cuenta=[]
     for r,fl in enumerate(filas):
         cuenta.append(len(fl) if fl else 0)

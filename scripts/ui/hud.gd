@@ -8,6 +8,9 @@ signal pausa_pedida
 const Kit := preload("res://scripts/ui/ui_kit.gd")
 const Joystick := preload("res://scripts/player/joystick.gd")
 const Minimapa := preload("res://scripts/ui/minimapa.gd")
+const Selector := preload("res://scripts/ui/selector.gd")
+const Rastreador := preload("res://scripts/ui/rastreador.gd")
+const CartelZona := preload("res://scripts/ui/cartel_zona.gd")
 
 ## Diseño por defecto: x, y = fracción de pantalla (esquina superior izquierda); w, h = tamaño base en px
 const DEFS := {
@@ -23,8 +26,12 @@ const DEFS := {
 	"fps": {"nombre": "Contador de FPS", "x": 0.01, "y": 0.12, "w": 90, "h": 26},
 	"skills": {"nombre": "Avisos de skill", "x": 0.6, "y": 0.26, "w": 340, "h": 200},
 	"joystick": {"nombre": "Joystick fijo", "x": 0.06, "y": 0.6, "w": 180, "h": 180},
-	"objetos": {"nombre": "Objetos (bolsa)", "x": 0.6, "y": 0.86, "w": 500, "h": 84},
-	"activos": {"nombre": "Holotabla y habilidades", "x": 0.72, "y": 0.72, "w": 350, "h": 80},
+	"objetos": {"nombre": "Objetos (bolsa)", "x": 0.43, "y": 0.86, "w": 440, "h": 84},
+	"activos": {"nombre": "Holotabla y habilidades", "x": 0.5, "y": 0.74, "w": 300, "h": 80},
+	# 1.0: piezas como las del original
+	"selector": {"nombre": "Selector de equipo (Q/E)", "x": 0.79, "y": 0.73, "w": 260, "h": 170},
+	"mision": {"nombre": "Misiones", "x": 0.01, "y": 0.13, "w": 430, "h": 120},
+	"zona": {"nombre": "Nombre de la zona", "x": 0.02, "y": 0.62, "w": 520, "h": 70},
 	"minimapa": {"nombre": "Minimapa, clima y hora", "x": 0.865, "y": 0.12, "w": 150, "h": 186},
 }
 const BASE := {"esc": 1.0, "rot": 0.0, "op": 1.0, "oculto": false}
@@ -56,6 +63,9 @@ var activos = null
 var caja_activos: HBoxContainer
 var _slots_act := {}
 var minimapa
+var selector
+var rastreador
+var cartel_zona
 
 func _ready() -> void:
 	layer = 10
@@ -170,6 +180,15 @@ func _construir_contenido() -> void:
 	_llenar(piezas["objetos"], caja_objetos)
 	piezas["objetos"].mouse_filter = Control.MOUSE_FILTER_PASS
 
+	selector = Selector.new()
+	_llenar(piezas["selector"], selector)
+	selector.mouse_filter = Control.MOUSE_FILTER_STOP
+	piezas["selector"].mouse_filter = Control.MOUSE_FILTER_PASS
+	rastreador = Rastreador.new()
+	_llenar(piezas["mision"], rastreador)
+	cartel_zona = CartelZona.new()
+	_llenar(piezas["zona"], cartel_zona)
+
 	var aro := Control.new()
 	aro.draw.connect(_dibujar_aro.bind(aro))
 	_llenar(piezas["joystick"], aro)
@@ -269,7 +288,24 @@ func actualizar_objetos() -> void:
 func _input(event: InputEvent) -> void:
 	if modo_edicion or get_tree().paused:
 		return
-	# 0.20: mando. A, X e Y: habilidades de Trey; LB: curar; RB: revivir; Select: objetos automáticos
+	# 1.0: mando como el original: LB/RB cambian el Animon del selector, R3 alterna poderes, gatillos curan/reviven
+	if event is InputEventJoypadButton and event.pressed and selector != null:
+		match event.button_index:
+			JOY_BUTTON_LEFT_SHOULDER:
+				selector.elegir(selector.sel - 1); get_viewport().set_input_as_handled(); return
+			JOY_BUTTON_RIGHT_SHOULDER:
+				selector.elegir(selector.sel + 1); get_viewport().set_input_as_handled(); return
+			JOY_BUTTON_RIGHT_STICK:
+				selector.alternar(); get_viewport().set_input_as_handled(); return
+	if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
+		var g := "cura" if event.axis == JOY_AXIS_TRIGGER_LEFT else "revivir"
+		var listo: bool = event.axis_value > 0.6 and not bool(get_meta("gatillo_" + g, false))
+		set_meta("gatillo_" + g, event.axis_value > 0.6)
+		var bt: Button = _slots.get(g)
+		if listo and bt != null and bt.is_visible_in_tree() and not bt.disabled:
+			bt.pressed.emit()
+		return
+	# 0.20: mando. A, X e Y: habilidades de Trey; Select: objetos automáticos
 	if event is InputEventJoypadButton and event.pressed:
 		var b: Button = null
 		var act: Array = _slots_act.keys()
@@ -277,8 +313,6 @@ func _input(event: InputEvent) -> void:
 			JOY_BUTTON_A: b = _slots_act[act[0]] if act.size() > 0 else null
 			JOY_BUTTON_X: b = _slots_act[act[1]] if act.size() > 1 else null
 			JOY_BUTTON_Y: b = _slots_act[act[2]] if act.size() > 2 else null
-			JOY_BUTTON_LEFT_SHOULDER: b = _slots.get("cura")
-			JOY_BUTTON_RIGHT_SHOULDER: b = _slots.get("revivir")
 			JOY_BUTTON_BACK: b = _btn_auto
 		if b != null and b.is_visible_in_tree() and not b.disabled:
 			b.pressed.emit()
@@ -293,6 +327,8 @@ func _input(event: InputEvent) -> void:
 
 ## Para que el joystick flotante no robe los toques de la bolsa
 func toca_boton(pos: Vector2) -> bool:
+	if selector != null and selector.is_visible_in_tree() and selector.get_global_rect().has_point(pos):
+		return true
 	for b in _slots.values() + [_btn_auto] + _slots_act.values():
 		if b != null and b.is_visible_in_tree() and b.get_global_rect().has_point(pos):
 			return true

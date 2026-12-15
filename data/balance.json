@@ -512,7 +512,25 @@
    "solo_aturdidos": true,
    "enfurecer_atq": 1
   },
-  "poder": {}
+  "poder": {},
+  "anivis": {
+   "radio": 190,
+   "radio_objetos": 260,
+   "dano_mult": 2.5,
+   "empuje": 320,
+   "aturdir": 0.8,
+   "anim": 1.2,
+   "cd": 14.0
+  },
+  "sincronia": {
+   "cargas": 1,
+   "carga_por_jefe": 1,
+   "potencia": 1.3,
+   "potencia_por_afecto": 0.04,
+   "seg": 12.0,
+   "cura_pct": 0.25,
+   "anim": 0.6
+  }
  },
  "bilias": {
   "bilia": 1.0,
@@ -945,5 +963,17 @@
   "periodico_min": 6,
   "periodico_xp": 40,
   "tam_prop": 64
+ },
+ "afecto": {
+  "umbrales": [
+   10,
+   40,
+   90,
+   160,
+   250
+  ],
+  "dano_por_nivel": 0.03,
+  "por_minuto": 1,
+  "por_victoria": 6
  }
 }

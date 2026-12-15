@@ -254,6 +254,17 @@ func _crear_sistemas() -> void:
 	hud.minimapa.clima = clima
 	hud.minimapa.tamer = tamer
 	hud.minimapa.eventos = eventos
+	# 1.0: HUD como el original
+	hud.selector.companions = companions
+	hud.selector.holoken = holoken
+	hud.selector.fx = fx
+	hud.selector.tamer = tamer
+	hud.rastreador.misiones = misiones
+	if not Historia.combate.is_empty():
+		var hc: Dictionary = Historia.combate
+		hud.rastreador.principal = {"titulo": "Historia", "objetivo": ("Derrota a %s" % hc["nombre"]) if hc.has("nombre") and str(hc.get("tipo", "")) == "jefe" else "Derrota a los Animon salvajes"}
+	if mapa.activo:
+		hud.cartel_zona.mostrar(str(mapa.def.get("nombre", "")))
 	hud.minimapa.spawner = spawner
 	hud.minimapa.loot = loot
 	ui.juego = self
@@ -515,6 +526,8 @@ func _al_derrotar(info: Dictionary) -> void:
 		_progreso_historia(info)
 	misiones.al_derrotar(info)
 	lumen.al_derrotar(info)
+	if info["clase"] == "jefe":
+		activos.cargar_sincronia()  # 1.0: cada jefe derrotado recarga la Sincronía
 	Meta.registrar_derrota(info["id"])
 	var en = info.get("enemigo")
 	if en != null:
@@ -612,6 +625,14 @@ func _al_terminar(victoria: bool) -> void:
 	var venta: int = objetos.valor_botin()
 	ganado += venta
 	Meta.sumar_dinero(ganado)
+	# 1.0: afecto (BaseAffection): el equipo que ha peleado junto se lleva puntos
+	var A := Config.seccion("afecto")
+	var suben := []
+	for m in companions.equipo:
+		if Meta.sumar_afecto(m.id, int(run.tiempo / 60.0) * int(A["por_minuto"]) + (int(A["por_victoria"]) if victoria else 0)) > 0:
+			suben.append("%s (afecto %d)" % [Data.animon[m.id]["nombre"], Meta.nivel_afecto(m.id)])
+	if not suben.is_empty():
+		hud.mostrar_banner("Sube el afecto: " + ", ".join(suben))
 	Meta.maximo("minutos_" + Data.mapa_id, int(run.tiempo / 60.0))
 	if victoria:
 		Meta.sumar("victoria_" + Data.mapa_id)

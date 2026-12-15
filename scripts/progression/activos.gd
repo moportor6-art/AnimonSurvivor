@@ -9,6 +9,9 @@ extends Node
 ##  - Control del Holoken: fija el poder del Holoken o vuelve a alternarlos.
 ##  - Moka (0.18, solo Ales, como en el original: ALES_TUTORIAL_2): lanza a su robot Moka; al aterrizar se
 ##    enciende y distrae a los Animon de alrededor, que van a por él, y Ales pasa desapercibido un momento.
+##  - Manipular Anivis (1.0, solo Nada, su poder original: MANIPULATOR_TUTORIAL): da forma al Anivis con cualquier
+##    poder elemental. Activa los objetos del mapa de alrededor (cristales, bombas, ventiladores, candados,
+##    teletransportes) sin el poder de su tipo y lanza una onda de Anivis que daña y empuja.
 ## Todo en balance.json > activos y > bilias.
 
 signal cambio
@@ -16,9 +19,9 @@ signal capturado(id: String, nivel: int, bilia: String)
 
 const Meta := preload("res://scripts/meta/meta.gd")
 const Contratos := preload("res://scripts/meta/contratos.gd")
-const ORDEN := ["moka", "holotabla", "codificador", "reliquia", "bilia", "poder"]
+const ORDEN := ["moka", "anivis", "sincronia", "holotabla", "codificador", "reliquia", "bilia", "poder"]
 const TIENDA := {"holotabla": "holotabla", "codificador": "codificador", "reliquia": "reliquia", "bilia": "trey_modo_bilia", "poder": "trey_elegir_poder"}
-const NOMBRE := {"holotabla": "Holotabla", "codificador": "Codificador de EXP", "reliquia": "Reliquia mística", "bilia": "Modo bilia", "poder": "Poder del Holoken", "moka": "Moka"}
+const NOMBRE := {"holotabla": "Holotabla", "codificador": "Codificador de EXP", "reliquia": "Reliquia mística", "bilia": "Modo bilia", "poder": "Poder del Holoken", "moka": "Moka", "anivis": "Manipular Anivis", "sincronia": "Sincronía"}
 
 var disponibles: Array = []
 var cds := {}
@@ -54,11 +57,12 @@ func setup(p_tamer, p_companions, p_xp, p_holoken, p_spawner, p_combat, p_captur
 	fx = p_fx
 	run = p_run
 	for id in ORDEN:
-		if (id == "moka" and tiene_moka()) or (TIENDA.has(id) and Meta.nivel(TIENDA[id]) > 0):
+		if id == "sincronia" or (id == "moka" and tiene_moka()) or (id == "anivis" and habilidad_pj() == "anivis") or (TIENDA.has(id) and Meta.nivel(TIENDA[id]) > 0):
 			disponibles.append(id)
 			cds[id] = 0.0
 			activo_t[id] = 0.0
 			usos[id] = 0
+	cargas["sincronia"] = int(c("sincronia", "cargas"))
 	if disponibles.has("reliquia"):
 		cargas["reliquia"] = Meta.nivel("reliquia")
 
@@ -71,11 +75,16 @@ func nivel(id: String) -> int:
 	return Meta.nivel(TIENDA[id])
 
 static func tiene_moka() -> bool:
-	return str(Contratos.pj(Contratos.personaje).get("habilidad", "")) == "moka"
+	return habilidad_pj() == "moka"
+
+static func habilidad_pj() -> String:
+	return str(Contratos.pj(Contratos.personaje).get("habilidad", ""))
 
 func icono(id: String) -> String:
 	match id:
 		"moka": return "res://assets/personajes/moka_icono.png"
+		"anivis": return "res://assets/personajes/nada_icono.png"
+		"sincronia": return "res://assets/ui/original/sincronia.png"
 		"holotabla": return "res://assets/items/obj/holoboard.png"
 		"codificador": return "res://assets/items/obj/cifratore_esp.png"
 		"reliquia": return "res://assets/items/obj/cimelio_mistico.png"
@@ -99,11 +108,15 @@ func puede(id: String) -> bool:
 			return false
 		"poder":
 			return true
+		"sincronia":
+			return int(cargas.get("sincronia", 0)) > 0 and activo_t[id] <= 0.0 and not companions.activos().is_empty()
 	return cds[id] <= 0.0 and activo_t[id] <= 0.0
 
 func texto(id: String) -> String:
 	if id == "reliquia":
 		return "x%d" % int(cargas.get("reliquia", 0))
+	if id == "sincronia":
+		return ("%.0f" % ceil(activo_t[id])) if activo_t.get(id, 0.0) > 0.0 else "x%d" % int(cargas.get("sincronia", 0))
 	if id == "poder":
 		return "Fijo" if holoken.poder_fijo > 0 else "Alterna"
 	if activo_t.get(id, 0.0) > 0.0:
@@ -123,10 +136,68 @@ func usar(id: String) -> bool:
 		"bilia": ok = _bilia()
 		"poder": _ciclar_poder()
 		"moka": ok = _lanzar_moka()
+		"anivis": _anivis()
+		"sincronia": _sincronia()
 	if ok:
 		usos[id] = int(usos.get(id, 0)) + 1
 		cambio.emit()
 	return ok
+
+# ---------------------------------------------------------------- Sincronía (1.0, Icona_Syncro del original)
+## Una vez por partida (y otra por cada jefe derrotado): todo el equipo se sincroniza con Trey; más potencia según
+## su afecto, y recupera algo de vida.
+func _sincronia() -> void:
+	cargas["sincronia"] = int(cargas.get("sincronia", 0)) - 1
+	var activos_eq: Array = companions.activos()
+	var af := 0.0
+	for m in activos_eq:
+		af += Meta.nivel_afecto(m.id)
+	af /= maxf(1.0, activos_eq.size())
+	var pot := c("sincronia", "potencia") + af * c("sincronia", "potencia_por_afecto")
+	for m in activos_eq:
+		m.estados.agregar("potencia", pot, c("sincronia", "seg"), true)
+		m.curar(m.pv_max * c("sincronia", "cura_pct"))
+	fx.onda(tamer.global_position, Color(1.0, 0.85, 0.35, 0.8), 220.0)
+	fx.texto(tamer.global_position + Vector2(0, -74), "¡Sincronía! ×%.2f" % pot, Color(1, 0.9, 0.45), 1.2)
+	Audio.sfx("sincronia")
+	activo_t["sincronia"] = c("sincronia", "seg")
+	cds["sincronia"] = 0.0
+
+func cargar_sincronia() -> void:
+	if disponibles.has("sincronia"):
+		cargas["sincronia"] = int(cargas.get("sincronia", 0)) + int(c("sincronia", "carga_por_jefe"))
+		cambio.emit()
+
+# ---------------------------------------------------------------- Manipular Anivis (Nada)
+const PODER_OBJETO := {"cristal": 5, "bomba": 9, "ventilador": 3}
+
+func _anivis() -> void:
+	var r := c("anivis", "radio")
+	var p: Vector2 = tamer.global_position
+	tamer.animar_poder(c("anivis", "anim"))
+	fx.onda(p, Color(1.0, 0.55, 0.9, 0.75), r)
+	fx.onda(p, Color(0.6, 1.0, 0.95, 0.5), r * 0.6)
+	Audio.sfx("holoken_power_aura02_sparknlinglight")
+	# objetos del mapa: el Anivis toma la forma del poder que cada uno necesita
+	var mapa = tamer.mapa
+	if mapa != null and mapa.activo:
+		for it in mapa.interactuables.duplicate():
+			if not it["vivo"] or it["pos"].distance_to(p) > c("anivis", "radio_objetos"):
+				continue
+			var poder := int(it.get("poder", PODER_OBJETO.get(it["tipo"], 0)))
+			if poder > 0:
+				mapa.golpe_holoken(it["pos"], 10.0, poder)
+	# onda de Anivis: daño según el Holoken y empuje
+	var d: float = holoken.dano() * c("anivis", "dano_mult")
+	for e in spawner.consultar(p, r):
+		if not e.activo or e.segador:
+			continue
+		combat.golpear_directo(e, d)
+		if not e.es_jefe():
+			e.empuje += (e.global_position - p).normalized() * c("anivis", "empuje")
+			e.aturdido = maxf(e.aturdido, c("anivis", "aturdir"))
+	activo_t["anivis"] = c("anivis", "anim")
+	cds["anivis"] = c("anivis", "cd")
 
 # ---------------------------------------------------------------- Moka (Ales)
 ## Destino: el grupo de enemigos más denso al alcance; si no hay, hacia donde mira Ales

@@ -123,6 +123,9 @@ def nodo(n):
     elif t == 'DisplayTutorialAction': r = {'t': 'tutorial', 'k': n.get('Tutorial', '')}
     elif t == 'DisplayFlashbackAction': r = {'t': 'flashback', 'img': img((n.get('FlashbackImageRef') or {}).get('path'), 'flash'), 'dur': n.get('Time', 1.0)}
     elif t == 'HideFlashbackAction': r = {'t': 'flashback', 'img': '', 'dur': n.get('Time', 1.0)}
+    # 1.0: imagen de historia (MAIN_22: Assets/Pictures/Landscape.png -> assets/historia/landscape.jpg) como un flashback
+    elif t == 'ShowPictureAction': r = {'t': 'flashback', 'img': 'res://assets/historia/landscape.jpg', 'dur': n.get('TimeToAppear', 0.5)}
+    elif t == 'FadePictureAction': r = {'t': 'flashback', 'img': '', 'dur': n.get('FadeTime', 0.8)}
     elif t == 'PlayIntroBootAction': r = {'t': 'arranque'}
     elif t == 'ObtainQuestAction': r = {'t': 'mision', 'q': n.get('QuestGraph', ''), 'op': 'obtener'}
     elif t == 'QuestOperationAction': r = {'t': 'mision', 'q': n.get('QuestGraph', ''), 'op': 'avanzar', 'obj': n.get('ObjectiveID', '')}

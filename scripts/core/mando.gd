@@ -4,8 +4,9 @@ extends Node
 ## - A acepta y B vuelve (se añaden a ui_accept / ui_cancel); Start abre la pausa.
 ## - En cualquier menú, al tocar el mando se enfoca el primer botón si no había ninguno (así todos los menús se
 ##   pueden usar con el mando sin cambiar cada pantalla).
-## - En partida (scripts/ui/hud.gd): A, X e Y usan las habilidades de Trey (Holotabla, Codificador…), LB cura,
-##   RB revive y Select cambia el uso automático de objetos.
+## - En partida (scripts/ui/hud.gd): A, X e Y usan las habilidades de Trey (Holotabla, Codificador…), LB/RB cambian
+##   el Animon del selector (como Q/E del original), R3 alterna los poderes del Holoken, LT cura, RT revive y
+##   Select cambia el uso automático de objetos.
 
 static var en_uso := false   # el último control usado fue el mando
 

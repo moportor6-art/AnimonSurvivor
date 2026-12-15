@@ -63,17 +63,6 @@
      ]
     },
     {
-     "t": "DGL, escáner y emociones",
-     "l": [
-      "interfaz"
-     ],
-     "b": [
-      "Menú con el estilo del DGL (Dispositivo de Gestión Lumen)",
-      "Escáner: ver los datos de un enemigo",
-      "Emociones originales de los Animon que siguen a Trey"
-     ]
-    },
-    {
      "t": "Versión estable",
      "l": [
       "estabilidad"
@@ -82,8 +71,7 @@
       "Todas las pruebas automáticas sin fallos",
       "Bot en las 4 zonas con ★ a ★★★★★",
       "FPS en móvil (Poco F9 Ultra) y opciones de calidad si hace falta",
-      "Guardado, carga, exportar/importar y actualizador",
-      "APK y EXE completas 1.0 (nueva base del actualizador)"
+      "Guardado, carga, exportar/importar y actualizador"
      ]
     }
    ]
@@ -94,6 +82,8 @@
    "region": "Magnolia",
    "desc": "40 escenas (`MG_Main_*`). Combates: gruñidos, Eman, Kines y Blanco (dos veces). Club Lumen y la tienda de la capital.",
    "extra": [
+    "DGL, escáner y emociones: menú con el estilo del DGL, escanear enemigos y emociones de los Animon que siguen a Trey (pasa de la 1.0)",
+    "APK y EXE completas (nueva base del actualizador), cuando esté la clave de firma de la APK original",
     "Cocina: ingredientes → 112 recetas originales en las fuentes"
    ]
   },

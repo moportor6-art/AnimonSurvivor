@@ -1,5 +1,58 @@
 # Changelog de Animon Survivor
 
+## 1.0 — Capítulo 1, HUD como el original, Nada, Afecto y Sincronía (llega como parche)
+
+### HUD como el original
+- **Selector de equipo** abajo a la derecha, como en LumenTale: el Animon elegido en el círculo grande, sus vecinos a los lados y el icono de su tipo debajo.
+  - Igual que en el original, el **Animon elegido imbuye el Holoken con su tipo**.
+  - **Q/E** cambian de Animon y **R** vuelve a alternar los poderes.
+  - Con mando: **LB/RB** (con los botones L/R originales) y **R3**.
+  - En táctil: tocar un lateral cambia de Animon y el centro alterna.
+- **Rastreador de misiones** arriba a la izquierda, con los iconos originales: rombo naranja de la misión principal (combates de historia) y escudo turquesa de las secundarias (misiones del mapa), con su progreso en cápsula oscura.
+- **Cartel con el nombre de la zona** al entrar («Z O N A  0 1» con su línea, abajo a la izquierda).
+- Se ajustaron las posiciones de la bolsa y de las habilidades para dejar sitio al selector.
+- Todo se puede mover, escalar u ocultar en el **editor de HUD**.
+- Iconos originales sacados del cliente: `assets/ui/original/`.
+
+### Nada, jugable
+- **Nada**, la chica que acompaña a Trey, ya se puede elegir. Tiene sus **sprites originales** (andar, reposo y la **animación de su poder** en 4 direcciones), retrato y ficha.
+  - Pasiva: +10 % de daño del equipo y +10 % de EXP.
+  - Se desbloquea con 12 misiones.
+- **Manipular Anivis**, su poder original: da forma al Anivis con cualquier poder elemental.
+  - Activa los objetos del mapa de alrededor (cristales, bombas, ventiladores, candados ancestrales y teletransportes) sin necesitar el poder de su tipo.
+  - Lanza una onda de Anivis que daña, empuja y aturde.
+  - Recarga en 14 s. Configurable en `balance.json > activos > anivis`.
+- Arreglo: en el original **Ales es un chico**. Su título pasa a «Explorador de Borgo Iride».
+
+### Afecto y Sincronía
+- **Afecto** (`BaseAffection` del original): cada especie gana afecto al pelear en tu equipo (por minuto jugado y por victoria) y sube de nivel, del 0 al 5. Cada nivel da +3 % de daño a ese Animon. Al terminar la partida se avisa de quién subió.
+- **Sincronía**, con su icono y sonido originales:
+  - Es un botón de habilidad que todos tienen. Se usa una vez por partida y se recarga con cada jefe derrotado.
+  - Todo el equipo gana potencia ×1,3 (más según su afecto) durante 12 s y recupera un 25 % de vida.
+- Configurable en `balance.json > afecto` y `> activos > sincronia`.
+
+### Capítulo 1
+- **La imagen de la historia** (`ShowPictureAction` de `MAIN_22`: el paisaje de Talea cuando Trey parte) ya se ve, con su fundido.
+- **Misiones secundarias del capítulo** en la Zona 01, con los nombres y textos originales:
+  - «Bribones de la basura»: los Smellwing que roban la basura de Pueblo Iris.
+  - «Animon perdido»: nueva, se cumple derrotando o capturando un Animon perdido.
+
+### Mando (cambios)
+- LB/RB pasan al selector, como Q/E. **LT cura** y **RT revive**.
+
+### Estabilidad
+- Pruebas sin fallos:
+  - `mando_prueba.gd`;
+  - `jefes_economia_unidad.gd` (8/8);
+  - `eventos_mapa_prueba.gd`;
+  - Nada (habilidad y objetos);
+  - Sincronía, recarga por jefe, selector y afecto.
+- Bot en las 4 zonas sin errores de script.
+
+### Pendiente (pasa a la 1.1)
+- DGL, escáner y emociones de los Animon.
+- APK y EXE completas: para que la APK nueva se instale encima de la actual hace falta la misma clave de firma. Mientras tanto, todo llega por parche.
+
 ## 0.20 — Soporte de mando, Iotamor y Pymant (llega como parche)
 
 ### Mando

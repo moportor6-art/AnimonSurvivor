@@ -42,6 +42,7 @@ var cd_apoyo := 3.0
 var pv := 1.0
 var pv_max := 1.0
 var caido := false
+var afecto_mult := 1.0  # 1.0: bono de daño por afecto
 var t_reanimar := 0.0
 var reanimaciones := 0
 var invuln := 0.0

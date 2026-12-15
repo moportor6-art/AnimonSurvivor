@@ -73,6 +73,7 @@ func agregar(id: String, nv: int):
 	perdido_siguiente = false
 	m.atributo = _atributo_al_azar()
 	m.setup(id, nv)
+	m.afecto_mult = 1.0 + Meta.nivel_afecto(id) * Config.f("afecto", "dano_por_nivel")
 	m.quirk = Quirks.asignar(id)
 	for k in m.cds.size():
 		m.cds[k] = randf() * 0.6 + 0.4 * k

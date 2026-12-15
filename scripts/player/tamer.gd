@@ -154,7 +154,7 @@ func usar_personaje(id: String) -> void:
 	_pj = Sprite2D.new()
 	_pj.texture = Data.tex("res://assets/personajes/%s.png" % id)
 	_pj.hframes = int(d["columnas"])
-	_pj.vframes = 8
+	_pj.vframes = (d["frames"] as Array).size()  # 8 filas; 12 si trae la animación de poder (Nada)
 	_pj_frames = d["frames"]
 	var celda: Array = d["celda"]
 	var esc := 1.0
@@ -165,6 +165,13 @@ func usar_personaje(id: String) -> void:
 	_pj.centered = false
 	_pj.offset = Vector2(-float(celda[0]) * 0.5, -float(celda[1]) + 2.0)
 	add_child(_pj)
+
+var _pj_poder_t := 0.0
+
+## Animación de usar su poder (filas 8-11 de la hoja, si el personaje la tiene)
+func animar_poder(seg: float) -> void:
+	_pj_poder_t = seg
+	_pj_t = 0.0
 
 ## Animación del personaje no-Trey: filas 0-3 andar (abajo, arriba, izq, der), 4-7 reposo
 func _animar_pj(v: Vector2, delta: float) -> void:
@@ -178,6 +185,10 @@ func _animar_pj(v: Vector2, delta: float) -> void:
 	if v.length() > 0.1:
 		_pj_fila = _fila_idle(v)
 	var fila := _pj_fila + (0 if anda else 4)
+	# 1.0: animación de poder original (Nada_Powers_*) mientras dura la habilidad
+	if _pj_poder_t > 0.0 and _pj_frames.size() >= 12:
+		_pj_poder_t -= delta
+		fila = 8 + _pj_fila
 	var n := maxi(1, int(_pj_frames[fila]))
 	_pj_t += delta * (9.0 if anda else 6.0)
 	_pj.frame = fila * _pj.hframes + (int(_pj_t) % n)

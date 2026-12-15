@@ -2,6 +2,7 @@ extends Node
 ## 0.16: sigue las misiones del mapa y el desafío elegido durante la partida.
 
 const Contratos := preload("res://scripts/meta/contratos.gd")
+const Meta := preload("res://scripts/meta/meta.gd")
 
 signal mision_cumplida(m: Dictionary, personajes: Array)
 signal desafio_superado(d: Dictionary, dinero: int)
@@ -12,6 +13,8 @@ var mapa_id := ""
 var kills := {}
 var jefes := 0
 var evoluciones := 0
+var perdidos := 0  # 1.0: misión «Animon perdido»
+var _perdidos_base := 0
 var lista: Array = []
 var _t := 0.0
 var desafio_ok := false
@@ -20,11 +23,15 @@ func setup(p_game) -> void:
 	game = p_game
 	mapa_id = Data.mapa_id
 	lista = Contratos.misiones(mapa_id)
+	_perdidos_base = Meta.contador("perdidos")
 
 func al_derrotar(info: Dictionary) -> void:
 	kills[info["id"]] = int(kills.get(info["id"], 0)) + 1
 	if info["clase"] == "jefe":
 		jefes += 1
+	var e = info.get("enemigo")
+	if e != null and is_instance_valid(e) and e.perdido:
+		perdidos += 1
 
 func al_evolucionar() -> void:
 	evoluciones += 1
@@ -45,6 +52,7 @@ func progreso(m: Dictionary) -> Array:
 				return [0, c]
 			return [int(game.run.tiempo / 60.0), c]
 		"jefe": return [jefes, c]
+		"perdido": return [perdidos + Meta.contador("perdidos") - _perdidos_base, c]  # derrotados + capturados
 		"nivel": return [game.xp_sys.nivel, c]
 		"evoluciones": return [evoluciones, c]
 	return [0, 1]
