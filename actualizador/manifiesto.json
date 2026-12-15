@@ -1,13 +1,13 @@
 {
- "version": "0.13.1",
+ "version": "0.14",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "0.13.1: animaciones de skills completas: lanzamiento e impacto con los tiempos originales, piezas 3D, estelas, sacudidas y destellos, y animaciones en las skills enemigas",
+ "notas": "0.14: praderas verdes como el original, hierba, flores y árboles originales, fuentes y props con sus modelos, clima con partículas originales, Zona 01, niveles de dificultad y sectores por mapa",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.13.1.pck",
-  "tam": 3851808,
-  "sha256": "ab745aa760ab922dbe02ba2052f21ca4e44d4bc8a682c40a650811ef49de61b9"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.14.pck",
+  "tam": 34437984,
+  "sha256": "ab65c1d6775922bbefd1e391b1e31a50c455848ffdb24cbf178a238226b172ac"
  },
  "apk": {
   "version": "0.12",
