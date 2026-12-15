@@ -4,7 +4,7 @@ Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios
 
 Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego usa **dinero del juego**. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
 
-**Versión actual: 0.13** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 0.13.1** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve a **Trey** con WASD/flechas (PC) o con el joystick táctil. Elige la zona en el **mapa original de Talea**.
@@ -28,7 +28,7 @@ Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego
 | Logros | 33 de los 104 originales |
 | Interfaz | HUD original de LumenTale, **editor de HUD** (mover, escalar, girar, ocultar cada pieza, incluido el minimapa) con perfiles PC/móvil |
 | Audio | 20 temas originales (título, zonas de día y noche, jefes, peligro, victoria y derrota), ambientes y clima, gritos de las 48 especies, sonido de 534 skills, Holoken e interfaz |
-| Animaciones | 169 animaciones originales de skills convertidas a partículas 2D (498/543 skills con la suya) |
+| Animaciones | 182 animaciones originales de skills (533/543 con la suya) con fase de lanzamiento e impacto, piezas 3D pre-renderizadas, estelas y sacudidas/destellos de cámara; también en las skills enemigas |
 | Textos | Español de la localización oficial |
 
 ## Estructura

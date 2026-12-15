@@ -6,6 +6,11 @@ extends Node2D
 ## color y degradado a lo largo de la vida, forma, gravedad, giro y mezcla aditiva. Aquí se arman como
 ## CPUParticles2D (plantilla por efecto, instancias reutilizadas) y se juegan en el impacto de cada skill.
 ## Calidad en Opciones › Gráficos (alta, media, baja, sin animaciones). Ajustes en balance.json > skill_fx.
+## 0.13.1: cada animación tiene dos fases sacadas de su línea de tiempo original (`.playable`): **lanzamiento**
+## (sobre el Animon que la usa) e **impacto** (sobre el objetivo); mallas 3D pre-renderizadas a sprites, estelas
+## (partículas alargadas en su dirección) y eventos de cámara (sacudidas y destellos) en sus tiempos.
+
+signal camara(tipo: String, fuerza: float, dur: float)
 
 var datos := {}
 var _plantillas := {}   # efecto -> Node2D plantilla
@@ -37,14 +42,22 @@ func efecto_de(s: Dictionary) -> String:
 		n = datos.get("por_tipo", {}).get(str(int(s.get("tipo", 0))), "")
 	return n
 
-## Juega la animación de la skill en pos. autor (opcional) limita la frecuencia por Animon y skill.
+## Impacto de la skill en pos. autor (opcional) limita la frecuencia por Animon y skill.
 func jugar(s: Dictionary, pos: Vector2, autor = null) -> void:
+	_jugar_fase(s, pos, autor, "impacto")
+
+## Lanzamiento de la skill sobre quien la usa (carga, aura, brillo de las manos…)
+func lanzar(s: Dictionary, pos: Vector2, autor = null) -> void:
+	_jugar_fase(s, pos, autor, "lanzamiento")
+
+func _jugar_fase(s: Dictionary, pos: Vector2, autor, fase: String) -> void:
 	var q := calidad()
 	if q <= 0.0 or datos.is_empty():
 		return
-	var ef := efecto_de(s)
-	if ef == "":
+	var ef0 := efecto_de(s)
+	if ef0 == "" or not datos["efectos"][ef0].has(fase):
 		return
+	var ef := ef0 + "|" + fase
 	var clave := str(autor.get_instance_id() if autor != null else 0) + ef
 	var ahora := Time.get_ticks_msec()
 	if ahora - int(_ultimo.get(clave, -100000)) < int(cfg("intervalo_ms")):
@@ -58,7 +71,9 @@ func jugar(s: Dictionary, pos: Vector2, autor = null) -> void:
 	nodo.scale = Vector2.ONE * cfg("escala")
 	for p in nodo.get_children():
 		p.emitting = false
-	_activos.append({"nodo": nodo, "efecto": ef, "t": 0.0, "dur": float(datos["efectos"][ef]["duracion"]) + 0.1, "hechos": {}})
+	var F: Dictionary = datos["efectos"][ef0][fase]
+	_activos.append({"nodo": nodo, "efecto": ef, "emis": F["emisores"], "t": 0.0, "dur": float(F["duracion"]) + 0.1, "hechos": {},
+		"camara": datos["efectos"][ef0].get("camara", []).filter(func(c): return c["fase"] == fase), "cam_hechos": {}})
 
 func _instancia(ef: String) -> Node2D:
 	var l: Array = _libres.get(ef, [])
@@ -75,13 +90,19 @@ func _process(delta: float) -> void:
 	for a in _activos:
 		a["t"] += delta
 		var nodo: Node2D = a["nodo"]
-		var emis: Array = datos["efectos"][a["efecto"]]["emisores"]
+		var emis: Array = a["emis"]
 		var i := 0
 		for p in nodo.get_children():
 			if not a["hechos"].has(i) and a["t"] >= float(emis[i]["retardo"]):
 				a["hechos"][i] = true
 				p.restart()
 			i += 1
+		var ci := 0
+		for c in a["camara"]:
+			if not a["cam_hechos"].has(ci) and a["t"] >= float(c["t"]):
+				a["cam_hechos"][ci] = true
+				camara.emit(c["tipo"], cfg("camara_fuerza"), float(c["dur"]))
+			ci += 1
 		if a["t"] >= a["dur"]:
 			nodo.visible = false
 			for p in nodo.get_children():
@@ -106,7 +127,8 @@ func _construir(ef: String) -> Node2D:
 	var raiz := Node2D.new()
 	var px := cfg("px_unidad")
 	var q := calidad()
-	for e in datos["efectos"][ef]["emisores"]:
+	var partes := ef.split("|")
+	for e in datos["efectos"][partes[0]][partes[1] if partes.size() > 1 else "impacto"]["emisores"]:
 		var p := CPUParticles2D.new()
 		var tex := _textura(e["tex"])
 		p.texture = tex
@@ -155,8 +177,20 @@ func _construir(ef: String) -> Node2D:
 		gr.offsets = offs
 		gr.colors = cols
 		p.color_ramp = gr
-		p.angle_min = rad_to_deg(float(e["rot"][0]))
-		p.angle_max = rad_to_deg(float(e["rot"][1]))
+		if e.has("estela"):
+			# estela original: partícula alargada en la dirección en que viaja
+			p.particle_flag_align_y = true
+			p.scale_amount_min *= 0.6
+			p.scale_amount_max *= 0.6
+			var ce := Curve.new()
+			ce.add_point(Vector2(0, 1))
+			ce.add_point(Vector2(1, 0.3))
+			if p.scale_amount_curve == null:
+				p.scale_amount_curve = ce
+			p.set_meta("estela", float(e["estela"]))
+		else:
+			p.angle_min = rad_to_deg(float(e["rot"][0]))
+			p.angle_max = rad_to_deg(float(e["rot"][1]))
 		var mat := CanvasItemMaterial.new()
 		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD if e["aditivo"] else CanvasItemMaterial.BLEND_MODE_MIX
 		if hf > 1 or vf > 1:

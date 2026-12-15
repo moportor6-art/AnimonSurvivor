@@ -17,6 +17,7 @@ var radio := 12.0
 var empuje := Vector2.ZERO
 var activo := false
 var tipo_ataque := 0
+var skill_ataque := {}
 var aturdido := 0.0
 var holoken_combo := 0
 # 0.10: arquetipo, comportamiento, forma, variantes y jefe con fases
@@ -103,6 +104,7 @@ func setup(especie: String, nv: int, p_clase := "normal", op := {}) -> void:
 	# tipo de su ataque = el de su skill de daño más fuerte a su nivel (dato original)
 	var sk: Array = Data.skills_activas(id, nv, 1)
 	tipo_ataque = int(sk[0]["tipo"]) if not sk.is_empty() else 0
+	skill_ataque = sk[0] if not sk.is_empty() else {}
 	empuje = Vector2.ZERO
 	_golpe = 0.0
 	_spr.sprite_frames = Data.frames_variante(id, forma, perdido)

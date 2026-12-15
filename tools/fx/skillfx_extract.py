@@ -67,15 +67,69 @@ def leer_tex(owner, pptr):
     except: pass
     return None
 salida={}; nemi=0; fallos=collections.Counter()
+os.makedirs(OUT+'mallas',exist_ok=True)
+mallas={}
+def exportar_malla(m):
+    n=m.m_Name.replace(' ','_')
+    if n not in mallas:
+        try:
+            open(OUT+'mallas/%s.obj'%n,'w').write(m.export()); mallas[n]=True
+        except Exception: mallas[n]=False
+    return n if mallas[n] else None
+def guardar_tex(to):
+    nm=to.m_Name
+    if nm not in texs:
+        im=to.image
+        if im.width>2048 or im.height>2048: im.thumbnail((2048,2048))
+        im.save(OUT+'tex/%s.png'%nm); texs[nm]=im.size
+    return nm
+def tex_de_mat(mat):
+    cand=[(k,v.m_Texture) for k,v in mat.m_SavedProperties.m_TexEnvs if v.m_Texture.m_PathID]
+    cand.sort(key=lambda kv: 0 if any(w in kv[0].lower() for w in ['main','base','albedo']) else (2 if any(w in kv[0].lower() for w in ['noise','dissolve','distort','flow','normal','mask']) else 1))
+    return guardar_tex(cand[0][1].read()) if cand else None
+def linea_tiempo(go_root):
+    L={'impactos':[],'sacudidas':[],'destellos':[],'usuario':[],'fov':[],'activa':{}}
+    pistas={}
+    try:
+        for c in go_root.m_Component:
+            co=c.component
+            if co.type.name!='PlayableDirector': continue
+            tl=co.read().m_PlayableAsset.deref(); f=tl.assets_file
+            def rec(ptr):
+                ob=f.objects[ptr['m_PathID']]; t=ob.read_typetree()
+                try: cl=ob.read().m_Script.read().m_ClassName
+                except Exception: cl=''
+                if t.get('m_Muted'): return
+                if cl=='ActivationTrack' and t.get('m_Clips'):
+                    k0=t['m_Clips'][0]; pistas[ptr['m_PathID']]=[round(k0['m_Start'],3),round(k0['m_Duration'],3)]
+                for k in t.get('m_Clips',[]):
+                    st=round(k['m_Start'],3); du=round(k['m_Duration'],3); dn=k.get('m_DisplayName','')
+                    if cl=='MonsterAnimationTrack' and 'Target' in t.get('m_Name',''): L['impactos'].append(st)
+                    elif cl=='MonsterAnimationTrack': L['usuario'].append(st)
+                    elif 'VFXImpactImpulse' in dn: L['sacudidas'].append([st,du])
+                    elif cl=='PostProcessWeightTrack': L['destellos'].append([st,du])
+                    elif cl=='FOVChangeTrack': L['fov'].append([st,du])
+                for ch in t.get('m_Children',[]): rec(ch)
+            for tr in tl.read_typetree()['m_Tracks']: rec(tr)
+            for b in co.read().m_SceneBindings:
+                if b.key.m_PathID in pistas and b.value.m_PathID:
+                    L['activa'][b.value.m_PathID]=pistas[b.key.m_PathID]
+    except Exception as ex: fallos['linea:'+type(ex).__name__]+=1
+    for k in L:
+        if isinstance(L[k],list): L[k].sort()
+    return L
 for path,obj in cont.items():
     try:
         go=obj.read()
     except Exception as e:
         fallos['raiz']+=1; continue
-    emis=[]
-    def visitar(tr, pos, activo, prof):
+    emis=[]; fijas=[]; vfxg=[]
+    LT=linea_tiempo(go)
+    def visitar(tr, pos, activo, prof, act_en=0.0):
         g=tr.m_GameObject.read()
-        act=activo and bool(g.m_IsActive)
+        gid=tr.m_GameObject.m_PathID
+        if gid in LT['activa']: act_en=LT['activa'][gid][0]
+        act=True; inact=not (activo and bool(g.m_IsActive))
         lp=tr.m_LocalPosition; p=(pos[0]+lp.x,pos[1]+lp.y,pos[2]+lp.z)
         ps=None; rend=None
         for c in g.m_Component:
@@ -83,8 +137,35 @@ for path,obj in cont.items():
             tn=co.type.name
             if tn=='ParticleSystem': ps=co.read_typetree()
             elif tn=='ParticleSystemRenderer': rend=co
+        for c in g.m_Component:
+            co=c.component if hasattr(c,'component') else c
+            tn=co.type.name
+            if tn=='MeshRenderer' and act:
+                try:
+                    mf=[cc.component for cc in g.m_Component if cc.component.type.name=='MeshFilter']
+                    if mf:
+                        mesh=mf[0].read().m_Mesh.read(); mr=co.read()
+                        mats=[mm for mm in mr.m_Materials if mm.m_PathID]
+                        ls=tr.m_LocalScale
+                        fijas.append({'activa_en':act_en,'inactivo':inact,'nombre':g.m_Name,'malla':exportar_malla(mesh),'tex':tex_de_mat(mats[0].read()) if mats else None,'pos':[round(x,3) for x in p],'escala':[ls.x,ls.y,ls.z]})
+                except Exception as ex: fallos['fija:'+type(ex).__name__]+=1
+            if tn=='VisualEffect' and act:
+                try:
+                    va=co.read().m_Asset.read()
+                    txs=[]
+                    vt=va.object_reader.read_typetree()
+                    for it in vt['m_Infos'].get('m_PropertySheet',{}).get('m_NamedObject',{}).get('m_Array',[]):
+                        v=it.get('m_Value',{})
+                        if v.get('m_PathID'):
+                            try:
+                                ob=va.assets_file.objects[v['m_PathID']] if v.get('m_FileID',0)==0 else None
+                                if ob is not None and ob.type.name=='Texture2D':
+                                    txs.append(guardar_tex(ob.read()))
+                            except Exception: pass
+                    vfxg.append({'activa_en':act_en,'inactivo':inact,'nombre':g.m_Name,'pos':[round(x,3) for x in p],'texs':txs})
+                except Exception as ex: fallos['vfx:'+type(ex).__name__]+=1
         if ps and act:
-            e={'nombre':g.m_Name,'pos':[round(x,3) for x in p],'prof':prof}
+            e={'nombre':g.m_Name,'pos':[round(x,3) for x in p],'prof':prof,'inactivo':inact,'activa_en':act_en}
             I=ps['InitialModule']
             e['duracion']=ps['lengthInSec']; e['loop']=ps['looping']; e['retardo']=curva(ps['startDelay'])
             e['vida']=curva(I['startLifetime']); e['vel']=curva(I['startSpeed']); e['tam']=curva(I['startSize'])
@@ -99,12 +180,19 @@ for path,obj in cont.items():
             R=ps['RotationModule']; e['rot_vida']=curva(R['curve']) if R['enabled'] else None
             V=ps['VelocityModule']; e['vel_extra']=[curva(V['x'])['max'],curva(V['y'])['max']] if V['enabled'] else None
             F=ps['ForceModule']; e['fuerza']=[curva(F['x'])['max'],curva(F['y'])['max']] if F['enabled'] else None
+            T=ps['TrailModule']
+            if T['enabled']:
+                e['estela']={'ratio':T['ratio'],'vida':curva(T['lifetime']),'ancho':curva(T['widthOverTrail']),'color':mmgrad(T['colorOverTrail']),'hereda':T['inheritParticleColor']}
             # material / textura
             e['tex']=None; e['aditivo']=False
             if rend:
                 rt=rend.read_typetree(); e['modo_render']=rt.get('m_RenderMode',0)
                 try:
                     r=rend.read(); mats=[mm for mm in r.m_Materials if mm.m_PathID]
+                    if rt.get('m_RenderMode',0)==4 and r.m_Mesh.m_PathID:
+                        e['malla']=exportar_malla(r.m_Mesh.read())
+                    if e.get('estela') and len(r.m_Materials)>1 and r.m_Materials[1].m_PathID:
+                        e['estela']['tex']=tex_de_mat(r.m_Materials[1].read())
                     if mats:
                         mat=mats[0].read(); mtt=mat.object_reader.read_typetree()
                         e['material']=mtt['m_Name']
@@ -129,7 +217,7 @@ for path,obj in cont.items():
                     fallos['mat:'+type(ex).__name__]+=1
             emis.append(e)
         for ch in tr.m_Children:
-            try: visitar(ch.read(), p, act, prof+1)
+            try: visitar(ch.read(), p, not inact, prof+1, act_en)
             except Exception as ex: fallos['hijo']+=1
     try:
         tr=None
@@ -139,6 +227,7 @@ for path,obj in cont.items():
         visitar(tr,(0,0,0),True,0)
     except Exception as ex:
         fallos['visit:'+str(ex)[:40]]+=1
-    salida[path]=emis; nemi+=len(emis)
+    LT.pop('activa',None)
+    salida[path]={'emisores':emis,'fijas':fijas,'vfx':vfxg,'linea':LT}; nemi+=len(emis)
 json.dump(salida,open(OUT+('solo.json' if SOLO else 'skillfx.json'),'w'),ensure_ascii=False,indent=0 if SOLO else None)
 print('prefabs',len(salida),'emisores',nemi,'texturas',len(texs)); print(fallos.most_common(10))

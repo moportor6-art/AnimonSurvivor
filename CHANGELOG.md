@@ -1,5 +1,18 @@
 # Changelog de Animon Survivor
 
+## 0.13.1 — Animaciones de skills completas (llega como parche)
+
+- **Lanzamiento e impacto como en el original:** se leyó la línea de tiempo de cada animación (`.playable`): qué parte se enciende y cuándo, en qué momento golpea al objetivo y dónde están las sacudidas y destellos. Cada skill tiene ahora su **fase de lanzamiento** sobre el Animon (carga, aura, brillo) y su **fase de impacto** sobre el enemigo cuando llega el golpe, con sus tiempos reales comprimidos al ritmo survivor. 98 skills tienen lanzamiento propio.
+- **Piezas 3D pre-renderizadas:** las 51 combinaciones de mallas originales (cortes, anillos, ondas, conos, rocas, troncos, copos de nieve, esferas…) se pintaron en Godot con su textura original en la vista del survivor y se usan como sprites (298 emisores). Sin coste 3D en el móvil.
+- **Estelas** de rayos y rastros (50 emisores) como partículas alargadas en la dirección en que viajan, con el ancho y color de la estela original.
+- **Cámara:** 345 eventos originales (impulsos, post-proceso, cambios de FOV) adaptados a **sacudida suave** y **destello breve**. Opciones › Gráficos › «Sacudidas y destellos de las skills» para desactivarlos; fuerza en `balance.json > skill_fx`.
+- **VFX Graph** (ZettavoltBeam, etc.): aproximados con sus texturas originales.
+- **Skills enemigas:** enemigos a distancia, élites y jefes muestran la animación original de su skill al disparar y al golpear.
+- Cobertura: **533 de 543 skills** con su propia animación (antes 498); 182 animaciones.
+- Las capas oscuras de contraste (pensadas para el fondo de batalla) se ven más suaves en el campo.
+- Herramientas actualizadas en `tools/fx/` (extracción con línea de tiempo, pre-render de mallas `render3d/`).
+- Pruebas: smoke 118/118, mapas 49/49, audio 11/11, animaciones 12/12.
+
 ## 0.13 — Animaciones originales de las skills (llega como parche)
 
 - **169 animaciones originales** de LumenTale (`Assets/Animation/SkillAnimations/<Tipo>/<Skill>.prefab`, enlazadas desde `SkillData.SkillAnimationAsset`) convertidas de los sistemas de partículas de Unity a partículas 2D de Godot, con **sus 66 texturas originales** (chispas, rayos, ondas, grietas, burbujas, hojas, datos, el atlas HCFX…), sus hojas de animación, colores y degradados, tamaños y su curva, velocidades, ráfagas, retardos, giro, gravedad y mezcla aditiva.

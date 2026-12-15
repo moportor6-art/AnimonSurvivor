@@ -10,6 +10,7 @@ const DEFECTO := {
 	"mostrar_fps": false,
 	"escena_evolucion": true,
 	"fx_skills": "alta",
+	"fx_camara": true,
 	"objetos_auto": true,
 	"auto_skills": true,
 	"cambio_inteligente": false,

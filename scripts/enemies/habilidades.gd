@@ -12,6 +12,7 @@ extends Node2D
 signal aviso(texto: String)
 signal invocar(id: String, nivel: int, pos: Vector2)
 
+var skillfx = null
 var spawner
 var tamer
 var companions
@@ -167,7 +168,9 @@ func _nueva_fase(e) -> void:
 
 # ---------------------------------------------------------------- proyectiles enemigos
 func disparar(e, dir: Vector2, dano: float) -> void:
-	balas.append({"pos": e.global_position + Vector2(0, -14), "vel": dir * float(A("distancia")["vel_bala"]), "dano": dano * e.dano_mult, "tipo": e.tipo_ataque, "t": 3.5})
+	balas.append({"pos": e.global_position + Vector2(0, -14), "vel": dir * float(A("distancia")["vel_bala"]), "dano": dano * e.dano_mult, "tipo": e.tipo_ataque, "t": 3.5, "skill": e.skill_ataque, "autor": e})
+	if skillfx != null and not e.skill_ataque.is_empty():
+		skillfx.lanzar(e.skill_ataque, e.global_position + Vector2(0, -14), e)
 
 func actualizar(delta: float) -> void:
 	var quedan := []
@@ -184,6 +187,8 @@ func actualizar(delta: float) -> void:
 					combat.dano_directo_companion(m, b["dano"], b["tipo"])
 					golpeo = true
 					break
+		if golpeo and skillfx != null and not b["skill"].is_empty():
+			skillfx.jugar(b["skill"], b["pos"], b["autor"] if is_instance_valid(b["autor"]) else null)
 		if not golpeo and b["t"] > 0.0:
 			quedan.append(b)
 	balas = quedan

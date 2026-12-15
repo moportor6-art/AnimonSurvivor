@@ -42,6 +42,7 @@ var objetos
 var perdido_siguiente := false
 var clima
 var mapa
+var skillfx = null
 var en_emergencia := false
 var _angulo := 0.0
 
@@ -369,9 +370,13 @@ func _atacar(m, delta: float) -> void:
 		if Quirks.falla(m) or (clima != null and clima.fallo()):
 			fx_fallo(m)
 		elif int(s.get("contacto", 0)) == 1:
+			if skillfx != null:
+				skillfx.lanzar(s, m.global_position + Vector2(0, -14), m)
 			projectiles.contacto(m, s, obj, dano)
 			Audio.skill(str(s.get("id", "")))
 		else:
+			if skillfx != null:
+				skillfx.lanzar(s, m.global_position + Vector2(0, -14), m)
 			projectiles.disparar(m, s, obj, dano)
 			Audio.skill(str(s.get("id", "")))
 		Quirks.al_atacar(m, combat, spawner, dano)

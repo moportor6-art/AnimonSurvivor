@@ -59,6 +59,9 @@ var _t_autoguardado := 0.0
 var _t_granizo := 0.0
 var cargada := false
 var skillfx
+var _destello: ColorRect
+var _sacudida := 0.0
+var _sacudida_f := 0.0
 var _t_musica := 0.0
 var _musica_fin := ""
 
@@ -192,6 +195,17 @@ func _crear_sistemas() -> void:
 	skillfx.name = "SkillFX"
 	mundo.add_child(skillfx)
 	projectiles.skillfx = skillfx
+	companions.skillfx = skillfx
+	habilidades.skillfx = skillfx
+	skillfx.camara.connect(_camara_fx)
+	_destello = ColorRect.new()
+	_destello.color = Color(1, 1, 1, 0)
+	_destello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_destello.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var capa := CanvasLayer.new()
+	capa.layer = 4
+	add_child(capa)
+	capa.add_child(_destello)
 	hud.minimapa.mapa = mapa
 	hud.minimapa.clima = clima
 	hud.minimapa.tamer = tamer
@@ -221,7 +235,7 @@ func _conectar() -> void:
 	companions.reanimado.connect(func(m): hud.mostrar_banner("¡%s volvió al combate!" % Data.animon[m.id]["nombre"]))
 	companions.emergencia.connect(_al_emergencia)
 	companions.uso_apoyo.connect(func(m, s, _o): hud.aviso_skill(m.id, s))
-	companions.uso_apoyo.connect(func(m, s, o): skillfx.jugar(s, (o.global_position if o != null and is_instance_valid(o) else m.global_position) + Vector2(0, -14), m); Audio.skill(str(s.get("id", ""))))
+	companions.uso_apoyo.connect(func(m, s, o): skillfx.lanzar(s, m.global_position + Vector2(0, -14), m); skillfx.jugar(s, (o.global_position if o != null and is_instance_valid(o) else m.global_position) + Vector2(0, -14), m); Audio.skill(str(s.get("id", ""))))
 	companions.aprendio.connect(func(m, s): hud.aviso_skill(m.id, s))
 	waves.aviso.connect(hud.mostrar_banner)
 	waves.jefe_aparecio.connect(hud.mostrar_jefe)
@@ -294,8 +308,27 @@ func _musica_partida(forzar := false) -> void:
 	Audio.musica(id)
 	Audio.ambiente(zona.get("amb", ""))
 
+## Cámara de las animaciones originales (VFXImpactImpulse, PostProcessWeight, FOVChange) adaptada:
+## sacudida suave y destello breve. Opciones › Gráficos › Sacudidas y destellos de skills.
+func _camara_fx(tipo: String, fuerza: float, dur: float) -> void:
+	if not Opciones.g("fx_camara"):
+		return
+	if tipo == "sacudida":
+		_sacudida = max(_sacudida, dur + 0.08)
+		_sacudida_f = max(_sacudida_f, fuerza)
+	elif tipo == "destello":
+		var tw := create_tween()
+		_destello.color.a = Config.f("skill_fx", "destello_alfa")
+		tw.tween_property(_destello, "color:a", 0.0, max(0.12, dur))
+
 ## Fuentes, Holoken contra objetos del mapa, granizo y autoguardado
 func _mundo(delta: float) -> void:
+	if _sacudida > 0.0:
+		_sacudida -= delta
+		camara.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _sacudida_f
+		if _sacudida <= 0.0:
+			camara.offset = Vector2.ZERO
+			_sacudida_f = 0.0
 	_t_musica -= delta
 	if _t_musica <= 0.0:
 		_t_musica = 0.5

@@ -808,10 +808,12 @@
   "dispersion": 0.5,
   "vel_mult": 0.6,
   "tam_min": 6,
-  "tam_max": 150,
+  "tam_max": 120,
   "radio_max": 60,
   "alfa": 1.0,
-  "max_simultaneos": 14,
-  "intervalo_ms": 350
+  "max_simultaneos": 18,
+  "intervalo_ms": 350,
+  "camara_fuerza": 3.0,
+  "destello_alfa": 0.12
  }
 }
