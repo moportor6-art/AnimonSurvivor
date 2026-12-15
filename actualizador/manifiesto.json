@@ -1,13 +1,13 @@
 {
- "version": "1.1",
+ "version": "1.1.1",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "1.1: capítulo 2 Magnolia, 29 Animon nuevos, Nada con Anivis automático, Holoken con hilo visible y plantas con su ancho",
+ "notas": "1.1.1: plaza de Magnolia jugable y combates del capítulo 2 en ella",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.pck",
-  "tam": 219781584,
-  "sha256": "734d5ca957ddcca76dfff6efee5145be313118a77271c5f09e726698dadad4f1"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.1.pck",
+  "tam": 233012832,
+  "sha256": "f77ce54e0f1f6d3775ba078c3704663a75aedc8b32c13fe36e2d8ef4fbb43b03"
  },
  "apk": {
   "version": "0.12",
