@@ -24,6 +24,8 @@ var animon: Dictionary = {}
 var lista: Array = []
 var starter := "cadedro"
 var _frames := {}
+var objetos := {}
+var objetos_cat := {}
 var _tex := {}
 
 func _ready() -> void:
@@ -34,6 +36,13 @@ func _ready() -> void:
 		animon[a["id"]] = a
 		lista.append(a)
 	_heredar_skills()
+	var fo := FileAccess.open("res://data/objetos.json", FileAccess.READ)
+	if fo:
+		for o in JSON.parse_string(fo.get_as_text())["objetos"]:
+			objetos[o["id"]] = o
+			if not objetos_cat.has(o["categoria"]):
+				objetos_cat[o["categoria"]] = []
+			objetos_cat[o["categoria"]].append(o["id"])
 
 ## Las formas evolucionadas solo listan sus skills nuevas: heredan las de etapas previas.
 func _heredar_skills() -> void:

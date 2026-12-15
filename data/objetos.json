@@ -1,0 +1,2549 @@
+{
+ "objetos": [
+  {
+   "id": "tortilla",
+   "nombre": "Frittata di Patate",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/tortilla.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 16,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "gamberoni",
+   "nombre": "Gamberoni",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/gamberoni.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 2,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 25,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "suppl",
+   "nombre": "Supplì",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/suppl.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 18,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "panellino",
+   "nombre": "Panellino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/panellino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 8,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "cacciucco",
+   "nombre": "Cacciucco",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cacciucco.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 10,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "cartagelata",
+   "nombre": "Carta gélida",
+   "desc": "Una carta mística que aumenta el daño de los ataques de tipo Hielo.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/cartagelata.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "carta_tipo",
+    "tipo": 7
+   }
+  },
+  {
+   "id": "frisella",
+   "nombre": "Frisella",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/frisella.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "SpeedMultiplier": 1.600000023841858,
+     "Duration": 180,
+     "clase": "OverworldSpeedBuffItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "clessidra_arcana",
+   "nombre": "Reloj de arena arcano",
+   "desc": "Un reloj de arena de aspecto mágico. Cuando el Animon ataca, existe la posibilidad de que el coste de acción vuelva a ser cero.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/clessidra_arcana.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "reloj",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "cuoppo",
+   "nombre": "Cuoppo",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cuoppo.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 10,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "patate_e_provola",
+   "nombre": "Patate e Provola",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/patate_e_provola.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "repellente",
+   "nombre": "Repelente",
+   "desc": "Una caja de un solo uso que emite un sonido y olor continuados para mantener alejados a los Animon menos valientes.",
+   "categoria": "consumible",
+   "precio": 500,
+   "icono": "res://assets/items/obj/repellente.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Duration": 60,
+     "clase": "RepelItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "repellente_ex",
+   "nombre": "Repelente EX",
+   "desc": "Un repelente modificado para emitir un sonido y olores similares a los de otros Animon. Permite que el usuario pase desapercibido para otros Animon.",
+   "categoria": "consumible",
+   "precio": 5000,
+   "icono": "res://assets/items/obj/repellente_ex.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Duration": 180,
+     "clase": "RepelItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "manuale_d_uso",
+   "nombre": "Manual del usuario",
+   "desc": "Un manual genérico que explica cómo aprovechar al máximo ciertas habilidades. Aumenta el poder de habilidades sin tipo.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/manuale_d_uso.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "manual",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "fruttattacco",
+   "nombre": "Peleafruta",
+   "desc": "Una fruta peculiar y puntiaguda que crece de manera aleatoria en distintos árboles.",
+   "categoria": "consumible",
+   "precio": 2000,
+   "icono": "res://assets/items/obj/fruttattacco.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 2,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "impepata",
+   "nombre": "Impepata",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/impepata.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 20,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "marinara",
+   "nombre": "Marinara",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/marinara.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 32,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "margherita",
+   "nombre": "Margarita",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/margherita.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 1,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "attivascudo",
+   "nombre": "Instascudo",
+   "desc": "Un dispositivo supertecnológico capaz de generar campos electromagnéticos. Crea un escudo protector tan pronto como el portador entra en el campo de batalla.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/attivascudo.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "instascudo",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "spiedini",
+   "nombre": "Spiedini",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/spiedini.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 20,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "orrida",
+   "nombre": "Orrida",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/orrida.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 8,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "pane_fritto",
+   "nombre": "Pane Fritto",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pane_fritto.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "savoiardi",
+   "nombre": "Savoiardi",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/savoiardi.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 4,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "pesto",
+   "nombre": "Pesto",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pesto.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 8,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "strudel",
+   "nombre": "Strudel",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/strudel.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 50,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "macedonia_centro",
+   "nombre": "Macedonia central",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/macedonia_centro.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 15,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 0,
+     "Amount": 1,
+     "Side": 0,
+     "clase": "ChangeSP"
+    }
+   ]
+  },
+  {
+   "id": "revitalbacca_ex",
+   "nombre": "Revitabaya EX",
+   "desc": "Una baya muy rara que rebosa Anivis, con inmensas propiedades curativas.",
+   "categoria": "consumible",
+   "precio": 5000,
+   "icono": "res://assets/items/obj/revitalbacca_ex.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "UsesPercentage": 1,
+     "Amount": 100,
+     "clase": "ReviveAnimon"
+    }
+   ]
+  },
+  {
+   "id": "spinaciata",
+   "nombre": "Spinaciata",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/spinaciata.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 4,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "fruttomagico",
+   "nombre": "Magifruta",
+   "desc": "Una fruta peculiar y retorcida que crece de manera aleatoria en distintos árboles.",
+   "categoria": "consumible",
+   "precio": 2000,
+   "icono": "res://assets/items/obj/fruttomagico.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 8,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "lampredino",
+   "nombre": "Lampredino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/lampredino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "panettone",
+   "nombre": "Panettone",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/panettone.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 10,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 2,
+     "Amount": 10,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "supercerotto",
+   "nombre": "Supertirita",
+   "desc": "Una tirita especial que aumenta la capacidad del portador de curar a otros Animon.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/supercerotto.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "tirita",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "tartare",
+   "nombre": "Tartare",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/tartare.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 2,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "artiglio_selvaggio",
+   "nombre": "Garra salvaje",
+   "desc": "Puede reducir la defensa y la defensa especial en un nivel cuando el portador ataca.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/artiglio_selvaggio.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "garra",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "scaloppine",
+   "nombre": "Scaloppine",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/scaloppine.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 10,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "casatiello",
+   "nombre": "Casatiello",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/casatiello.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 32,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "risotto_del_bosco",
+   "nombre": "Riso del Bosco",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/risotto_del_bosco.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "panino",
+   "nombre": "Panino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/panino.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 35,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "gourmet",
+   "nombre": "Gourmet",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/gourmet.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 32,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "salgrumi",
+   "nombre": "Salgrumi",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/salgrumi.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 8,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 10,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "genovese",
+   "nombre": "Genovese",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/genovese.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 2,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "polpette",
+   "nombre": "Polpette",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/polpette.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 24,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "bruschetta",
+   "nombre": "Bruschetta",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/bruschetta.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "SpeedMultiplier": 1.2000000476837158,
+     "Duration": 180,
+     "clase": "OverworldSpeedBuffItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "arancin",
+   "nombre": "Arancin",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/arancin.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 17,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "polletto",
+   "nombre": "Polletto",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/polletto.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 0,
+     "Amount": 1,
+     "Side": 0,
+     "clase": "ChangeSP"
+    }
+   ]
+  },
+  {
+   "id": "risotto_giallo",
+   "nombre": "Riso Giallo",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/risotto_giallo.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "risotto_cremisi",
+   "nombre": "Arroz cremoso",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/risotto_cremisi.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "involtini",
+   "nombre": "Involtini",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/involtini.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 0,
+     "Amount": 1,
+     "Side": 0,
+     "clase": "ChangeSP"
+    }
+   ]
+  },
+  {
+   "id": "cassata",
+   "nombre": "Cassata",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cassata.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 21,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "polsiera_antica",
+   "nombre": "Brazalete antiguo",
+   "desc": "Un brazalete especial que duplica los cambios de características de su portador.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/polsiera_antica.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "brazalete",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "tortellini",
+   "nombre": "Tortellini",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/tortellini.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 32,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "repellente_mas",
+   "nombre": "Repelente +",
+   "desc": "Un repelente potente que aleja a los Animon del usuario. Su efecto dura más de lo normal.",
+   "categoria": "consumible",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/repellente_mas.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Duration": 90,
+     "clase": "RepelItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "puparuolo",
+   "nombre": "Peperone Ripieno",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/puparuolo.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "gamberi_cocktail",
+   "nombre": "Cóctel de gambas",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/gamberi_cocktail.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 8,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 25,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "piomboguanto",
+   "nombre": "Guante de plomo",
+   "desc": "Un guante de plomo muy pesado que mejora las aptitudes de ataque de un Animon.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/piomboguanto.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "guante",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "pollo_quirite",
+   "nombre": "Pollo con peperoni",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pollo_quirite.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 8,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 0,
+     "Amount": 1,
+     "Side": 0,
+     "clase": "ChangeSP"
+    }
+   ]
+  },
+  {
+   "id": "fuorisede",
+   "nombre": "Fuorisede",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/fuorisede.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 97,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "lenticchino",
+   "nombre": "Lenticchino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/lenticchino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Multiplier": 3.0,
+     "Duration": 300,
+     "clase": "MoneyGainBuffItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "pane",
+   "nombre": "Pan",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 500,
+   "icono": "res://assets/items/obj/pane.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 25,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "maritozzo",
+   "nombre": "Maritozzo",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/maritozzo.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "fruttodifesa",
+   "nombre": "Protegefruta",
+   "desc": "Una fruta peculiar y dura que crece de manera aleatoria en distintos árboles.",
+   "categoria": "consumible",
+   "precio": 2000,
+   "icono": "res://assets/items/obj/fruttodifesa.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 4,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "carbonara",
+   "nombre": "Carbonara",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/carbonara.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 3,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "impanatigghi",
+   "nombre": "Impanatigghi",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/impanatigghi.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 2,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "amatriciana",
+   "nombre": "Amatriciana",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/amatriciana.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 12,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "panzucca",
+   "nombre": "Pane alla Zucca",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/panzucca.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "salscampi",
+   "nombre": "Scampi al Sale",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/salscampi.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 4,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 25,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "baby",
+   "nombre": "Baby",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/baby.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 64,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "pan_dolce",
+   "nombre": "Pan Dolce",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pan_dolce.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "patapolpo",
+   "nombre": "Polpo e Patate",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/patapolpo.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 25,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "tiella",
+   "nombre": "Tiella",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/tiella.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 64,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "fagioli_e_cozze",
+   "nombre": "Fagioli e Cozze",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/fagioli_e_cozze.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 4,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "ravioli",
+   "nombre": "Ravioli",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/ravioli.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 50,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "pasta",
+   "nombre": "Pasta",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 500,
+   "icono": "res://assets/items/obj/pasta.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 1,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "fruttomentale",
+   "nombre": "Cerebrifruta",
+   "desc": "Una fruta peculiar y bulbosa que crece de manera aleatoria en distintos árboles.",
+   "categoria": "consumible",
+   "precio": 2000,
+   "icono": "res://assets/items/obj/fruttomentale.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 16,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "orata_al_cartoccio",
+   "nombre": "Orata al Forno",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/orata_al_cartoccio.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 4,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 10,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "macedonia_nord",
+   "nombre": "Macedonia norteña",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/macedonia_nord.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 12,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "pollo_delicato",
+   "nombre": "Pollo a la leche",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pollo_delicato.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 2,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 0,
+     "Amount": 1,
+     "Side": 0,
+     "clase": "ChangeSP"
+    }
+   ]
+  },
+  {
+   "id": "cartardente",
+   "nombre": "Carta ardiente",
+   "desc": "Una carta mística que aumenta el daño de los ataques de tipo Fuego.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/cartardente.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "carta_tipo",
+    "tipo": 9
+   }
+  },
+  {
+   "id": "baci_di_dama",
+   "nombre": "Baci di Dama",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/baci_di_dama.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 8,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "pappa",
+   "nombre": "Pappa",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pappa.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 48,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "cartenergica",
+   "nombre": "Carta cargada",
+   "desc": "Una carta mística que aumenta el daño de los ataques de tipo Chispa.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/cartenergica.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "carta_tipo",
+    "tipo": 2
+   }
+  },
+  {
+   "id": "bollito",
+   "nombre": "Bollito",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/bollito.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 8,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "sbrisolona",
+   "nombre": "Sbrisolona",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/sbrisolona.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "curamali",
+   "nombre": "Curatodo",
+   "desc": "Objeto que recupera los PV del portador tras cada acción.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/curamali.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "curatodo",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "babb",
+   "nombre": "Babbà",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/babb.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 8,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 2,
+     "Amount": 25,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "zuccata",
+   "nombre": "Zuccata",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/zuccata.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 1,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "revitalbacca",
+   "nombre": "Revitabaya",
+   "desc": "Una baya especial que absorbió el Anivis del suelo durante su crecimiento.",
+   "categoria": "consumible",
+   "precio": 1200,
+   "icono": "res://assets/items/obj/revitalbacca.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "UsesPercentage": 1,
+     "Amount": 25,
+     "clase": "ReviveAnimon"
+    }
+   ]
+  },
+  {
+   "id": "pizzaiola",
+   "nombre": "Carne con salsa",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pizzaiola.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 4,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "pesto_2",
+   "nombre": "Pesto",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pesto_2.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 32,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "castagnole",
+   "nombre": "Castagnole",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/castagnole.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "sparadice",
+   "nombre": "Filoraíz",
+   "desc": "Un objeto que aumenta el ataque del portador, pero que obliga al Animon a permanecer en el campo de batalla sin posibilidad de huir.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/sparadice.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "filoraiz",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "fruttovelox",
+   "nombre": "Velocifruta",
+   "desc": "Una fruta peculiar y aerodinámica que crece de manera aleatoria en distintos árboles.",
+   "categoria": "consumible",
+   "precio": 2000,
+   "icono": "res://assets/items/obj/fruttovelox.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 32,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "sorrentina",
+   "nombre": "Sorrentina",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/sorrentina.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "cantucci",
+   "nombre": "Cantucci",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cantucci.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 32,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "tiramis",
+   "nombre": "Tiramisú",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/tiramis.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 2,
+     "Amount": 25,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "fruttovigore",
+   "nombre": "Vitalifruta",
+   "desc": "Una fruta peculiar y potente que crece de manera aleatoria en distintos árboles.",
+   "categoria": "consumible",
+   "precio": 2000,
+   "icono": "res://assets/items/obj/fruttovigore.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 1,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "risotto_classico",
+   "nombre": "Classico",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/risotto_classico.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "pistacchionno",
+   "nombre": "Pistacchionno",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pistacchionno.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 2,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 10,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "salame_imperiale",
+   "nombre": "Salame Imperiale",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/salame_imperiale.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 64,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "pometta",
+   "nombre": "Pometta",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pometta.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "SpeedMultiplier": 1.399999976158142,
+     "Duration": 180,
+     "clase": "OverworldSpeedBuffItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "polpettone",
+   "nombre": "Polpettone",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/polpettone.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 12,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "pozione_mas",
+   "nombre": "Poción +",
+   "desc": "Una poción con propiedades curativas increíbles, mejorada gracias a la investigación del IIAA.",
+   "categoria": "consumible",
+   "precio": 900,
+   "icono": "res://assets/items/obj/pozione_mas.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 100,
+     "UsesPercentage": 0,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "macedonia_sud",
+   "nombre": "Macedonia sureña",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/macedonia_sud.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 3,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "grangiubbotto",
+   "nombre": "Chaqueta gruesa",
+   "desc": "Chaqueta resistente que reduce el daño recibido.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/grangiubbotto.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "chaqueta",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "dispel",
+   "nombre": "Disolvente",
+   "desc": "Un preparado elaborado con anivita molida.",
+   "categoria": "consumible",
+   "precio": 300,
+   "icono": "res://assets/items/obj/dispel.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "clase": "DispelItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "diplomatica",
+   "nombre": "Diplomatica",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/diplomatica.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 2,
+     "Amount": 25,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "pollo_selvaggio",
+   "nombre": "Pollo con champiñones",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pollo_selvaggio.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 4,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 0,
+     "Amount": 1,
+     "Side": 0,
+     "clase": "ChangeSP"
+    }
+   ]
+  },
+  {
+   "id": "cotolino",
+   "nombre": "Cotolino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cotolino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "ciucculignan",
+   "nombre": "Ciucculignan",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/ciucculignan.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "pasta_al_salmone",
+   "nombre": "Pasta con salmón",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/pasta_al_salmone.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "capresino",
+   "nombre": "Capresino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/capresino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 4,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "castagnaccio",
+   "nombre": "Castagnaccio",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/castagnaccio.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 65,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "maccarunata",
+   "nombre": "Frittata di Pasta",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/maccarunata.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 8,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "focaccia",
+   "nombre": "Focaccia",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/focaccia.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 16,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "capricciosa",
+   "nombre": "Caprichosa",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/capricciosa.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 2,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "frittatino",
+   "nombre": "Frittatino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/frittatino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 2,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "luciana",
+   "nombre": "Polpo in Umido",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/luciana.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 25,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "tarallolci",
+   "nombre": "Tarallolci",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/tarallolci.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 16,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "frutti_di_mare",
+   "nombre": "Frutos del mar",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/frutti_di_mare.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 8,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "polpettino",
+   "nombre": "Polpettino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/polpettino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 1,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "porchetta",
+   "nombre": "Porchetta",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/porchetta.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 5,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "cacio_e_pepe",
+   "nombre": "Cacio e Pepe",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cacio_e_pepe.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 6,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "dispel_ex",
+   "nombre": "Disolvente EX",
+   "desc": "Un disolvente mejorado con Anivis puro extraído de revitabayas.",
+   "categoria": "consumible",
+   "precio": 1200,
+   "icono": "res://assets/items/obj/dispel_ex.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 999,
+     "clase": "DispelItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "ortolana",
+   "nombre": "Ortolana",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/ortolana.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 2,
+     "StatToChange": 4,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "cartinfausta",
+   "nombre": "Carta maldita",
+   "desc": "Una carta mística que aumenta el daño de los ataques de tipo Anómalo.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/cartinfausta.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "carta_tipo",
+    "tipo": 4
+   }
+  },
+  {
+   "id": "radicannone",
+   "nombre": "Raíztola",
+   "desc": "Un objeto que aumenta el ataque especial del portador, pero que obliga al Animon a permanecer en el campo de batalla sin posibilidad de huir.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/radicannone.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "raiztola",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "multisagoma",
+   "nombre": "Silucadena",
+   "desc": "Una cadena especial que inspira a quien la sostiene a convertir los ataques a un único objetivo en una cadena de ataques a objetivos adyacentes, a expensas de cualquier efecto.",
+   "categoria": "equipable",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/multisagoma.png",
+   "efectos": [],
+   "equipa": {
+    "clase": "silucadena",
+    "tipo": 0
+   }
+  },
+  {
+   "id": "norma",
+   "nombre": "Norma",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/norma.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 4,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "aristancia",
+   "nombre": "Arista all'Arancia",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/aristancia.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "polpino",
+   "nombre": "Polpino",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/polpino.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 16,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "soffritto",
+   "nombre": "Sofrito",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/soffritto.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 32,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "caprese",
+   "nombre": "Caprese",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/caprese.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 2,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 2,
+     "Amount": 25,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "cannolo",
+   "nombre": "Cannolo",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cannolo.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 5,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 2,
+     "Amount": 0,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "pozione_ex",
+   "nombre": "Poción EX",
+   "desc": "Una poción experimental producida por el IIAA que posee propiedades curativas milagrosas gracias al Anivis que contiene.",
+   "categoria": "consumible",
+   "precio": 2000,
+   "icono": "res://assets/items/obj/pozione_ex.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 100,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "calambottito",
+   "nombre": "Calambottito",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/calambottito.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 1,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 20,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "crostata",
+   "nombre": "Crostata",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/crostata.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 4,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 2,
+     "Amount": 25,
+     "UsesPercentage": 1,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  },
+  {
+   "id": "cime_di_rapa",
+   "nombre": "Cime di Rapa",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cime_di_rapa.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 16,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "zuppane",
+   "nombre": "Zuppa di Pane",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/zuppane.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "caff_sospeso",
+   "nombre": "Café pendiente",
+   "desc": "Una taza de café caliente con una fragancia intensa que permanece en el ambiente. Un solo sorbo proporciona un chute de energía instantáneo, acelera los reflejos y elimina la fatiga.",
+   "categoria": "comida",
+   "precio": 400,
+   "icono": "res://assets/items/obj/caff_sospeso.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 2,
+     "Side": 0,
+     "clase": "ChangeSP"
+    }
+   ]
+  },
+  {
+   "id": "cotoletta",
+   "nombre": "Cotoletta",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/cotoletta.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 3,
+     "clase": "ChangeStat"
+    },
+    {
+     "Type": 1,
+     "ShieldStrenght": 15,
+     "Mitigation": 100.0,
+     "Duration": 10,
+     "Percentage": 1,
+     "clase": "BattleShieldItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "canederli",
+   "nombre": "Canederli",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/canederli.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpAmount": 1000,
+     "clase": "GiveExpAmountItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "lasagna",
+   "nombre": "Lasaña",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/lasagna.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Amount": 1,
+     "StatToChange": 24,
+     "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "aglietta",
+   "nombre": "Aglietta",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/aglietta.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "SpeedMultiplier": 1.399999976158142,
+     "Duration": 180,
+     "clase": "OverworldSpeedBuffItemEffect"
+    }
+   ]
+  },
+  {
+   "id": "patate_e_cozze",
+   "nombre": "Patate e Cozze",
+   "desc": "",
+   "categoria": "comida",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/patate_e_cozze.png",
+   "efectos": [
+    {
+     "Type": 1,
+     "Amount": 1,
+     "Stat": 2,
+     "clase": "ChangeStat"
+    }
+   ]
+  },
+  {
+   "id": "pozione",
+   "nombre": "Poción",
+   "desc": "Un preparado elaborado con flores de Pueblo Iris.",
+   "categoria": "consumible",
+   "precio": 250,
+   "icono": "res://assets/items/obj/pozione.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "Amount": 35,
+     "UsesPercentage": 0,
+     "InfluencedByMultipliers": 0,
+     "ReviveAnimon": 0,
+     "clase": "ChangeHP"
+    }
+   ]
+  }
+ ]
+}

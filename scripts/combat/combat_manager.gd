@@ -24,7 +24,7 @@ func dano_skill(m, s: Dictionary, mods: Dictionary) -> float:
 	var sin := 1.0
 	if companions:
 		sin = companions.sinergia(int(s["tipo"]))
-	return float(s["poder"]) * (float(S["dano_base"]) + m.nivel * float(S["dano_por_nivel"])) * (atk / float(S["atk_referencia"])) * stab * sin * float(mods["dano"]) * m.estados.producto("potencia")
+	return float(s["poder"]) * (float(S["dano_base"]) + m.nivel * float(S["dano_por_nivel"])) * (atk / float(S["atk_referencia"])) * stab * sin * float(mods["dano"]) * m.estados.producto("potencia") * m.mult_equipo(s)
 
 func cooldown_skill(m, s: Dictionary, mods: Dictionary) -> float:
 	var S := Config.seccion("skills")
@@ -41,6 +41,8 @@ func dano_a_companion(e, m) -> void:
 	var d: float = e.dano_contacto * e.estados.mult(Estados.ATQ) * mt * defensa * m.estados.producto("vulnerable")
 	if m.rol == "tanque":
 		d *= Config.f("roles", "tanque_reduccion")
+	if m.lleva("chaqueta"):
+		d *= 1.0 - Config.f("equipables", "chaqueta")
 	var reflejado: float = m.recibir_dano(d)
 	if Opciones.g("numeros_dano"):
 		fx.texto(m.global_position + Vector2(randf_range(-5, 5), -30), str(int(d)), Color(1, 0.4, 0.4) if mt <= 1.0 else Color(1, 0.2, 0.9), 0.5)
@@ -84,8 +86,24 @@ func golpear(e, d: float, tipo: int, dir: Vector2, s := {}, autor = null) -> voi
 		fx.texto(e.global_position + Vector2(randf_range(-6, 6), -24 * e.scale.y), ("¡%d!" if critico else "%d") % int(total), col)
 	if autor != null and not s.is_empty():
 		aplicar_efectos(s, autor, e, total)
+		_equipo_al_golpear(autor, e, total, s)
 	if muere:
 		_morir(e)
+
+## Garra salvaje (bajar DEF y DEF.E) y Silucadena (encadenar a un objetivo adyacente sin efectos)
+func _equipo_al_golpear(autor, e, total: float, s: Dictionary) -> void:
+	if not autor.has_method("lleva") or autor.equipado == "":
+		return
+	var E := Config.seccion("equipables")
+	if autor.lleva("garra") and e.activo and randf() < float(E["garra_prob"]):
+		e.estados.agregar("stat", -1.0, _turnos({}, float(Config.f("estados", "stat_turnos_defecto"))), false, Estados.DEF | Estados.DEF_E)
+		fx.icono(e.global_position + Vector2(0, -40), "stat_baja", Color.WHITE, 0.6, 0.28, "DEF")
+	if autor.lleva("silucadena") and not s.get("_cadena", false):
+		for o in spawner.consultar(e.global_position, float(E["silucadena_radio"])):
+			if o != e and o.activo:
+				fx.onda(o.global_position, Color(0.8, 0.8, 1, 0.5), 18.0)
+				golpear(o, total * float(E["silucadena_factor"]), int(s.get("tipo", 0)), Vector2.ZERO, {"_cadena": true, "categoria": s.get("categoria", 0)})
+				break
 
 ## Daño directo (por ejemplo, daño por turno ya calculado)
 func golpear_directo(e, d: float) -> void:
@@ -119,6 +137,8 @@ func aplicar_efectos(s: Dictionary, autor, obj, dano_hecho := 0.0) -> void:
 				var n := float(ef.get("Amount", 0))
 				if n == 0.0:
 					continue
+				if dest.has_method("lleva") and dest.lleva("brazalete"):
+					n *= 2.0
 				dest.estados.agregar("stat", n, _turnos(ef, float(E["stat_turnos_defecto"])), n > 0.0, int(ef.get("Stat", 0)))
 				if Opciones.g("numeros_dano"):
 					fx.icono(dest.global_position + Vector2(0, -40), "stat_sube" if n > 0.0 else "stat_baja", Color.WHITE, 0.8, 0.32, Estados.texto_bits(int(ef.get("Stat", 0))))

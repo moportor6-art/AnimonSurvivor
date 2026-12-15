@@ -261,6 +261,12 @@ func _atacar(m, delta: float) -> void:
 		else:
 			projectiles.disparar(m, s, obj, dano)
 		m.cds[k] = combat.cooldown_skill(m, s, upgrades.mods)
+		# Reloj de arena arcano: el coste de acción puede volver a cero
+		if m.lleva("reloj") and randf() < Config.f("equipables", "reloj_prob"):
+			m.cds[k] = 0.2
+		# Curatodo: recupera PV tras cada acción
+		if m.lleva("curatodo"):
+			m.curar(m.pv_max * Config.f("equipables", "curatodo_pct"))
 
 func _elegir_escolta() -> void:
 	if escolta != null and is_instance_valid(escolta) and not escolta.caido and escolta.rol == "tanque":
@@ -491,6 +497,8 @@ func _curar(m, s: Dictionary, obj) -> void:
 			total += amount * (1.0 + m.nivel * Config.f("roles", "cura_fija_por_nivel"))
 		break
 	total *= m.estados.producto("curacion")
+	if m.lleva("tirita"):
+		total *= 1.0 + Config.f("equipables", "tirita")
 	obj.curar(total)
 	if obj != tamer:
 		combat.aplicar_efectos(_sin_curas(s), m, obj)

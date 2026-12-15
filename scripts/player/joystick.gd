@@ -26,6 +26,8 @@ func vector() -> Vector2:
 	return (d / radio()).limit_length(1.0)
 
 func _en_zona(pos: Vector2) -> bool:
+	if hud and hud.has_method("toca_boton") and hud.toca_boton(pos):
+		return false
 	if Opciones.g("joy_modo") == "fijo" and hud:
 		return pos.distance_to(hud.centro_joystick()) <= hud.radio_joystick() * 1.6
 	var w := get_viewport_rect().size.x

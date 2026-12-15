@@ -90,10 +90,12 @@ func actualizar(delta: float) -> void:
 			continue
 		var d: float = p.global_position.distance_to(pj)
 		var r := iman * (float(X["iman_bilia_mult"]) if p.tipo == "bilia" else 1.0)
+		if p.tipo == "cofre":
+			r = float(X["radio_recoger"]) * 1.6
 		if d < r or p.atraido:
 			p.atraido = true
 			p.global_position = p.global_position.move_toward(pj, float(X["vel_atraccion"]) * delta)
-		if d < float(X["radio_recoger"]):
+		if d < float(X["radio_recoger"]) * (1.6 if p.tipo == "cofre" else 1.0):
 			_pool.liberar(p)
 			recogido.emit(p.tipo, p.valor, p.especie, p.nivel)
 		else:

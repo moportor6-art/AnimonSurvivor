@@ -22,6 +22,7 @@ const DEFS := {
 	"fps": {"nombre": "Contador de FPS", "x": 0.01, "y": 0.12, "w": 90, "h": 26},
 	"skills": {"nombre": "Avisos de skill", "x": 0.72, "y": 0.26, "w": 340, "h": 200},
 	"joystick": {"nombre": "Joystick fijo", "x": 0.06, "y": 0.6, "w": 180, "h": 180},
+	"objetos": {"nombre": "Objetos (bolsa)", "x": 0.6, "y": 0.86, "w": 500, "h": 84},
 }
 const BASE := {"esc": 1.0, "rot": 0.0, "op": 1.0, "oculto": false}
 
@@ -42,6 +43,11 @@ var _banner_t := 0.0
 var jefe_nombre: Label
 var jefe_barra: TextureProgressBar
 var _jefe = null
+var objetos = null
+var caja_objetos: HBoxContainer
+var _slots := {}
+var _btn_auto: Button
+var _obj_t := 0.0
 
 func _ready() -> void:
 	layer = 10
@@ -141,6 +147,12 @@ func _construir_contenido() -> void:
 	caja_skills.add_theme_constant_override("separation", 4)
 	_llenar(piezas["skills"], caja_skills)
 
+	caja_objetos = HBoxContainer.new()
+	caja_objetos.add_theme_constant_override("separation", 4)
+	caja_objetos.alignment = BoxContainer.ALIGNMENT_END
+	_llenar(piezas["objetos"], caja_objetos)
+	piezas["objetos"].mouse_filter = Control.MOUSE_FILTER_PASS
+
 	var aro := Control.new()
 	aro.draw.connect(_dibujar_aro.bind(aro))
 	_llenar(piezas["joystick"], aro)
@@ -149,6 +161,64 @@ func _dibujar_aro(aro: Control) -> void:
 	var r: float = aro.size.x * 0.5
 	aro.draw_circle(aro.size * 0.5, r, Color(1, 1, 1, 0.08))
 	aro.draw_arc(aro.size * 0.5, r - 2, 0, TAU, 48, Color(1, 1, 1, 0.3), 3)
+
+# ---------------------------------------------------------------- bolsa de objetos
+const Objetos := preload("res://scripts/progression/object_system.gd")
+
+func conectar_objetos(o) -> void:
+	objetos = o
+	for g in Objetos.GRUPOS:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(76, 80)
+		b.focus_mode = Control.FOCUS_NONE
+		b.expand_icon = true
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.add_theme_font_size_override("font_size", 15)
+		b.add_theme_constant_override("icon_max_width", 50)
+		var sb := StyleBoxTexture.new()
+		sb.texture = Kit.tex("ranura")
+		sb.set_content_margin_all(6)
+		for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+			b.add_theme_stylebox_override(st, sb)
+		b.pressed.connect(func(): objetos.usar(g, true))
+		b.tooltip_text = Objetos.GRUPO_NOMBRE[g]
+		caja_objetos.add_child(b)
+		_slots[g] = b
+	_btn_auto = Button.new()
+	_btn_auto.custom_minimum_size = Vector2(56, 80)
+	_btn_auto.focus_mode = Control.FOCUS_NONE
+	_btn_auto.add_theme_font_size_override("font_size", 14)
+	_btn_auto.pressed.connect(func(): Opciones.poner("objetos_auto", not Opciones.g("objetos_auto")))
+	caja_objetos.add_child(_btn_auto)
+	o.cambio.connect(actualizar_objetos)
+	actualizar_objetos()
+
+## Icono del mejor objeto de cada grupo, cantidad y recarga
+func actualizar_objetos() -> void:
+	if objetos == null:
+		return
+	for g in _slots:
+		var b: Button = _slots[g]
+		var id: String = objetos.principal(g)
+		var n: int = objetos.cantidad_grupo(g)
+		b.visible = n > 0 or modo_edicion
+		if id != "" and Data.objetos[id]["icono"] != "":
+			b.icon = Data.tex(Data.objetos[id]["icono"])
+		var cd: float = objetos.cds[g]
+		b.text = ("%d" % ceil(cd)) if cd > 0.0 else "x%d" % n
+		b.modulate = Color(0.5, 0.5, 0.55, 0.85) if cd > 0.0 else Color.WHITE
+	_btn_auto.text = "AUTO" if Opciones.g("objetos_auto") else "MAN"
+	_btn_auto.modulate = Color(1, 0.85, 0.4) if Opciones.g("objetos_auto") else Color(0.75, 0.75, 0.8)
+
+## Para que el joystick flotante no robe los toques de la bolsa
+func toca_boton(pos: Vector2) -> bool:
+	if not piezas.has("objetos") or not piezas["objetos"].visible:
+		return false
+	for b in _slots.values() + [_btn_auto]:
+		if b != null and b.visible and b.get_global_rect().has_point(pos):
+			return true
+	return false
 
 ## Valores efectivos de una pieza en un perfil (defecto + cambios del jugador)
 func valores(id: String, perfil: Dictionary) -> Dictionary:
@@ -300,6 +370,10 @@ func actualizar(delta: float, run, xp_sys, tamer) -> void:
 	bar_pv.value = tamer.pv
 	bar_pv.tint_progress = Kit.color_vida(tamer.pv / max(tamer.pv_max, 1.0))
 	_actualizar_avisos_skill(delta)
+	_obj_t -= delta
+	if _obj_t <= 0.0:
+		_obj_t = 0.2
+		actualizar_objetos()
 	actualizar_equipo()
 	if piezas["fps"].visible:
 		lb_fps.text = "FPS %d" % Engine.get_frames_per_second()

@@ -1,7 +1,7 @@
 extends Node2D
 ## Objeto en el suelo: experiencia (Lumen), Bilia (captura) o curación. Reutilizable por pool.
 
-var tipo := "xp"  # xp | bilia | cura
+var tipo := "xp"  # xp | bilia | cura | objeto | cofre
 var valor := 1.0
 var especie := ""
 var nivel := 1
@@ -33,6 +33,12 @@ func setup(p_tipo: String, p_valor: float, p_especie := "", p_nivel := 1) -> voi
 		"cura":
 			_spr.texture = Data.tex("res://assets/items/heal.png")
 			_spr.scale = Vector2.ONE * 0.55
+		"objeto":
+			_spr.texture = Data.tex(Data.objetos[especie]["icono"]) if Data.objetos.has(especie) and Data.objetos[especie]["icono"] != "" else Data.tex("res://assets/items/heal.png")
+			_spr.scale = Vector2.ONE * 0.45
+		"cofre":
+			_spr.texture = Data.tex("res://assets/items/cofres/%s.png" % especie)
+			_spr.scale = Vector2.ONE * (0.6 if especie == "jefe" else 0.45)
 
 func sumar_xp(v: float) -> void:
 	valor += v
@@ -45,5 +51,5 @@ func _actualizar_xp() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_spr.position.y = -4.0 + sin(_t * 4.0) * 2.0
-	if tipo == "bilia":
-		_spr.rotation = sin(_t * 3.0) * 0.2
+	if tipo == "bilia" or tipo == "cofre":
+		_spr.rotation = sin(_t * 3.0) * (0.2 if tipo == "bilia" else 0.06)

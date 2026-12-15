@@ -10,6 +10,9 @@ var invuln := 0.0
 var dir_input := Vector2.ZERO
 var regen := 0.0
 var _spr: Sprite2D
+var _idle: Sprite2D
+var _t_idle := 0.0
+var _dir_idle := 0
 var _col := 1
 var _t := 0.0
 var _frame := 0
@@ -28,6 +31,15 @@ func _ready() -> void:
 	_spr.centered = false
 	_spr.offset = Vector2(-32, -66)
 	add_child(_spr)
+	# reposo original: idle_trey_front (con mochila) y bagless_idle_trey_back/left/right (las únicas que existen)
+	_idle = Sprite2D.new()
+	_idle.texture = Data.tex("res://assets/trey/trey_idle.png")
+	_idle.hframes = 7
+	_idle.vframes = 4
+	_idle.centered = false
+	_idle.offset = Vector2(-16, -62)
+	_idle.visible = false
+	add_child(_idle)
 	for i in 120:
 		trail.append(global_position)
 
@@ -45,16 +57,24 @@ func _process(delta: float) -> void:
 		_spr.modulate.a = 0.4 if int(invuln * 20) % 2 == 0 else 1.0
 	else:
 		_spr.modulate.a = 1.0
+	_idle.modulate.a = _spr.modulate.a
 	if regen > 0.0:
 		pv = min(pv_max, pv + regen * delta)
 	if v.length() > 0.1:
 		_col = _dir_col(v)
 		_t += delta * (6.0 + 8.0 * v.length())
 		_frame = int(_t) % 6
+		_spr.visible = true
+		_idle.visible = false
+		_spr.frame = _frame * 8 + _col
+		_dir_idle = _fila_idle(v)
+		_t_idle = 0.0
 	else:
-		_frame = 0
 		_t = 0.0
-	_spr.frame = _frame * 8 + _col
+		_t_idle += delta * 7.0
+		_spr.visible = false
+		_idle.visible = true
+		_idle.frame = _dir_idle * 7 + int(_t_idle) % 7
 	if global_position.distance_to(_ultimo_trail) > 4.0:
 		_ultimo_trail = global_position
 		trail.push_front(global_position)
@@ -68,6 +88,12 @@ func _dir_col(v: Vector2) -> int:
 
 func curar(v: float) -> void:
 	pv = min(pv_max, pv + v)
+
+## Fila del reposo: 0 abajo, 1 arriba, 2 izquierda, 3 derecha (diagonales a la más cercana)
+func _fila_idle(v: Vector2) -> int:
+	if abs(v.x) > abs(v.y) * 1.1:
+		return 2 if v.x < 0 else 3
+	return 1 if v.y < 0 else 0
 
 func recibir_dano(d: float) -> void:
 	if invuln > 0.0 or pv <= 0.0:

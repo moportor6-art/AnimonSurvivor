@@ -14,6 +14,7 @@ const ExperienceSystem := preload("res://scripts/progression/experience_system.g
 const UpgradeSystem := preload("res://scripts/progression/upgrade_system.gd")
 const LootSystem := preload("res://scripts/progression/loot_system.gd")
 const CaptureSystem := preload("res://scripts/progression/capture_system.gd")
+const ObjectSystem := preload("res://scripts/progression/object_system.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
 
@@ -32,6 +33,7 @@ var xp_sys
 var upgrades
 var loot
 var capture
+var objetos
 var hud
 var ui
 var ms_logica := 0.0
@@ -82,6 +84,7 @@ func _crear_sistemas() -> void:
 	companions = _sistema(CompanionManager, "CompanionManager")
 	capture = _sistema(CaptureSystem, "CaptureSystem")
 	loot = _sistema(LootSystem, "LootSystem")
+	objetos = _sistema(ObjectSystem, "ObjectSystem")
 	hud = Hud.new()
 	hud.name = "HUD"
 	add_child(hud)
@@ -98,6 +101,9 @@ func _crear_sistemas() -> void:
 	combat.companions = companions
 	capture.setup(run, companions)
 	loot.setup(mundo, tamer, upgrades, capture)
+	objetos.setup(tamer, companions, spawner, loot, fx, run, xp_sys)
+	hud.conectar_objetos(objetos)
+	ui.objetos = objetos
 	ui.setup(hud, upgrades, capture, companions, xp_sys, run, hud)
 
 func _conectar() -> void:
@@ -120,6 +126,7 @@ func _conectar() -> void:
 	waves.jefe_aparecio.connect(hud.mostrar_jefe)
 	hud.pausa_pedida.connect(ui.abrir_pausa)
 	ui.modal_cerrado.connect(func(): loot.bloqueado = false)
+	objetos.cofre_abierto.connect(func(r, c): ui.pedir_cofre(r, c))
 
 # ---------------------------------------------------------------- bucle
 func _process(delta: float) -> void:
@@ -133,6 +140,7 @@ func _process(delta: float) -> void:
 	spawner.actualizar(delta, waves.punto_aparicion)
 	projectiles.actualizar()
 	loot.actualizar(delta)
+	objetos.actualizar(delta)
 	waves.actualizar(delta)
 	hud.actualizar(delta, run, xp_sys, tamer)
 	ms_logica = (Time.get_ticks_usec() - t0) / 1000.0
@@ -152,6 +160,7 @@ func _leer_input() -> Vector2:
 func _al_derrotar(info: Dictionary) -> void:
 	run.derrotados += 1
 	loot.al_derrotar(info)
+	objetos.al_derrotar(info)
 	if info["clase"] == "jefe":
 		hud.mostrar_banner("¡Derrotaste al jefe %s!" % Data.animon[info["id"]]["nombre"])
 		if waves.es_jefe_final(info["enemigo"]):
@@ -167,6 +176,12 @@ func _al_recoger(tipo: String, valor: float, especie: String, nv: int) -> void:
 		"bilia":
 			fx.captura(tamer.global_position + Vector2(0, -40), Data.TIPO_COLOR[int(Data.animon[especie]["tipos"][1])])
 			capture.procesar(especie, nv)
+		"objeto":
+			if especie != "":
+				objetos.obtener(especie)
+				fx.texto(tamer.global_position + Vector2(0, -64), Data.objetos[especie]["nombre"], Color(1, 0.9, 0.55), 0.9)
+		"cofre":
+			objetos.abrir_cofre(especie)
 	if ui.abierto():
 		loot.bloqueado = true
 

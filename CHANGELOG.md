@@ -1,5 +1,41 @@
 # Changelog de Animon Survivor
 
+## 0.7 — Objetos, bolsa y cofres originales + logo (llega como parche)
+
+### Objetos originales (`data/objetos.json`, 144 objetos sacados de `ItemData`)
+Nombres, descripciones en español, iconos y efectos tal cual el cliente:
+- **Consumibles (16):** Poción / Poción + / Poción EX, Revitabaya / Revitabaya EX, Disolvente / Disolvente EX, Repelente / + / EX y las frutas de estadística.
+- **Comida (112 recetas):** cada receta conserva sus efectos originales (ChangeStat, escudo, PV, PH, XP, velocidad...) y se aplica a todo el equipo.
+- **Equipables (16):** Cartas gélida/ardiente/cargada/maldita, Reloj de arena arcano, Manual del usuario, Instascudo, Supertirita, Garra salvaje, Brazalete antiguo, Guante de plomo, Chaqueta gruesa, Curatodo, Filoraíz, Raíztola y Silucadena. Efecto según su descripción original; los números son adaptación survivor (`balance.json > equipables`).
+- Herramienta: `tools/build_items.py` (en local) regenera la base y los iconos.
+
+### Sistemas nuevos
+- `ObjectSystem` (`scripts/progression/object_system.gd`): bolsa, uso automático con prioridades (revivir > cura de emergencia > disolvente > repelente > comida en combates difíciles > cura normal) y uso manual.
+- Cura inteligente: usa el objeto más pequeño que cubre lo que falta.
+- Revitabaya no gasta las reanimaciones automáticas.
+- Repelente: aleja a los enemigos (no jefes) durante un tiempo proporcional al original.
+- Frutas: mejora permanente al Animon que más destaca en esa estadística.
+- Equipables: se equipan solos al Animon que mejor los aprovecha (tipo de sus skills, rol, estadísticas). Si no hay hueco quedan guardados.
+- **Cofres** con las cajas originales (`Oggetti_General_Box*`): uno cada 100 s, de élite (35 %) y del jefe (3 recompensas con un equipable garantizado).
+- Enemigos normales pueden soltar consumibles (probabilidad baja).
+
+### Interfaz
+- Pieza de HUD **"Objetos (bolsa)"**: 5 ranuras (Curar, Revivir, Disolver, Repeler, Comida) con el icono del mejor objeto, cantidad y recarga. Tocar = usar. Botón AUTO/MAN. Editable en el editor de HUD.
+- El joystick flotante ya no roba los toques de la bolsa.
+- Pausa: icono del objeto equipado por Animon, bolsa y botón "Objetos: AUTO/MANUAL".
+- Ventana de cofre con icono, descripción original y a quién se equipó.
+- **Logo nuevo:** logo de *Animon: Memories of Trey* con "SURVIVOR" en el mismo estilo; también como icono de la app (se ve al instalar la APK/EXE 0.7 completa).
+
+### Arreglos
+- **Trey ya no se queda congelado corriendo al parar:** pose de reposo original en 4 direcciones. Limitación: el cliente solo trae la pose frontal con mochila; las de espalda y lados son las originales sin mochila.
+
+### Configuración nueva (`balance.json`)
+- `objetos`: recargas, umbrales del auto-uso, cofres, pesos, duración de buffs, bolsa inicial.
+- `equipables`: valores de cada objeto equipable.
+
+### Pruebas
+- Smoke: 72/72 (14 nuevas de objetos).
+
 ## 0.6 — HUD e interfaz originales de LumenTale (llega como parche)
 
 ### Recursos originales integrados (`assets/ui/`)

@@ -10,6 +10,9 @@ signal reanimado(companion)
 var id := ""
 var nivel := 1
 var bonus_cap := 0
+var equipado := ""
+var bonus_stat := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+var t_instascudo := 0.0
 var rol := "atacante"
 var cds: Array = [0.0, 0.0]
 var skills: Array = []
@@ -71,7 +74,30 @@ func refrescar_skills() -> void:
 	estado_skills = Data.skills_estado(id, nivel)
 
 func stat(i: int) -> float:
-	return float(Data.animon[id]["stats"][i])
+	return float(Data.animon[id]["stats"][i]) * (1.0 + bonus_stat[i])
+
+func lleva(clase: String) -> bool:
+	return equipado != "" and Data.objetos[equipado]["equipa"]["clase"] == clase
+
+## Multiplicador de daño del objeto equipado (Cartas por tipo, Manual sin tipo, Guante/Filoraíz físico, Raíztola especial)
+func mult_equipo(s: Dictionary) -> float:
+	if equipado == "":
+		return 1.0
+	var E := Config.seccion("equipables")
+	var e: Dictionary = Data.objetos[equipado]["equipa"]
+	var fisico := int(s.get("categoria", 0)) == 0
+	match e["clase"]:
+		"carta_tipo":
+			return 1.0 + float(E["carta_tipo"]) if int(s.get("tipo", 0)) == int(e["tipo"]) else 1.0
+		"manual":
+			return 1.0 + float(E["manual"]) if int(s.get("tipo", 0)) == 0 else 1.0
+		"guante":
+			return 1.0 + float(E["guante"]) if fisico else 1.0
+		"filoraiz":
+			return 1.0 + float(E["filoraiz"]) if fisico else 1.0
+		"raiztola":
+			return 1.0 + float(E["raiztola"]) if not fisico else 1.0
+	return 1.0
 
 func tiene_tipo(t: int) -> bool:
 	for x in Data.animon[id]["tipos"]:

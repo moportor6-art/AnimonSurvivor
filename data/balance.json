@@ -247,5 +247,63 @@
   "minimo": 2,
   "por_miembro": 0.1,
   "max_bonus": 0.4
+ },
+ "objetos": {
+  "auto_por_defecto": true,
+  "max_por_objeto": 9,
+  "cd_cura": 5.0,
+  "cd_revivir": 8.0,
+  "cd_disolvente": 6.0,
+  "cd_repelente": 25.0,
+  "cd_comida": 40.0,
+  "cd_global": 0.6,
+  "emergencia_umbral": 0.25,
+  "cura_umbral": 0.5,
+  "revivir_si_faltan_seg": 8.0,
+  "repelente_min_enemigos": 12,
+  "repelente_radio_aviso": 110,
+  "cura_fija_por_nivel": 0.08,
+  "repelente_radio": 120,
+  "repelente_seg_por_seg_original": 0.1,
+  "repelente_empuje": 520,
+  "comida_seg": 45.0,
+  "velocidad_seg_por_seg_original": 0.25,
+  "exp_por_exp_original": 0.02,
+  "lumen_seg_por_seg_original": 0.2,
+  "fruta_bonus_por_punto": 0.06,
+  "cofre_cada_seg": 100,
+  "cofre_distancia": [
+   260,
+   420
+  ],
+  "cofre_prob_elite": 0.35,
+  "cofre_recompensas": 1,
+  "cofre_recompensas_jefe": 3,
+  "peso_consumible": 50,
+  "peso_comida": 35,
+  "peso_equipable": 15,
+  "prob_objeto_comun": 0.004,
+  "prob_comida_en_nivel": 0.2,
+  "pv_referencia_fija": 150,
+  "inicial": {
+   "pozione": 2,
+   "revitalbacca": 1
+  }
+ },
+ "equipables": {
+  "carta_tipo": 0.25,
+  "reloj_prob": 0.15,
+  "manual": 0.2,
+  "instascudo_pct": 25,
+  "instascudo_cada_seg": 30,
+  "tirita": 0.3,
+  "garra_prob": 0.2,
+  "guante": 0.15,
+  "raiztola": 0.15,
+  "filoraiz": 0.15,
+  "chaqueta": 0.15,
+  "curatodo_pct": 0.02,
+  "silucadena_factor": 0.5,
+  "silucadena_radio": 60
  }
 }

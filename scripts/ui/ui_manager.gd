@@ -17,6 +17,7 @@ var companions
 var xp_sys
 var run
 var hud
+var objetos
 
 func setup(p_capa: CanvasLayer, p_upgrades, p_capture, p_companions, p_exp, p_run, p_hud) -> void:
 	capa = p_capa
@@ -97,6 +98,52 @@ func _elegir(op: Dictionary) -> void:
 	upgrades.aplicar(op)
 	cerrar()
 
+# ---- cofres (cajas originales) con sus recompensas
+const COFRE_TITULO := {"normal": "¡Cofre!", "elite": "¡Cofre de élite!", "jefe": "¡Cofre del jefe!"}
+
+func pedir_cofre(recompensas: Array, clase: String) -> void:
+	pedir(_abrir_cofre.bind(recompensas, clase))
+
+func _abrir_cofre(recompensas: Array, clase: String) -> void:
+	var v := _abrir(COFRE_TITULO.get(clase, "¡Cofre!"))
+	var caja := TextureRect.new()
+	caja.texture = Data.tex("res://assets/items/cofres/%s.png" % clase)
+	caja.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	caja.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	caja.custom_minimum_size = Vector2(0, 90)
+	v.add_child(caja)
+	for r in recompensas:
+		v.add_child(fila_objeto(r["id"], r["portador"]))
+	Kit.boton(v, "Continuar", cerrar, 56)
+
+## Fila con icono, nombre, descripción original y (si aplica) quién lo equipa
+func fila_objeto(id: String, portador = null) -> Control:
+	var o: Dictionary = Data.objetos[id]
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	var ic := TextureRect.new()
+	if o["icono"] != "":
+		ic.texture = Data.tex(o["icono"])
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.custom_minimum_size = Vector2(56, 56)
+	ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	h.add_child(ic)
+	var l := RichTextLabel.new()
+	l.bbcode_enabled = true
+	l.fit_content = true
+	l.custom_minimum_size = Vector2(470, 0)
+	l.add_theme_font_size_override("normal_font_size", 16)
+	l.add_theme_font_size_override("bold_font_size", 19)
+	var extra := ""
+	if o["categoria"] == "equipable":
+		extra = "\n[color=#ffd36b]Equipado a %s[/color]" % Data.animon[portador.id]["nombre"] if portador != null else "\n[color=#ffd36b]Guardado: se equipará al próximo Animon libre[/color]"
+	elif o["categoria"] == "comida":
+		extra = "\n[color=#ffd36b]Receta: se come en combates difíciles (efecto a todo el equipo)[/color]"
+	l.text = "[b]%s[/b]\n%s%s" % [o["nombre"], o["desc"], extra]
+	h.add_child(l)
+	return h
+
 # ---- captura con equipo lleno
 func pedir_captura(id: String, nv: int) -> void:
 	pedir(_abrir_captura.bind(id, nv))
@@ -154,17 +201,36 @@ func abrir_pausa() -> void:
 		for s in m.skills:
 			sk.append("%s %s %s %d" % [Kit.bb_categoria(int(s["categoria"])), "[img=16]res://assets/ui/tipos/%d.png[/img]" % int(s["tipo"]) if int(s["tipo"]) > 0 else "", s["nombre"], int(s["poder"])])
 		var icp: String = Data.animon[m.id].get("icono", "")
+		if m.equipado != "" and Data.objetos[m.equipado]["icono"] != "":
+			t += "[img=22]%s[/img]" % Data.objetos[m.equipado]["icono"]
 		t += ("[img=26]%s[/img] " % icp if icp != "" else "") + "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n      %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Kit.bb_tipos(m.id, 16), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], " (debilitado)" if m.caido else "", "   ".join(sk)]
 	t += "\n[color=#ffd36b]" + companions.sinergias_texto() + "[/color]"
+	if objetos != null:
+		var inv := []
+		for id in objetos.inv:
+			inv.append("[img=24]%s[/img]x%d" % [Data.objetos[id]["icono"], objetos.inv[id]])
+		for id in objetos.equipables:
+			inv.append("[img=24]%s[/img]libre" % Data.objetos[id]["icono"])
+		t += "\n[b]Bolsa:[/b] " + ("  ".join(inv) if not inv.is_empty() else "vacía")
 	info.text = t
 	v.add_child(info)
 	Kit.boton(v, "Continuar", cerrar, 56)
 	var h := HBoxContainer.new()
 	v.add_child(h)
 	for par in [["Opciones", abrir_opciones.bind("")], ["Editar HUD", abrir_editor], ["Buscar actualización", abrir_opciones.bind("actualizador")]]:
-		var b := Kit.boton(h, par[0], par[1], 48)
+		var b := Kit.boton(h, par[0], par[1], 46)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Kit.boton(v, "Volver al menú", _al_menu, 48)
+	var h2 := HBoxContainer.new()
+	v.add_child(h2)
+	var ba := Kit.boton(h2, "Objetos: " + ("AUTO" if Opciones.g("objetos_auto") else "MANUAL"), _alternar_auto, 46)
+	ba.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var bm := Kit.boton(h2, "Volver al menú", _al_menu, 46)
+	bm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+func _alternar_auto() -> void:
+	Opciones.poner("objetos_auto", not Opciones.g("objetos_auto"))
+	cerrar()
+	abrir_pausa()
 
 # ---- opciones y editor de HUD
 func abrir_opciones(pestana := "") -> void:

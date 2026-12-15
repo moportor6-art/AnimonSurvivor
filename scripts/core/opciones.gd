@@ -9,6 +9,7 @@ const DEFECTO := {
 	"numeros_dano": true,
 	"mostrar_fps": false,
 	"escena_evolucion": true,
+	"objetos_auto": true,
 	"vol_musica": 0.8,
 	"vol_efectos": 0.8,
 	"joy_modo": "flotante",  # flotante | fijo

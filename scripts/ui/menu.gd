@@ -33,15 +33,16 @@ func _ready() -> void:
 	add_child(m)
 	m.add_child(raiz)
 
-	# logo original de LumenTale
+	# logo de Animon: Memories of Trey + "Survivor"
 	var logo := TextureRect.new()
-	logo.texture = Kit.tex("logo_lumentale")
+	logo.texture = Kit.tex("logo_animon_survivor")
 	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	logo.custom_minimum_size = Vector2(0, 54)
+	logo.custom_minimum_size = Vector2(0, 150)
 	raiz.add_child(logo)
 	var titulo := Label.new()
+	titulo.visible = false
 	titulo.text = "ANIMON SURVIVOR"
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 40)
@@ -50,7 +51,7 @@ func _ready() -> void:
 	titulo.add_theme_constant_override("outline_size", 10)
 	raiz.add_child(titulo)
 	var sub := Label.new()
-	sub.text = "Fangame de LumenTale: Memories of Trey  ·  v" + Actualizador.version_actual + "  ·  Elige tu Animon inicial"
+	sub.text = "Fangame de Animon: Memories of Trey (LumenTale)  ·  v" + Actualizador.version_actual + "  ·  Elige tu Animon inicial"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 18)
 	sub.modulate = Color(0.85, 0.9, 1)
