@@ -40,9 +40,82 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | 0.18.2 | **Mapas en 3D, acabado** (con las capturas de `docs/referencias_3d/`): agua animada con espuma en las orillas, sombras suaves, Trey tapado por lo que tenga delante (árboles y acantilados), hierba original más densa, minimapa a juego, revisar zonas recortadas | ✅ |
 | 0.19 | **Eventos en el mapa**: tiendas y clubs Lumen (`ProductDatabase`) dentro de las partidas, beneficios temporales de los campamentos, candados ancestrales y teletransportes, Flauta mística, periódico e imágenes de historia (`ShowPicture`) | ✅ |
 | **0.20** | **Soporte de mando** (moverse, menús, pausa y habilidades con el mando, por código para que llegue por parche) e **Iotamor y Pymant** con sus sprites, tipos, características y skills originales | ✅ |
-| 1.0 | Capítulo 1 completo con historia, diálogos, misiones y cinemáticas originales. (mando hecho en 0.20). HUD final. Versión estable | |
-| 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
-| 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
+| **1.0** | **Capítulo 1 completo, HUD como el original y versión estable**: Cierra el capítulo 1 (Borgo Iride y Bosque Escarlata) y deja el juego estable con la interfaz del original. Incluye a Nada como personaje jugable con su poder de manipular el Anivis. | |
+| **1.1** | **Capítulo Magnolia (capital de Talea)**: 40 escenas (`MG_Main_*`). Combates: gruñidos, Eman, Kines y Blanco (dos veces). Club Lumen y la tienda de la capital. | |
+| **1.2** | **Capítulo Costa Linda**: 21 escenas (`CL_Main_*`). Cuatro combates, jefe y combate de escuadrón. | |
+| **1.3** | **Capítulo Mirasilva**: 24 escenas (`MS_Main_*`). Combates contra Rezza, Mango y Baza, y combate de escuadrón. | |
+| **1.4** | **Capítulo Arsilia**: 37 escenas (`AL_Main_*`). El juicio y combate de escuadrón. | |
+| **1.5** | **Capítulo Altipetra**: 16 escenas (`AP_Main_*`). El rito, Morsiver y combate de escuadrón. | |
+| **1.6** | **Capítulo Memorenia**: 16 escenas (`MR_Main_*`). El Animon gigante, la fuente de Anivis, Eman y combate de escuadrón. | |
+| **1.7** | **Capítulo Paradine**: 17 escenas (`PD_Main_*`). El Corazón del Edén y dos combates de escuadrón. | |
+| **1.8** | **Capítulo Speranova**: 23 escenas (`SP_Main_*`). Generadores, laboratorio secreto, Kines y combate de escuadrón. | |
+| **1.9** | **Capítulo Volteria**: 23 escenas (`VL_Main_*`). La noria, Blumester y combate de escuadrón. | |
+| **2.0** | **Final, postgame y juego completo**: El final de la historia y todo el contenido del original. | |
+
+## Plan de las próximas versiones
+
+También está en GitHub como hitos e issues: [Milestones](../../milestones) · [Issues](../../issues). Se publica con `python3 tools/roadmap/publicar.py` desde `tools/roadmap/plan.json`.
+
+### 1.0 — Capítulo 1 completo, HUD como el original y versión estable
+Cierra el capítulo 1 (Borgo Iride y Bosque Escarlata) y deja el juego estable con la interfaz del original. Incluye a Nada como personaje jugable con su poder de manipular el Anivis.
+- **HUD como el original**: Rastreador de misiones arriba a la izquierda: rombo naranja (principal) y escudo turquesa (secundaria), título y objetivo en cápsula oscura; Selector de equipo abajo a la derecha: círculo grande con el Animon activo y los dos laterales, letras Q/E/R o botones del mando; Botones de habilidades (Holotabla, Codificador…) con el estilo del original; Cartel con el nombre de la zona al entrar (abajo a la izquierda, con su línea); Iconos de botón según el dispositivo: táctil, teclado o mando; Editor de HUD y perfiles PC/móvil adaptados a las piezas nuevas.
+- **Nada jugable**: Nada, la chica que acompaña a Trey, como personaje seleccionable con su sprite, retrato y mugshots originales; Su poder original: manipular el Anivis. En el survivor, una habilidad activa que da forma al Anivis con cualquier poder elemental (activa cristales, bombas, ventiladores, candados y teletransportes sin el poder del tipo) y una onda de Anivis que daña y empuja; Pasiva propia y misión de desbloqueo; Sus escenas de historia la usan como en el original.
+- **Capítulo 1: lo que falta**: Imagen de historia (`ShowPictureAction`) y fundidos de imagen (`FadePictureAction`); Misiones secundarias del capítulo 1 (Borgo Iride y Bosque Escarlata); Revisar que las 32 escenas se pueden jugar de principio a fin.
+- **Afecto y Sincronía**: Afecto del Animon (`BaseAffection`): sube al pelear juntos y da bonos; Sincronía: botón especial una vez por partida o por jefe, con el icono `Icona_Syncro` y su sonido.
+- **DGL, escáner y emociones**: Menú con el estilo del DGL (Dispositivo de Gestión Lumen); Escáner: ver los datos de un enemigo; Emociones originales de los Animon que siguen a Trey.
+- **Versión estable**: Todas las pruebas automáticas sin fallos; Bot en las 4 zonas con ★ a ★★★★★; FPS en móvil (Poco F9 Ultra) y opciones de calidad si hace falta; Guardado, carga, exportar/importar y actualizador; APK y EXE completas 1.0 (nueva base del actualizador).
+
+### 1.1 — Capítulo Magnolia (capital de Talea)
+40 escenas (`MG_Main_*`). Combates: gruñidos, Eman, Kines y Blanco (dos veces). Club Lumen y la tienda de la capital.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `MA_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Cocina: ingredientes → 112 recetas originales en las fuentes.
+
+### 1.2 — Capítulo Costa Linda
+21 escenas (`CL_Main_*`). Cuatro combates, jefe y combate de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `CO_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Minijuego de Costa Linda.
+- **Sistema nuevo**: Fabricación: 164 proyectos originales con materiales.
+
+### 1.3 — Capítulo Mirasilva
+24 escenas (`MS_Main_*`). Combates contra Rezza, Mango y Baza, y combate de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `MI_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Cartas holográficas y sobres: 163 cartas y cartas de poder con bonos.
+
+### 1.4 — Capítulo Arsilia
+37 escenas (`AL_Main_*`). El juicio y combate de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `AR_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Reciclaje: sobras a recompensas.
+
+### 1.5 — Capítulo Altipetra
+16 escenas (`AP_Main_*`). El rito, Morsiver y combate de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `AL_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Gestionar características: subir las del Animon con materiales entre partidas.
+
+### 1.6 — Capítulo Memorenia
+16 escenas (`MR_Main_*`). El Animon gigante, la fuente de Anivis, Eman y combate de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `ME_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Ritual de fusión de la Reliquia mística (sacrificar hasta 3 Animon y heredar lo mejor).
+
+### 1.7 — Capítulo Paradine
+17 escenas (`PD_Main_*`). El Corazón del Edén y dos combates de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `PA_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Otros idiomas del cliente (inglés, italiano…).
+
+### 1.8 — Capítulo Speranova
+23 escenas (`SP_Main_*`). Generadores, laboratorio secreto, Kines y combate de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `SP_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+
+### 1.9 — Capítulo Volteria
+23 escenas (`VL_Main_*`). La noria, Blumester y combate de escuadrón.
+- Lo de cada capítulo: Escenas de historia de la región extraídas del cliente (grafos `VO_Main_*`) con diálogos en español, mugshots, música y sonidos; Combates y jefes de historia de la región con sus sprites y datos originales; Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones; Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones; Escuadrón, campamento, tienda y Lumen rivales de la región; Misiones secundarias de la región (de las 88 originales); Logros originales que se desbloquean con lo nuevo; Pruebas (bot + pruebas del capítulo) y parche del actualizador.
+- **Sistema nuevo**: Torneo de Ciudad Voltar: modo desafío por rondas.
+- **Sistema nuevo**: Minijuego del entrenamiento Lumen de Voltar.
+
+### 2.0 — Final, postgame y juego completo
+El final de la historia y todo el contenido del original.
+- **Final de la historia**: Majetsune (forma controlada y forma verdadera); Eterjian, jefe final; Escenas finales e imagen final (`DisplayFinalePictureAction`).
+- **Postgame**: Jefes postgame originales: Iotamor, Pymant, Morsiver, Knequital, Blumester Norte y Sur, Dualine, Nuclheart, Primalong, Kentaress, Wicedom y Kokepole; Jefe secreto Emdraquin; Jefes de Blanco (Ghorious, Garbasilisk, Babalure, Anizord, Impetoad, Chromaura).
+- **Juego completo**: Modo libre con todos los mapas; Animonpedia completa; Los 104 logros originales; Aniespacio decorable con los 872 muebles.
 
 ## 0.18.1 en detalle: rebalanceo de economía y jefes (hecha)
 - **Problema 1 — dinero:** con **una partida completa de 30 min y otra de 10 min** se gana tanto que se compra **toda la tienda permanente**. Hay que medir cuánto se gana de verdad por partida (derrotados, botín vendido, misiones, desafíos, multiplicadores de estrellas y de personaje) y repartirlo para que la tienda dure muchas partidas.

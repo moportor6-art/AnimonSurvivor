@@ -1,0 +1,214 @@
+{
+ "comun_capitulo": [
+  "Escenas de historia de la región extraídas del cliente (grafos `<REG>_Main_*`) con diálogos en español, mugshots, música y sonidos",
+  "Combates y jefes de historia de la región con sus sprites y datos originales",
+  "Zonas (Áreas) de la región horneadas en 3D con el acabado de la 0.18.2 (colores, agua, hierba, oclusión) y sus colisiones",
+  "Animon nuevos de la región: sprites en 4 direcciones, datos (FormData), skills, gritos y evoluciones",
+  "Escuadrón, campamento, tienda y Lumen rivales de la región",
+  "Misiones secundarias de la región (de las 88 originales)",
+  "Logros originales que se desbloquean con lo nuevo",
+  "Pruebas (bot + pruebas del capítulo) y parche del actualizador"
+ ],
+ "versiones": [
+  {
+   "v": "1.0",
+   "titulo": "Capítulo 1 completo, HUD como el original y versión estable",
+   "desc": "Cierra el capítulo 1 (Borgo Iride y Bosque Escarlata) y deja el juego estable con la interfaz del original. Incluye a Nada como personaje jugable con su poder de manipular el Anivis.",
+   "issues": [
+    {
+     "t": "HUD como el original",
+     "l": [
+      "hud"
+     ],
+     "b": [
+      "Rastreador de misiones arriba a la izquierda: rombo naranja (principal) y escudo turquesa (secundaria), título y objetivo en cápsula oscura",
+      "Selector de equipo abajo a la derecha: círculo grande con el Animon activo y los dos laterales, letras Q/E/R o botones del mando",
+      "Botones de habilidades (Holotabla, Codificador…) con el estilo del original",
+      "Cartel con el nombre de la zona al entrar (abajo a la izquierda, con su línea)",
+      "Iconos de botón según el dispositivo: táctil, teclado o mando",
+      "Editor de HUD y perfiles PC/móvil adaptados a las piezas nuevas"
+     ]
+    },
+    {
+     "t": "Nada jugable",
+     "l": [
+      "animon"
+     ],
+     "b": [
+      "Nada, la chica que acompaña a Trey, como personaje seleccionable con su sprite, retrato y mugshots originales",
+      "Su poder original: manipular el Anivis. En el survivor, una habilidad activa que da forma al Anivis con cualquier poder elemental (activa cristales, bombas, ventiladores, candados y teletransportes sin el poder del tipo) y una onda de Anivis que daña y empuja",
+      "Pasiva propia y misión de desbloqueo",
+      "Sus escenas de historia la usan como en el original"
+     ]
+    },
+    {
+     "t": "Capítulo 1: lo que falta",
+     "l": [
+      "historia"
+     ],
+     "b": [
+      "Imagen de historia (`ShowPictureAction`) y fundidos de imagen (`FadePictureAction`)",
+      "Misiones secundarias del capítulo 1 (Borgo Iride y Bosque Escarlata)",
+      "Revisar que las 32 escenas se pueden jugar de principio a fin"
+     ]
+    },
+    {
+     "t": "Afecto y Sincronía",
+     "l": [
+      "animon"
+     ],
+     "b": [
+      "Afecto del Animon (`BaseAffection`): sube al pelear juntos y da bonos",
+      "Sincronía: botón especial una vez por partida o por jefe, con el icono `Icona_Syncro` y su sonido"
+     ]
+    },
+    {
+     "t": "DGL, escáner y emociones",
+     "l": [
+      "interfaz"
+     ],
+     "b": [
+      "Menú con el estilo del DGL (Dispositivo de Gestión Lumen)",
+      "Escáner: ver los datos de un enemigo",
+      "Emociones originales de los Animon que siguen a Trey"
+     ]
+    },
+    {
+     "t": "Versión estable",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "Todas las pruebas automáticas sin fallos",
+      "Bot en las 4 zonas con ★ a ★★★★★",
+      "FPS en móvil (Poco F9 Ultra) y opciones de calidad si hace falta",
+      "Guardado, carga, exportar/importar y actualizador",
+      "APK y EXE completas 1.0 (nueva base del actualizador)"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "1.1",
+   "titulo": "Capítulo Magnolia (capital de Talea)",
+   "region": "Magnolia",
+   "desc": "40 escenas (`MG_Main_*`). Combates: gruñidos, Eman, Kines y Blanco (dos veces). Club Lumen y la tienda de la capital.",
+   "extra": [
+    "Cocina: ingredientes → 112 recetas originales en las fuentes"
+   ]
+  },
+  {
+   "v": "1.2",
+   "titulo": "Capítulo Costa Linda",
+   "region": "Costa Linda",
+   "desc": "21 escenas (`CL_Main_*`). Cuatro combates, jefe y combate de escuadrón.",
+   "extra": [
+    "Minijuego de Costa Linda",
+    "Fabricación: 164 proyectos originales con materiales"
+   ]
+  },
+  {
+   "v": "1.3",
+   "titulo": "Capítulo Mirasilva",
+   "region": "Mirasilva",
+   "desc": "24 escenas (`MS_Main_*`). Combates contra Rezza, Mango y Baza, y combate de escuadrón.",
+   "extra": [
+    "Cartas holográficas y sobres: 163 cartas y cartas de poder con bonos"
+   ]
+  },
+  {
+   "v": "1.4",
+   "titulo": "Capítulo Arsilia",
+   "region": "Arsilia",
+   "desc": "37 escenas (`AL_Main_*`). El juicio y combate de escuadrón.",
+   "extra": [
+    "Reciclaje: sobras a recompensas"
+   ]
+  },
+  {
+   "v": "1.5",
+   "titulo": "Capítulo Altipetra",
+   "region": "Altipetra",
+   "desc": "16 escenas (`AP_Main_*`). El rito, Morsiver y combate de escuadrón.",
+   "extra": [
+    "Gestionar características: subir las del Animon con materiales entre partidas"
+   ]
+  },
+  {
+   "v": "1.6",
+   "titulo": "Capítulo Memorenia",
+   "region": "Memorenia",
+   "desc": "16 escenas (`MR_Main_*`). El Animon gigante, la fuente de Anivis, Eman y combate de escuadrón.",
+   "extra": [
+    "Ritual de fusión de la Reliquia mística (sacrificar hasta 3 Animon y heredar lo mejor)"
+   ]
+  },
+  {
+   "v": "1.7",
+   "titulo": "Capítulo Paradine",
+   "region": "Paradine",
+   "desc": "17 escenas (`PD_Main_*`). El Corazón del Edén y dos combates de escuadrón.",
+   "extra": [
+    "Otros idiomas del cliente (inglés, italiano…)"
+   ]
+  },
+  {
+   "v": "1.8",
+   "titulo": "Capítulo Speranova",
+   "region": "Speranova",
+   "desc": "23 escenas (`SP_Main_*`). Generadores, laboratorio secreto, Kines y combate de escuadrón.",
+   "extra": []
+  },
+  {
+   "v": "1.9",
+   "titulo": "Capítulo Volteria",
+   "region": "Volteria",
+   "desc": "23 escenas (`VL_Main_*`). La noria, Blumester y combate de escuadrón.",
+   "extra": [
+    "Torneo de Ciudad Voltar: modo desafío por rondas",
+    "Minijuego del entrenamiento Lumen de Voltar"
+   ]
+  },
+  {
+   "v": "2.0",
+   "titulo": "Final, postgame y juego completo",
+   "desc": "El final de la historia y todo el contenido del original.",
+   "issues": [
+    {
+     "t": "Final de la historia",
+     "l": [
+      "historia"
+     ],
+     "b": [
+      "Majetsune (forma controlada y forma verdadera)",
+      "Eterjian, jefe final",
+      "Escenas finales e imagen final (`DisplayFinalePictureAction`)"
+     ]
+    },
+    {
+     "t": "Postgame",
+     "l": [
+      "historia"
+     ],
+     "b": [
+      "Jefes postgame originales: Iotamor, Pymant, Morsiver, Knequital, Blumester Norte y Sur, Dualine, Nuclheart, Primalong, Kentaress, Wicedom y Kokepole",
+      "Jefe secreto Emdraquin",
+      "Jefes de Blanco (Ghorious, Garbasilisk, Babalure, Anizord, Impetoad, Chromaura)"
+     ]
+    },
+    {
+     "t": "Juego completo",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Modo libre con todos los mapas",
+      "Animonpedia completa",
+      "Los 104 logros originales",
+      "Aniespacio decorable con los 872 muebles"
+     ]
+    }
+   ]
+  }
+ ]
+}
