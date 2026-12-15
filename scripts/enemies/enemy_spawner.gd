@@ -7,6 +7,8 @@ const Enemy := preload("res://scripts/enemies/enemy.gd")
 const Pool := preload("res://scripts/core/pool.gd")
 const Grid := preload("res://scripts/core/spatial_grid.gd")
 
+var mapa = null
+var clima = null
 var activos: Array = []
 var total_creados := 0
 var grid
@@ -32,7 +34,8 @@ func crear(id: String, nv: int, pos: Vector2, clase := "normal", op := {}):
 	Meta.ver(id)
 	var e = _pool.obtener()
 	total_creados += 1
-	e.global_position = pos
+	e.mapa = mapa
+	e.global_position = mapa.cercano_transitable(pos) if mapa != null else pos
 	e.setup(id, nv, clase, _opciones(id, clase, op))
 	activos.append(e)
 	return e
@@ -68,7 +71,7 @@ func _opciones(id: String, clase: String, op: Dictionary) -> Dictionary:
 		r["comportamiento"] = "pasivo"
 	elif x < float(C["prob_ladron"]) + float(C["prob_pasivo"]) + float(C["prob_huye"]):
 		r["comportamiento"] = "huye"
-	if Data.tiene_perdido(id) and randf() < Config.f("perdidos", "prob"):
+	if Data.tiene_perdido(id) and randf() < Config.f("perdidos", "prob") * (Config.f("ciclo", "noche_perdidos") if clima != null and clima.noche else 1.0):
 		r["perdido"] = true
 	return r
 

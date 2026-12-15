@@ -21,6 +21,10 @@ const Quirks := preload("res://scripts/animon/quirks.gd")
 const Activos := preload("res://scripts/progression/activos.gd")
 const Habilidades := preload("res://scripts/enemies/habilidades.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
+const Mapa := preload("res://scripts/world/mapa.gd")
+const Clima := preload("res://scripts/world/clima.gd")
+const Guardado := preload("res://scripts/meta/guardado.gd")
+const EnemyScript := preload("res://scripts/enemies/enemy.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
 
 var mundo: Node2D
@@ -48,18 +52,32 @@ var _t_logros := 0.0
 var hud
 var ui
 var ms_logica := 0.0
+var mapa
+var clima
+var _t_autoguardado := 0.0
+var _t_granizo := 0.0
+var cargada := false
 
 func _ready() -> void:
 	randomize()
 	_crear_mundo()
 	_crear_sistemas()
 	_conectar()
-	companions.agregar(Data.starter, Config.i("equipo", "nivel_inicial"))
-	Meta.registrar_captura(Data.starter, false)
 	_aplicar_tienda()
-	Meta.sumar("partidas")
+	_t_autoguardado = Config.f("guardado", "autoguardado_seg")
+	if not Guardado.cargar_al_iniciar.is_empty():
+		var d: Dictionary = Guardado.cargar_al_iniciar
+		Guardado.cargar_al_iniciar = {}
+		Guardado.restaurar(self, d)
+		cargada = true
+		hud.mostrar_banner("Partida cargada: %s, %s" % [mapa.def.get("nombre", ""), run.texto_tiempo()])
+	else:
+		companions.agregar(Data.starter, Config.i("equipo", "nivel_inicial"))
+		Meta.registrar_captura(Data.starter, false)
+		_extras_aniespacio()
+		Meta.sumar("partidas")
+		hud.mostrar_banner("¡Sobrevive %d minutos en %s con %s!" % [int(run.duracion / 60.0), mapa.def.get("nombre", "el campo"), Data.animon[Data.starter]["nombre"]])
 	_revisar_logros()
-	hud.mostrar_banner("¡Sobrevive %d minutos con %s!" % [int(run.duracion / 60.0), Data.animon[Data.starter]["nombre"]])
 
 func _crear_mundo() -> void:
 	mundo = Node2D.new()
@@ -72,14 +90,28 @@ func _crear_mundo() -> void:
 	suelo.region_rect = Rect2(0, 0, 4096, 4096)
 	suelo.z_index = -1
 	mundo.add_child(suelo)
+	mapa = Mapa.new()
+	mapa.name = "Mapa"
+	mundo.add_child(mapa)
+	mapa.cargar(Data.mapa_id)
 	tamer = Tamer.new()
 	mundo.add_child(tamer)
+	if mapa.activo:
+		suelo.visible = false
+		tamer.mapa = mapa
+		tamer.position = mapa.inicio()
 	camara = Camera2D.new()
 	var z := Config.f("tamer", "zoom_camara")
 	camara.zoom = Vector2(z, z)
 	camara.position_smoothing_enabled = true
 	camara.position_smoothing_speed = 8.0
 	tamer.add_child(camara)
+	if mapa.activo:
+		var lim: Rect2 = mapa.limites()
+		camara.limit_left = int(lim.position.x)
+		camara.limit_top = int(lim.position.y)
+		camara.limit_right = int(lim.end.x)
+		camara.limit_bottom = int(lim.end.y)
 
 func _sistema(script, nombre: String):
 	var n = script.new()
@@ -136,6 +168,26 @@ func _crear_sistemas() -> void:
 	spawner.run = run
 	ui.objetos = objetos
 	ui.setup(hud, upgrades, capture, companions, xp_sys, run, hud)
+	# mundo (0.11): mapa horneado, clima y día/noche
+	clima = Clima.new()
+	clima.name = "Clima"
+	add_child(clima)
+	clima.setup(mundo, mapa.def if not mapa.def.is_empty() else Data.mapa_def("campo"))
+	companions.mapa = mapa
+	companions.clima = clima
+	spawner.mapa = mapa
+	spawner.clima = clima
+	waves.mapa = mapa
+	waves.clima = clima
+	objetos.mapa = mapa
+	combat.clima = clima
+	mapa.poblar(mundo)
+	hud.minimapa.mapa = mapa
+	hud.minimapa.clima = clima
+	hud.minimapa.tamer = tamer
+	hud.minimapa.spawner = spawner
+	hud.minimapa.loot = loot
+	ui.juego = self
 
 func _conectar() -> void:
 	tamer.murio.connect(func(): run.terminar(false))
@@ -168,6 +220,10 @@ func _conectar() -> void:
 	objetos.memopiedra.connect(_al_memopiedra)
 	habilidades.aviso.connect(hud.mostrar_banner)
 	habilidades.invocar.connect(func(id, nv, pos): spawner.crear(id if id != "" else waves.especie_debil(), nv, pos, "normal", {"arquetipo": ""}))
+	mapa.interactuado.connect(_al_interactuar)
+	companions.aviso_evolucion.connect(hud.mostrar_banner)
+	clima.cambio_clima.connect(_al_cambiar_clima)
+	clima.cambio_hora.connect(func(noche): hud.mostrar_banner("Cae la noche: más Animon evanescentes y perdidos" if noche else "Amanece en Talea"))
 
 # ---------------------------------------------------------------- bucle
 func _process(delta: float) -> void:
@@ -176,7 +232,10 @@ func _process(delta: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	run.avanzar(delta)
 	tamer.dir_input = _leer_input()
-	suelo.position = (camara.get_screen_center_position() / 256.0).floor() * 256.0
+	if not mapa.activo:
+		suelo.position = (camara.get_screen_center_position() / 256.0).floor() * 256.0
+	clima.actualizar(delta)
+	_mundo(delta)
 	companions.actualizar(delta)
 	spawner.actualizar(delta, waves.punto_aparicion)
 	projectiles.actualizar()
@@ -192,6 +251,76 @@ func _process(delta: float) -> void:
 	waves.actualizar(delta)
 	hud.actualizar(delta, run, xp_sys, tamer)
 	ms_logica = (Time.get_ticks_usec() - t0) / 1000.0
+
+## Fuentes, Holoken contra objetos del mapa, granizo y autoguardado
+func _mundo(delta: float) -> void:
+	mapa.actualizar_fuentes(delta, tamer, companions)
+	if holoken._estado != "" and not mapa.interactuables.is_empty():
+		mapa.golpe_holoken(holoken._pos, 26.0, holoken._poder)
+	EnemyScript.vel_global = float(clima.cfg(clima.actual).get("enemigos_vel", 1.0))
+	var gd := float(clima.cfg(clima.actual).get("granizo_dano", 0.0))
+	if gd > 0.0:
+		_t_granizo -= delta
+		if _t_granizo <= 0.0:
+			_t_granizo = 1.0
+			for e in spawner.activos.duplicate():
+				if e.activo and e.clase == "normal":
+					combat.golpear_directo(e, e.pv_max * gd * 10.0)
+	_t_autoguardado -= delta
+	if _t_autoguardado <= 0.0:
+		_t_autoguardado = Config.f("guardado", "autoguardado_seg")
+		Guardado.escribir(Guardado.ranura_activa, Guardado.capturar(self))
+
+func guardar_y_salir() -> void:
+	Guardado.escribir(Guardado.ranura_activa, Guardado.capturar(self))
+	Meta.maximo("minutos_" + Data.mapa_id, int(run.tiempo / 60.0))
+	Meta.guardar()
+
+func _al_interactuar(tipo: String, pos: Vector2) -> void:
+	var M := Config.seccion("mapa")
+	match tipo:
+		"fuente":
+			Meta.sumar("fuentes")
+			hud.mostrar_banner("Fuente: tu equipo descansa y recupera PV")
+			fx.onda(pos, Color(0.5, 0.9, 1.0, 0.6), float(M["fuente_radio"]))
+		"cristal":
+			fx.onda(pos, Color(0.7, 0.55, 0.35, 0.8), 40.0)
+			var b: Array = M["cristal_botin"]
+			for i in 1 + randi() % 2:
+				loot.soltar("objeto", pos + Vector2(randf_range(-20, 20), randf_range(-8, 12)), 0, b[randi() % b.size()])
+			hud.mostrar_banner("El poder de Roca rompió un cristal de anivita")
+		"bomba":
+			fx.onda(pos, Color(1, 0.45, 0.15, 0.85), float(M["bomba_radio"]))
+			for e in spawner.consultar(pos, float(M["bomba_radio"])):
+				if e.activo:
+					combat.golpear_directo(e, e.pv_max * (float(M["bomba_dano"]) if e.clase == "normal" else 0.08))
+			hud.mostrar_banner("¡El poder de Fuego hizo estallar una bomba frutal!")
+		"ventilador":
+			fx.onda(pos, Color(1, 1, 0.8, 0.6), float(M["ventilador_radio"]))
+			for e in spawner.consultar(pos, float(M["ventilador_radio"])):
+				if e.activo and not e.es_jefe():
+					e.empuje = (e.global_position - pos).normalized() * float(M["ventilador_empuje"])
+					e.aturdido = max(e.aturdido, 0.4)
+
+func _al_cambiar_clima(c: String) -> void:
+	if c != "clear":
+		hud.mostrar_banner("Clima: %s" % clima.nombre())
+	Meta.sumar("clima_" + c)
+	companions.revisar_evoluciones()
+
+## Aniespacio: Animon extra elegidos de la caja antes de empezar
+func _extras_aniespacio() -> void:
+	var c: Array = Guardado.caja()
+	for i in Guardado.extras_elegidos:
+		if int(i) < c.size() and not companions.lleno():
+			var e: Dictionary = c[int(i)]
+			if not Data.animon.has(e["id"]):
+				continue
+			companions.perdido_siguiente = bool(e.get("perdido", false))
+			var m = companions.agregar(e["id"], min(int(e["nivel"]), Config.i("aniespacio", "nivel_extra")))
+			if e.get("quirk", "") != "":
+				m.quirk = e["quirk"]
+	Guardado.extras_elegidos = []
 
 func _leer_input() -> Vector2:
 	var v := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -291,6 +420,13 @@ func _al_terminar(victoria: bool) -> void:
 	var venta: int = objetos.valor_botin()
 	ganado += venta
 	Meta.sumar_dinero(ganado)
+	Meta.maximo("minutos_" + Data.mapa_id, int(run.tiempo / 60.0))
+	if victoria:
+		Meta.sumar("victoria_" + Data.mapa_id)
+	if Config.g("aniespacio", "guardar_al_terminar", true):
+		Guardado.guardar_en_caja(companions.equipo)
+	if Config.g("guardado", "borrar_al_terminar", true):
+		Guardado.borrar(Guardado.ranura_activa)
 	var nuevos := Meta.revisar()
 	Meta.guardar()
 	ui.resumen_meta = {"dinero": ganado, "venta": venta, "logros": nuevos}

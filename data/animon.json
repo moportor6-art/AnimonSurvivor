@@ -1501,7 +1501,14 @@
    "evoluciona": [
     {
      "a": "nelumbier",
-     "nivel": 27
+     "nivel": 27,
+     "condicion": {
+      "clima": [
+       "rain",
+       "heavy_rain"
+      ],
+      "texto": "con lluvia"
+     }
     }
    ],
    "carta": "res://assets/cards/cadedro.jpg",
@@ -3445,7 +3452,11 @@
    "evoluciona": [
     {
      "a": "patround",
-     "nivel": 20
+     "nivel": 20,
+     "condicion": {
+      "capturas": 20,
+      "texto": "tras capturar 20 Animon"
+     }
     }
    ],
    "carta": "res://assets/cards/chompuff.jpg",
@@ -15874,7 +15885,11 @@
    "evoluciona": [
     {
      "a": "blizzbull",
-     "nivel": 36
+     "nivel": 36,
+     "condicion": {
+      "region": "norte",
+      "texto": "en el norte"
+     }
     }
    ],
    "carta": "res://assets/cards/rushog.jpg",

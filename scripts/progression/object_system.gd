@@ -21,6 +21,7 @@ const GRUPO_NOMBRE := {"cura": "Curar", "revivir": "Revivir", "disolvente": "Dis
 const BIT_STAT := {1: 0, 2: 1, 4: 2, 8: 3, 16: 4, 32: 5}
 const STAT_NOMBRE := ["PV", "ATQ", "DEF", "ATQ.E", "DEF.E", "AGI"]
 
+var mapa = null
 var inv := {}            # id -> cantidad (consumibles y comida)
 var equipables: Array = []  # ids sin portador todavía
 var cds := {}
@@ -507,6 +508,8 @@ func _cofres(delta: float) -> void:
 		_cofre_t = cfg("cofre_cada_seg") / Meta.bono("botin")
 		var rango: Array = Config.seccion("objetos")["cofre_distancia"]
 		var pos: Vector2 = tamer.global_position + Vector2.RIGHT.rotated(randf() * TAU) * randf_range(float(rango[0]), float(rango[1]))
+		if mapa != null and mapa.activo:
+			pos = mapa.punto_en_anillo(tamer.global_position, float(rango[0]), float(rango[1]))
 		soltar_cofre(pos, "normal")
 
 func soltar_cofre(pos: Vector2, clase: String) -> void:

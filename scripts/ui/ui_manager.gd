@@ -22,6 +22,7 @@ var hud
 var objetos
 var resumen_meta := {}
 var holoken
+var juego = null
 
 func setup(p_capa: CanvasLayer, p_upgrades, p_capture, p_companions, p_exp, p_run, p_hud) -> void:
 	capa = p_capa
@@ -267,6 +268,11 @@ func abrir_pausa() -> void:
 	bk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var bm := Kit.boton(h2, "Volver al menú", _al_menu, 46)
 	bm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if juego != null:
+		var bg := Kit.boton(h2, "Guardar y salir", _guardar_y_salir, 46)
+		bg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bg.icon = Data.tex("res://assets/ui/mapa/guardar_b.png")
+		bg.expand_icon = true
 
 # ---- skills: aprender / reemplazar (modo manual y Memopiedra)
 func _txt_skill(s: Dictionary) -> String:
@@ -387,6 +393,10 @@ func abrir_fin(victoria: bool) -> void:
 		v.add_child(r)
 	Kit.boton(v, "Reintentar", _reintentar, 56)
 	Kit.boton(v, "Menú", _al_menu, 48)
+
+func _guardar_y_salir() -> void:
+	juego.guardar_y_salir()
+	_al_menu()
 
 func _al_menu() -> void:
 	get_tree().paused = false

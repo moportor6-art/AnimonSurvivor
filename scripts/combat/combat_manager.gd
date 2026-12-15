@@ -8,6 +8,7 @@ signal enemigo_derrotado(info: Dictionary)
 
 const Estados := preload("res://scripts/combat/estados.gd")
 
+var clima = null
 var spawner
 var fx
 var companions
@@ -27,14 +28,14 @@ func dano_skill(m, s: Dictionary, mods: Dictionary) -> float:
 	var sin := 1.0
 	if companions:
 		sin = companions.sinergia(int(s["tipo"]))
-	return float(s["poder"]) * (float(S["dano_base"]) + m.nivel * float(S["dano_por_nivel"])) * (atk / float(S["atk_referencia"])) * stab * sin * float(mods["dano"]) * m.estados.producto("potencia") * m.mult_equipo(s) * (objetos.mult_pirita(int(s["tipo"])) * objetos.mult_entrenamiento(int(s["categoria"])) if objetos != null else 1.0)
+	return float(s["poder"]) * (float(S["dano_base"]) + m.nivel * float(S["dano_por_nivel"])) * (atk / float(S["atk_referencia"])) * stab * sin * float(mods["dano"]) * m.estados.producto("potencia") * m.mult_equipo(s) * (objetos.mult_pirita(int(s["tipo"])) * objetos.mult_entrenamiento(int(s["categoria"])) if objetos != null else 1.0) * (clima.mult_tipo(int(s["tipo"])) if clima != null else 1.0)
 
 func cooldown_skill(m, s: Dictionary, mods: Dictionary) -> float:
 	var S := Config.seccion("skills")
 	var base: float = float(S["cd_base"]) - m.stat(5) / float(S["cd_por_velocidad"])
 	base *= 1.0 + float(S["cd_por_coste"]) * (float(s.get("coste", 1)) - 1.0)
 	base /= m.estados.mult(Estados.AGI) * m.estados.producto("prisa")
-	return clamp(base, float(S["cd_min"]), float(S["cd_max"])) * float(mods["cd"])
+	return clamp(base, float(S["cd_min"]), float(S["cd_max"])) * float(mods["cd"]) * (clima.mult_cd(s) if clima != null else 1.0)
 
 ## Daño de un enemigo a un Animon: tipo del ataque original vs debilidades del Animon y su DEF
 func dano_a_companion(e, m) -> void:
@@ -84,13 +85,15 @@ func golpear(e, d: float, tipo: int, dir: Vector2, s := {}, autor = null) -> voi
 	if autor != null and not s.is_empty():
 		var C := Config.seccion("criticos")
 		var ce := Data.efecto(s, "ChangeCritChanceEffect")
-		var prob := float(C["prob"]) * float(ce.get("Multiplier", 1.0)) * Quirks.mult_crit_prob(autor)
+		var prob: float = float(C["prob"]) * float(ce.get("Multiplier", 1.0)) * Quirks.mult_crit_prob(autor) * (clima.mult_criticos() if clima != null else 1.0)
 		if int(ce.get("CritAlways", 0)) == 1 or s.get("_crit", false) or randf() < prob:
 			critico = true
 			total *= float(C["dano"]) * autor.estados.mult(Estados.CRIT) * Quirks.mult_crit_dano(autor)
 		if "quirk" in autor:
 			total *= Quirks.mult_presa(autor, e)
 	var muere: bool = e.herir(total, dir)
+	if clima != null and autor != null and not s.is_empty() and not s.get("_clima", false):
+		_efecto_clima(e, total, tipo, autor)
 	# indicadores originales de eficacia
 	if mt > 1.0 and randf() < 0.35:
 		fx.anillo(e.global_position + Vector2(0, -12 * e.scale.y), Data.TIPO_COLOR[tipo])
@@ -211,3 +214,21 @@ func aplicar_efectos(s: Dictionary, autor, obj, dano_hecho := 0.0) -> void:
 func _aviso_estado(dest, t: String, positivo: bool) -> void:
 	if Opciones.g("numeros_dano"):
 		fx.texto(dest.global_position + Vector2(0, -40), t, Color(0.5, 0.85, 1) if positivo else Color(1, 0.5, 0.9), 0.7)
+
+## Efectos de clima originales: con ceniza el Fuego puede explotar; con tormenta de arena los Animon de Aura dañan a todos alrededor
+func _efecto_clima(e, total: float, tipo: int, autor) -> void:
+	var c: Dictionary = clima.cfg(clima.actual)
+	var radio := 0.0
+	var f := 0.0
+	if tipo == 9 and c.has("explosion_fuego") and randf() < 0.35:
+		f = float(c["explosion_fuego"]) * 4.0
+		radio = float(c.get("explosion_radio", 60))
+		fx.onda(e.global_position, Color(1, 0.5, 0.2, 0.7), radio)
+	elif c.has("aura_salpica") and "id" in autor and autor.has_method("tiene_tipo") and autor.tiene_tipo(3):
+		f = float(c["aura_salpica"])
+		radio = float(c.get("aura_radio", 90))
+	if f <= 0.0:
+		return
+	for o in spawner.consultar(e.global_position, radio):
+		if o != e and o.activo:
+			golpear(o, total * f, tipo, Vector2.ZERO, {"_clima": true, "categoria": 1})

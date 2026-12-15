@@ -3,6 +3,9 @@ extends Node2D
 
 const Estados := preload("res://scripts/combat/estados.gd")
 
+## multiplicador global de velocidad (clima: nieve)
+static var vel_global := 1.0
+var mapa = null
 var id := ""
 var nivel := 1
 var clase := "normal"  # normal | elite | jefe
@@ -154,7 +157,7 @@ func paso(obj: Vector2, delta: float) -> void:
 	var d := obj - global_position
 	if aturdido > 0.0:
 		aturdido -= delta
-		global_position += empuje * delta
+		global_position = _mov(global_position + empuje * delta)
 		empuje = empuje.move_toward(Vector2.ZERO, 600.0 * delta)
 		_spr.modulate = Color(0.75, 0.85, 1.2)
 		return
@@ -180,9 +183,9 @@ func paso(obj: Vector2, delta: float) -> void:
 			dir = dir.orthogonal() * (1.0 if get_instance_id() % 2 == 0 else -1.0) * 0.6
 	if segador:
 		vel += Config.f("segador", "aceleracion") * delta
-	var v := dir * vel * estados.mult(Estados.AGI) + empuje
+	var v := dir * vel * estados.mult(Estados.AGI) * vel_global + empuje
 	empuje = empuje.move_toward(Vector2.ZERO, 600.0 * delta)
-	global_position += v * delta
+	global_position = _mov(global_position + v * delta)
 	var an := "down"
 	if abs(d.x) > abs(d.y):
 		an = "left" if d.x < 0 else "right"
@@ -216,3 +219,9 @@ func herir(d: float, dir: Vector2) -> bool:
 	elif clase == "elite":
 		empuje += dir * Config.f("enemigos", "empuje_golpe") * 0.3
 	return pv <= 0.0
+
+## Colisión con el mapa horneado (0.11). Los intangibles (evanescentes) atraviesan paredes.
+func _mov(nueva: Vector2) -> Vector2:
+	if mapa == null or not mapa.activo or intangible():
+		return nueva
+	return mapa.mover(global_position, nueva)

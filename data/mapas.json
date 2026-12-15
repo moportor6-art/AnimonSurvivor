@@ -1,0 +1,127 @@
+{
+ "mapas": [
+  {
+   "id": "campo",
+   "nombre": "Campo abierto",
+   "sub": "Pradera sin límites (modo clásico)",
+   "carpeta": "",
+   "pin": [
+    0.62,
+    0.3
+   ],
+   "especies": [],
+   "climas": [
+    "clear",
+    "rain",
+    "fog",
+    "harsh_sun",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {},
+   "region": ""
+  },
+  {
+   "id": "ruta5",
+   "nombre": "Zona 05",
+   "sub": "Fortaleza Lumen",
+   "carpeta": "res://assets/mapas/ruta5/",
+   "pin": [
+    0.42,
+    0.47
+   ],
+   "especies": [
+    "chagma",
+    "dionybble",
+    "fulgaze",
+    "garbasilisk",
+    "impetoad",
+    "kerocrack",
+    "lampecko",
+    "lopyuna",
+    "obsidedge",
+    "rainxy",
+    "smellwing"
+   ],
+   "climas": [
+    "clear",
+    "rain",
+    "heavy_rain",
+    "fog",
+    "harsh_sun",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {},
+   "region": "centro"
+  },
+  {
+   "id": "ruta18",
+   "nombre": "Zona 18",
+   "sub": "Praderas nevadas del norte",
+   "carpeta": "res://assets/mapas/ruta18/",
+   "pin": [
+    0.2,
+    0.3
+   ],
+   "especies": [
+    "cimitrick",
+    "kerocrack",
+    "quidvil",
+    "rainxy",
+    "rushog",
+    "smellwing",
+    "soblin",
+    "tamboad",
+    "toxigall"
+   ],
+   "climas": [
+    "clear",
+    "snow",
+    "hail",
+    "fog",
+    "rain"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {
+    "mapa": "ruta5",
+    "minutos": 10
+   },
+   "region": "norte"
+  },
+  {
+   "id": "ruta14",
+   "nombre": "Zona 14",
+   "sub": "Costa del sur",
+   "carpeta": "res://assets/mapas/ruta14/",
+   "pin": [
+    0.78,
+    0.82
+   ],
+   "especies": [
+    "bibrickle",
+    "cimitrick",
+    "cocopa",
+    "dionybble",
+    "meloquinia",
+    "mimiral",
+    "quidvil",
+    "rainxy",
+    "strinpilla"
+   ],
+   "climas": [
+    "clear",
+    "harsh_sun",
+    "sandstorm",
+    "rain",
+    "ashes_rain"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {
+    "mapa": "ruta18",
+    "minutos": 10
+   },
+   "region": "sur"
+  }
+ ]
+}

@@ -4,6 +4,8 @@ extends Node
 signal aviso(texto: String)
 signal jefe_aparecio(enemigo, final: bool)
 
+var mapa = null
+var clima = null
 var run
 var spawner
 var tamer
@@ -35,6 +37,8 @@ func setup(p_run, p_spawner, p_tamer, p_camara: Camera2D) -> void:
 func punto_aparicion() -> Vector2:
 	var vp := camara.get_viewport_rect().size / camara.zoom
 	var r := vp.length() * 0.5 + 40.0
+	if mapa != null and mapa.activo:
+		return mapa.punto_en_anillo(tamer.global_position, r, r + 160.0)
 	return tamer.global_position + Vector2.RIGHT.rotated(randf() * TAU) * r
 
 func nivel_enemigo() -> int:
@@ -44,7 +48,22 @@ func especies_disponibles() -> int:
 	var n := Config.i("enemigos", "especies_inicio") + int(run.minuto() * Config.f("enemigos", "especies_por_min"))
 	return clamp(n, 1, _pool_especies.size())
 
+## Especies propias del mapa (SpawnMaps originales) con prioridad, mezcladas con el resto del pool
+func especies_mapa() -> Array:
+	if mapa == null or not mapa.activo:
+		return []
+	var l: Array = mapa.def.get("especies", []).filter(func(x): return Data.animon.has(x))
+	if clima != null and clima.noche:
+		l = l.filter(func(x): return not Data.animon[x].get("solo_dia", false))
+	return l
+
 func especie_aleatoria() -> String:
+	var propias := especies_mapa()
+	if not propias.is_empty() and randf() < Config.f("mapa", "especies_propias"):
+		# las primeras del pool (más débiles) al principio; el resto se abre con el tiempo
+		propias.sort_custom(func(x, y): return Data.poder_total(x) < Data.poder_total(y))
+		var n: int = clamp(2 + int(run.minuto() / 2.0), 1, propias.size())
+		return propias[randi() % n]
 	return _pool_especies[randi() % especies_disponibles()]
 
 ## Especie débil para invocaciones (la mitad más baja de las disponibles)
@@ -91,7 +110,7 @@ func _evanescentes(delta: float) -> void:
 	if _evanescente_t > 0.0:
 		return
 	var V := Config.seccion("evanescentes")
-	_evanescente_t = float(V["cada_seg"])
+	_evanescente_t = float(V["cada_seg"]) / (Config.f("ciclo", "noche_evanescentes") if clima != null and clima.noche else 1.0)
 	for i in int(V["cantidad"]):
 		var id := especie_aleatoria()
 		var e = spawner.crear(id, nivel_enemigo() + 2, punto_aparicion(), "normal", {"evanescente": true, "arquetipo": ""})
@@ -118,6 +137,8 @@ func _hordas(delta: float) -> void:
 	var ang := randf() * TAU
 	for i in cant:
 		var pos: Vector2 = tamer.global_position + Vector2.RIGHT.rotated(ang + randf_range(-0.5, 0.5)) * randf_range(380, 460)
+		if mapa != null and mapa.activo:
+			pos = mapa.cercano_transitable(pos)
 		spawner.crear(id, nivel_enemigo(), pos)
 
 func _elites(delta: float) -> void:
@@ -151,3 +172,11 @@ func _jefes() -> void:
 
 func es_jefe_final(e) -> bool:
 	return e == jefe_final
+
+## Guardado (0.11): jefes ya superados. Si el último jefe seguía vivo, vuelve a aparecer al cargar.
+func jefes_para_guardar() -> int:
+	var vivo: bool = jefe_actual != null and is_instance_valid(jefe_actual) and jefe_actual.activo and jefe_actual.clase == "jefe"
+	return _jefes_hechos - (1 if vivo else 0)
+
+func restaurar_jefes(n: int) -> void:
+	_jefes_hechos = max(0, n)

@@ -7,6 +7,8 @@ const Hud := preload("res://scripts/ui/hud.gd")
 const Meta := preload("res://scripts/meta/meta.gd")
 const MetaUI := preload("res://scripts/ui/meta_ui.gd")
 const Kit := preload("res://scripts/ui/ui_kit.gd")
+const MundoUI := preload("res://scripts/ui/mundo_ui.gd")
+const Guardado := preload("res://scripts/meta/guardado.gd")
 
 var _sel := "cadedro"
 var _info: RichTextLabel
@@ -132,6 +134,19 @@ func _ready() -> void:
 	_start.pressed.connect(_jugar)
 	Kit.estilo_boton(_start)
 	pv.add_child(_start)
+	var hay_guardada := false
+	for n in range(1, Config.i("guardado", "ranuras") + 1):
+		hay_guardada = hay_guardada or Guardado.existe(n)
+	var bc := Button.new()
+	bc.text = "Partidas guardadas" + (" (continuar)" if hay_guardada else "")
+	bc.custom_minimum_size = Vector2(0, 44)
+	bc.icon = Data.tex("res://assets/ui/mapa/guardar_b.png")
+	bc.expand_icon = true
+	bc.add_theme_constant_override("icon_max_width", 22)
+	Kit.estilo_boton(bc)
+	bc.add_theme_font_size_override("font_size", 17)
+	bc.pressed.connect(_abrir_mundo.bind("partidas"))
+	pv.add_child(bc)
 	var fila1 := HBoxContainer.new()
 	pv.add_child(fila1)
 	for par in [["Tienda", "dinero", 0], ["Logros", "logros", 1], ["Animonpedia", "notas", 2]]:
@@ -221,4 +236,9 @@ func _jugar() -> void:
 	if not Meta.inicial_desbloqueado(_sel):
 		return
 	Data.starter = _sel
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	_abrir_mundo("mapa")
+
+func _abrir_mundo(modo: String) -> void:
+	var w = MundoUI.new()
+	add_child(w)
+	w.abrir(modo)

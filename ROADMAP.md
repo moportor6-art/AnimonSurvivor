@@ -25,8 +25,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **0.8** | **Holoken de Trey (el "yo-yo" de los Lumen)**: Trey lanza el Holoken como ataque propio, más débil que los Animon (daño bajo, empuje, aturdir breve), con las animaciones originales `Trey_Holoken_Launch_*`; mejorable por niveles y con los 13 poderes Holoken por tipo (`*PowerPages`) como mejoras; configurable en `balance.json > holoken`. Progresión y meta-progresión: mejoras por categoría, quirks originales, evolución de skills por datos. **Tienda permanente** con la moneda de las partidas. **Logros y desbloqueos** (iniciales, mapas). **Animonpedia** con bonos por capturar y derrotar especies | ✅ |
 | **0.9** | **Objetos activos, Holotabla y progresión del Holoken** (detalle abajo): **Holotabla** original (patinete que levita) como botón temporal de velocidad con sus animaciones `Holoboard*` en 8 direcciones; resto de objetos clave y de entrenamiento del original; **Holoken que se mejora con dinero del juego** (no empieza con todo su potencial); opción **auto-aprender skills** o elegir a mano con la Memopiedra | ✅ |
 | 0.10 | Enemigos: arquetipos (rápido, resistente, curandero, a distancia con sus skills, explosivo, invocador). **Comportamientos**: manadas, ladrones que roban gemas y huyen, los que huyen heridos, pasivos. Élites con habilidades, jefes con fases (`BossData`) y sus rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora). **Animon evanescentes** y **Animon perdidos** (variante rara con su paleta `LostPalette` y la Bilia perdida). **Segador**: enemigo imparable si pasas del tiempo del mapa | ✅ |
-| 0.11 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar. Desbloqueo de mapas por logros | ⏳ siguiente |
-| 0.12 | Motor de eventos: intérprete de los grafos originales (diálogos, mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos | |
+| 0.11 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar. Desbloqueo de mapas por logros. Fuentes, interactuables con poderes del Holoken, mapa de Talea y Aniespacio | ✅ |
+| 0.12 | Motor de eventos: intérprete de los grafos originales (diálogos, mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos. **Lumen rivales** con sus equipos, misiones originales y tiendas en el mapa. Más zonas horneadas | ⏳ siguiente |
 | 1.0 | Capítulo 1 completo con historia y cinemáticas. Audio (música, gritos de Animon, sonidos de skills). Soporte de mando. HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
@@ -108,18 +108,18 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Animon especiales (Anizord, Gongbog, Chromaura, Natmiss) | Apariciones raras con su logro original | 0.10 |
 | Rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora) | Jefes con fases | 0.10 |
 | Botín de cada Animon (`ItemDropInfos`) | Cada especie suelta sus materiales originales | 0.10 |
-| Aniespacio (cajas) | Reserva de Animon entre partidas: elegir equipo inicial y guardar capturas | 0.11 |
+| Aniespacio (cajas) | Reserva de Animon entre partidas: elegir equipo inicial y guardar capturas | 0.11 ✅ |
 | Animon que siguen a Trey (`CanFollow`) y emociones | Ya siguen; se añaden los emotes originales | 1.0 |
 | Gritos (`Cry`) | Audio de cada Animon | 1.0 |
 
 ### Mundo y combate
 | Sistema original | Cómo entra en el survivor | Versión |
 |---|---|---|
-| Ciclo día/noche y Animon que solo salen a ciertas horas | Cambia los spawns de cada mapa | 0.11 |
-| **Clima original**: lluvia (Agua más fuerte, skills baratas cuestan más), ceniza (Fuego explota), niebla (menos precisión; Hielo, Digital y Virus más fuertes, Aura más débil), tormenta de arena (Aura daña a todos, Roca más fuerte) | Climas por mapa con esos mismos efectos | 0.11 |
-| Manipular Anivis y obstáculos del mapa (bombas frutales, ventiladores de aura, candados ancestrales, plataformas de teletransporte, cristales de anivita) | Interactuables en los mapas que se activan con los poderes del Holoken | 0.11 |
-| Fuentes (descanso y creación) | Punto de descanso en el mapa: curar y cocinar | 0.11 |
-| Mapa de Talea (`UIMap`, puntos de interés) | Selección de mapa con el mapa original | 0.11 |
+| Ciclo día/noche y Animon que solo salen a ciertas horas | Cambia los spawns de cada mapa | 0.11 ✅ |
+| **Clima original**: lluvia (Agua más fuerte, skills baratas cuestan más), ceniza (Fuego explota), niebla (menos precisión; Hielo, Digital y Virus más fuertes, Aura más débil), tormenta de arena (Aura daña a todos, Roca más fuerte) | Climas por mapa con esos mismos efectos | 0.11 ✅ |
+| Manipular Anivis y obstáculos del mapa (bombas frutales, ventiladores de aura, candados ancestrales, plataformas de teletransporte, cristales de anivita) | Interactuables en los mapas que se activan con los poderes del Holoken (cristales, bombas y ventiladores hechos; candados y teletransportes con los eventos) | 0.11 ✅ / 0.12 |
+| Fuentes (descanso y creación) | Punto de descanso en el mapa: curar (hecho); cocinar llega con la Cocina | 0.11 ✅ / 1.x |
+| Mapa de Talea (`UIMap`, puntos de interés) | Selección de mapa con el mapa original | 0.11 ✅ |
 | **Lumen rivales** (`LumenData`, 298 Lumen con sus equipos) | Lumen enemigos que aparecen con sus Animon | 0.12 |
 | **Campamentos Lumen**, escuadrones, capitanes y vicecapitanes | Desafíos de conquista con beneficios temporales y tiendas | 0.12 |
 | Misiones y tareas (88 misiones originales) | Objetivos opcionales en las partidas y en el modo historia | 0.12 |
@@ -169,10 +169,10 @@ Recursos encontrados en el cliente: `team17_battle_scene_textures`, `game_ui_ass
 | Mejoras permanentes con moneda (Kafra → tienda de Lumen) | 0.8 |
 | Comportamientos de monstruos (manadas, ladrones, los que huyen, invocadores) | 0.10 |
 | Segador (enemigo imparable al pasarse del tiempo) | 0.10 |
-| Hora del día, clima y elemento por mapa | 0.11 |
-| Minimapa y flecha guía | 0.11 |
-| Guardado con ranuras, respaldo y exportar/importar | 0.11 |
-| Guardar y salir a mitad de partida | 0.11 |
+| Hora del día, clima y elemento por mapa | 0.11 ✅ |
+| Minimapa y flecha guía | 0.11 ✅ |
+| Guardado con ranuras, respaldo y exportar/importar | 0.11 ✅ |
+| Guardar y salir a mitad de partida | 0.11 ✅ |
 | Tutorial inicial | 0.12 |
 | Simulador de balance con bot (`_test/bal.gd` → `tools/simular`) | ya existe; se formaliza en 0.4 |
 

@@ -7,6 +7,7 @@ signal pausa_pedida
 
 const Kit := preload("res://scripts/ui/ui_kit.gd")
 const Joystick := preload("res://scripts/player/joystick.gd")
+const Minimapa := preload("res://scripts/ui/minimapa.gd")
 
 ## Diseño por defecto: x, y = fracción de pantalla (esquina superior izquierda); w, h = tamaño base en px
 const DEFS := {
@@ -20,10 +21,11 @@ const DEFS := {
 	"aviso": {"nombre": "Avisos", "x": 0.2, "y": 0.2, "w": 768, "h": 40},
 	"equipo": {"nombre": "Equipo", "x": 0.01, "y": 0.86, "w": 540, "h": 84},
 	"fps": {"nombre": "Contador de FPS", "x": 0.01, "y": 0.12, "w": 90, "h": 26},
-	"skills": {"nombre": "Avisos de skill", "x": 0.72, "y": 0.26, "w": 340, "h": 200},
+	"skills": {"nombre": "Avisos de skill", "x": 0.6, "y": 0.26, "w": 340, "h": 200},
 	"joystick": {"nombre": "Joystick fijo", "x": 0.06, "y": 0.6, "w": 180, "h": 180},
 	"objetos": {"nombre": "Objetos (bolsa)", "x": 0.6, "y": 0.86, "w": 500, "h": 84},
 	"activos": {"nombre": "Holotabla y habilidades", "x": 0.72, "y": 0.72, "w": 350, "h": 80},
+	"minimapa": {"nombre": "Minimapa, clima y hora", "x": 0.865, "y": 0.12, "w": 150, "h": 186},
 }
 const BASE := {"esc": 1.0, "rot": 0.0, "op": 1.0, "oculto": false}
 
@@ -53,6 +55,7 @@ var _obj_t := 0.0
 var activos = null
 var caja_activos: HBoxContainer
 var _slots_act := {}
+var minimapa
 
 func _ready() -> void:
 	layer = 10
@@ -156,6 +159,8 @@ func _construir_contenido() -> void:
 	caja_activos.add_theme_constant_override("separation", 4)
 	caja_activos.alignment = BoxContainer.ALIGNMENT_END
 	_llenar(piezas["activos"], caja_activos)
+	minimapa = Minimapa.new()
+	_llenar(piezas["minimapa"], minimapa)
 	piezas["activos"].mouse_filter = Control.MOUSE_FILTER_PASS
 
 	caja_objetos = HBoxContainer.new()

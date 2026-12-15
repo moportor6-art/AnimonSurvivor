@@ -1,5 +1,48 @@
 # Changelog de Animon Survivor
 
+## 0.11 — Mapas originales, clima, día/noche, minimapa, guardado y Aniespacio (llega como parche)
+
+### Mapas originales horneados de 3D a 2D
+- Tres zonas reales del cliente pasadas a vista cenital con sus **colisiones** (acantilados, agua, muros, rocas y colliders originales): **Zona 05** (Fortaleza Lumen, centro), **Zona 18** (praderas nevadas del norte) y **Zona 14** (costa del sur).
+- Cada zona usa los Animon de su **`SpawnMap` original** (la mayoría de las apariciones; el resto del pool sigue entrando con el tiempo).
+- Trey, los Animon y los enemigos **chocan y se deslizan** por las paredes; los evanescentes las atraviesan. Las apariciones, hordas y cofres salen siempre en zona transitable. Si un Animon se queda atascado lejos, vuelve junto a Trey.
+- Cámara limitada a los bordes del mapa. El **Campo abierto** (modo clásico sin paredes) sigue disponible.
+- Herramientas de horneado en `tools/hornear/` (ver su `LEEME.md`).
+
+### Mapa de Talea y desbloqueos
+- Al pulsar «¡A JUGAR!» se abre el **mapa original de Talea** (`GameMap`) con los **pines originales**: Animon de la zona (??? hasta verlos), climas posibles y récord.
+- **Desbloqueo:** Zona 18 tras sobrevivir 10 min en Zona 05; Zona 14 tras 10 min en Zona 18 (o ganar en la anterior). Configurable en `data/mapas.json`.
+
+### Clima original y ciclo de día/noche
+- Climas con los **iconos originales**: despejado, lluvia, lluvia intensa, nieve, granizo, niebla, tormenta de arena, lluvia de ceniza, sol abrasador y arcoíris. Cambian cada 5 min según el mapa.
+- **Efectos de las pantallas de carga originales:** lluvia (Agua más fuerte, skills baratas más lentas), ceniza (Fuego más fuerte y puede explotar), niebla (falla más; Hielo, Digital y Virus más fuertes, Aura más débil), tormenta de arena (Roca más fuerte; los Animon de Aura dañan a todos alrededor). Adaptados: nieve (enemigos más lentos, Hielo), granizo (daña poco a poco a los enemigos), sol abrasador (Fuego sí, Agua no) y arcoíris (más críticos).
+- **Día/noche** de 10 min con tinte de atardecer y noche. De noche salen **el doble de evanescentes y perdidos**.
+- **Evoluciones con condición original:** Cadedro → Nelumbier solo con lluvia (`RequiredWeather`), Chompuff tras 20 capturas (`EvolveChompuff`), Rushog → Blizzbull solo en el norte (`EvolveByArea`). Si un Animon está listo pero le falta el clima, se avisa y ese clima sale más a menudo.
+- Todo en `balance.json > clima` y `> ciclo`.
+
+### Minimapa
+- Pieza nueva del HUD (movible en el editor) con las piezas originales: círculo, puntero de Trey y norte. Muestra el mapa horneado, fuentes, cofres, élites, el jefe y una **flecha guía al jefe** cuando está fuera. Debajo: clima y hora.
+
+### Fuentes e interactuables
+- **Fuentes** (icono original): al acercarte curan a todo el equipo durante 10 s y luego se recargan.
+- **Interactuables que se activan con los poderes del Holoken:** cristales de anivita (Roca: sueltan Anivita/Cuarzo), bombas frutales (Fuego: explotan y dañan) y ventiladores de Aura (empujan y aturden).
+
+### Guardado
+- **3 ranuras**, **autoguardado** cada 60 s con **respaldo** (`.bak`, se usa si el principal falla) y escritura segura.
+- **Guardar y salir** desde la pausa; **Partidas guardadas** en el menú para continuar, **exportar** (código copiado al portapapeles y archivo), **importar** (pegar el código) y borrar.
+- Se guarda: mapa, tiempo, jefes superados, nivel/XP, Trey, mejoras, equipo completo (nivel, skills, rasgo, atributo, perdido, equipable, PV), bolsa, clima y hora. Los enemigos y gemas del suelo no se guardan. Al terminar la partida la ranura se borra.
+
+### Aniespacio (cajas)
+- El equipo con el que terminas una partida se guarda en el **Aniespacio** (mejor nivel por especie, hasta 30).
+- En el mapa de Talea eliges **1 Animon extra** de la caja para empezar (entra a Nv 5 como máximo para no romper el equilibrio). Configurable en `balance.json > aniespacio`.
+
+### Problemas conocidos
+- La vegetación instanciada por GPU (hierba y árboles) no sale en el horneado; el suelo se ve algo vacío en praderas.
+- Solo 3 zonas por ahora; el resto se hornea con la misma herramienta.
+
+### Pruebas
+- Smoke: 118/118. Pruebas nuevas de mapas (`_test/mapas.gd`): 45/45 (colisiones, apariciones, especies del SpawnMap, fuentes, cristales/bombas, climas y sus efectos, evolución por lluvia, día/noche, guardar/respaldo/exportar/importar/cargar, desbloqueo, Aniespacio). Lógica con 150 enemigos en Zona 18: ~1,4 ms por frame.
+
 ## 0.10 — Enemigos con identidad: arquetipos, jefes con fases, atributos, perdidos, evanescentes y Segador (llega como parche)
 
 ### Arquetipos (según los datos originales de cada especie)

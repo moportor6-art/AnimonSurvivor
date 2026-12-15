@@ -27,6 +27,9 @@ var _frames := {}
 var objetos := {}
 var objetos_cat := {}
 var _tex := {}
+## Mapas (0.11)
+var mapas: Array = []
+var mapa_id := "campo"
 
 func _ready() -> void:
 	var f := FileAccess.open("res://data/animon.json", FileAccess.READ)
@@ -36,6 +39,8 @@ func _ready() -> void:
 		animon[a["id"]] = a
 		lista.append(a)
 	_heredar_skills()
+	if FileAccess.file_exists("res://data/mapas.json"):
+		mapas = JSON.parse_string(FileAccess.get_file_as_string("res://data/mapas.json"))["mapas"]
 	var fo := FileAccess.open("res://data/objetos.json", FileAccess.READ)
 	if fo:
 		for o in JSON.parse_string(fo.get_as_text())["objetos"]:
@@ -66,6 +71,12 @@ func _heredar_skills() -> void:
 			if not nombres.has(s["nombre"]):
 				nombres[s["nombre"]] = true
 				animon[id]["skills"].append(s)
+
+func mapa_def(id: String) -> Dictionary:
+	for m in mapas:
+		if m["id"] == id:
+			return m
+	return {}
 
 func tex(path: String) -> Texture2D:
 	if path == "":

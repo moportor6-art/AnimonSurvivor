@@ -117,6 +117,11 @@ static func especie(id: String) -> Dictionary:
 		datos["especies"][id] = {"vistos": 0, "derrotados": 0, "capturados": 0}
 	return datos["especies"][id]
 
+static func registrado(id: String) -> bool:
+	_asegurar()
+	var e: Dictionary = datos["especies"].get(id, {})
+	return int(e.get("vistos", 0)) + int(e.get("derrotados", 0)) + int(e.get("capturados", 0)) > 0
+
 static func ver(id: String) -> void:
 	var e := especie(id)
 	e["vistos"] = int(e["vistos"]) + 1

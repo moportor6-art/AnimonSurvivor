@@ -678,5 +678,115 @@
   "furor_mult": 1.5,
   "equilibrio_por_atributo": 0.03,
   "bilia_atributo_mult": 3.0
+ },
+ "mapa": {
+  "ppu": 24,
+  "especies_propias": 0.8,
+  "empuje_borde": 1.0,
+  "fuentes": 2,
+  "fuente_cura_pct": 0.05,
+  "fuente_seg": 10,
+  "fuente_recarga": 75,
+  "fuente_radio": 60,
+  "cristales": 6,
+  "bombas": 4,
+  "ventiladores": 2,
+  "bomba_radio": 110,
+  "bomba_dano": 0.6,
+  "ventilador_radio": 170,
+  "ventilador_empuje": 700,
+  "cristal_botin": [
+   "anivite",
+   "anivite_mas",
+   "quarzo"
+  ],
+  "teletransporte_dist": 420
+ },
+ "ciclo": {
+  "duracion_seg": 600,
+  "dia": 0.6,
+  "atardecer": 0.1,
+  "noche": 0.2,
+  "amanecer": 0.1,
+  "noche_color": "5a6aa8",
+  "atardecer_color": "ffb98a",
+  "noche_evanescentes": 2.0,
+  "noche_perdidos": 2.0,
+  "empieza": 0.0
+ },
+ "clima": {
+  "cambio_seg": 300,
+  "prob_despejado": 0.4,
+  "efectos": {
+   "rain": {
+    "tipos": {
+     "11": 1.25
+    },
+    "cd_baratas": 1.15
+   },
+   "heavy_rain": {
+    "tipos": {
+     "11": 1.4
+    },
+    "cd_baratas": 1.25
+   },
+   "ashes_rain": {
+    "tipos": {
+     "9": 1.25
+    },
+    "explosion_fuego": 0.15,
+    "explosion_radio": 60
+   },
+   "fog": {
+    "tipos": {
+     "7": 1.2,
+     "12": 1.2,
+     "6": 1.2,
+     "3": 0.8
+    },
+    "fallos": 0.12
+   },
+   "sandstorm": {
+    "tipos": {
+     "5": 1.25
+    },
+    "aura_salpica": 0.15,
+    "aura_radio": 90
+   },
+   "snow": {
+    "tipos": {
+     "7": 1.25
+    },
+    "enemigos_vel": 0.9
+   },
+   "hail": {
+    "tipos": {
+     "7": 1.15
+    },
+    "granizo_dano": 0.004
+   },
+   "harsh_sun": {
+    "tipos": {
+     "9": 1.25,
+     "11": 0.85
+    }
+   },
+   "rainbow": {
+    "criticos": 1.3
+   },
+   "clear": {}
+  },
+  "prob_preferido": 0.6
+ },
+ "guardado": {
+  "ranuras": 3,
+  "autoguardado_seg": 60,
+  "borrar_al_terminar": true
+ },
+ "aniespacio": {
+  "max_caja": 30,
+  "extras_inicio": 1,
+  "nivel_extra": 5,
+  "guardar_al_terminar": true
  }
 }

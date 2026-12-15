@@ -3,6 +3,8 @@ extends Node2D
 
 signal murio
 
+var mapa = null
+var mirada := Vector2.DOWN
 var velocidad := 120.0
 var pv_max := 100.0
 var pv := 100.0
@@ -86,7 +88,8 @@ func _process(delta: float) -> void:
 	var v := dir_input
 	if v.length() > 1.0:
 		v = v.normalized()
-	position += v * velocidad * delta
+	var nueva := position + v * velocidad * delta
+	position = mapa.mover(position, nueva) if mapa != null else nueva
 	if invuln > 0.0:
 		invuln -= delta
 		_spr.modulate.a = 0.4 if int(invuln * 20) % 2 == 0 else 1.0
@@ -100,6 +103,7 @@ func _process(delta: float) -> void:
 	if regen > 0.0:
 		pv = min(pv_max, pv + regen * delta)
 	if v.length() > 0.1:
+		mirada = v.normalized()
 		_col = _dir_col(v)
 		_t += delta * (6.0 + 8.0 * v.length())
 		_frame = int(_t) % 6
@@ -173,3 +177,6 @@ func recibir_dano(d: float) -> void:
 func punto_trail(dist: float) -> Vector2:
 	var i: int = clamp(int(dist / 4.0), 0, trail.size() - 1)
 	return trail[i]
+
+func dir_mirada() -> Vector2:
+	return mirada

@@ -6,6 +6,7 @@ const Meta := preload("res://scripts/meta/meta.gd")
 ## originales (curar, escudos, provocar), caída/reanimación, niveles y evolución.
 
 signal equipo_cambiado
+signal aviso_evolucion(texto: String)
 signal evoluciono(viejo: String, nuevo: String)
 signal skill_nueva(m, s)
 signal aprendio(companion, skill: Dictionary)
@@ -39,6 +40,8 @@ var upgrades
 var run
 var objetos
 var perdido_siguiente := false
+var clima
+var mapa
 var en_emergencia := false
 var _angulo := 0.0
 
@@ -62,6 +65,7 @@ func activos() -> Array:
 
 func agregar(id: String, nv: int):
 	var m = Companion.new()
+	m.mapa = mapa
 	m.position = tamer.global_position + Vector2(randf_range(-20, 20), 20)
 	mundo.add_child(m)
 	m.perdido = perdido_siguiente
@@ -167,14 +171,7 @@ func subir(m, n: int) -> void:
 		for s in m.apoyo[k]:
 			antes.append(s["nombre"])
 	m.nivel += n
-	for e in Data.animon[m.id]["evoluciona"]:
-		if m.nivel >= int(e["nivel"]):
-			var viejo: String = m.id
-			m.setup(e["a"], m.nivel)
-			m.destello()
-			recalcular_sinergias()
-			evoluciono.emit(viejo, m.id)
-			break
+	intentar_evolucion(m)
 	m.refrescar_skills()
 	if Opciones.g("auto_skills"):
 		for s in m.skills:
@@ -196,6 +193,49 @@ func subir(m, n: int) -> void:
 				aprendio.emit(m, s)
 	equipo_cambiado.emit()
 
+## Evolución por nivel con las condiciones originales (clima, capturas, región)
+func intentar_evolucion(m) -> bool:
+	for e in Data.animon[m.id]["evoluciona"]:
+		if m.nivel >= int(e["nivel"]) and not evo_ok(e):
+			_avisar_condicion(m, e)
+		if m.nivel >= int(e["nivel"]) and evo_ok(e):
+			var viejo: String = m.id
+			m.setup(e["a"], m.nivel)
+			m.destello()
+			recalcular_sinergias()
+			evoluciono.emit(viejo, m.id)
+			return true
+	return false
+
+## Evolución esperando su condición: avisar una vez y pedir al clima que la favorezca
+var _avisados := {}
+func _avisar_condicion(m, e: Dictionary) -> void:
+	var c: Dictionary = e.get("condicion", {})
+	if c.has("clima") and clima != null:
+		for x in c["clima"]:
+			if not clima.preferir.has(x):
+				clima.preferir.append(x)
+	if not _avisados.has(m.id):
+		_avisados[m.id] = true
+		aviso_evolucion.emit("%s está listo para evolucionar %s" % [Data.animon[m.id]["nombre"], c.get("texto", "")])
+
+func evo_ok(e: Dictionary) -> bool:
+	var c: Dictionary = e.get("condicion", {})
+	if c.has("clima") and clima != null and not c["clima"].has(clima.actual):
+		return false
+	if c.has("capturas") and Meta.contador("capturas") < int(c["capturas"]):
+		return false
+	if c.has("region") and mapa != null and mapa.activo and mapa.def.get("region", "") != c["region"]:
+		return false
+	return true
+
+## Al cambiar el clima o la zona, revisar evoluciones pendientes
+func revisar_evoluciones() -> void:
+	for m in equipo:
+		if not m.caido and intentar_evolucion(m):
+			m.refrescar_skills()
+	equipo_cambiado.emit()
+
 func subir_todos(n: int) -> void:
 	for m in equipo:
 		subir(m, n)
@@ -205,6 +245,10 @@ var escolta = null
 var _sinergias := {}
 
 func actualizar(delta: float) -> void:
+	if mapa != null and mapa.activo:
+		for m in equipo:
+			if m.global_position.distance_to(tamer.global_position) > Config.f("mapa", "teletransporte_dist"):
+				m.global_position = mapa.cercano_transitable(tamer.global_position + Vector2(randf_range(-30, 30), 24))
 	_elegir_escolta()
 	var en_formacion := []
 	for m in equipo:
@@ -322,7 +366,7 @@ func _atacar(m, delta: float) -> void:
 		var ra := rasgo_atributo(m, s, dano)
 		s = ra[0]
 		dano = ra[1]
-		if Quirks.falla(m):
+		if Quirks.falla(m) or (clima != null and clima.fallo()):
 			fx_fallo(m)
 		elif int(s.get("contacto", 0)) == 1:
 			projectiles.contacto(m, s, obj, dano)
