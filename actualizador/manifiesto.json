@@ -1,13 +1,13 @@
 {
- "version": "0.20",
+ "version": "1.0",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "0.20: soporte de mando, Iotamor y Pymant originales. 0.19: tienda Lumen, campamentos, candados, teletransportes, periódico. 0.18.x: gráficos, economía y jefes",
+ "notas": "1.0: HUD como el original (selector Q/E, misiones, nombre de zona), Nada jugable, Afecto y Sincronía, imagen y misiones del capítulo 1. Incluye 0.18.1 a 0.20",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.20.pck",
-  "tam": 193733104,
-  "sha256": "20ca5873abfd8d9dbe362fdd85a95cdf7c7174a79837efcdd2e8a34e07865373"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.0.pck",
+  "tam": 194920080,
+  "sha256": "9d6c8607fa75c9f9b054bbf766b4826ac8bc7530f46ad4418156d4178b04b4df"
  },
  "apk": {
   "version": "0.12",
