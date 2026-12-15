@@ -1,13 +1,13 @@
 {
- "version": "0.19",
+ "version": "0.20",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "0.19: tienda Lumen, beneficios de campamento, candados ancestrales, teletransportes, Flauta mística y La gaceta Lumen. 0.18.2: gráficos del original (colores, agua, hierba, sombras). 0.18.1: economía y jefes",
+ "notas": "0.20: soporte de mando, Iotamor y Pymant originales. 0.19: tienda Lumen, campamentos, candados, teletransportes, periódico. 0.18.x: gráficos, economía y jefes",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.19.pck",
-  "tam": 192762640,
-  "sha256": "899a58a484f696b2f16c24898f22d1e04b03a9b2aac28a285e4a398d15f9db92"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.20.pck",
+  "tam": 193733104,
+  "sha256": "20ca5873abfd8d9dbe362fdd85a95cdf7c7174a79837efcdd2e8a34e07865373"
  },
  "apk": {
   "version": "0.12",
