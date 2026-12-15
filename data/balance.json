@@ -520,6 +520,7 @@
    "empuje": 320,
    "aturdir": 0.8,
    "anim": 1.2,
+   "auto_enemigos": 3,
    "cd": 14.0
   },
   "sincronia": {
@@ -888,6 +889,7 @@
  "vegetacion": {
   "densidad": 1.0,
   "escala_hierba": 0.85,
+  "hierba_ancho": 1.0,
   "escala_arboles": 0.55,
   "tronco_radio": 0.35,
   "hierba_base": 0.62,

@@ -19,16 +19,51 @@ static func estado() -> Dictionary:
 	_asegurar()
 	return Meta.datos["historia"]
 
-static func pasos() -> Array:
+## 1.1: la historia tiene capítulos. 1 = Pueblo Iris (datos["pasos"]), 2 = Magnolia (datos["cap2"]["pasos"]).
+const CAPITULOS := {1: "Pueblo Iris", 2: "Magnolia"}
+
+static func capitulo() -> int:
+	return int(estado().get("capitulo", 1))
+
+static func nombre_capitulo(n := 0) -> String:
+	return str(CAPITULOS.get(n if n > 0 else capitulo(), ""))
+
+static func pasos_de(n: int) -> Array:
 	_asegurar()
+	if n == 2 and datos.has("cap2"):
+		return datos["cap2"]["pasos"]
 	return datos["pasos"]
+
+static func pasos() -> Array:
+	return pasos_de(capitulo())
+
+static func hay_siguiente() -> bool:
+	_asegurar()
+	return capitulo() == 1 and datos.has("cap2")
+
+## Pasa al capítulo siguiente (las variables de la historia se conservan, como en el original)
+static func avanzar_capitulo() -> void:
+	var est := estado()
+	var comp: Array = est.get("completos", [])
+	if not comp.has(capitulo()):
+		comp.append(capitulo())
+	est["completos"] = comp
+	est["capitulo"] = capitulo() + 1
+	est["paso"] = 0
+	est["nodo"] = ""
+	est["visto"] = false
+	guardar()
 
 static func evento(id: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/eventos/%s.json" % id))
 
 static func reiniciar() -> void:
 	_asegurar()
-	Meta.datos["historia"] = {"paso": 0, "nodo": "", "vars": {}, "misiones": {}, "visto": true}
+	var ant: Dictionary = Meta.datos.get("historia", {})
+	var cap: int = int(ant.get("capitulo", 1))
+	Meta.datos["historia"] = {"paso": 0, "nodo": "", "vars": {}, "misiones": {}, "visto": true, "capitulo": cap, "completos": ant.get("completos", [])}
+	if cap > 1:   # el capítulo 2 sigue al 1: conserva las variables para no repetir lo ya contado
+		Meta.datos["historia"]["vars"] = ant.get("vars", {})
 	combate = {}
 	resultado = ""
 	Meta.guardar()
@@ -49,6 +84,12 @@ static func fondo(paso_id: String, lugar := "") -> String:
 		return "res://assets/historia/fondo/cielo.jpg"
 	if l.contains("bosco") or l.contains("percorso"):
 		return "res://assets/historia/fondo/bosque.jpg"
+	if paso_id.begins_with("mg_main"):   # Magnolia: ciudad (el edificio AARI, el club y el estadio son interiores)
+		var interior := ["aari", "club", "stadium", "ander", "memories", "trey1", "blanco", "lab"]
+		for k in interior:
+			if paso_id.contains(k) or l.contains(k):
+				return "res://assets/historia/fondo/interior.jpg"
+		return "res://assets/historia/fondo/pueblo.jpg"
 	if l.contains("kapan") or l.contains("lab"):
 		return "res://assets/historia/fondo/interior.jpg"
 	if l.contains("borgo") or l.contains("iride"):
@@ -61,12 +102,17 @@ static func fondo(paso_id: String, lugar := "") -> String:
 
 ## Mapa survivor donde se juega cada combate de la historia
 static func mapa_combate(paso_id: String) -> String:
-	if paso_id.contains("_bid"):
+	if paso_id.contains("_bid") or paso_id.begins_with("mg_main"):
 		return "ruta5"
 	return "ruta1"
 
 static func capitulo_completo() -> bool:
 	return int(estado()["paso"]) >= pasos().size()
 
+## Si el capítulo 1 ya estaba terminado (guardados de la 1.0), pasa solo al 2
+static func ajustar_capitulo() -> void:
+	if hay_siguiente() and capitulo_completo() and bool(estado().get("visto", false)):
+		avanzar_capitulo()
+
 static func progreso_texto() -> String:
-	return "%d/%d escenas" % [mini(int(estado()["paso"]), pasos().size()), pasos().size()]
+	return "%d/%d" % [mini(int(estado()["paso"]), pasos().size()), pasos().size()]

@@ -117,6 +117,7 @@ func _graficos() -> void:
 	_casilla(v, "Mapas en 3D (vista inclinada como el original; se aplica al empezar partida)", "vista3d")
 	_opcion(v, "Vegetación de los mapas", "vegetacion", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (móviles)", "Sin vegetación"])
 	_casilla(v, "Mostrar FPS", "mostrar_fps")
+	_casilla(v, "Nada: lanzar Manipular Anivis automáticamente", "anivis_auto")
 	_casilla(v, "Escena de evolución", "escena_evolucion")
 	_casilla(v, "Aprender skills automáticamente (si no, eliges qué skill reemplazar)", "auto_skills")
 	_casilla(v, "Cambio inteligente al capturar con el equipo lleno (sin preguntar)", "cambio_inteligente")

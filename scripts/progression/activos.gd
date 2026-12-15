@@ -421,8 +421,24 @@ func _ciclar_poder() -> void:
 	fx.texto(tamer.global_position + Vector2(0, -74), t, Color(0.85, 0.95, 1), 0.9)
 
 # ---------------------------------------------------------------- bucle
+## Manipular Anivis (Nada) se lanza solo cuando está listo y hay algo a lo que servir:
+## al menos N enemigos en el radio, o un objeto del mapa que pida un poder.
+func _anivis_util() -> bool:
+	var p: Vector2 = tamer.global_position
+	if spawner.consultar(p, c("anivis", "radio") * 0.8).size() >= int(c("anivis", "auto_enemigos")):
+		return true
+	var mapa = tamer.mapa
+	if mapa != null and mapa.activo:
+		for it in mapa.interactuables:
+			if it["vivo"] and it["pos"].distance_to(p) <= c("anivis", "radio_objetos") * 0.8 \
+					and int(it.get("poder", PODER_OBJETO.get(it["tipo"], 0))) > 0:
+				return true
+	return false
+
 func actualizar(delta: float) -> void:
 	_actualizar_moka(delta)
+	if disponibles.has("anivis") and bool(Opciones.g("anivis_auto")) and puede("anivis") and _anivis_util():
+		usar("anivis")
 	for id in disponibles:
 		if id == "moka" and _moka_fase != "":
 			continue

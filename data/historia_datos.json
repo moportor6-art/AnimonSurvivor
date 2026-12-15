@@ -33,6 +33,46 @@
   "main_23_pc_juliasquadrontutorial",
   "new_main_24_afterwinvssquadron"
  ],
+ "cap2": {
+  "nombre": "Magnolia",
+  "pasos": [
+   "mg_main_1_enteringcity",
+   "mg_main_2_ander",
+   "mg_main_3_nightatlumenclub",
+   "mg_main_4_stadiumentrance",
+   "mg_main_5_nada2",
+   "mg_main_6_gruntsfight",
+   "mg_main_7_nada3",
+   "mg_main_8_aarientrance",
+   "mg_main_9_partyinaaribuilding",
+   "mg_main_10_trey1",
+   "mg_main_10.2_memoriesmapevent",
+   "mg_main_10.5_switchtoales",
+   "mg_main_11_ales2",
+   "mg_main_12_vseman",
+   "mg_main_13_ales3",
+   "mg_main_13.1_rezza",
+   "mg_main_13.2_berta",
+   "mg_main_13.3_iena",
+   "mg_main_13.4_liza",
+   "mg_main_13.5_vela",
+   "mg_main_13.6_cinque",
+   "mg_main_13.7_timo",
+   "mg_main_13.8_pepper",
+   "mg_main_13.9_noemi",
+   "mg_main_14_blancomemories1",
+   "mg_main_14_blancomemories2",
+   "mg_main_14_blancomemories3",
+   "mg_main_14_blancomemories4",
+   "mg_main_14_lobbyambush",
+   "mg_main_15_vskines",
+   "mg_main_16_marco",
+   "mg_main_17_ales5",
+   "mg_main_24_vsblanco1",
+   "mg_main_26_ales6",
+   "mg_main_27_vsblanco2"
+  ]
+ },
  "misiones": {
   "FatefulEncounter": {
    "nombre": "Encuentro letal",
@@ -50,6 +90,25 @@
    "dinero": 400,
    "objetivos": {
     "FIND_ALES_BORGOIRIDE_EVENT": "Encuentra a Ales"
+   }
+  },
+  "MG_MAIN": {
+   "nombre": "La capital de Talea",
+   "desc": "Las finales de combate de Talea se celebran cada año en la antigua capital del Imperio. Todo tu esfuerzo te ha traído hasta aquí. ¡No te rindas!",
+   "dinero": 10000,
+   "objetivos": {
+    "MG_MAIN": "Difendi lo stadio!",
+    "Terminal_PT_1": "...",
+    "Terminal_PT_2": "...",
+    "Terminal_PT_3": "...",
+    "Terminal_PT_4": "...",
+    "REACHED_P1": "...",
+    "Terminal_P1_1": "...",
+    "Terminal_P1_2": "...",
+    "Terminal_P1_3": "...",
+    "Terminal_P1_4": "...",
+    "REACHED_OUTSIDE": "...",
+    "DEFEATED_ANIMON_ALES": "¡Defiende el estadio!"
    }
   },
   "OutOfIdeas": {

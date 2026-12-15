@@ -31,7 +31,8 @@ const DEFECTO := {
 	"disenos": [{}, {}, {}],
 	"menu": {"tactil": {}, "pc": {}},   # 1.1: diseño del menú de inicio (editor de menú)
 	"disenos_menu": [{}, {}, {}],
-	"dev": false,                       # 1.1: sección de desarrollador visible
+	"dev": false,
+	"anivis_auto": true,   # 1.1: Nada lanza el Anivis solo
 }
 
 var datos := {}

@@ -202,7 +202,9 @@ func _construir_jugar() -> void:
 	fh.add_theme_constant_override("separation", 8)
 	pv.add_child(fh)
 	var bh := Button.new()
-	bh.text = "Historia: Capítulo 1 (%s)" % H.progreso_texto() if bool(H.estado().get("visto", false)) else "Historia: Capítulo 1"
+	H.ajustar_capitulo()
+	var tit_cap: String = "Historia: Cap. %d %s" % [H.capitulo(), H.nombre_capitulo()]
+	bh.text = "%s (%s)" % [tit_cap, H.progreso_texto()] if bool(H.estado().get("visto", false)) else tit_cap
 	bh.name = "BotonHistoria"
 	bh.custom_minimum_size = Vector2(0, 34)
 	bh.size_flags_horizontal = Control.SIZE_EXPAND_FILL

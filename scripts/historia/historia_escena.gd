@@ -50,9 +50,17 @@ func _correr() -> void:
 		est["paso"] = int(est["paso"]) + 1
 		est["nodo"] = ""
 		Historia.guardar()
-	Meta.maximo("historia_capitulo", 1)
+	var cap: int = Historia.capitulo()
+	Meta.maximo("historia_capitulo", cap)
 	Meta.guardar()
-	await _preguntar("Fin del capítulo 1: Pueblo Iris.\nTrey parte con Julia hacia el resto de Talea. (Continuará en próximas versiones)", ["Volver al menú"])
+	if Historia.hay_siguiente():
+		var opc: int = await _preguntar("Fin del capítulo 1: Pueblo Iris.\nTrey parte con Julia hacia Magnolia.", ["Seguir con el capítulo 2: Magnolia", "Volver al menú"])
+		Historia.avanzar_capitulo()
+		if opc == 0:
+			get_tree().reload_current_scene()
+			return
+	else:
+		await _preguntar("Fin del capítulo %d: %s.\n(Continuará en próximas versiones)" % [cap, Historia.nombre_capitulo()], ["Volver al menú"])
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 func _ir_al_combate() -> void:

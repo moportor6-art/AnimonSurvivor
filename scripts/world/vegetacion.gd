@@ -59,7 +59,7 @@ func cargar(p_mapa, mundo: Node2D, p_tamer) -> void:
 			for i in sel.size():
 				var it: Array = sel[i]
 				var alto: float = float(it[2]) * ppu * esc
-				var ancho: float = float(it[3]) * ppu * esc * float(tex.get_width()) / max(1.0, float(tex.get_height())) * 0.6
+				var ancho: float = float(it[3]) * ppu * esc * float(tex.get_width()) / max(1.0, float(tex.get_height())) * float(V.get("hierba_ancho", 1.0))
 				var xf := Transform2D(0.0, Vector2(ancho * (1.0 if rng.randf() < 0.5 else -1.0), -alto), 0.0, Vector2(float(it[0]), float(it[1]) - alto * 0.5))
 				mm.set_instance_transform_2d(i, xf)
 				var v := rng.randf_range(0.9, 1.08)

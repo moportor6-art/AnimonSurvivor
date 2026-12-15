@@ -88,6 +88,26 @@ def sustituta(nombre):
     if not cands: cands = list(NUESTRAS.values())
     cands.sort(key=lambda x: -sum(x.get('stats', [0]) if isinstance(x.get('stats'), list) else [0]))
     return cands[0]['id']
+# 1.1: combates Lumen de Magnolia (StartLumenBattleFromDataAction): el Lumen rival se juega como combate con jefe
+LUMEN = {l['_guid']: l for l in json.load(open('/home/claude/extract/db/LumenData.json'))}
+APID = {a['_pid']: a['m_Name'].lower() for a in json.load(open('/home/claude/extract/db/AnimonData.json'))}
+RIVAL = {'13.1': 'Rezza', '13.2': 'Berta', '13.3': 'Iena', '13.4': 'Liza', '13.5': 'Vela', '13.6': 'Cinque', '13.7': 'Timo', '13.8': 'Pepper', '13.9': 'Noemi'}
+NOMBRES = {'MG AARI Grunt 26': 'Grunt de AARI', 'MG Stadium Grunt': 'Grunt del estadio', 'MG Eman': 'Eman', 'MG Kines': 'Kines'}
+GRAFO_ACTUAL = ['']
+def lumen_combate(n):
+    l = LUMEN.get((n.get('Opponent') or {}).get('LumenGUID', ''))
+    if not l: return None
+    party = [(APID.get(p['Data']['m_PathID'], ''), int(p.get('Level', 5))) for p in l.get('Party', [])]
+    conocidas = [(e, nv) for e, nv in party if e in NUESTRAS]
+    if not conocidas: return None
+    # el "jefe" es el último de su equipo que tengamos (suele ser el más fuerte); los demás salen de escolta
+    jefe, nv = conocidas[-1]
+    m = re.search(r'MG_Main_(\d+\.\d+)', GRAFO_ACTUAL[0])
+    nombre = es_corto(l.get('Name') or '') or RIVAL.get(m.group(1) if m else '', '') or l['m_Name'].replace('_', ' ')
+    nombre = NOMBRES.get(nombre, re.sub(r'^MG ', '', nombre))
+    mx = max(nv for _, nv in conocidas)
+    return {'t': 'combate', 'tipo': 'jefe', 'jefe': jefe, 'nombre': nombre, 'sustituto': False, 'nivel': max(6, min(16, mx // 5)),
+            'especies': sorted({e for e, _ in conocidas}), 'lumen': True, 'musica': musica(n.get('CustomBGM'))}
 CONV = {}
 SALTAR = set()
 def nodo(n):
@@ -138,7 +158,7 @@ def nodo(n):
     elif t in ('BossBattleAction', 'StartBattleAction', 'StartTutorialBattleAction'):
         if t == 'BossBattleAction':
             jefe = n.get('BossData', '')
-            r = {'t': 'combate', 'tipo': 'jefe', 'jefe': especie(jefe) or sustituta(jefe), 'nombre': jefe, 'sustituto': not especie(jefe), 'nivel': n.get('BossLevel', 8), 'musica': musica(n.get('CustomBGM'))}
+            r = {'t': 'combate', 'tipo': 'jefe', 'jefe': especie(jefe) or sustituta(jefe), 'nombre': jefe, 'sustituto': not especie(jefe), 'nivel': min(18, n.get('BossLevel', 8)), 'musica': musica(n.get('CustomBGM'))}
         elif t == 'StartBattleAction':
             esp = [especie(e.get('_data')) for e in n.get('Encounter', [])]
             esp = [e for e in esp if e]
@@ -146,11 +166,15 @@ def nodo(n):
         else:
             e = especie(n.get('Encounter', ''))
             r = {'t': 'combate', 'tipo': 'tutorial', 'especies': [e] if e else [], 'cantidad': 25, 'musica': musica(n.get('CustomBGM')) or 'batalla_tutorial'}
+    elif t == 'StartLumenBattleFromDataAction':
+        r = lumen_combate(n)
+        if r is None: return None
     else:
         return None
     return r
 def compilar(nombre):
     d = json.load(open(EV + IDX[nombre]))
+    GRAFO_ACTUAL[0] = nombre
     N = d['nodos']; out = {}
     conv = {k: nodo(v) for k, v in N.items()}
     def sig(k, vis=None):
@@ -209,8 +233,13 @@ if __name__ == '__main__':
             'BR_MAIN_12.5_6_DefeatedSmellwings', 'BR_MAIN_12.5_7_ToxigallFight_New', 'MAIN_13_BI_BackToKapanLab', 'MAIN_14_BI_GoToIotamor', 'MAIN_15_BR_IotamorBossBattle',
             'MAIN_16_BID_FoundDestroyed', 'MAIN_16.1_BID_KapanStoryNode', 'MAIN_17_BID_BossPymant', 'MAIN_18_BIDP_WakeAfterBoss', 'MAIN_19_BIDP_FinalAlesTalk',
             'MAIN_20_BIDP_TreyDecision', 'MAIN_21_BIDP_TreyMeetsJulia', 'MAIN_22_BIDP_TreySetsOut', 'MAIN_23_PC_JuliaSquadronTutorial', 'NEW_Main_24_AfterWinVsSquadron']
-    pasos = []; quests = set(); tutos = set(); tot = 0
-    for nm in cap1:
+    def _clave(k):
+        m = re.match(r'MG_Main_(\d+)(?:\.(\d+))?', k)
+        return (int(m.group(1)), int(m.group(2) or 0), k)
+    # 1.1: capítulo 2 (Magnolia): MG_Main_* en el orden de su numeración; los de 3 nodos (bloqueos/puntos de reaparición) no cuentan
+    cap2 = [k for k in sorted((k for k in IDX if k.startswith('MG_Main')), key=_clave) if len(json.load(open(EV + IDX[k]))['nodos']) > 3]
+    pasos = []; pasos2 = []; quests = set(); tutos = set(); tot = 0
+    for nm in cap1 + cap2:
         c = compilar(nm)
         fid = re.sub(r'[^a-z0-9_.]', '_', nm.lower())
         json.dump(c, open(G + 'data/eventos/%s.json' % fid, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -218,7 +247,7 @@ if __name__ == '__main__':
         for v in c['n'].values():
             if v['t'] == 'mision': quests.add(v['q'])
             if v['t'] == 'tutorial': tutos.add(v['k'])
-        pasos.append(fid)
+        (pasos2 if nm in cap2 else pasos).append(fid)
     # misiones originales (QuestNodeGraph)
     Q = {}
     for q in sorted(quests):
@@ -254,4 +283,4 @@ if __name__ == '__main__':
     finales = {k: img('Assets/UI/Arts/%s.png' % k, 'final') for k in ['Game_Ending_Good', 'Game_Ending_Neutral', 'Game_Ending_Neutral_wKapan']}
     ui = {'caja': img('Assets/UI/HUD/TextBox/BG.png', 'ui'), 'nombre': img('Assets/UI/HUD/TextBox/NameField.png', 'ui'), 'mug_fondo': img('Assets/UI/Dialogue_mugshot_Background.png', 'ui', 512), 'mug_interior': img('Assets/UI/Dialogue_mugshot_interior.png', 'ui', 512), 'mision': img('Assets/UI/Main quest Icon.png', 'ui', 128)}
     print('sin traducir %d de %d líneas' % tuple(sin_trad), 'nodos', tot, 'mugshots', len(MUG), 'misiones', len(Q), 'tutoriales sin datos', sorted(tutos - set(TUT)))
-    json.dump({'pasos': pasos, 'misiones': Q, 'tutoriales': TUT, 'intro': intro, 'finales': finales, 'ui': ui}, open(G + 'data/historia_datos.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump({'pasos': pasos, 'cap2': {'nombre': 'Magnolia', 'pasos': pasos2}, 'misiones': Q, 'tutoriales': TUT, 'intro': intro, 'finales': finales, 'ui': ui}, open(G + 'data/historia_datos.json', 'w'), ensure_ascii=False, indent=1)

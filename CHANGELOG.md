@@ -1,5 +1,24 @@
 # Changelog de Animon Survivor
 
+## 1.1 — Capítulo 2: Magnolia (llega como parche)
+
+### Historia
+- **Capítulo 2 (Magnolia)** tras el capítulo 1: **35 escenas** originales (`MG_Main_*`: llegada a la ciudad, Ander, Club Lumen, estadio, AARI, recuerdos de Trey, Ales, Eman, los 9 Lumen de AARI, Blanco, Kines, Marco…) con diálogos en español, retratos, música y sonidos del original.
+- Al acabar el capítulo 1 el juego pasa solo al 2 (también si ya lo habías terminado en la 1.0). El botón del menú muestra «Historia: Capítulo N, nombre». «Desde el inicio» reinicia solo el capítulo actual.
+- **21 combates**, jugados como partidas survivor: gruñidos del estadio y de AARI, Ander, Eman, los 9 Lumen de AARI (Rezza, Berta, Iena, Liza, Vela, Cinque, Timo, Pepper, Noemi), Kines, Blanco (dos veces) y los jefes **Eterjian** y **Majetsune**. Cada Lumen rival sale como jefe con su equipo original de escolta.
+### Animon de Magnolia
+- **29 especies nuevas** (Venomera, Volcabeko, Armansient, Konbian, Dracumar, Skeletape, Babalure, Inkrow, Natmiss, Nanafin, Zenicore, Luxecko, Nefandle, Silverus, Phumowl, Rainagon, Owaxle, Foiequack, Klawller, Therapix, Anizord, Papaco, Birchette, Scaraburst, Chromaura, Twinkler, Pinchop, Eterjian, Majetsune) con sprites, tipos, estadísticas y skills originales (las que ya existen en el juego). Las que no traen hoja de caminar se ensamblan con las piezas originales de su rig 2D (`tools/personajes/rig2d.py`), sin inventar animaciones.
+- Solo aparecen en la historia (`solo_historia`).
+### Nada
+- **Manipular Anivis se lanza solo** cuando está listo y hay 3 o más enemigos cerca o un objeto del mapa que lo necesite. Se puede apagar en Opciones. El botón manual sigue.
+### Arreglos
+- **Holoken**: el hilo era casi invisible sobre el césped. Ahora tiene contorno oscuro, estela del color del poder, brillo e imágenes residuales del giro (más lento).
+- **Plantas y flores alargadas**: la hierba y las flores se estrechaban (0,6 del ancho). Recuperan su proporción original (`balance.json > vegetacion > hierba_ancho`).
+### Pruebas
+- `tools/pruebas/magnolia_prueba.gd` (capítulo 2 completo con todos sus combates), `holoken_prueba.gd` y `anivis_auto_prueba.gd`.
+### Pendiente de Magnolia (1.1.1)
+- Zonas 3D de Magnolia (los combates usan la plaza de Pueblo Iris), Lumen regionales y campamentos, tienda de la capital, misiones secundarias y logros de la región; tutoriales AARI y de batalla.
+
 ## 1.0.1 — Menú de inicio rediseñado, editor de menú y botones de desarrollador (llega como parche)
 
 ### Menú de inicio rediseñado

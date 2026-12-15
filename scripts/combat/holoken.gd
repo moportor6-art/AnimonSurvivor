@@ -47,6 +47,11 @@ var golpes := 0
 var rematados := 0
 var _spr: Sprite2D
 var _cordon: Line2D
+var _borde: Line2D        # contorno oscuro del hilo (se ve sobre césped claro)
+var _estela: Line2D       # estela del trompo al girar
+var _aura: Sprite2D       # resplandor del color del poder
+var _fantasmas: Array = []  # imágenes residuales del giro
+var _hist: Array = []
 
 func setup(p_tamer, p_spawner, p_combat, p_companions, p_upgrades, p_fx, p_loot) -> void:
 	tamer = p_tamer
@@ -57,16 +62,61 @@ func setup(p_tamer, p_spawner, p_combat, p_companions, p_upgrades, p_fx, p_loot)
 	fx = p_fx
 	loot = p_loot
 	z_index = 20
+	_borde = Line2D.new()
+	_borde.width = 6.0
+	_borde.default_color = Color(0.05, 0.08, 0.14, 0.85)
+	_borde.round_precision = 4
+	add_child(_borde)
 	_cordon = Line2D.new()
-	_cordon.width = 2.4
-	_cordon.default_color = Color(0.75, 0.95, 1.0, 0.75)
+	_cordon.width = 3.2
+	_cordon.default_color = Color(0.85, 0.98, 1.0, 1.0)
 	add_child(_cordon)
+	_estela = Line2D.new()
+	_estela.width = 14.0
+	_estela.width_curve = _curva_estela()
+	_estela.default_color = Color(1, 1, 1, 0.55)
+	add_child(_estela)
+	_aura = Sprite2D.new()
+	_aura.texture = _tex_aura()
+	_aura.material = CanvasItemMaterial.new()
+	_aura.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	add_child(_aura)
+	_aura.visible = false
 	_spr = Sprite2D.new()
 	_spr.texture = Data.tex("res://assets/trey/holoken.png")
 	_spr.scale = Vector2.ONE * 0.42
 	add_child(_spr)
+	for i in 3:
+		var f := Sprite2D.new()
+		f.texture = _spr.texture
+		f.scale = _spr.scale
+		f.visible = false
+		add_child(f)
+		_fantasmas.append(f)
 	_spr.visible = false
 	_cordon.visible = false
+	_borde.visible = false
+	_estela.visible = false
+	move_child(_spr, get_child_count() - 1)
+
+func _curva_estela() -> Curve:
+	var c := Curve.new()
+	c.add_point(Vector2(0, 0.0))
+	c.add_point(Vector2(1, 1.0))
+	return c
+
+func _tex_aura() -> Texture2D:
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 0.9))
+	g.set_color(1, Color(1, 1, 1, 0.0))
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	t.width = 64
+	t.height = 64
+	return t
 
 func cfg(k: String) -> float:
 	return float(Config.seccion("holoken")[k])
@@ -268,12 +318,45 @@ func _dibujar() -> void:
 	var vis := _estado != ""
 	_spr.visible = vis
 	_cordon.visible = vis
+	_borde.visible = vis
+	_estela.visible = vis
+	_aura.visible = vis
+	for f in _fantasmas:
+		f.visible = vis
 	if not vis:
+		_hist.clear()
 		return
+	var col: Color = Data.TIPO_COLOR[_poder] if _poder > 0 else Color(0.75, 0.95, 1.0)
 	_spr.global_position = _pos
-	_spr.rotation += 0.6
-	_spr.modulate = Data.TIPO_COLOR[_poder].lightened(0.35) if _poder > 0 else Color.WHITE
+	_spr.rotation += 0.35
+	_spr.modulate = col.lightened(0.35) if _poder > 0 else Color.WHITE
+	# imágenes residuales: el giro se ve aunque vaya rápido
+	for i in _fantasmas.size():
+		var f: Sprite2D = _fantasmas[i]
+		f.global_position = _pos
+		f.rotation = _spr.rotation - 0.7 * (i + 1)
+		f.modulate = Color(col.r, col.g, col.b, 0.38 - 0.1 * i)
+	_aura.global_position = _pos
+	_aura.scale = Vector2.ONE * 0.9
+	_aura.modulate = Color(col.r, col.g, col.b, 0.8)
+	# estela: últimas posiciones
+	_hist.append(_pos)
+	if _hist.size() > 9:
+		_hist.pop_front()
+	_estela.clear_points()
+	for h in _hist:
+		_estela.add_point(h - global_position)
+	_estela.default_color = Color(col.r, col.g, col.b, 0.6)
+	# hilo: contorno oscuro + núcleo claro, ligero combado
+	var a: Vector2 = tamer.global_position + Vector2(0, -22) - global_position
+	var b: Vector2 = _pos - global_position
 	_cordon.clear_points()
-	_cordon.add_point(tamer.global_position + Vector2(0, -22) - global_position)
-	_cordon.add_point(_pos - global_position)
-	_cordon.default_color = (Data.TIPO_COLOR[_poder] if _poder > 0 else Color(0.75, 0.95, 1.0)) * Color(1, 1, 1, 0.8)
+	_borde.clear_points()
+	var n := 6
+	var perp := (b - a).orthogonal().normalized() * minf(a.distance_to(b) * 0.04, 6.0) * sin(Time.get_ticks_msec() * 0.03)
+	for k in n + 1:
+		var t := float(k) / n
+		var q := a.lerp(b, t) + perp * sin(t * PI)
+		_cordon.add_point(q)
+		_borde.add_point(q)
+	_cordon.default_color = col.lerp(Color.WHITE, 0.6)

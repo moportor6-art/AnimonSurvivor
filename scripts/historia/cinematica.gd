@@ -224,13 +224,12 @@ func reproducir(ev: Dictionary, desde := "") -> Dictionary:
 	var k: String = desde
 	if desde != "":
 		# reanudar tras un combate: las páginas anteriores ya se vieron
-		var resto := []
-		var encontrado := false
-		for h in paginas:
-			if encontrado:
-				resto.append(h)
-			encontrado = encontrado or _alcanza(N, h, desde)
-		paginas = resto
+		# (1.1) varias páginas pueden llevar al mismo combate: se saltan todas hasta la última que lo alcanza
+		var ultima := -1
+		for i in paginas.size():
+			if _alcanza(N, paginas[i], desde):
+				ultima = i
+		paginas = paginas.slice(ultima + 1)
 	elif not paginas.is_empty():
 		k = paginas.pop_front()
 	var pasos := 0
