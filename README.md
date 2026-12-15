@@ -1,10 +1,10 @@
 # Animon Survivor
 
-Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios / Team17) en formato *survivor* estilo Vampire Survivors, hecho en **Godot 4.3** para **Android y Windows**. Usa los recursos originales del cliente (sprites, datos, textos, mapas, interfaz y, próximamente, audio y animaciones de skills) con autorización del desarrollador y de Tiziano Bellu.
+Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios / Team17) en formato *survivor* estilo Vampire Survivors, hecho en **Godot 4.3** para **Android y Windows**. Usa los recursos originales del cliente (sprites, datos, textos, mapas, interfaz, **música, ambientes, gritos y sonidos**; próximamente las animaciones de skills) con autorización del desarrollador y de Tiziano Bellu.
 
 Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego usa **dinero del juego**. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
 
-**Versión actual: 0.11.1** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 0.12** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve a **Trey** con WASD/flechas (PC) o con el joystick táctil. Elige la zona en el **mapa original de Talea**.
@@ -27,13 +27,14 @@ Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego
 | Clima | 10 climas con iconos y efectos originales, ciclo de día y noche |
 | Logros | 33 de los 104 originales |
 | Interfaz | HUD original de LumenTale, **editor de HUD** (mover, escalar, girar, ocultar cada pieza, incluido el minimapa) con perfiles PC/móvil |
+| Audio | 20 temas originales (título, zonas de día y noche, jefes, peligro, victoria y derrota), ambientes y clima, gritos de las 48 especies, sonido de 534 skills, Holoken e interfaz |
 | Textos | Español de la localización oficial |
 
 ## Estructura
 - `data/`: `animon.json`, `objetos.json`, `mapas.json`, `logros.json`, `quirks.json`, `meta.json` y **`balance.json`** (todo el balance es configurable ahí).
 - `scripts/`: un sistema por carpeta (`core`, `player`, `animon`, `enemies`, `combat`, `progression`, `world`, `meta`, `fx`, `ui`).
 - `assets/`: sprites, iconos, interfaz, mapas horneados (`assets/mapas/<zona>/`).
-- `tools/`: `hacer_parche.py` (parches del actualizador) y `hornear/` (paso de zonas 3D a mapas 2D, ver su `LEEME.md`).
+- `tools/`: `hacer_parche.py` (parches del actualizador), `hornear/` (zonas 3D a mapas 2D) y `audio/` (bancos Wwise a ogg). Cada una con su `LEEME.md`.
 - `_test/`: pruebas automáticas (`smoke.gd`, `mapas.gd`) y scripts de capturas.
 
 ## Actualizador
@@ -41,7 +42,7 @@ Desde el menú o la pausa: **Buscar actualización**. Baja solo un parche `.pck`
 
 Para publicar un parche:
 ```
-GODOT=/ruta/a/godot python3 tools/hacer_parche.py <commit_base> 0.11.1 salida --notas "Qué cambió"
+GODOT=/ruta/a/godot python3 tools/hacer_parche.py <commit_base> 0.12.1 salida --notas "Qué cambió"
 ```
 `<commit_base>` está en `actualizador/base.json` de la rama `builds`. Se suben `parche-X.pck` y `manifiesto.json` a `actualizador/` de esa rama.
 

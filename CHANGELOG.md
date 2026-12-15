@@ -1,5 +1,35 @@
 # Changelog de Animon Survivor
 
+## 0.12 — Audio original de LumenTale (APK/EXE completas nuevas)
+
+Música, ambientes, gritos y sonidos **tal cual el juego original**, sacados de sus bancos Wwise con sus nombres reales (con autorización del desarrollador y de Tiziano Bellu). Las mezclas por capas, los aleatorios y los bucles salen del propio proyecto Wwise (wwiser + vgmstream, ver `tools/audio/LEEME.md`).
+
+### Música (20 temas)
+- **Título** (`Play_TitleScreen`) en el menú y el mapa de Talea.
+- **Música de cada zona de día y de noche**, la de su área original: Zona 05 → Área 04-05, Zona 14 → Área 14, Zona 18 → Área 18, Campo → Área 01. Cambia con un fundido cuando cae la noche o amanece.
+- **Jefes:** tema de combate contra entrenador (Knequital), Capi Lumen (Blumester) y el encuentro de Morsiver; al pasar a la fase 2 suena el tema de fase 2 de los Tarots.
+- **Segador:** tema de peligro (`Danger_Common`). **Victoria** y **derrota** con sus temas.
+- Se igualó el volumen entre temas (el original los mezcla en el motor) sin pasar del pico de cada pista.
+
+### Ambiente y clima (12)
+- Capa de ambiente de cada zona (pájaros, viento, grillos, olas de la costa) y capa de clima original: lluvia, tormenta, nieve, granizo, lluvia de ceniza y tormenta de arena.
+- Bucle de la **Holotabla** en marcha.
+
+### Efectos
+- **Gritos originales de las 48 especies** al capturarlas, evolucionar, levantarse y al aparecer el jefe.
+- **Sonido original de cada skill** (`ANIMON_MOVES`): 534 de las 543 skills del juego lo tienen.
+- **Holoken:** lanzamiento, golpe, y sonido de cada uno de los 13 poderes; inicio y éxito de captura.
+- Interfaz original: botones, tienda, mejoras, subida de nivel, logros, mapa, guardado; objetos, cofres, cristales, explosiones, evolución, Animon debilitado, aparición del jefe.
+
+### Opciones › Sonido
+- Volumen **general, música, ambiente y clima, efectos y skills, gritos**.
+
+### Actualizador
+- El audio pesa ~63 MB, así que la 0.12 trae **APK/EXE completas nuevas** y pasa a ser la nueva base: desde aquí los parches se miden contra la 0.12 y vuelven a ser pequeños. El juego avisa de que hay que bajar el juego completo una vez.
+
+### Pruebas
+- Smoke 118/118, mapas 49/49, audio 11/11 (todos los archivos existen, gritos de las 48 especies, 534/543 skills con sonido, cambio de música por zona, jefe, fase, noche y victoria).
+
 ## 0.11.1 — Arreglos de Holotabla, bordes del mapa y objetos inteligentes (llega como parche)
 
 - **Holotabla visible:** ahora se ve la tabla holográfica bajo los pies de Trey (con el color del `HoloboardLineMaterial` original), orientada hacia donde vas, en perspectiva, con halo y estela; Trey va subido y flotando un poco.

@@ -16,6 +16,10 @@ var _botones := {}
 var _start: Button
 
 func _ready() -> void:
+	Audio.musica("titulo")
+	Audio.ambiente("")
+	Audio.clima("")
+	Audio.bucle("")
 	var fondo := TextureRect.new()
 	fondo.texture = Data.tex("res://assets/ground/grass.png")
 	fondo.stretch_mode = TextureRect.STRETCH_TILE

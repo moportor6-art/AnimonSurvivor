@@ -12,8 +12,11 @@ const DEFECTO := {
 	"objetos_auto": true,
 	"auto_skills": true,
 	"cambio_inteligente": false,
+	"vol_general": 1.0,
 	"vol_musica": 0.8,
+	"vol_ambiente": 0.7,
 	"vol_efectos": 0.8,
+	"vol_gritos": 0.8,
 	"joy_modo": "flotante",  # flotante | fijo
 	"joy_lado": "izquierda",  # izquierda | derecha (zona del joystick flotante)
 	"joy_tam": 1.0,

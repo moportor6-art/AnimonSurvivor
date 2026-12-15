@@ -101,6 +101,7 @@ func _abrir_subida() -> void:
 
 func _elegir(op: Dictionary) -> void:
 	upgrades.aplicar(op)
+	Audio.sfx("mejora", -3.0)
 	cerrar()
 
 # ---- cofres (cajas originales) con sus recompensas

@@ -35,6 +35,7 @@ static func boton(padre: Container, texto: String, f: Callable, alto := 64) -> B
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	else:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.pressed.connect(func(): Audio.sfx("boton", -4.0))
 	b.pressed.connect(f)
 	padre.add_child(b)
 	return b

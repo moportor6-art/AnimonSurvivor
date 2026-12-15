@@ -153,6 +153,8 @@ func _colocar_pins(marco: Control) -> void:
 		b.modulate = Color(1, 0.55, 0.15) if m["id"] == _sel else (Color.WHITE if desbloqueado(m) else Color(0.4, 0.4, 0.45))
 
 func _elegir(id: String) -> void:
+	if _sel != id:
+		Audio.sfx("mapa_pin")
 	_sel = id
 	var m: Dictionary = Data.mapa_def(id)
 	var dif: int = int(m.get("dificultad", 1))
@@ -236,6 +238,7 @@ func _extra(on: bool, i: int) -> void:
 func _jugar() -> void:
 	if not desbloqueado(Data.mapa_def(_sel)):
 		return
+	Audio.sfx("titulo_jugar")
 	Data.mapa_id = _sel
 	Guardado.ranura_activa = _ranura
 	Guardado.extras_elegidos = _extras.duplicate()

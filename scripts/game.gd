@@ -57,6 +57,8 @@ var clima
 var _t_autoguardado := 0.0
 var _t_granizo := 0.0
 var cargada := false
+var _t_musica := 0.0
+var _musica_fin := ""
 
 func _ready() -> void:
 	randomize()
@@ -78,6 +80,8 @@ func _ready() -> void:
 		Meta.sumar("partidas")
 		hud.mostrar_banner("¡Sobrevive %d minutos en %s con %s!" % [int(run.duracion / 60.0), mapa.def.get("nombre", "el campo"), Data.animon[Data.starter]["nombre"]])
 	_revisar_logros()
+	Audio.clima(clima.actual)
+	_musica_partida(true)
 
 func _crear_mundo() -> void:
 	mundo = Node2D.new()
@@ -196,6 +200,13 @@ func _conectar() -> void:
 	loot.recogido.connect(_al_recoger)
 	xp_sys.subio_nivel.connect(_al_subir_nivel)
 	capture.capturado.connect(func(id, nv): hud.mostrar_banner("¡Capturaste a %s! (Nv %d)" % [Data.animon[id]["nombre"], nv]))
+	capture.capturado.connect(func(id, _nv): Audio.sfx("captura_ok"); Audio.grito(id))
+	companions.cayo.connect(func(_m): Audio.sfx("animon_caido"))
+	companions.reanimado.connect(func(m): Audio.grito(m.id, -6.0))
+	waves.jefe_aparecio.connect(func(e, _f): Audio.sfx("jefe_aparece"); Audio.grito(e.id))
+	objetos.usado.connect(func(_id, _o): Audio.sfx("objeto_usar"))
+	objetos.cofre_abierto.connect(func(_r, _c): Audio.sfx("cofre"))
+	activos.capturado.connect(func(_id, _nv, _b): Audio.sfx("captura_inicio"))
 	capture.necesita_eleccion.connect(func(id, nv): ui.pedir_captura(id, nv))
 	capture.xp_compensacion.connect(func(v): xp_sys.ganar(v))
 	companions.equipo_cambiado.connect(func(): hud.refrescar_equipo(companions.equipo))
@@ -223,6 +234,7 @@ func _conectar() -> void:
 	mapa.interactuado.connect(_al_interactuar)
 	companions.aviso_evolucion.connect(hud.mostrar_banner)
 	clima.cambio_clima.connect(_al_cambiar_clima)
+	clima.cambio_clima.connect(func(c): Audio.clima(c))
 	clima.cambio_hora.connect(func(noche): hud.mostrar_banner("Cae la noche: más Animon evanescentes y perdidos" if noche else "Amanece en Talea"))
 
 # ---------------------------------------------------------------- bucle
@@ -252,8 +264,35 @@ func _process(delta: float) -> void:
 	hud.actualizar(delta, run, xp_sys, tamer)
 	ms_logica = (Time.get_ticks_usec() - t0) / 1000.0
 
+## Música original según lo que pasa: segador > jefe (y su fase) > zona de día o de noche (con su ambiente)
+func _musica_partida(forzar := false) -> void:
+	if run.terminada:
+		return
+	var MJ: Dictionary = Audio.datos.get("musica_juego", {})
+	var zona: Dictionary = MJ.get(Data.mapa_id, MJ.get("campo", {}))
+	var id: String = zona.get("noche" if clima.noche else "dia", "")
+	var jefe = waves.jefe_actual
+	var hay_segador := false
+	for e in spawner.activos:
+		if e.activo and e.segador:
+			hay_segador = true
+			break
+	if hay_segador:
+		id = MJ.get("segador", id)
+	elif jefe != null and is_instance_valid(jefe) and jefe.activo and jefe.clase == "jefe":
+		var J: Dictionary = MJ.get("jefes", {})
+		id = J.get(jefe.id, J.get("defecto", id))
+		if jefe.fase >= 2 and jefe.fases > 1:
+			id = MJ.get("jefe_fase2", id)
+	Audio.musica(id)
+	Audio.ambiente(zona.get("amb", ""))
+
 ## Fuentes, Holoken contra objetos del mapa, granizo y autoguardado
 func _mundo(delta: float) -> void:
+	_t_musica -= delta
+	if _t_musica <= 0.0:
+		_t_musica = 0.5
+		_musica_partida()
 	mapa.actualizar_fuentes(delta, tamer, companions)
 	if holoken._estado != "" and not mapa.interactuables.is_empty():
 		mapa.golpe_holoken(holoken._pos, 26.0, holoken._poder)
@@ -272,6 +311,7 @@ func _mundo(delta: float) -> void:
 		Guardado.escribir(Guardado.ranura_activa, Guardado.capturar(self))
 
 func guardar_y_salir() -> void:
+	Audio.sfx("guardar")
 	Guardado.escribir(Guardado.ranura_activa, Guardado.capturar(self))
 	Meta.maximo("minutos_" + Data.mapa_id, int(run.tiempo / 60.0))
 	Meta.guardar()
@@ -280,16 +320,19 @@ func _al_interactuar(tipo: String, pos: Vector2) -> void:
 	var M := Config.seccion("mapa")
 	match tipo:
 		"fuente":
+			Audio.sfx("sincronia")
 			Meta.sumar("fuentes")
 			hud.mostrar_banner("Fuente: tu equipo descansa y recupera PV")
 			fx.onda(pos, Color(0.5, 0.9, 1.0, 0.6), float(M["fuente_radio"]))
 		"cristal":
+			Audio.sfx("cristal")
 			fx.onda(pos, Color(0.7, 0.55, 0.35, 0.8), 40.0)
 			var b: Array = M["cristal_botin"]
 			for i in 1 + randi() % 2:
 				loot.soltar("objeto", pos + Vector2(randf_range(-20, 20), randf_range(-8, 12)), 0, b[randi() % b.size()])
 			hud.mostrar_banner("El poder de Roca rompió un cristal de anivita")
 		"bomba":
+			Audio.sfx("explosion")
 			fx.onda(pos, Color(1, 0.45, 0.15, 0.85), float(M["bomba_radio"]))
 			for e in spawner.consultar(pos, float(M["bomba_radio"])):
 				if e.activo:
@@ -383,6 +426,7 @@ func _al_recoger(tipo: String, valor: float, especie: String, nv: int) -> void:
 		loot.bloqueado = true
 
 func _al_subir_nivel(_n: int) -> void:
+	Audio.sfx("subir_nivel")
 	companions.subir_todos(1)
 	for m in companions.equipo:
 		if m.nivel >= int(Meta.defs["nivel_maximo_logro"]):
@@ -392,6 +436,8 @@ func _al_subir_nivel(_n: int) -> void:
 
 func _al_evolucionar(a: String, b: String) -> void:
 	Meta.sumar("evoluciones")
+	Audio.sfx("evolucion")
+	Audio.grito(b)
 	Meta.registrar_captura(b, false)
 	hud.mostrar_banner("¡%s evolucionó a %s!" % [Data.animon[a]["nombre"], Data.animon[b]["nombre"]])
 	ui.pedir_evolucion(a, b)
@@ -406,6 +452,10 @@ func _al_emergencia(activa: bool) -> void:
 		tamer.velocidad /= m
 
 func _al_terminar(victoria: bool) -> void:
+	Audio.musica("victoria" if victoria else "derrota", 0.6)
+	Audio.ambiente("")
+	Audio.clima("")
+	Audio.bucle("")
 	Meta.sumar("victorias" if victoria else "derrotas")
 	Meta.sumar("rematados_holoken", holoken.rematados)
 	if victoria:
@@ -447,6 +497,7 @@ func _aplicar_tienda() -> void:
 
 func _revisar_logros() -> void:
 	for l in Meta.revisar():
+		Audio.sfx("logro")
 		hud.mostrar_banner("¡Logro: %s! (+%d %s)" % [l["nombre"], Meta.recompensa(l), Meta.defs["moneda"].to_lower()])
 
 func _al_usar_objeto(id: String, _obj) -> void:
@@ -454,6 +505,7 @@ func _al_usar_objeto(id: String, _obj) -> void:
 		Meta.sumar("recetas")
 
 func _al_poder_holoken(tipo: int) -> void:
+	Audio.sfx("poder_%d" % tipo, -3.0, 1.0, 250)
 	if Meta.contador("poder_%d" % tipo) == 0:
 		Meta.sumar("poder_%d" % tipo)
 		var n := 0

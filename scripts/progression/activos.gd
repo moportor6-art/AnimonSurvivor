@@ -120,12 +120,14 @@ func _holotabla() -> void:
 	_vel_extra = c("holotabla", "vel_mult") + (n - 1) * c("holotabla", "vel_por_nivel")
 	tamer.velocidad *= _vel_extra
 	tamer.en_tabla = true
+	Audio.bucle("holotabla")
 	fx.onda(tamer.global_position, Color(0.35, 0.95, 1, 0.6), 36.0)
 
 func _fin_holotabla() -> void:
 	tamer.velocidad /= _vel_extra
 	_vel_extra = 1.0
 	tamer.en_tabla = false
+	Audio.bucle("")
 	var n := nivel("holotabla")
 	cds["holotabla"] = max(4.0, c("holotabla", "cd") + (n - 1) * c("holotabla", "cd_por_nivel"))
 	cambio.emit()

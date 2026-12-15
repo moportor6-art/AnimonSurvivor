@@ -370,8 +370,10 @@ func _atacar(m, delta: float) -> void:
 			fx_fallo(m)
 		elif int(s.get("contacto", 0)) == 1:
 			projectiles.contacto(m, s, obj, dano)
+			Audio.skill(str(s.get("id", "")))
 		else:
 			projectiles.disparar(m, s, obj, dano)
+			Audio.skill(str(s.get("id", "")))
 		Quirks.al_atacar(m, combat, spawner, dano)
 		m.cds[k] = combat.cooldown_skill(m, s, upgrades.mods) * Quirks.mult_cd(m, s)
 		# Reloj de arena arcano: el coste de acción puede volver a cero

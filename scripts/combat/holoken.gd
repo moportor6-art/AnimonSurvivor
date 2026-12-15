@@ -151,6 +151,7 @@ func _lanzar() -> void:
 	_rebotes = 0
 	_estado = "ida"
 	tamer.animar_lanzamiento(_dir)
+	Audio.sfx("holoken_lanzar", -6.0, randf_range(0.95, 1.05), 150)
 	if _poder > 0:
 		poderes_usados[_poder] = int(poderes_usados.get(_poder, 0)) + 1
 		poder_usado.emit(_poder)
@@ -179,6 +180,7 @@ func _comprobar_golpes() -> void:
 			break
 
 func _golpear(e) -> void:
+	Audio.sfx("holoken_golpe", -8.0, randf_range(0.95, 1.08), 90)
 	var d := dano()
 	var empuje := cfg("empuje")
 	var aturdir := cfg("aturdir_seg") * Meta.bono("holoken_aturdir")

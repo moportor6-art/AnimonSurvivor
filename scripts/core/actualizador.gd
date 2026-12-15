@@ -9,7 +9,7 @@ signal resultado(tipo: String)  # al_dia | disponible | apk | error | listo
 signal progreso(recibido: int, total: int)
 
 const PROTOCOLO := 1
-const VERSION_APK := "0.3"
+const VERSION_APK := "0.12"
 const REPO_RAW := "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/"
 const URL_MANIFIESTO := REPO_RAW + "actualizador/manifiesto.json"
 const DIR := "user://actualizador/"

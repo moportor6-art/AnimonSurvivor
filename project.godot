@@ -15,6 +15,7 @@ Actualizador="*res://scripts/core/actualizador.gd"
 Opciones="*res://scripts/core/opciones.gd"
 Config="*res://scripts/core/config.gd"
 Data="*res://scripts/core/data.gd"
+Audio="*res://scripts/core/audio.gd"
 
 [display]
 

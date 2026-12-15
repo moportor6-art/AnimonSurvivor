@@ -149,6 +149,7 @@ func _tienda(cat: String, nombre: String) -> void:
 
 func _comprar(id: String) -> void:
 	if Meta.comprar(id):
+		Audio.sfx("compra")
 		_construir()
 
 # ---------------------------------------------------------------- logros

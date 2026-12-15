@@ -27,15 +27,15 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | 0.10 | Enemigos: arquetipos (rápido, resistente, curandero, a distancia con sus skills, explosivo, invocador). **Comportamientos**: manadas, ladrones que roban gemas y huyen, los que huyen heridos, pasivos. Élites con habilidades, jefes con fases (`BossData`) y sus rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora). **Animon evanescentes** y **Animon perdidos** (variante rara con su paleta `LostPalette` y la Bilia perdida). **Segador**: enemigo imparable si pasas del tiempo del mapa | ✅ |
 | 0.11 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar. Desbloqueo de mapas por logros. Fuentes, interactuables con poderes del Holoken, mapa de Talea y Aniespacio | ✅ |
 | 0.11.1 | Arreglos: **Holotabla visible** (tabla holográfica bajo los pies, orientada a la marcha) y botones usables **mientras te mueves** (multitáctil). Enemigos y Animon **cruzan los bordes** de los mapas (pista de entrenador, escalones) para poder atacar; Trey sí choca. **Uso inteligente de objetos** por urgencia (Trey y Animon, emergencias). **Dificultad por mapa** (estrellas, nivel y vida de los enemigos) | ✅ |
-| **0.12** | **Audio original "tal cual"** (detalle abajo): música de cada zona de día y de noche, temas de combate, de jefes y de eventos, pantalla de título, gritos de los Animon, sonidos de skills, del Holoken, de la interfaz y ambientes, sacados de los bancos Wwise del juego con sus nombres reales. Opciones de volumen por canal | ⏳ siguiente |
-| **0.13** | **Animaciones de skills originales** (detalle abajo): las 259 animaciones `SkillAnimations/<Tipo>/<Skill>` del juego (sistemas de partículas, texturas, colores y tiempos) convertidas a efectos 2D, una por skill, más impactos y estados | |
+| **0.12** | **Audio original "tal cual"** (detalle abajo): música de cada zona de día y de noche, temas de combate, de jefes y de eventos, pantalla de título, gritos de los Animon, sonidos de skills, del Holoken, de la interfaz y ambientes, sacados de los bancos Wwise del juego con sus nombres reales. Opciones de volumen por canal | ✅ |
+| **0.13** | **Animaciones de skills originales** (detalle abajo): las 259 animaciones `SkillAnimations/<Tipo>/<Skill>` del juego (sistemas de partículas, texturas, colores y tiempos) convertidas a efectos 2D, una por skill, más impactos y estados | ⏳ siguiente |
 | 0.14 | **Recursos de mapa y clima originales**: vegetación instanciada (hierba `BillboardGrass` y árboles) en el horneado, **fuentes con su modelo original** (`SM_Fontana`, `Fountains_1`) y obstáculos (cristales, bombas frutales, ventiladores, candados ancestrales, plataformas de teletransporte) con sus modelos y efectos, partículas originales de lluvia/nieve/ceniza/arena, más zonas horneadas (Magnolia, Borgo Iride, Costa Linda…). **Progresión dentro de cada mapa**: récord por mapa, dificultad que sube por niveles (★ → ★★★★★) al superarlo y sectores del mapa que se abren conforme avanzas | |
 | 0.15 | **Motor de eventos y misiones originales**: intérprete de los grafos originales (diálogos con voces y mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos. **Lumen rivales** con sus equipos, misiones originales y tiendas en el mapa | |
 | 1.0 | Capítulo 1 completo con historia, diálogos, misiones y cinemáticas originales. Soporte de mando. HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
 
-## 0.12 en detalle: audio original
+## 0.12 en detalle: audio original (hecha)
 
 Hay autorización del desarrollador y de Tiziano Bellu para usar todo el catálogo de recursos. Se usará **tal cual el original**, sin recomponer.
 
@@ -131,7 +131,7 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Botín de cada Animon (`ItemDropInfos`) | Cada especie suelta sus materiales originales | 0.10 |
 | Aniespacio (cajas) | Reserva de Animon entre partidas: elegir equipo inicial y guardar capturas | 0.11 ✅ |
 | Animon que siguen a Trey (`CanFollow`) y emociones | Ya siguen; se añaden los emotes originales | 1.0 |
-| Gritos (`Cry`) | Audio de cada Animon | 0.12 |
+| Gritos (`Cry`) | Audio de cada Animon | 0.12 ✅ |
 
 ### Mundo y combate
 | Sistema original | Cómo entra en el survivor | Versión |
@@ -157,13 +157,13 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Cartas holográficas y sobres (163 cartas, cartas de poder) | Colección con bonos | 1.x |
 | Aniespacio (decoración con 872 muebles) | Base decorable | 2.0 |
 | **Animaciones de skills** (`SkillAnimations`, 259 prefabs de partículas) | Cada skill con su animación original al lanzarla y al impactar | 0.13 |
-| Sonidos de skills, Holoken, interfaz y ambientes (bancos Wwise `SFX`, `ANIMON_MOVES`) | Tal cual el original | 0.12 |
+| Sonidos de skills, Holoken, interfaz y ambientes (bancos Wwise `SFX`, `ANIMON_MOVES`) | Tal cual el original | 0.12 ✅ |
 | Vegetación del mapa (`BillboardGrass`, árboles instanciados) | En el horneado de las zonas | 0.14 |
 | Fuentes con su modelo original (`SM_Fontana`, `Fountains_1`, agua `M_VC_Water_Fontana`) | Sustituyen al icono actual | 0.14 |
 | Partículas originales del clima (lluvia, nieve, ceniza, arena, granizo) | Sustituyen a las partículas actuales | 0.14 |
 | **Dificultad de cada mapa y progresión dentro del mapa** | Estrellas y nivel de enemigos por mapa (hecho en 0.11.1); récord, dificultad que sube al superarlo y sectores que se abren con el avance | 0.11.1 ✅ / 0.14 |
 | Recuerdos de Trey (flashbacks) | Modo historia | 1.0 – 1.9 |
-| Música original | Banda sonora del cliente, tal cual (capas de zona día/noche, combate, jefes, eventos, título) | 0.12 |
+| Música original | Banda sonora del cliente, tal cual (capas de zona día/noche, combate, jefes, eventos, título) | 0.12 ✅ |
 | Otros idiomas del cliente | Textos originales en más idiomas | 1.x |
 | Los 104 logros originales | Se van sumando según entra cada sistema | 0.9 → 2.0 |
 

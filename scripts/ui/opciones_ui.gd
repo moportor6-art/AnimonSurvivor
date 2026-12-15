@@ -115,10 +115,13 @@ func _graficos() -> void:
 
 func _sonido() -> void:
 	var v := _pagina("Sonido")
+	_deslizador(v, "General", "vol_general", 0.0, 1.0, 0.05)
 	_deslizador(v, "Música", "vol_musica", 0.0, 1.0, 0.05)
-	_deslizador(v, "Efectos", "vol_efectos", 0.0, 1.0, 0.05)
+	_deslizador(v, "Ambiente y clima", "vol_ambiente", 0.0, 1.0, 0.05)
+	_deslizador(v, "Efectos y skills", "vol_efectos", 0.0, 1.0, 0.05)
+	_deslizador(v, "Gritos de Animon", "vol_gritos", 0.0, 1.0, 0.05)
 	var n := Kit.label(15)
-	n.text = "El audio original llega en la versión 1.0; los volúmenes ya quedan guardados."
+	n.text = "Música, ambientes, gritos y sonidos originales de LumenTale."
 	n.modulate = Color(0.8, 0.8, 0.85)
 	v.add_child(n)
 
@@ -133,7 +136,7 @@ func _controles() -> void:
 func _guardado() -> void:
 	var v := _pagina("Guardado")
 	var n := Kit.label(16)
-	n.text = "Las opciones y el diseño del HUD se guardan solos en este dispositivo.\nLas partidas guardadas, ranuras y exportar/importar llegan en la versión 0.9."
+	n.text = "Las opciones y el diseño del HUD se guardan solos en este dispositivo.\nLas partidas se guardan en 3 ranuras con respaldo; desde el menú › Partidas guardadas puedes continuar, exportar e importar."
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(n)
 	Kit.boton(v, "Restablecer todas las opciones", _restablecer, 48)
