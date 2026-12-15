@@ -14,6 +14,8 @@ var radio := 12.0
 var empuje := Vector2.ZERO
 var activo := false
 var tipo_ataque := 0
+var aturdido := 0.0
+var holoken_combo := 0
 var estados = Estados.new()
 var _spr: AnimatedSprite2D
 var _golpe := 0.0
@@ -30,6 +32,8 @@ func setup(especie: String, nv: int, p_clase := "normal") -> void:
 	clase = p_clase
 	activo = true
 	estados.limpiar()
+	aturdido = 0.0
+	holoken_combo = 0
 	var st: Array = Data.animon[id]["stats"]
 	var E := Config.seccion("enemigos")
 	pv_max = float(st[0]) * (float(E["pv_base"]) + nv * float(E["pv_por_nivel"]))
@@ -83,6 +87,12 @@ func paso(obj: Vector2, delta: float) -> void:
 	if not activo:
 		return
 	var d := obj - global_position
+	if aturdido > 0.0:
+		aturdido -= delta
+		global_position += empuje * delta
+		empuje = empuje.move_toward(Vector2.ZERO, 600.0 * delta)
+		_spr.modulate = Color(0.75, 0.85, 1.2)
+		return
 	var v := d.normalized() * vel * estados.mult(Estados.AGI) + empuje
 	empuje = empuje.move_toward(Vector2.ZERO, 600.0 * delta)
 	global_position += v * delta
@@ -96,6 +106,8 @@ func paso(obj: Vector2, delta: float) -> void:
 	if _golpe > 0.0:
 		_golpe -= delta
 		_spr.modulate = Color(4, 4, 4) if _golpe > 0.0 else Color(1, 1, 1)
+	elif _spr.modulate != Color(1, 1, 1):
+		_spr.modulate = Color(1, 1, 1)
 
 ## Devuelve true si muere
 func herir(d: float, dir: Vector2) -> bool:

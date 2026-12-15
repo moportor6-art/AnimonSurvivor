@@ -13,6 +13,14 @@ var bonus_cap := 0
 var equipado := ""
 var bonus_stat := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 var t_instascudo := 0.0
+# rasgo original (quirk) y su estado
+var quirk := ""
+var q_bono := 0.0
+var q_usado := false
+var q_presa = null
+var q_t := 0.0
+var q_debil_t := 0.0
+var q_stun_t := 0.0
 var rol := "atacante"
 var cds: Array = [0.0, 0.0]
 var skills: Array = []
@@ -131,10 +139,10 @@ func recibir_dano(d: float) -> float:
 ## Usada por el sistema de estados (recoil, drenar) y daño por turno
 func velocidad() -> float:
 	var I := Config.seccion("ia")
-	return (float(I["vel_base"]) + stat(5) * float(I["vel_por_agi"])) * estados.mult(Estados.AGI)
+	return (float(I["vel_base"]) + stat(5) * float(I["vel_por_agi"])) * estados.mult(Estados.AGI) * (Config.f("quirks", "wayout") if quirk == "WayOut" else 1.0)
 
 func curar(v: float) -> void:
-	if caido:
+	if caido or quirk == "BindingVow":
 		return
 	pv = min(pv_max, pv + v)
 
@@ -164,6 +172,8 @@ func puede_reanimarse() -> bool:
 
 func reanimar(frac: float) -> void:
 	caido = false
+	if quirk == "LastLeg":
+		q_usado = false
 	reanimaciones += 1
 	calcular_pv(frac)
 	invuln = Config.f("supervivencia", "proteccion_reanimar_seg")

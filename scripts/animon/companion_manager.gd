@@ -1,4 +1,6 @@
 extends Node
+
+const Quirks := preload("res://scripts/animon/quirks.gd")
 ## CompanionManager: equipo de Animon, formación por roles, ataques automáticos, skills de apoyo
 ## originales (curar, escudos, provocar), caída/reanimación, niveles y evolución.
 
@@ -59,6 +61,7 @@ func agregar(id: String, nv: int):
 	m.position = tamer.global_position + Vector2(randf_range(-20, 20), 20)
 	mundo.add_child(m)
 	m.setup(id, nv)
+	m.quirk = Quirks.asignar(id)
 	for k in m.cds.size():
 		m.cds[k] = randf() * 0.6 + 0.4 * k
 	m.cayo.connect(_al_caer)
@@ -77,6 +80,9 @@ func reemplazar(m, id: String, nv: int) -> void:
 	m.setup(id, nv)
 	m.calcular_pv(1.0)
 	m.reanimaciones = 0
+	m.quirk = Quirks.asignar(id)
+	m.q_bono = 0.0
+	m.q_usado = false
 	m.estados.limpiar()
 	m.destello()
 	_revisar_emergencia()
@@ -151,6 +157,9 @@ func actualizar(delta: float) -> void:
 		if m.caido:
 			_reanimacion(m, delta)
 			continue
+		m.q_t += delta
+		m.q_debil_t -= delta
+		m.q_stun_t -= delta
 		m.t_decidir -= delta
 		if m.t_decidir <= 0.0:
 			m.t_decidir = Config.f("ia", "decidir_cada_seg")
@@ -255,18 +264,25 @@ func _atacar(m, delta: float) -> void:
 		if obj == null:
 			m.cds[k] = 0.15
 			continue
-		var dano: float = combat.dano_skill(m, s, upgrades.mods)
-		if int(s.get("contacto", 0)) == 1:
+		var dano: float = combat.dano_skill(m, s, upgrades.mods) * Quirks.mult_dano(m, s, equipo)
+		if Quirks.falla(m):
+			fx_fallo(m)
+		elif int(s.get("contacto", 0)) == 1:
 			projectiles.contacto(m, s, obj, dano)
 		else:
 			projectiles.disparar(m, s, obj, dano)
-		m.cds[k] = combat.cooldown_skill(m, s, upgrades.mods)
+		Quirks.al_atacar(m, combat, spawner, dano)
+		m.cds[k] = combat.cooldown_skill(m, s, upgrades.mods) * Quirks.mult_cd(m, s)
 		# Reloj de arena arcano: el coste de acción puede volver a cero
 		if m.lleva("reloj") and randf() < Config.f("equipables", "reloj_prob"):
 			m.cds[k] = 0.2
 		# Curatodo: recupera PV tras cada acción
 		if m.lleva("curatodo"):
 			m.curar(m.pv_max * Config.f("equipables", "curatodo_pct"))
+
+func fx_fallo(m) -> void:
+	if Opciones.g("numeros_dano"):
+		combat.fx.texto(m.global_position + Vector2(0, -40), "Falló", Color(0.75, 0.75, 0.8), 0.5)
 
 func _elegir_escolta() -> void:
 	if escolta != null and is_instance_valid(escolta) and not escolta.caido and escolta.rol == "tanque":
@@ -496,10 +512,12 @@ func _curar(m, s: Dictionary, obj) -> void:
 		else:
 			total += amount * (1.0 + m.nivel * Config.f("roles", "cura_fija_por_nivel"))
 		break
-	total *= m.estados.producto("curacion")
+	total *= m.estados.producto("curacion") * Quirks.mult_cura(equipo)
 	if m.lleva("tirita"):
 		total *= 1.0 + Config.f("equipables", "tirita")
 	obj.curar(total)
+	if m.quirk == "Healarge":
+		m.q_bono = min(Quirks.q("healarge_max"), m.q_bono + total / max(m.pv_max, 1.0) * Quirks.q("healarge"))
 	if obj != tamer:
 		combat.aplicar_efectos(_sin_curas(s), m, obj)
 	combat.fx.texto(obj.global_position + Vector2(0, -44), "+%d" % int(total), Color(0.45, 1, 0.55), 0.8)

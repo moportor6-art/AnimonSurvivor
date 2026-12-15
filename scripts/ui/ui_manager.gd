@@ -3,6 +3,8 @@ extends Node
 
 signal modal_cerrado
 
+const Meta := preload("res://scripts/meta/meta.gd")
+const Quirks := preload("res://scripts/animon/quirks.gd")
 const Kit := preload("res://scripts/ui/ui_kit.gd")
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
 const HudEditor := preload("res://scripts/ui/hud_editor.gd")
@@ -18,6 +20,8 @@ var xp_sys
 var run
 var hud
 var objetos
+var resumen_meta := {}
+var holoken
 
 func setup(p_capa: CanvasLayer, p_upgrades, p_capture, p_companions, p_exp, p_run, p_hud) -> void:
 	capa = p_capa
@@ -203,8 +207,13 @@ func abrir_pausa() -> void:
 		var icp: String = Data.animon[m.id].get("icono", "")
 		if m.equipado != "" and Data.objetos[m.equipado]["icono"] != "":
 			t += "[img=22]%s[/img]" % Data.objetos[m.equipado]["icono"]
-		t += ("[img=26]%s[/img] " % icp if icp != "" else "") + "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n      %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Kit.bb_tipos(m.id, 16), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], " (debilitado)" if m.caido else "", "   ".join(sk)]
+		t += ("[img=26]%s[/img] " % icp if icp != "" else "") + "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n      %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Kit.bb_tipos(m.id, 16), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], (" · [color=#ffd36b]%s[/color]" % Quirks.nombre(m.quirk) if m.quirk != "" else "") + (" (debilitado)" if m.caido else ""), "   ".join(sk)]
 	t += "\n[color=#ffd36b]" + companions.sinergias_texto() + "[/color]"
+	if holoken != null:
+		var pw := []
+		for tp in holoken.poderes_disponibles():
+			pw.append("[img=18]res://assets/ui/tipos/%d.png[/img]" % tp)
+		t += "\n[b]Holoken:[/b] daño %d · poderes %s" % [int(holoken.dano()), " ".join(pw) if not pw.is_empty() else "ninguno"]
 	if objetos != null:
 		var inv := []
 		for id in objetos.inv:
@@ -267,6 +276,17 @@ func abrir_fin(victoria: bool) -> void:
 	l.text = "Tiempo: %s   ·   Nivel: %d   ·   Derrotados: %d   ·   Capturas: %d" % [run.texto_tiempo(), xp_sys.nivel, run.derrotados, run.capturas]
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(l)
+	if not resumen_meta.is_empty():
+		var r := RichTextLabel.new()
+		r.bbcode_enabled = true
+		r.fit_content = true
+		r.custom_minimum_size = Vector2(560, 0)
+		r.add_theme_font_size_override("normal_font_size", 18)
+		var t := "[center][img=26]res://assets/ui/meta/moneda.png[/img] [color=#ffd36b]+%d %s[/color]  (total %d)[/center]" % [int(resumen_meta["dinero"]), Meta.defs["moneda"].to_lower(), Meta.dinero()]
+		for lg in resumen_meta["logros"]:
+			t += "\n[img=22]res://assets/ui/meta/logro_%d.png[/img] Logro: [b]%s[/b] (+%d)" % [clampi(int(lg["rareza"]), 0, 3), lg["nombre"], Meta.recompensa(lg)]
+		r.text = t
+		v.add_child(r)
 	Kit.boton(v, "Reintentar", _reintentar, 56)
 	Kit.boton(v, "Menú", _al_menu, 48)
 

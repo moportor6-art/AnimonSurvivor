@@ -1,7 +1,8 @@
 extends Node
 ## UpgradeSystem: mejoras al subir de nivel (definidas en balance.json > mejoras).
 
-var mods := {"dano": 1.0, "cd": 1.0, "multi": 0, "area": 1.0, "iman": 70.0, "perfora": 0, "vel_proy": 1.0}
+var mods := {"dano": 1.0, "cd": 1.0, "multi": 0, "area": 1.0, "iman": 70.0, "perfora": 0, "vel_proy": 1.0,
+	"holoken_dano": 1.0, "holoken_cd": 1.0, "holoken_alcance": 1.0, "holoken_multi": 0}
 var niveles := {}
 var tamer
 var companions
@@ -55,3 +56,7 @@ func aplicar(op: Dictionary) -> void:
 			tamer.pv_max += v
 			tamer.pv = tamer.pv_max
 		"regen": tamer.regen += v
+		"holoken_dano": mods["holoken_dano"] += v
+		"holoken_cd": mods["holoken_cd"] *= v
+		"holoken_alcance": mods["holoken_alcance"] += v
+		"holoken_multi": mods["holoken_multi"] += int(v)

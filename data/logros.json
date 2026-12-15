@@ -1,0 +1,211 @@
+{
+ "logros": [
+  {
+   "id": "PRESS_START",
+   "nombre": "Pulsa Empezar",
+   "desc": "Juega a LumenTale por primera vez.",
+   "nota": "",
+   "contador": "partidas",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "CATCH_ANIMON",
+   "nombre": "Nuevo recluta",
+   "desc": "Captura un Animon.",
+   "nota": "",
+   "contador": "capturas",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "CATCH_ANIMON_50",
+   "nombre": "Inicios",
+   "desc": "Captura 50 Animon.",
+   "nota": "",
+   "contador": "capturas",
+   "objetivo": 50,
+   "rareza": 0
+  },
+  {
+   "id": "CATCH_ANIMON_100",
+   "nombre": "Experiencia",
+   "desc": "Captura 100 Animon.",
+   "nota": "",
+   "contador": "capturas",
+   "objetivo": 100,
+   "rareza": 1
+  },
+  {
+   "id": "ELEMENTAL_CATALOGUER",
+   "nombre": "Catalogador de elementos",
+   "desc": "Captura un Animon de cada tipo.",
+   "nota": "",
+   "contador": "tipos_capturados",
+   "objetivo": 13,
+   "rareza": 1
+  },
+  {
+   "id": "EVOLVE",
+   "nombre": "Necesita mejorar",
+   "desc": "Evoluciona a un Animon por primera vez.",
+   "nota": "",
+   "contador": "evoluciones",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "EVOLVE_50",
+   "nombre": "Qué mayor",
+   "desc": "Evoluciona a 50 Animon.",
+   "nota": "",
+   "contador": "evoluciones",
+   "objetivo": 50,
+   "rareza": 0
+  },
+  {
+   "id": "OBTAIN_FIRST_HOLOKEN",
+   "nombre": "Energía canalizada",
+   "desc": "Obtén el primer poder del Holoken.",
+   "nota": "Usa un poder del Holoken",
+   "contador": "poderes_holoken",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "OBTAIN_ALL_HOLOKEN",
+   "nombre": "Fuerza de la naturaleza",
+   "desc": "Obtén todos los poderes del Holoken.",
+   "nota": "Usa los 13 poderes del Holoken",
+   "contador": "poderes_holoken",
+   "objetivo": 13,
+   "rareza": 2
+  },
+  {
+   "id": "DESTROY_HOLOKEN_50",
+   "nombre": "Vándalo",
+   "desc": "Rompe 50 objetos con el Holoken.",
+   "nota": "Remata a 50 enemigos con el Holoken",
+   "contador": "rematados_holoken",
+   "objetivo": 50,
+   "rareza": 1
+  },
+  {
+   "id": "FIRST_COOK",
+   "nombre": "Novato culinario",
+   "desc": "Cocina tu primer plato.",
+   "nota": "Come tu primera receta",
+   "contador": "recetas",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "COOK_50",
+   "nombre": "Chef maestro",
+   "desc": "Cocina 50 veces.",
+   "nota": "Come 50 recetas",
+   "contador": "recetas",
+   "objetivo": 50,
+   "rareza": 0
+  },
+  {
+   "id": "COOK_100",
+   "nombre": "Chef estrella",
+   "desc": "Cocina 100 veces.",
+   "nota": "Come 100 recetas",
+   "contador": "recetas",
+   "objetivo": 100,
+   "rareza": 1
+  },
+  {
+   "id": "BETTER_LUCK_NEXT_TIME",
+   "nombre": "Quizá a la próxima",
+   "desc": "Pierde una batalla por primera vez.",
+   "nota": "Pierde una partida por primera vez",
+   "contador": "derrotas",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "GROWING_HERO",
+   "nombre": "Héroe en ciernes",
+   "desc": "Derrota a un enemigo poderoso con un Animon que aún no haya evolucionado a su forma final.",
+   "nota": "Derrota a un jefe con un Animon del equipo que aún no haya evolucionado a su forma final",
+   "contador": "jefe_sin_evolucionar",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "TRADITIONALIST",
+   "nombre": "Tradicionalista",
+   "desc": "Completa la historia con un Animon inicial en tu equipo.",
+   "nota": "Gana una partida con tu Animon inicial en el equipo",
+   "contador": "victoria_con_inicial",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "TRAINER",
+   "nombre": "Entrenador",
+   "desc": "Entrena a un Animon hasta que alcance su nivel máximo.",
+   "nota": "Entrena a un Animon hasta nivel 50",
+   "contador": "nivel_maximo",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "DEFEAT_BLUMESTER_SOUTH",
+   "nombre": "El Sol",
+   "desc": "Lucha y gana en una batalla contra Blumester.",
+   "nota": "Derrota a Blumester como jefe o élite",
+   "contador": "jefe_blumester",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "DEFEAT_KNEQUITAL",
+   "nombre": "Justicia",
+   "desc": "Lucha y gana en una batalla contra Knequital.",
+   "nota": "Derrota a Knequital como jefe o élite",
+   "contador": "jefe_knequital",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "DEFEAT_MORSIVER",
+   "nombre": "Muerte",
+   "desc": "Lucha y gana en una batalla contra Morsiver.",
+   "nota": "Derrota a Morsiver como jefe o élite",
+   "contador": "jefe_morsiver",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "CATCH_ANIMON_ALL",
+   "nombre": "Campeón",
+   "desc": "Captura todos los Animon de Talea.",
+   "nota": "Captura una vez cada línea de Animon del juego",
+   "contador": "lineas_capturadas",
+   "objetivo": -1,
+   "rareza": 2
+  },
+  {
+   "id": "COMPLETE_ANIWIKI",
+   "nombre": "Experto de Talea",
+   "desc": "Completa la AniWiki.",
+   "nota": "Registra todas las especies en la Animonpedia",
+   "contador": "especies_registradas",
+   "objetivo": -1,
+   "rareza": 2
+  },
+  {
+   "id": "LUMENTALE_ALL",
+   "nombre": "La historia de un Lumen",
+   "desc": "Completa todos los logros.",
+   "nota": "Completa todos los logros",
+   "contador": "logros",
+   "objetivo": -1,
+   "rareza": 3
+  }
+ ]
+}

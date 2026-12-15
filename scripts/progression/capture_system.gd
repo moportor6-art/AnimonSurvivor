@@ -1,4 +1,6 @@
 extends Node
+
+const Meta := preload("res://scripts/meta/meta.gd")
 ## CaptureSystem: probabilidad de Bilia (con compasión) y resolución de la captura.
 
 signal capturado(id: String, nivel: int)
@@ -18,7 +20,7 @@ func puede_soltar(id: String, bilias_en_suelo: int) -> bool:
 
 func probabilidad(id: String) -> float:
 	var C := Config.seccion("captura")
-	var p := float(Data.animon[id]["captura"]) / 255.0 * float(C["factor"])
+	var p := float(Data.animon[id]["captura"]) / 255.0 * float(C["factor"]) * Meta.bono("captura")
 	if not companions.lleno():
 		p *= 1.0 + (run.tiempo - _ultima_bilia) / float(C["compasion_seg"])
 	return p

@@ -8,6 +8,7 @@ var nivel := 1
 var xp_sig := 5.0
 var pendientes := 0
 var _mult := 1.0
+var mult_base := 1.0
 var _mult_t := 0.0
 
 func _ready() -> void:
@@ -31,7 +32,7 @@ func _process(delta: float) -> void:
 			_mult = 1.0
 
 func ganar(v: float) -> void:
-	xp += v * _mult
+	xp += v * _mult * mult_base
 	while xp >= xp_sig:
 		xp -= xp_sig
 		nivel += 1

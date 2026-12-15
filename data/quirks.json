@@ -1,0 +1,732 @@
+{
+ "por_especie": {
+  "alpaguet": [
+   [
+    "Headlong",
+    0
+   ],
+   [
+    "Bolsterer",
+    0
+   ]
+  ],
+  "bibrickle": [
+   [
+    "LastLeg",
+    0
+   ],
+   [
+    "LuckyStar",
+    0
+   ],
+   [
+    "HeavyHitter",
+    0
+   ]
+  ],
+  "blizzbull": [
+   [
+    "PerfectWeapon",
+    0
+   ],
+   [
+    "FierceHeart",
+    0
+   ],
+   [
+    "Echoblow",
+    0
+   ]
+  ],
+  "blumester": [],
+  "cadedro": [
+   [
+    "Clumsy",
+    0
+   ],
+   [
+    "SmallTimer",
+    0
+   ]
+  ],
+  "canabble": [
+   [
+    "Hypermight",
+    0
+   ],
+   [
+    "Typical",
+    0
+   ],
+   [
+    "Bonehead",
+    0
+   ]
+  ],
+  "chagma": [
+   [
+    "MartialSoul",
+    0
+   ],
+   [
+    "LuckyStar",
+    0
+   ],
+   [
+    "Headlong",
+    0
+   ]
+  ],
+  "chompuff": [
+   [
+    "Bonehead",
+    0
+   ],
+   [
+    "Hoarder",
+    0
+   ]
+  ],
+  "cimitrick": [
+   [
+    "StunBody",
+    0
+   ],
+   [
+    "Bolsterer",
+    0
+   ]
+  ],
+  "cocopa": [
+   [
+    "ShieldSpirit",
+    0
+   ],
+   [
+    "Hoarder",
+    0
+   ]
+  ],
+  "crocobit": [
+   [
+    "Anode",
+    0
+   ],
+   [
+    "Bonehead",
+    0
+   ]
+  ],
+  "dionybble": [
+   [
+    "MartialSoul",
+    0
+   ],
+   [
+    "PartingGift",
+    0
+   ]
+  ],
+  "emdraquin": [
+   [
+    "FierceHeart",
+    0
+   ],
+   [
+    "ShieldSpirit",
+    0
+   ],
+   [
+    "Typical",
+    0
+   ]
+  ],
+  "ferroll": [
+   [
+    "LastLeg",
+    0
+   ],
+   [
+    "Recharge",
+    0
+   ],
+   [
+    "Catode",
+    0
+   ]
+  ],
+  "fulgaze": [
+   [
+    "Jumpscare",
+    0
+   ],
+   [
+    "Tension",
+    0
+   ]
+  ],
+  "garbasilisk": [
+   [
+    "Headlong",
+    0
+   ],
+   [
+    "Hoarder",
+    0
+   ]
+  ],
+  "ghorious": [
+   [
+    "MartialSoul",
+    0
+   ],
+   [
+    "Headlong",
+    0
+   ],
+   [
+    "SoreLoser",
+    0
+   ]
+  ],
+  "griblin": [
+   [
+    "Snowman",
+    0
+   ]
+  ],
+  "impetoad": [
+   [
+    "Healarge",
+    0
+   ],
+   [
+    "CoatChange",
+    0
+   ],
+   [
+    "Handyman",
+    0
+   ]
+  ],
+  "kerocrack": [
+   [
+    "Healarge",
+    0
+   ],
+   [
+    "CoatChange",
+    0
+   ],
+   [
+    "Handyman",
+    0
+   ]
+  ],
+  "knequital": [
+   [
+    "Draw",
+    0
+   ]
+  ],
+  "lampecko": [
+   [
+    "Healarge",
+    0
+   ],
+   [
+    "SuperCharge",
+    0
+   ],
+   [
+    "ClearTarget",
+    0
+   ]
+  ],
+  "lobstrike": [
+   [
+    "MartialSoul",
+    0
+   ],
+   [
+    "HardBoiled",
+    0
+   ]
+  ],
+  "lopyuna": [
+   [
+    "LuckyStar",
+    0
+   ],
+   [
+    "Tension",
+    0
+   ]
+  ],
+  "meloquinia": [
+   [
+    "PartingGift",
+    0
+   ],
+   [
+    "LuckyStar",
+    0
+   ]
+  ],
+  "mewaii": [
+   [
+    "FierceHeart",
+    0
+   ],
+   [
+    "Contagion",
+    1
+   ]
+  ],
+  "mimiral": [
+   [
+    "Healarge",
+    0
+   ],
+   [
+    "Typical",
+    0
+   ],
+   [
+    "SuperCharge",
+    0
+   ]
+  ],
+  "morsiver": [
+   [
+    "MagmaHeart",
+    0
+   ]
+  ],
+  "nelumbier": [
+   [
+    "Clumsy",
+    0
+   ],
+   [
+    "SmallTimer",
+    0
+   ]
+  ],
+  "obsidedge": [
+   [
+    "PerfectWeapon",
+    0
+   ],
+   [
+    "FierceHeart",
+    0
+   ],
+   [
+    "Bonehead",
+    0
+   ]
+  ],
+  "ozelash": [
+   [
+    "Recharge",
+    0
+   ],
+   [
+    "ElectricArc",
+    1
+   ]
+  ],
+  "patround": [
+   [
+    "Hound",
+    0
+   ]
+  ],
+  "puffella": [
+   [
+    "LuckyStar",
+    0
+   ],
+   [
+    "PartingGift",
+    0
+   ]
+  ],
+  "queccha": [
+   [
+    "LastLeg",
+    0
+   ],
+   [
+    "BreakPoint",
+    1
+   ]
+  ],
+  "quidvil": [
+   [
+    "BindingVow",
+    0
+   ],
+   [
+    "WayOut",
+    0
+   ]
+  ],
+  "rainxy": [
+   [
+    "Typical",
+    0
+   ],
+   [
+    "WayOut",
+    0
+   ]
+  ],
+  "rushog": [
+   [
+    "PerfectWeapon",
+    0
+   ],
+   [
+    "FierceHeart",
+    0
+   ]
+  ],
+  "salabel": [
+   [
+    "TitForTat",
+    0
+   ],
+   [
+    "Corruption",
+    1
+   ]
+  ],
+  "sapsy": [
+   [
+    "Whimsical",
+    0
+   ],
+   [
+    "Healarge",
+    0
+   ]
+  ],
+  "smellwing": [
+   [
+    "Headlong",
+    0
+   ],
+   [
+    "Hoarder",
+    0
+   ]
+  ],
+  "soblin": [
+   [
+    "Snowman",
+    0
+   ]
+  ],
+  "sphytter": [
+   [
+    "SuperCharge",
+    0
+   ],
+   [
+    "SoreLoser",
+    0
+   ],
+   [
+    "Catode",
+    0
+   ]
+  ],
+  "strinpilla": [
+   [
+    "LuckyStar",
+    0
+   ],
+   [
+    "SmallTimer",
+    0
+   ]
+  ],
+  "tamboad": [
+   [
+    "Healarge",
+    0
+   ],
+   [
+    "CoatChange",
+    0
+   ],
+   [
+    "Handyman",
+    0
+   ]
+  ],
+  "toxigall": [
+   [
+    "Headlong",
+    0
+   ],
+   [
+    "Hoarder",
+    0
+   ]
+  ],
+  "toypette": [
+   [
+    "Unfazeable",
+    0
+   ],
+   [
+    "LuckyStar",
+    0
+   ]
+  ],
+  "trepagator": [
+   [
+    "Anode",
+    0
+   ],
+   [
+    "Bonehead",
+    0
+   ]
+  ],
+  "unidra": [
+   [
+    "FierceHeart",
+    0
+   ],
+   [
+    "ShieldSpirit",
+    0
+   ],
+   [
+    "Typical",
+    0
+   ]
+  ]
+ },
+ "info": {
+  "LuckyStar": {
+   "nombre": "Golpe de suerte",
+   "desc": "Aumenta la probabilidad de asestar golpes críticos y activar efectos secundarios.",
+   "survivor": "Críticos x1.6 más probables y efectos secundarios más frecuentes."
+  },
+  "Headlong": {
+   "nombre": "Terquedad",
+   "desc": "Aumenta el daño infligido por el Animon, pero reduce la precisión de sus ataques.",
+   "survivor": "+25% de daño; 12% de sus ataques fallan."
+  },
+  "FierceHeart": {
+   "nombre": "Corazón implacable",
+   "desc": "Cuando el Animon tiene poca vida o sufre efectos negativos, sus ataques aumentan.",
+   "survivor": "+30% de daño con menos del 35% de PV o con efectos negativos."
+  },
+  "Healarge": {
+   "nombre": "Carga curativa",
+   "desc": "Aumenta el daño del siguiente ataque en función de la curación proporcionada a los aliados.",
+   "survivor": "Lo que cura se suma como daño extra a su siguiente ataque."
+  },
+  "Typical": {
+   "nombre": "Típico",
+   "desc": "Aumenta el daño de las habilidades del mismo tipo que el Animon.",
+   "survivor": "+20% de daño con skills de su mismo tipo."
+  },
+  "Bonehead": {
+   "nombre": "Zoquete",
+   "desc": "El Animon no recibe daño por retroceso.",
+   "survivor": "No sufre el retroceso de sus skills."
+  },
+  "Hoarder": {
+   "nombre": "Apropiación",
+   "desc": "El Animon puede robar el objeto que esté en manos del rival durante la batalla.",
+   "survivor": "Al derrotar enemigos puede quedarse con un objeto (8%)."
+  },
+  "MartialSoul": {
+   "nombre": "Alma marcial",
+   "desc": "Aumenta el daño de las habilidad de tipo Chakra y de las habilidades sin tipo.",
+   "survivor": "+20% de daño con skills de Chakra y sin tipo."
+  },
+  "LastLeg": {
+   "nombre": "Último tramo",
+   "desc": "Evita que derroten al Animon con un solo golpe.",
+   "survivor": "Una vez por vida, aguanta un golpe mortal con 1 PV."
+  },
+  "PerfectWeapon": {
+   "nombre": "Arma perfecta",
+   "desc": "Evita que el ataque y el ataque especial del Animon disminuyan.",
+   "survivor": "Su ATQ y ATQ.E no pueden bajar."
+  },
+  "SmallTimer": {
+   "nombre": "Nivel de entrada",
+   "desc": "Reduce el coste de las habilidades de bajo coste en 1 PH, hasta un mínimo de 1 PH.",
+   "survivor": "Skills de coste bajo se recargan 15% más rápido."
+  },
+  "ShieldSpirit": {
+   "nombre": "Instinto protector",
+   "desc": "Reduce el daño recibido y mejora la curación de todo el equipo.",
+   "survivor": "Todo el equipo recibe 8% menos daño y cura 15% más."
+  },
+  "PartingGift": {
+   "nombre": "Regalo de despedida",
+   "desc": "El Animon se cura a sí mismo y a sus aliados al abandonar el campo de batalla.",
+   "survivor": "Al quedar debilitado, cura 15% a sus aliados."
+  },
+  "CoatChange": {
+   "nombre": "Cambio",
+   "desc": "Cuando el Animon ataca, tiene la posibilidad de eliminar todos sus efectos negativos.",
+   "survivor": "Al atacar, 15% de eliminar sus efectos negativos."
+  },
+  "Handyman": {
+   "nombre": "Manitas",
+   "desc": "Los PH del Animon disminuyen en 1 en batalla, pero aumenta el daño de todo el equipo.",
+   "survivor": "Se recarga 10% más lento, pero todo el equipo hace +8% de daño."
+  },
+  "SuperCharge": {
+   "nombre": "Supercarga",
+   "desc": "Aumenta en 1 los PH del Animon en batalla.",
+   "survivor": "Sus skills se recargan 10% más rápido."
+  },
+  "Bolsterer": {
+   "nombre": "Indiferencia",
+   "desc": "Todas las habilidades pierden su tipo, pero reciben un potenciador considerable.",
+   "survivor": "Sus skills pierden la eficacia de tipo, pero hacen +30% de daño."
+  },
+  "Clumsy": {
+   "nombre": "Torpeza",
+   "desc": "Aumenta el daño infligido por el Animon, pero este recibe una pequeña cantidad de daño por vez.",
+   "survivor": "+25% de daño, pero pierde 2% de PV por ataque."
+  },
+  "Anode": {
+   "nombre": "Ánodo",
+   "desc": "Potencia las características del Animon si otro Animon con Cátodo también participa en la batalla.",
+   "survivor": "+15% de daño si en el equipo hay un Animon con Cátodo."
+  },
+  "Catode": {
+   "nombre": "Cátodo",
+   "desc": "Potencia las características del Animon si otro Animon con Ánodo también participa en la batalla.",
+   "survivor": "+15% de daño si en el equipo hay un Animon con Ánodo."
+  },
+  "Recharge": {
+   "nombre": "Recarga",
+   "desc": "Cuando el Animon recibe un ataque eléctrico, su ataque y defensa aumentan.",
+   "survivor": "Al recibir un ataque de Chispa, sube ATQ y DEF."
+  },
+  "Tension": {
+   "nombre": "Tensión",
+   "desc": "Cuando el Animon recibe un golpe, el coste de la siguiente acción de su rival aumenta en 1 PH.",
+   "survivor": "Quien le golpea queda aturdido un momento."
+  },
+  "SoreLoser": {
+   "nombre": "Mal perder",
+   "desc": "Aumenta al máximo el ataque del Animon al recibir un golpe crítico, pero reduce sus defensas en gran medida.",
+   "survivor": "Al recibir un golpe fuerte, ATQ al máximo pero baja mucho la DEF."
+  },
+  "Snowman": {
+   "nombre": "Arte viva",
+   "desc": "El Animon tiene una escultura de nieve que potencia sus características, pero se derrite cuando se expone al fuego.",
+   "survivor": "+15% de daño hasta que reciba un ataque de Fuego."
+  },
+  "WayOut": {
+   "nombre": "Estrategia de huida",
+   "desc": "El Animon siempre puede escapar.",
+   "survivor": "Se mueve 15% más rápido."
+  },
+  "HeavyHitter": {
+   "nombre": "Golpe duro",
+   "desc": "Aumenta el daño de los golpes críticos.",
+   "survivor": "Los críticos hacen +50% de daño."
+  },
+  "Echoblow": {
+   "nombre": "Ecogolpe",
+   "desc": "Los ataques del Animon infligen menos daño, pero afectan a todos sus rivales.",
+   "survivor": "-30% de daño, pero golpea también a los enemigos cercanos."
+  },
+  "Hypermight": {
+   "nombre": "Hiperfuerza",
+   "desc": "Duplica el ataque y el ataque especial en batalla.",
+   "survivor": "ATQ y ATQ.E x1.6."
+  },
+  "StunBody": {
+   "nombre": "Aturdimiento",
+   "desc": "Cuando el Animon recibe un golpe, su agilidad de ataque disminuye.",
+   "survivor": "Al recibir un golpe, se recarga 15% más lento un rato."
+  },
+  "Jumpscare": {
+   "nombre": "Sobresalto",
+   "desc": "Ataca al Animon con menos PV al terminar su turno.",
+   "survivor": "Tras atacar, golpea al enemigo cercano con menos PV."
+  },
+  "Draw": {
+   "nombre": "Desenvaine",
+   "desc": "Cuando Knequital tiene poca vida, saca unas espadas y se hace más fuerte.",
+   "survivor": "+40% de daño con menos del 40% de PV."
+  },
+  "ClearTarget": {
+   "nombre": "Blanco fácil",
+   "desc": "El Animon siempre acierta con sus ataques, pero también lo hacen los ataques en su contra.",
+   "survivor": "+10% de daño, pero recibe 10% más."
+  },
+  "HardBoiled": {
+   "nombre": "Piel dura",
+   "desc": "El Animon es inmune a golpes críticos.",
+   "survivor": "Inmune a críticos (los enemigos aún no hacen críticos)."
+  },
+  "Contagion": {
+   "nombre": "Contagio",
+   "desc": "El primer objetivo que reciba un golpe del Animon sufrirá debilidad a las habilidades de tipo Virus.",
+   "survivor": "Cada 8 s, su siguiente objetivo recibe +25% de daño un rato."
+  },
+  "MagmaHeart": {
+   "nombre": "Espíritu flamígero",
+   "desc": "Durante la batalla, Morsiver acumula energía hasta que se prende y se hace más fuerte.",
+   "survivor": "Su daño sube con el tiempo en combate (hasta +30%)."
+  },
+  "ElectricArc": {
+   "nombre": "Chispazo",
+   "desc": "El primer objetivo que reciba un golpe del Animon sufrirá debilidad a las habilidades de tipo Chispa.",
+   "survivor": "Cada 8 s, su siguiente objetivo recibe +25% de daño un rato."
+  },
+  "Hound": {
+   "nombre": "Sabueso",
+   "desc": "Cuando Patround golpea a un enemigo, entra en modo Persecución hasta que es derrotado.",
+   "survivor": "+20% de daño contra el último enemigo que golpeó."
+  },
+  "BreakPoint": {
+   "nombre": "Fractura",
+   "desc": "El primer objetivo que reciba un golpe del Animon sufre una debilidad a las habilidades de tipo Roca.",
+   "survivor": "Cada 8 s, su siguiente objetivo recibe +25% de daño un rato."
+  },
+  "BindingVow": {
+   "nombre": "Vínculo",
+   "desc": "El Animon solo recibe daño de ataques directos, pero no se puede curar.",
+   "survivor": "Inmune al daño por turno, pero no se puede curar."
+  },
+  "TitForTat": {
+   "nombre": "Ojo por ojo",
+   "desc": "Cuando se modifican las características del Animon, aumenta el daño de su siguiente ataque.",
+   "survivor": "Cuando cambian sus características, su siguiente ataque hace +25%."
+  },
+  "Corruption": {
+   "nombre": "Corrupción",
+   "desc": "El primer objetivo que reciba un golpe del Animon sufrirá debilidad a las habilidades de tipo Demonio.",
+   "survivor": "Cada 8 s, su siguiente objetivo recibe +25% de daño un rato."
+  },
+  "Whimsical": {
+   "nombre": "Volátil",
+   "desc": "Cuando el Animon sufre un efecto negativo, aumenta su agilidad.",
+   "survivor": "Al sufrir un efecto negativo, sube su AGI."
+  },
+  "Unfazeable": {
+   "nombre": "Amigable",
+   "desc": "Protege al Animon de efectos de habilidad adicionales.",
+   "survivor": "Inmune a los efectos negativos que le apliquen."
+  }
+ }
+}

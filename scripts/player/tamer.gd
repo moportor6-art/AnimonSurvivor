@@ -13,6 +13,10 @@ var _spr: Sprite2D
 var _idle: Sprite2D
 var _t_idle := 0.0
 var _dir_idle := 0
+var _lanzar: Sprite2D
+var _t_lanzar := 0.0
+var _fila_lanzar := 0
+var sigilo := 0.0
 var _col := 1
 var _t := 0.0
 var _frame := 0
@@ -40,6 +44,15 @@ func _ready() -> void:
 	_idle.offset = Vector2(-16, -62)
 	_idle.visible = false
 	add_child(_idle)
+	# lanzamiento original del Holoken (Trey_Holoken_Launch_Still: frente, espalda, izquierda; derecha = espejo)
+	_lanzar = Sprite2D.new()
+	_lanzar.texture = Data.tex("res://assets/trey/trey_lanzar.png")
+	_lanzar.hframes = 5
+	_lanzar.vframes = 4
+	_lanzar.centered = false
+	_lanzar.offset = Vector2(-20, -66)
+	_lanzar.visible = false
+	add_child(_lanzar)
 	for i in 120:
 		trail.append(global_position)
 
@@ -57,7 +70,11 @@ func _process(delta: float) -> void:
 		_spr.modulate.a = 0.4 if int(invuln * 20) % 2 == 0 else 1.0
 	else:
 		_spr.modulate.a = 1.0
+	if sigilo > 0.0:
+		sigilo -= delta
+		_spr.modulate.a = 0.45
 	_idle.modulate.a = _spr.modulate.a
+	_lanzar.modulate.a = _spr.modulate.a
 	if regen > 0.0:
 		pv = min(pv_max, pv + regen * delta)
 	if v.length() > 0.1:
@@ -75,6 +92,14 @@ func _process(delta: float) -> void:
 		_spr.visible = false
 		_idle.visible = true
 		_idle.frame = _dir_idle * 7 + int(_t_idle) % 7
+	if _t_lanzar > 0.0:
+		_t_lanzar -= delta
+		_spr.visible = false
+		_idle.visible = false
+		_lanzar.visible = true
+		_lanzar.frame = _fila_lanzar * 5 + clampi(int((1.0 - _t_lanzar / 0.32) * 5.0), 0, 4)
+	else:
+		_lanzar.visible = false
 	if global_position.distance_to(_ultimo_trail) > 4.0:
 		_ultimo_trail = global_position
 		trail.push_front(global_position)
@@ -85,6 +110,12 @@ func _dir_col(v: Vector2) -> int:
 	# 0 = derecha, 90 = abajo
 	var sector := int(round(a / 45.0)) % 8
 	return [3, 7, 1, 4, 2, 5, 0, 6][sector]
+
+## Pose de lanzamiento del Holoken hacia una dirección
+func animar_lanzamiento(dir: Vector2) -> void:
+	_fila_lanzar = _fila_idle(dir)
+	_dir_idle = _fila_lanzar
+	_t_lanzar = 0.32
 
 func curar(v: float) -> void:
 	pv = min(pv_max, pv + v)

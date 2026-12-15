@@ -1,4 +1,6 @@
 extends Node
+
+const Meta := preload("res://scripts/meta/meta.gd")
 ## ObjectSystem: objetos originales de LumenTale (data/objetos.json, extraídos de ItemData).
 ## - Consumibles: Pociones (cura), Revitabayas (revivir), Disolventes (quitar estados negativos),
 ##   Repelentes (alejar enemigos) y frutas (mejora permanente de una estadística).
@@ -456,7 +458,7 @@ func _instascudo(m) -> void:
 func _cofres(delta: float) -> void:
 	_cofre_t -= delta
 	if _cofre_t <= 0.0:
-		_cofre_t = cfg("cofre_cada_seg")
+		_cofre_t = cfg("cofre_cada_seg") / Meta.bono("botin")
 		var rango: Array = Config.seccion("objetos")["cofre_distancia"]
 		var pos: Vector2 = tamer.global_position + Vector2.RIGHT.rotated(randf() * TAU) * randf_range(float(rango[0]), float(rango[1]))
 		soltar_cofre(pos, "normal")
@@ -470,10 +472,10 @@ func al_derrotar(info: Dictionary) -> void:
 		"jefe":
 			soltar_cofre(pos + Vector2(0, 30), "jefe")
 		"elite":
-			if randf() < cfg("cofre_prob_elite"):
+			if randf() < cfg("cofre_prob_elite") * Meta.bono("botin"):
 				soltar_cofre(pos + Vector2(0, 20), "elite")
 		_:
-			if randf() < cfg("prob_objeto_comun"):
+			if randf() < cfg("prob_objeto_comun") * Meta.bono("botin"):
 				var id := _sortear(["consumible"])
 				if id != "":
 					loot.soltar("objeto", pos + Vector2(-8, 0), 0, id)

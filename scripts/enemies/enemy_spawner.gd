@@ -1,4 +1,6 @@
 extends Node
+
+const Meta := preload("res://scripts/meta/meta.gd")
 ## EnemySpawner: crea/recicla enemigos (pooling), los mueve, separa y gestiona el contacto con Trey.
 
 const Enemy := preload("res://scripts/enemies/enemy.gd")
@@ -25,6 +27,7 @@ func conectar(p_companions, p_combat) -> void:
 	_pool = Pool.new(func(): return Enemy.new(), mundo)
 
 func crear(id: String, nv: int, pos: Vector2, clase := "normal"):
+	Meta.ver(id)
 	var e = _pool.obtener()
 	total_creados += 1
 	e.global_position = pos
@@ -67,12 +70,12 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 					continue
 		grid.insertar(e, e.global_position)
 		var d: float = e.global_position.distance_to(pj)
-		if d < e.radio + 10.0:
+		if d < e.radio + 10.0 and e.aturdido <= 0.0 and tamer.sigilo <= 0.0:
 			tamer.recibir_dano(e.dano_contacto)
 		elif d > despawn and not e.es_jefe():
 			e.global_position = reubicar.call()
 		for m in vivos:
-			if not m.caido and m.invuln <= 0.0 and e.global_position.distance_to(m.global_position) < e.radio + contacto:
+			if e.aturdido <= 0.0 and not m.caido and m.invuln <= 0.0 and e.global_position.distance_to(m.global_position) < e.radio + contacto:
 				combat.dano_a_companion(e, m)
 	_separar()
 

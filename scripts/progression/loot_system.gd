@@ -72,7 +72,8 @@ func al_derrotar(info: Dictionary) -> void:
 			soltar("xp", pos, gema)
 			if randf() < Config.f("curacion", "prob_comun"):
 				soltar("cura", pos + Vector2(8, 0), Config.f("curacion", "cura_comun"))
-			if capture.puede_soltar(info["id"], contar("bilia")) and randf() < capture.probabilidad(info["id"]):
+			var aturdido: bool = info.has("enemigo") and info["enemigo"].aturdido > 0.0
+			if capture.puede_soltar(info["id"], contar("bilia")) and randf() < capture.probabilidad(info["id"]) * (Config.f("holoken", "captura_aturdido_mult") if aturdido else 1.0):
 				soltar("bilia", pos + Vector2(0, -6), 0, info["id"], nv)
 				capture.registrar_bilia()
 

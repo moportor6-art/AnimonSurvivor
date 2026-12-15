@@ -1,4 +1,6 @@
 extends Node
+
+const Quirks := preload("res://scripts/animon/quirks.gd")
 ## CombatManager / DamageSystem: fórmulas de daño y enfriamiento, críticos, efectos originales de las
 ## skills (estados), sinergias de tipo, golpes y muertes.
 
@@ -9,6 +11,7 @@ const Estados := preload("res://scripts/combat/estados.gd")
 var spawner
 var fx
 var companions
+var objetos
 
 func setup(p_spawner, p_fx) -> void:
 	spawner = p_spawner
@@ -43,6 +46,8 @@ func dano_a_companion(e, m) -> void:
 		d *= Config.f("roles", "tanque_reduccion")
 	if m.lleva("chaqueta"):
 		d *= 1.0 - Config.f("equipables", "chaqueta")
+	if companions:
+		d = Quirks.al_recibir(m, e, d, companions.equipo)
 	var reflejado: float = m.recibir_dano(d)
 	if Opciones.g("numeros_dano"):
 		fx.texto(m.global_position + Vector2(randf_range(-5, 5), -30), str(int(d)), Color(1, 0.4, 0.4) if mt <= 1.0 else Color(1, 0.2, 0.9), 0.5)
@@ -65,10 +70,12 @@ func golpear(e, d: float, tipo: int, dir: Vector2, s := {}, autor = null) -> voi
 	if autor != null and not s.is_empty():
 		var C := Config.seccion("criticos")
 		var ce := Data.efecto(s, "ChangeCritChanceEffect")
-		var prob := float(C["prob"]) * float(ce.get("Multiplier", 1.0))
+		var prob := float(C["prob"]) * float(ce.get("Multiplier", 1.0)) * Quirks.mult_crit_prob(autor)
 		if int(ce.get("CritAlways", 0)) == 1 or randf() < prob:
 			critico = true
-			total *= float(C["dano"]) * autor.estados.mult(Estados.CRIT)
+			total *= float(C["dano"]) * autor.estados.mult(Estados.CRIT) * Quirks.mult_crit_dano(autor)
+		if "quirk" in autor:
+			total *= Quirks.mult_presa(autor, e)
 	var muere: bool = e.herir(total, dir)
 	# indicadores originales de eficacia
 	if mt > 1.0 and randf() < 0.35:
@@ -87,6 +94,13 @@ func golpear(e, d: float, tipo: int, dir: Vector2, s := {}, autor = null) -> voi
 	if autor != null and not s.is_empty():
 		aplicar_efectos(s, autor, e, total)
 		_equipo_al_golpear(autor, e, total, s)
+		if "quirk" in autor and autor.quirk != "":
+			Quirks.al_golpear(autor, e, total, s, self, spawner)
+			if muere and autor.quirk == "Hoarder" and objetos != null and randf() < Quirks.q("hoarder"):
+				var id: String = objetos._sortear(["consumible"])
+				if id != "":
+					objetos.obtener(id)
+					fx.texto(e.global_position + Vector2(0, -30), Data.objetos[id]["nombre"], Color(1, 0.9, 0.55), 0.8)
 	if muere:
 		_morir(e)
 
@@ -139,6 +153,9 @@ func aplicar_efectos(s: Dictionary, autor, obj, dano_hecho := 0.0) -> void:
 					continue
 				if dest.has_method("lleva") and dest.lleva("brazalete"):
 					n *= 2.0
+				n = Quirks.filtrar_stat(dest, autor, n, int(ef.get("Stat", 0)))
+				if n == 0.0:
+					continue
 				dest.estados.agregar("stat", n, _turnos(ef, float(E["stat_turnos_defecto"])), n > 0.0, int(ef.get("Stat", 0)))
 				if Opciones.g("numeros_dano"):
 					fx.icono(dest.global_position + Vector2(0, -40), "stat_sube" if n > 0.0 else "stat_baja", Color.WHITE, 0.8, 0.32, Estados.texto_bits(int(ef.get("Stat", 0))))
@@ -173,7 +190,7 @@ func aplicar_efectos(s: Dictionary, autor, obj, dano_hecho := 0.0) -> void:
 				if dano_hecho > 0.0 and autor.has_method("curar"):
 					autor.curar(dano_hecho * float(ef.get("DrainAmount", 0.0)))
 			"RecoilEffect":
-				if dano_hecho > 0.0 and "pv" in autor:
+				if dano_hecho > 0.0 and "pv" in autor and not Quirks.sin_retroceso(autor):
 					var r: float = min(dano_hecho * float(ef.get("Recoil", 0.0)) / 100.0, autor.pv_max * float(ef.get("RecoilCap", 100.0)) / 100.0)
 					autor.pv = max(1.0, autor.pv - r)
 

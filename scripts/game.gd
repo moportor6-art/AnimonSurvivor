@@ -15,6 +15,9 @@ const UpgradeSystem := preload("res://scripts/progression/upgrade_system.gd")
 const LootSystem := preload("res://scripts/progression/loot_system.gd")
 const CaptureSystem := preload("res://scripts/progression/capture_system.gd")
 const ObjectSystem := preload("res://scripts/progression/object_system.gd")
+const Holoken := preload("res://scripts/combat/holoken.gd")
+const Meta := preload("res://scripts/meta/meta.gd")
+const Quirks := preload("res://scripts/animon/quirks.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
 
@@ -34,6 +37,10 @@ var upgrades
 var loot
 var capture
 var objetos
+var holoken
+## estadísticas de la partida (dinero y logros)
+var stats := {"elites": 0, "jefes": 0}
+var _t_logros := 0.0
 var hud
 var ui
 var ms_logica := 0.0
@@ -44,6 +51,10 @@ func _ready() -> void:
 	_crear_sistemas()
 	_conectar()
 	companions.agregar(Data.starter, Config.i("equipo", "nivel_inicial"))
+	Meta.registrar_captura(Data.starter, false)
+	_aplicar_tienda()
+	Meta.sumar("partidas")
+	_revisar_logros()
 	hud.mostrar_banner("¡Sobrevive %d minutos con %s!" % [int(run.duracion / 60.0), Data.animon[Data.starter]["nombre"]])
 
 func _crear_mundo() -> void:
@@ -103,6 +114,12 @@ func _crear_sistemas() -> void:
 	loot.setup(mundo, tamer, upgrades, capture)
 	objetos.setup(tamer, companions, spawner, loot, fx, run, xp_sys)
 	hud.conectar_objetos(objetos)
+	combat.objetos = objetos
+	holoken = Holoken.new()
+	holoken.name = "Holoken"
+	mundo.add_child(holoken)
+	holoken.setup(tamer, spawner, combat, companions, upgrades, fx, loot)
+	ui.holoken = holoken
 	ui.objetos = objetos
 	ui.setup(hud, upgrades, capture, companions, xp_sys, run, hud)
 
@@ -127,6 +144,10 @@ func _conectar() -> void:
 	hud.pausa_pedida.connect(ui.abrir_pausa)
 	ui.modal_cerrado.connect(func(): loot.bloqueado = false)
 	objetos.cofre_abierto.connect(func(r, c): ui.pedir_cofre(r, c))
+	objetos.usado.connect(_al_usar_objeto)
+	holoken.poder_usado.connect(_al_poder_holoken)
+	companions.cayo.connect(_al_caer)
+	capture.capturado.connect(func(id, _nv): Meta.registrar_captura(id))
 
 # ---------------------------------------------------------------- bucle
 func _process(delta: float) -> void:
@@ -141,6 +162,11 @@ func _process(delta: float) -> void:
 	projectiles.actualizar()
 	loot.actualizar(delta)
 	objetos.actualizar(delta)
+	holoken.actualizar(delta)
+	_t_logros -= delta
+	if _t_logros <= 0.0:
+		_t_logros = 3.0
+		_revisar_logros()
 	waves.actualizar(delta)
 	hud.actualizar(delta, run, xp_sys, tamer)
 	ms_logica = (Time.get_ticks_usec() - t0) / 1000.0
@@ -159,6 +185,18 @@ func _leer_input() -> Vector2:
 # ---------------------------------------------------------------- eventos
 func _al_derrotar(info: Dictionary) -> void:
 	run.derrotados += 1
+	Meta.registrar_derrota(info["id"])
+	match info["clase"]:
+		"elite":
+			stats["elites"] += 1
+		"jefe":
+			stats["jefes"] += 1
+			for m in companions.equipo:
+				if Data.animon[m.id].get("evoluciona") != null and not Data.animon[m.id].get("evoluciona", {}).is_empty():
+					Meta.sumar("jefe_sin_evolucionar")
+					break
+	if info["clase"] != "normal":
+		Meta.sumar("jefe_" + info["id"])
 	loot.al_derrotar(info)
 	objetos.al_derrotar(info)
 	if info["clase"] == "jefe":
@@ -187,10 +225,15 @@ func _al_recoger(tipo: String, valor: float, especie: String, nv: int) -> void:
 
 func _al_subir_nivel(_n: int) -> void:
 	companions.subir_todos(1)
+	for m in companions.equipo:
+		if m.nivel >= int(Meta.defs["nivel_maximo_logro"]):
+			Meta.maximo("nivel_maximo", 1)
 	ui.pedir_subida()
 	loot.bloqueado = true
 
 func _al_evolucionar(a: String, b: String) -> void:
+	Meta.sumar("evoluciones")
+	Meta.registrar_captura(b, false)
 	hud.mostrar_banner("¡%s evolucionó a %s!" % [Data.animon[a]["nombre"], Data.animon[b]["nombre"]])
 	ui.pedir_evolucion(a, b)
 
@@ -204,7 +247,60 @@ func _al_emergencia(activa: bool) -> void:
 		tamer.velocidad /= m
 
 func _al_terminar(victoria: bool) -> void:
+	Meta.sumar("victorias" if victoria else "derrotas")
+	Meta.sumar("rematados_holoken", holoken.rematados)
+	if victoria:
+		var linea: String = Data.animon[Data.starter]["linea"]
+		for m in companions.equipo:
+			if Data.animon[m.id]["linea"] == linea:
+				Meta.sumar("victoria_con_inicial")
+				break
+	var s := {"derrotados": run.derrotados, "elites": stats["elites"], "jefes": stats["jefes"], "capturas": run.capturas,
+		"minutos": run.tiempo / 60.0, "victoria": victoria}
+	var ganado := Meta.dinero_partida(s)
+	Meta.sumar_dinero(ganado)
+	var nuevos := Meta.revisar()
+	Meta.guardar()
+	ui.resumen_meta = {"dinero": ganado, "logros": nuevos}
 	ui.abrir_fin(victoria)
+
+## Mejoras permanentes de la tienda
+func _aplicar_tienda() -> void:
+	tamer.pv_max *= Meta.bono("pv_trey")
+	tamer.pv = tamer.pv_max
+	tamer.velocidad *= Meta.bono("vel_trey")
+	upgrades.mods["iman"] *= Meta.bono("iman")
+	upgrades.mods["dano"] = Meta.bono("dano")
+	xp_sys.mult_base = Meta.bono("xp")
+	if Meta.extra("bolsa") > 0:
+		objetos.obtener("pozione", Meta.extra("bolsa"))
+	if Meta.extra("revitabaya") > 0:
+		objetos.obtener("revitalbacca", Meta.extra("revitabaya"))
+
+func _revisar_logros() -> void:
+	for l in Meta.revisar():
+		hud.mostrar_banner("¡Logro: %s! (+%d %s)" % [l["nombre"], Meta.recompensa(l), Meta.defs["moneda"].to_lower()])
+
+func _al_usar_objeto(id: String, _obj) -> void:
+	if Data.objetos[id]["categoria"] == "comida":
+		Meta.sumar("recetas")
+
+func _al_poder_holoken(tipo: int) -> void:
+	if Meta.contador("poder_%d" % tipo) == 0:
+		Meta.sumar("poder_%d" % tipo)
+		var n := 0
+		for t in range(1, 14):
+			if Meta.contador("poder_%d" % t) > 0:
+				n += 1
+		Meta.maximo("poderes_holoken", n)
+		hud.mostrar_banner("Holoken imbuido de poder de %s" % Holoken.NOMBRE_PODER[tipo])
+
+## Regalo de despedida (rasgo original): cura a los aliados al quedar debilitado
+func _al_caer(m) -> void:
+	if Quirks.tiene(m, "PartingGift"):
+		for o in companions.activos():
+			o.curar(o.pv_max * Quirks.q("parting"))
+		fx.onda(m.global_position, Color(0.5, 1, 0.6, 0.6), 60.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not ui.abierto():

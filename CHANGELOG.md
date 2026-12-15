@@ -1,5 +1,35 @@
 # Changelog de Animon Survivor
 
+## 0.8 — Holoken de Trey, rasgos originales y meta-progresión (llega como parche)
+
+### Holoken de Trey (el "yo-yo" de los Lumen)
+- Trey lanza el Holoken solo al enemigo más cercano. Va y vuelve con su cordón, golpea a varios enemigos, los empuja y los **aturde** (el "modo Animon" del original).
+- Pega mucho menos que los Animon: es apoyo. Un enemigo aturdido por el Holoken suelta Bilia con más probabilidad (como en el original).
+- **Animación original** de lanzamiento (`Trey_Holoken_Launch_Still`) en 4 direcciones; el Holoken es el icono original del objeto.
+- **Poderes del Holoken (13, originales):** como en el juego, se imbuye con el poder de los tipos de tu equipo y se alternan en cada lanzamiento. Efecto adaptado de cada tutorial original:
+  - Fuego: explota y quema. Roca: más daño y aturde más. Agua: empuje fuerte.
+  - Hielo, Chakra y Demonio: si vuelve **sin golpear nada**, ralentiza a los cercanos / Trey corre más / Trey pasa desapercibido (igual que el original).
+  - Planta: cura un poco a Trey. Chispa: descarga en cadena. Aura: atrae Lumen y objetos.
+  - Virus: baja DEF. Digital: rebota a otro enemigo. Anómalo: manda lejos al enemigo. Ancestral: golpes seguidos al mismo enemigo hacen más daño.
+- 4 mejoras nuevas al subir de nivel: Holoken reforzado, Lanzamiento rápido, Cordón largo, Doble lanzamiento.
+- Configurable en `balance.json > holoken`.
+
+### Rasgos originales (quirks)
+- Cada Animon recibe un rasgo de los posibles de su especie (`FormData.PossibleQuirks`), con nombre y descripción originales (`data/quirks.json`). Los ocultos salen con poca probabilidad.
+- 43 rasgos con efecto survivor: Golpe de suerte, Terquedad, Corazón implacable, Carga curativa, Típico, Zoquete, Apropiación, Alma marcial, Último tramo, Arma perfecta, Instinto protector, Regalo de despedida, Manitas, Hiperfuerza, Ecogolpe, Ánodo/Cátodo, Arte viva, etc.
+- Se ven en la pausa y en la Animonpedia. Valores en `balance.json > quirks`.
+
+### Meta-progresión (se guarda entre partidas en `user://meta.json`)
+- **Dinero** con el icono original de la moneda. Se gana al terminar cada partida (derrotados, élites, jefes, capturas, minutos y victoria) y con los logros.
+- **Tienda permanente** (11 mejoras) con los iconos originales de potenciadores (daño, XP, captura, botín, dinero): daño, experiencia, captura, botín, dinero, Holoken, PV y velocidad de Trey, imán, Pociones y Revitabaya al empezar.
+- **Logros originales de LumenTale** (23 adaptados, de `AchievementData`) con nombre, descripción e insignias originales (bronce, plata, oro, platino). Avisos durante la partida y resumen al final.
+- **Desbloqueos:** Crocobit (logro "Nuevo recluta"), Sapsy ("Necesita mejorar") y Rushog ("Héroe en ciernes") empiezan bloqueados.
+- **Animonpedia:** especies vistas, derrotadas y capturadas, sus rasgos posibles y estrella por especie. Bonos: +0.5 % de daño por especie registrada y +1 % de dinero por estrella.
+- Menú: botones Tienda, Logros y Animonpedia.
+
+### Pruebas
+- Smoke: 86/86 (14 nuevas de Holoken, rasgos y meta).
+
 ## 0.7 — Objetos, bolsa y cofres originales + logo (llega como parche)
 
 ### Objetos originales (`data/objetos.json`, 144 objetos sacados de `ItemData`)

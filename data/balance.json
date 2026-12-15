@@ -181,6 +181,30 @@
    "t": "Entrenar a %s",
    "d": "+%d niveles: nuevas skills y evolución",
    "niveles": 3
+  },
+  "holoken_dano": {
+   "t": "Holoken reforzado",
+   "d": "+30% de daño del Holoken de Trey",
+   "max": 5,
+   "valor": 0.3
+  },
+  "holoken_cd": {
+   "t": "Lanzamiento rápido",
+   "d": "Trey lanza el Holoken 12% más seguido",
+   "max": 4,
+   "valor": 0.88
+  },
+  "holoken_alcance": {
+   "t": "Cordón largo",
+   "d": "+20% de alcance del Holoken",
+   "max": 3,
+   "valor": 0.2
+  },
+  "holoken_multi": {
+   "t": "Doble lanzamiento",
+   "d": "El Holoken golpea a +2 enemigos por lanzamiento",
+   "max": 3,
+   "valor": 2
   }
  },
  "fx": {
@@ -305,5 +329,122 @@
   "curatodo_pct": 0.02,
   "silucadena_factor": 0.5,
   "silucadena_radio": 60
+ },
+ "holoken": {
+  "activo": true,
+  "dano_base": 14,
+  "dano_por_nivel": 0.7,
+  "cd": 1.7,
+  "alcance": 200,
+  "velocidad": 560,
+  "vuelta_mult": 1.25,
+  "radio_golpe": 24,
+  "max_golpes": 4,
+  "aturdir_seg": 0.7,
+  "empuje": 280,
+  "tipo_sin_poder": 0,
+  "captura_aturdido_mult": 1.5,
+  "poder_modo": "rotar",
+  "poderes": {
+   "9": {
+    "radio_explosion": 64,
+    "explosion_mult": 0.6,
+    "quemar_mult": 0.25,
+    "quemar_seg": 3
+   },
+   "5": {
+    "dano_mult": 1.5,
+    "aturdir_mult": 1.7
+   },
+   "11": {
+    "empuje_mult": 2.4
+   },
+   "7": {
+    "lento_seg": 3.0,
+    "radio": 150,
+    "agi_etapas": -2
+   },
+   "1": {
+    "vel_mult": 1.35,
+    "seg": 2.5
+   },
+   "10": {
+    "sigilo_seg": 2.0
+   },
+   "13": {
+    "cura_pct": 0.012
+   },
+   "2": {
+    "cadena": 2,
+    "radio": 120,
+    "cadena_mult": 0.6
+   },
+   "3": {
+    "iman_radio": 260
+   },
+   "6": {
+    "def_etapas": -1,
+    "seg": 5
+   },
+   "12": {
+    "rebotes": 2,
+    "radio": 170
+   },
+   "4": {
+    "lanzar_lejos": 180
+   },
+   "8": {
+    "combo": 0.3,
+    "combo_max": 4
+   }
+  }
+ },
+ "quirks": {
+  "activos": true,
+  "prob_oculto": 0.1,
+  "lucky_crit": 1.6,
+  "headlong": 1.25,
+  "headlong_fallo": 0.12,
+  "fierce": 1.3,
+  "fierce_pv": 0.35,
+  "healarge": 0.5,
+  "healarge_max": 0.6,
+  "typical": 1.2,
+  "hoarder": 0.08,
+  "martial": 1.2,
+  "small_cd": 0.85,
+  "shield_team": 0.92,
+  "shield_cura": 1.15,
+  "parting": 0.15,
+  "coat": 0.15,
+  "handyman_cd": 1.1,
+  "handyman_team": 1.08,
+  "supercharge": 0.9,
+  "bolsterer": 1.3,
+  "clumsy": 1.25,
+  "clumsy_pv": 0.02,
+  "anodo": 1.15,
+  "tension_seg": 0.4,
+  "soreloser_umbral": 0.2,
+  "snowman": 1.15,
+  "wayout": 1.15,
+  "heavy": 1.5,
+  "echo_mult": 0.7,
+  "echo_radio": 70,
+  "hyper": 1.6,
+  "stunbody": 1.15,
+  "stunbody_seg": 3,
+  "jumpscare": 0.3,
+  "jumpscare_radio": 200,
+  "draw": 1.4,
+  "draw_pv": 0.4,
+  "clear": 1.1,
+  "debilidad_cada": 8,
+  "debilidad_mult": 1.25,
+  "debilidad_seg": 5,
+  "magma_max": 0.3,
+  "magma_seg": 60,
+  "hound": 1.2,
+  "titfortat": 1.25
  }
 }

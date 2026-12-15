@@ -1,0 +1,144 @@
+{
+ "moneda": "Dinero",
+ "recompensa_logro": [
+  50,
+  150,
+  400,
+  1000
+ ],
+ "dinero": {
+  "por_derrotado": 0.35,
+  "por_elite": 10,
+  "por_jefe": 60,
+  "por_captura": 6,
+  "por_minuto": 8,
+  "victoria": 150,
+  "por_logro_partida": 0
+ },
+ "tienda": [
+  {
+   "id": "dano",
+   "t": "Furia permanente",
+   "d": "+5% de daño de todo el equipo",
+   "icono": "dano",
+   "max": 10,
+   "valor": 0.05,
+   "coste": 120,
+   "crece": 1.45
+  },
+  {
+   "id": "xp",
+   "t": "Experiencia",
+   "d": "+6% de experiencia (Lumen)",
+   "icono": "xp",
+   "max": 8,
+   "valor": 0.06,
+   "coste": 100,
+   "crece": 1.45
+  },
+  {
+   "id": "captura",
+   "t": "Captura",
+   "d": "+8% de probabilidad de que caiga una Bilia",
+   "icono": "captura",
+   "max": 5,
+   "valor": 0.08,
+   "coste": 150,
+   "crece": 1.5
+  },
+  {
+   "id": "botin",
+   "t": "Botín",
+   "d": "+10% de objetos y cofres",
+   "icono": "botin",
+   "max": 5,
+   "valor": 0.1,
+   "coste": 150,
+   "crece": 1.5
+  },
+  {
+   "id": "dinero",
+   "t": "Ahorro",
+   "d": "+10% de dinero al terminar la partida",
+   "icono": "dinero",
+   "max": 8,
+   "valor": 0.1,
+   "coste": 100,
+   "crece": 1.5
+  },
+  {
+   "id": "holoken",
+   "t": "Holoken mejorado",
+   "d": "+10% de daño del Holoken",
+   "icono": "res://assets/trey/holoken.png",
+   "max": 6,
+   "valor": 0.1,
+   "coste": 110,
+   "crece": 1.45
+  },
+  {
+   "id": "pv_trey",
+   "t": "Aguante de Trey",
+   "d": "+8% de PV de Trey",
+   "icono": "medicina",
+   "max": 6,
+   "valor": 0.08,
+   "coste": 120,
+   "crece": 1.45
+  },
+  {
+   "id": "vel_trey",
+   "t": "Paso ligero",
+   "d": "+4% de velocidad de Trey",
+   "icono": "control",
+   "max": 5,
+   "valor": 0.04,
+   "coste": 120,
+   "crece": 1.5
+  },
+  {
+   "id": "iman",
+   "t": "Atracción",
+   "d": "+10% de radio para recoger",
+   "icono": "lumen",
+   "max": 5,
+   "valor": 0.1,
+   "coste": 90,
+   "crece": 1.45
+  },
+  {
+   "id": "bolsa",
+   "t": "Bolsa preparada",
+   "d": "+1 Poción al empezar",
+   "icono": "bolsa",
+   "max": 3,
+   "valor": 1,
+   "coste": 200,
+   "crece": 1.8
+  },
+  {
+   "id": "revitabaya",
+   "t": "Revitabaya de reserva",
+   "d": "+1 Revitabaya al empezar",
+   "icono": "bolsa",
+   "max": 2,
+   "valor": 1,
+   "coste": 300,
+   "crece": 2.0
+  }
+ ],
+ "animonpedia": {
+  "dano_por_especie": 0.005,
+  "derrotas_para_estrella": 100,
+  "dinero_por_estrella": 0.01
+ },
+ "desbloqueos": {
+  "activos": true,
+  "iniciales": {
+   "crocobit": "CATCH_ANIMON",
+   "sapsy": "EVOLVE",
+   "rushog": "GROWING_HERO"
+  }
+ },
+ "nivel_maximo_logro": 50
+}

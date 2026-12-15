@@ -4,6 +4,8 @@ extends Control
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
 const HudEditor := preload("res://scripts/ui/hud_editor.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
+const Meta := preload("res://scripts/meta/meta.gd")
+const MetaUI := preload("res://scripts/ui/meta_ui.gd")
 const Kit := preload("res://scripts/ui/ui_kit.gd")
 
 var _sel := "cadedro"
@@ -94,6 +96,17 @@ func _ready() -> void:
 		n.add_theme_font_size_override("font_size", 20)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(n)
+		if not Meta.inicial_desbloqueado(id):
+			carta.modulate = Color(0.15, 0.15, 0.2)
+			var cand := TextureRect.new()
+			cand.texture = Meta.icono("logro_0")
+			cand.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			cand.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			cand.set_anchors_preset(Control.PRESET_CENTER)
+			cand.custom_minimum_size = Vector2(70, 70)
+			cand.position = Vector2(-35, -60)
+			cand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(cand)
 		b.pressed.connect(_elegir.bind(id))
 		grid.add_child(b)
 		_botones[id] = b
@@ -119,26 +132,33 @@ func _ready() -> void:
 	_start.pressed.connect(_jugar)
 	Kit.estilo_boton(_start)
 	pv.add_child(_start)
-	var opc := Button.new()
-	opc.text = "Opciones"
-	opc.custom_minimum_size = Vector2(0, 44)
-	opc.pressed.connect(_abrir_opciones.bind(""))
-	Kit.estilo_boton(opc)
-	opc.icon = Kit.tex("control")
-	pv.add_child(opc)
-	var act := Button.new()
-	act.text = "Buscar actualización"
-	act.custom_minimum_size = Vector2(0, 44)
-	act.pressed.connect(_abrir_opciones.bind("actualizador"))
-	Kit.estilo_boton(act)
-	act.icon = Kit.tex("lumen")
-	pv.add_child(act)
-	var salir := Button.new()
-	salir.text = "Salir"
-	salir.custom_minimum_size = Vector2(0, 40)
-	salir.pressed.connect(func(): get_tree().quit())
-	Kit.estilo_boton(salir)
-	pv.add_child(salir)
+	var fila1 := HBoxContainer.new()
+	pv.add_child(fila1)
+	for par in [["Tienda", "dinero", 0], ["Logros", "logros", 1], ["Animonpedia", "notas", 2]]:
+		var bm := Button.new()
+		bm.text = par[0]
+		bm.custom_minimum_size = Vector2(0, 46)
+		bm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bm.pressed.connect(_abrir_meta.bind(par[2]))
+		Kit.estilo_boton(bm)
+		bm.add_theme_font_size_override("font_size", 17)
+		bm.icon = Meta.icono(par[1])
+		bm.expand_icon = true
+		bm.add_theme_constant_override("icon_max_width", 22)
+		fila1.add_child(bm)
+	var fila2 := HBoxContainer.new()
+	pv.add_child(fila2)
+	for par in [["Opciones", _abrir_opciones.bind(""), "control"], ["Actualizar", _abrir_opciones.bind("actualizador"), "lumen"], ["Salir", func(): get_tree().quit(), ""]]:
+		var bo := Button.new()
+		bo.text = par[0]
+		bo.custom_minimum_size = Vector2(0, 42)
+		bo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bo.pressed.connect(par[1])
+		Kit.estilo_boton(bo)
+		bo.add_theme_font_size_override("font_size", 17)
+		if par[2] != "":
+			bo.icon = Kit.tex(par[2])
+		fila2.add_child(bo)
 	_elegir(Data.starter if Data.STARTERS.has(Data.starter) else "cadedro")
 	Actualizador.confirmar_arranque()
 	if Actualizador.aviso_arranque != "":
@@ -161,6 +181,10 @@ func _elegir(id: String) -> void:
 	if evos.size() > 0:
 		t += "[color=#9fe39f]Evoluciona: " + " → ".join(evos) + "[/color]\n\n"
 	t += "[i]" + str(a["desc"]) + "[/i]"
+	if not Meta.inicial_desbloqueado(id):
+		var req := Meta.requisito_inicial(id)
+		t = "[b]%s[/b]  [color=#ff8a5c]Bloqueado[/color]\n\nDesbloquéalo con el logro [color=#ffd36b]%s[/color]:\n%s" % [a["nombre"], req.get("nombre", "?"), req.get("nota", "") if req.get("nota", "") != "" else req.get("desc", "")]
+	_start.disabled = not Meta.inicial_desbloqueado(id)
 	_info.text = t
 
 func _abrir_opciones(pestana: String) -> void:
@@ -188,6 +212,13 @@ func _editar_hud(o) -> void:
 	e.abrir(h)
 	e.cerrado.connect(h.queue_free)
 
+func _abrir_meta(pestana: int) -> void:
+	var m = MetaUI.new()
+	add_child(m)
+	m.abrir(pestana)
+
 func _jugar() -> void:
+	if not Meta.inicial_desbloqueado(_sel):
+		return
 	Data.starter = _sel
 	get_tree().change_scene_to_file("res://scenes/game.tscn")
