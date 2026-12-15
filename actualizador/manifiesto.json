@@ -1,20 +1,16 @@
 {
- "version": "0.11.1",
- "base_apk": "0.3",
+ "version": "0.12",
+ "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-14",
- "notas": "0.11.1: Holotabla visible y usable en marcha, enemigos cruzan los bordes del mapa, uso inteligente de objetos, dificultad por mapa",
- "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.11.1.pck",
-  "tam": 25937808,
-  "sha256": "ca7b9e28ce0826e9be4aef02c0562bf98022ae82d32972f1ced9b5af7eafabd4"
- },
+ "fecha": "2026-12-15",
+ "notas": "0.12: audio original de LumenTale (música de cada zona de día y de noche, jefes, ambientes y clima, gritos, sonidos de skills, Holoken e interfaz). Requiere bajar el juego completo una vez.",
+ "parche": null,
  "apk": {
-  "version": "0.11",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.11/AnimonSurvivor-0.11.apk"
+  "version": "0.12",
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/0.12/AnimonSurvivor-0.12.apk"
  },
  "windows": {
-  "version": "0.11",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.11/AnimonSurvivor-0.11-windows.zip"
+  "version": "0.12",
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/0.12/AnimonSurvivor-0.12-windows.zip"
  }
 }
