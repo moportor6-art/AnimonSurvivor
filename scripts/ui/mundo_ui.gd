@@ -7,6 +7,8 @@ signal cerrado
 const Kit := preload("res://scripts/ui/ui_kit.gd")
 const Meta := preload("res://scripts/meta/meta.gd")
 const Guardado := preload("res://scripts/meta/guardado.gd")
+const Contratos := preload("res://scripts/meta/contratos.gd")
+const ContratosUI := preload("res://scripts/ui/contratos_ui.gd")
 
 var modo := "mapa"
 var _sel := "ruta5"
@@ -21,6 +23,9 @@ var _btn_jugar: Button
 var _import_txt: TextEdit
 var _estrellas := 0
 var _caja_estrellas: HBoxContainer
+var _b_pj: Button
+var _b_mis: Button
+var _b_dz: Button
 
 func abrir(p_modo := "mapa") -> void:
 	layer = 25
@@ -113,6 +118,14 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	# nivel de dificultad del mapa (se desbloquea al ganar en el anterior)
 	_caja_estrellas = HBoxContainer.new()
 	v.add_child(_caja_estrellas)
+	# 0.16: personaje, misiones de la zona y desafío
+	var hc := HBoxContainer.new()
+	v.add_child(hc)
+	_b_pj = Kit.boton(hc, "", _abrir_contratos.bind("personajes"), 44)
+	_b_mis = Kit.boton(hc, "", _abrir_contratos.bind("misiones"), 44)
+	_b_dz = Kit.boton(hc, "", _abrir_contratos.bind("desafios"), 44)
+	for b in [_b_pj, _b_mis, _b_dz]:
+		b.add_theme_font_size_override("font_size", 15)
 	# ranura
 	var hr := HBoxContainer.new()
 	v.add_child(hr)
@@ -187,10 +200,25 @@ func _elegir(id: String) -> void:
 	_info.text = t
 	_estrellas = estrellas_max(m)
 	_llenar_estrellas(m)
+	_textos_contratos()
 	if _btn_jugar:
 		_btn_jugar.disabled = not desbloqueado(m)
 	if _mapa_rect:
 		_colocar_pins(_mapa_rect.get_parent())
+
+func _textos_contratos() -> void:
+	if _b_pj == null:
+		return
+	_b_pj.text = "Personaje: %s" % Contratos.pj(Contratos.personaje)["nombre"]
+	_b_mis.text = "Misiones %d/%d" % [Contratos.completadas(_sel), Contratos.misiones(_sel).size()]
+	var dz := Contratos.dz(Contratos.desafio)
+	_b_dz.text = "Desafío: %s" % (dz["nombre"] if not dz.is_empty() else "ninguno")
+
+func _abrir_contratos(modo_c: String) -> void:
+	var c = ContratosUI.new()
+	add_child(c)
+	c.abrir(modo_c, _sel)
+	c.cerrado.connect(_textos_contratos)
 
 static func estrellas_max(m: Dictionary) -> int:
 	return max(int(m.get("dificultad", 1)), Meta.contador("estrellas_" + str(m["id"])))
@@ -338,6 +366,9 @@ func _continuar(n: int) -> void:
 	Data.mapa_id = d.get("mapa", "campo")
 	Data.starter = d.get("starter", Data.starter)
 	Data.estrellas = int(d.get("estrellas", 0))
+	Contratos.actual()
+	Contratos.personaje = str(d.get("personaje", "trey"))
+	Contratos.desafio = str(d.get("desafio", ""))
 	Guardado.ranura_activa = n
 	Guardado.cargar_al_iniciar = d
 	get_tree().change_scene_to_file("res://scenes/game.tscn")

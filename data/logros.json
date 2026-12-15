@@ -296,6 +296,78 @@
    "contador": "logros",
    "objetivo": -1,
    "rareza": 3
+  },
+  {
+   "id": "MISION_1",
+   "nombre": "Primer contrato",
+   "desc": "Cumple una misión de zona.",
+   "nota": "0.16",
+   "contador": "misiones",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "MISION_10",
+   "nombre": "Lumen de confianza",
+   "desc": "Cumple 10 misiones de zona.",
+   "nota": "0.16",
+   "contador": "misiones",
+   "objetivo": 10,
+   "rareza": 1
+  },
+  {
+   "id": "MISION_TODAS",
+   "nombre": "Talea en orden",
+   "desc": "Cumple todas las misiones de zona.",
+   "nota": "0.16",
+   "contador": "misiones",
+   "objetivo": -1,
+   "rareza": 3
+  },
+  {
+   "id": "PERSONAJE_3",
+   "nombre": "Buena compañía",
+   "desc": "Desbloquea 3 personajes además de Trey.",
+   "nota": "0.16",
+   "contador": "personajes",
+   "objetivo": 4,
+   "rareza": 1
+  },
+  {
+   "id": "PERSONAJE_TODOS",
+   "nombre": "Todos a bordo",
+   "desc": "Desbloquea todos los personajes.",
+   "nota": "0.16",
+   "contador": "personajes",
+   "objetivo": -1,
+   "rareza": 2
+  },
+  {
+   "id": "DESAFIO_1",
+   "nombre": "Me gusta difícil",
+   "desc": "Supera un desafío.",
+   "nota": "0.16",
+   "contador": "desafios_superados",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "DESAFIO_10",
+   "nombre": "Maestro de los desafíos",
+   "desc": "Supera 10 desafíos (cada desafío cuenta una vez por zona).",
+   "nota": "0.16",
+   "contador": "desafios_superados",
+   "objetivo": 10,
+   "rareza": 2
+  },
+  {
+   "id": "HORDA_20",
+   "nombre": "Marea imparable",
+   "desc": "Aguanta 20 minutos en una Horda infinita.",
+   "nota": "0.16",
+   "contador": "horda_max",
+   "objetivo": 20,
+   "rareza": 2
   }
  ]
 }

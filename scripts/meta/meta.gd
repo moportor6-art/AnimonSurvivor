@@ -188,6 +188,8 @@ static func objetivo(l: Dictionary) -> int:
 		"lineas_capturadas": return total_lineas()
 		"especies_registradas": return Data.animon.size()
 		"logros": return logros_def.size() - 1
+		"misiones": return load("res://scripts/meta/contratos.gd").total_misiones()
+		"personajes": return load("res://scripts/meta/contratos.gd").personajes().size()
 	return 1
 
 static func progreso(l: Dictionary) -> int:

@@ -104,7 +104,8 @@ func _construir_contenido() -> void:
 	var hp := HBoxContainer.new()
 	_llenar(piezas["pv"], hp)
 	var ret := TextureRect.new()
-	ret.texture = Kit.tex("trey_retrato")
+	var pj: String = load("res://scripts/meta/contratos.gd").actual()
+	ret.texture = Kit.tex("trey_retrato") if pj == "trey" else load("res://assets/personajes/%s_retrato.png" % pj)
 	ret.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ret.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	ret.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR

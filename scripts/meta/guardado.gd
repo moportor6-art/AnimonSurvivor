@@ -90,6 +90,7 @@ static func capturar(g) -> Dictionary:
 	var o = g.objetos
 	return {"version": VERSION, "juego": Actualizador.version_actual, "fecha": Time.get_datetime_string_from_system(),
 		"mapa": Data.mapa_id, "starter": Data.starter, "estrellas": Data.estrellas, "sector": g.mapa.sector,
+		"personaje": g.Contratos.actual(), "desafio": g.Contratos.desafio,
 		"tiempo": g.run.tiempo, "derrotados": g.run.derrotados, "capturas": g.run.capturas, "stats": g.stats,
 		"xp": {"nivel": g.xp_sys.nivel, "xp": g.xp_sys.xp, "xp_sig": g.xp_sys.xp_sig},
 		"trey": {"pos": [g.tamer.global_position.x, g.tamer.global_position.y], "pv": g.tamer.pv, "pv_max": g.tamer.pv_max, "vel": g.tamer.velocidad, "regen": g.tamer.regen},

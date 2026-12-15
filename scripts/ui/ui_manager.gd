@@ -253,6 +253,13 @@ func abrir_pausa() -> void:
 			for id in objetos.botin:
 				nb += objetos.botin[id]
 			t += "\n[b]Botín para vender:[/b] %d objetos (unos %d de dinero)" % [nb, objetos.valor_botin()]
+	if juego != null and juego.misiones != null:
+		var dz: Dictionary = juego.Contratos.dz(juego.Contratos.desafio)
+		if not dz.is_empty():
+			t += "\n[b]Desafío:[/b] [color=#ff9a5c]%s[/color] — %s" % [dz["nombre"], dz["objetivo"]]
+		var pm: String = juego.misiones.resumen()
+		if pm != "":
+			t += "\n[b]Misiones de la zona:[/b]\n[color=#9fe39f]" + pm.replace("\n", "\n") + "[/color]"
 	info.text = t
 	v.add_child(info)
 	Kit.boton(v, "Continuar", cerrar, 56)
@@ -388,6 +395,11 @@ func abrir_fin(victoria: bool) -> void:
 		r.custom_minimum_size = Vector2(560, 0)
 		r.add_theme_font_size_override("normal_font_size", 18)
 		var t := "[center][img=26]res://assets/ui/meta/moneda.png[/img] [color=#ffd36b]+%d %s[/color]  (total %d)%s[/center]" % [int(resumen_meta["dinero"]), Meta.defs["moneda"].to_lower(), Meta.dinero(), ("  · venta del botín +%d" % int(resumen_meta.get("venta", 0))) if int(resumen_meta.get("venta", 0)) > 0 else ""]
+		for mi in resumen_meta.get("misiones", []):
+			t += "\n[color=#9fe39f]Misión cumplida:[/color] [b]%s[/b] (+%d)" % [mi["nombre"], int(mi.get("dinero", 0))]
+		var dz: Dictionary = resumen_meta.get("desafio", {})
+		if not dz.is_empty():
+			t += "\n[color=#ff9a5c]Desafío «%s»:[/color] %s" % [dz["nombre"], "¡superado!" if resumen_meta.get("desafio_ok", false) else "no superado"]
 		for lg in resumen_meta["logros"]:
 			t += "\n[img=22]res://assets/ui/meta/logro_%d.png[/img] Logro: [b]%s[/b] (+%d)" % [clampi(int(lg["rareza"]), 0, 3), lg["nombre"], Meta.recompensa(lg)]
 		r.text = t

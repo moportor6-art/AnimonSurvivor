@@ -8,6 +8,7 @@ signal necesita_eleccion(id: String, nivel: int)
 signal xp_compensacion(valor: float)
 signal decision(id: String, reemplazado: String)
 
+const Contratos := preload("res://scripts/meta/contratos.gd")
 var run
 var companions
 var _ultima_bilia := 0.0
@@ -21,7 +22,7 @@ func puede_soltar(id: String, bilias_en_suelo: int) -> bool:
 
 func probabilidad(id: String) -> float:
 	var C := Config.seccion("captura")
-	var p := float(Data.animon[id]["captura"]) / 255.0 * float(C["factor"]) * Meta.bono("captura")
+	var p := float(Data.animon[id]["captura"]) / 255.0 * float(C["factor"]) * Meta.bono("captura") * Contratos.pasiva("captura")
 	if not companions.lleno():
 		p *= 1.0 + (run.tiempo - _ultima_bilia) / float(C["compasion_seg"])
 	return p

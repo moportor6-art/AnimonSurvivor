@@ -1,5 +1,38 @@
 # Changelog de Animon Survivor
 
+## 0.16 — Mapas a fondo: personajes, misiones y desafíos (llega como parche)
+
+### Personajes jugables
+- **8 personajes** con sus **sprites originales** del overworld (andar y reposo en 4 direcciones) y **retrato** sacado de su mugshot, que también sale en el HUD: Trey, **Ales, Max, Julia, Kapan, Niki, Bash y Blanco**.
+- Cada uno tiene su **pasiva**: Ales +12 % velocidad y +30 % radio de recogida; Max +35 % PV y +25 % daño del Holoken (−8 % velocidad); Julia +25 % dinero y +10 % experiencia; Kapan +25 % experiencia y +15 % Bilias; Niki +15 % daño del equipo (−15 % PV); Bash +5 % velocidad y +50 % radio; Blanco +20 % daño y +10 % PV.
+- Trey sigue siendo el único con las animaciones originales de lanzamiento del Holoken y de la Holotabla; los demás usan su andar/reposo (en la Holotabla flotan sobre la tabla).
+- Se eligen en el mapa de Talea › **Personaje**. Se guarda la elección y va en la partida guardada.
+
+### Misiones por mapa
+- **20 misiones** (3–5 por zona) que se cumplen **dentro de una partida**: derrotar 40 Smellwing en la Zona 01, capturar 6 Animon en la 05, ganar en la 18, sobrevivir 10 min en la 14 con ★★★★, jefes, nivel de Lumen, evoluciones, superar un desafío…
+- Pagan **dinero** y varias **desbloquean personajes** (Ales, Max, Julia, Niki, Bash; Kapan con 8 misiones y Blanco con 3 desafíos).
+- Aviso en pantalla al cumplirlas, progreso en la **pausa** y resumen en la pantalla final. Mapa de Talea › **Misiones** muestra la lista de cada zona.
+
+### Desafíos
+- **Sin objetos**, **Monotipo** (solo capturas del tipo elemental del inicial y sin Aniespacio), **Contrarreloj** (500 derrotados en 8 min), **Horda infinita** (sin jefe final ni Segador; se supera aguantando 12 min y guarda récord), **Trey frágil** (40 % de vida) y **Sin Holoken**.
+- Multiplicador de dinero (×1,2 a ×1,8) y **premio la primera vez** en cada zona. Se elige en Talea › **Desafío**.
+
+### Logros nuevos
+- Primer contrato, Lumen de confianza (10 misiones), Talea en orden (todas), Buena compañía (3 personajes), Todos a bordo, Me gusta difícil, Maestro de los desafíos, Marea imparable (20 min de horda).
+
+### Mapas
+- **Zona 01 ampliada ×4** (310 × 255 unidades en lugar de 166 × 110): ahora incluye el río completo con sus **islas y puentes del norte**, las rocas del este y las praderas del sur del mapa original. Antes, al cruzar los puentes el mapa se acababa. Suelo, colisiones, ~35 000 matas de hierba y flores y 607 pinos originales rehechos para el área nueva.
+- La gota naranja de arriba del minimapa es la **brújula (norte)** del original; ahora lleva una **N** para no confundirla con la **flecha roja** que guía al jefe.
+- La prueba de colisiones (0.14.1) ahora es una **auditoría de todos los mapas horneados**, así que cualquier mapa nuevo se revisa solo.
+
+### Pruebas
+- Nueva `_test/contratos.gd` 19/19 (datos, sprites, desbloqueos, pasivas, Max caminando con sus sprites, misión de los Smellwing que desbloquea a Ales, Sin objetos, Monotipo, Horda, Contrarreloj, logros). Colisiones 17/17, smoke 118/118, mapas 57/57, audio 11/11, animaciones 12/12. Capturas del mapa de Talea, personajes, misiones, desafíos y una partida con Ales.
+
+### Pendiente
+- Recompensas de piezas del Holoken, objetos y aspectos.
+- Los personajes no-Trey no tienen animación propia de lanzar el Holoken (el original no la tiene).
+- Motor de eventos y cinemáticas (0.15) en pausa; después, mapas en 3D (0.17).
+
 ## 0.14.1 — Sin muros invisibles y clima que se va (llega como parche)
 
 ### Mapas: puentes, escaleras y plazas

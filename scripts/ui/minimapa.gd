@@ -112,6 +112,8 @@ func _draw() -> void:
 	draw_texture_rect(_t_borde, Rect2(Vector2.ZERO, Vector2(size.x, size.x)), false)
 	# norte y Trey
 	draw_texture_rect(_t_norte, Rect2(Vector2(r - 10, -6), Vector2(20, 20)), false)
+	# 0.16: es la brújula (norte), no la guía: se marca con una N para no confundirla con la flecha roja del jefe
+	draw_string(ThemeDB.fallback_font, Vector2(r - 4, 9), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
 	draw_set_transform(c, tamer.dir_mirada().angle() + PI * 0.5 if tamer.has_method("dir_mirada") else 0.0)
 	draw_texture_rect(_t_trey, Rect2(Vector2(-10, -10), Vector2(20, 20)), false)
 	draw_set_transform(Vector2.ZERO)

@@ -47,6 +47,7 @@ var fx
 var run
 var xp_sys
 
+var bloqueado_desafio := false  # 0.16: desafío «Sin objetos»
 func setup(p_tamer, p_companions, p_spawner, p_loot, p_fx, p_run, p_xp) -> void:
 	tamer = p_tamer
 	companions = p_companions
@@ -151,6 +152,8 @@ func principal(g: String) -> String:
 
 # ---------------------------------------------------------------- obtener
 func obtener(id: String, n := 1) -> void:
+	if bloqueado_desafio:
+		return
 	if not Data.objetos.has(id):
 		return
 	var g := grupo(id)

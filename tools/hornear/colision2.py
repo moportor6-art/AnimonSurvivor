@@ -9,6 +9,9 @@ D, ID, DST = sys.argv[1], sys.argv[2], sys.argv[3]
 PASO = float(os.environ.get("PASO", "0.55")); HUECO = float(os.environ.get("HUECO", "80"))
 mj = json.load(open(DST + "/mapa.json")) if os.path.exists(DST + "/mapa.json") else json.load(open("/home/claude/bake/out/%s/mapa.json" % ID))
 x0, z0, x1, z1, CEL = mj["x0"], mj["z0"], mj["x1"], mj["z1"], mj["cel"]
+ini_mundo = (x0 + mj["inicio"][0] / mj["ppu"], z0 + mj["inicio"][1] / mj["ppu"])
+if os.environ.get("BOUNDS"):
+    x0, z0, x1, z1 = [float(v) for v in os.environ["BOUNDS"].split(",")]
 subprocess.run(["python3", "/home/claude/bake/compilar.py", D, str(x0), str(z0), str(x1), str(z1), str(CEL)], check=True, capture_output=True)
 h = np.load(D + "/rejilla_h.npy"); w = np.load(D + "/rejilla_w.npy"); H, W = h.shape
 seco = (h > -1e8) & (w == 0)
@@ -45,7 +48,7 @@ pared &= ~libre
 cand = seco & ~pared
 cand = ndimage.binary_opening(cand, iterations=1)
 # BFS a pie con límite de escalón
-ix, iz = int(mj["inicio"][0] / (CEL * mj["ppu"])), int(mj["inicio"][1] / (CEL * mj["ppu"]))
+ix, iz = int((ini_mundo[0] - x0) / CEL), int((ini_mundo[1] - z0) / CEL)
 if not cand[iz, ix]:
     yy, xx = np.nonzero(cand); k = np.argmin((yy - iz) ** 2 + (xx - ix) ** 2); iz, ix = yy[k], xx[k]
 ok = np.zeros((H, W), bool); ok[iz, ix] = True; q = deque([(iz, ix)])
@@ -55,8 +58,10 @@ while q:
         ny, nx = y + dy, x + dx
         if 0 <= ny < H and 0 <= nx < W and not ok[ny, nx] and cand[ny, nx] and abs(h[ny, nx] - hy) <= PASO:
             ok[ny, nx] = True; q.append((ny, nx))
-antes = np.asarray(Image.open(DST + "/colision.png").convert("L")) > 127
-print(ID, "transitable antes %.1f%% ahora %.1f%%" % (antes.mean() * 100, ok.mean() * 100), "forma", ok.shape, antes.shape)
+yy_, xx_ = np.nonzero(ok)
+print(ID, "transitable %.1f%%" % (ok.mean() * 100), "forma", ok.shape, "bbox mundo", x0 + xx_.min() * CEL, z0 + yy_.min() * CEL, x0 + (xx_.max() + 1) * CEL, z0 + (yy_.max() + 1) * CEL)
+if os.environ.get("BOUNDS"):
+    np.save("/tmp/ok_%s.npy" % ID, ok); sys.exit(0)
 Image.fromarray((ok * 255).astype(np.uint8)).save("/tmp/col2_%s.png" % ID)
 mini = Image.open(DST + "/mini.jpg").convert("RGB"); m = Image.fromarray(((~ok) * 110).astype(np.uint8)).resize(mini.size, Image.NEAREST)
 o = mini.copy(); o.paste(Image.new("RGB", mini.size, (255, 0, 0)), (0, 0), m); o.resize((mini.width * 2, mini.height * 2)).save("/tmp/col2v_%s.png" % ID)

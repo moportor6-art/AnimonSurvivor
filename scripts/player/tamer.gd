@@ -26,6 +26,12 @@ var _t := 0.0
 var _frame := 0
 var trail: Array[Vector2] = []
 var _ultimo_trail := Vector2.INF
+## 0.16: personaje jugable (Trey u otro con sus sprites originales de 4 direcciones)
+var personaje := "trey"
+var _pj: Sprite2D
+var _pj_frames: Array = []
+var _pj_fila := 0
+var _pj_t := 0.0
 
 # columnas de la hoja: 0 arriba,1 abajo,2 izq,3 der,4 abajo-izq,5 arriba-izq,6 arriba-der,7 abajo-der
 func _ready() -> void:
@@ -132,10 +138,50 @@ func _process(delta: float) -> void:
 	if not en_tabla and _tabla.visible:
 		_tabla.visible = false
 		queue_redraw()
+	if _pj != null:
+		_animar_pj(v, delta)
 	if global_position.distance_to(_ultimo_trail) > 4.0:
 		_ultimo_trail = global_position
 		trail.push_front(global_position)
 		trail.pop_back()
+
+func usar_personaje(id: String) -> void:
+	personaje = id
+	if id == "trey" or not FileAccess.file_exists("res://assets/personajes/%s.json" % id):
+		personaje = "trey"
+		return
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/personajes/%s.json" % id))
+	_pj = Sprite2D.new()
+	_pj.texture = Data.tex("res://assets/personajes/%s.png" % id)
+	_pj.hframes = int(d["columnas"])
+	_pj.vframes = 8
+	_pj_frames = d["frames"]
+	var celda: Array = d["celda"]
+	var esc := 1.0
+	for p in JSON.parse_string(FileAccess.get_file_as_string("res://data/contratos.json"))["personajes"]:
+		if p["id"] == id:
+			esc = float(p.get("escala", 1.0))
+	_pj.scale = Vector2(esc, esc)
+	_pj.centered = false
+	_pj.offset = Vector2(-float(celda[0]) * 0.5, -float(celda[1]) + 2.0)
+	add_child(_pj)
+
+## Animación del personaje no-Trey: filas 0-3 andar (abajo, arriba, izq, der), 4-7 reposo
+func _animar_pj(v: Vector2, delta: float) -> void:
+	_spr.visible = false
+	_idle.visible = false
+	_lanzar.visible = false
+	_tabla.visible = false
+	_pj.visible = true
+	_pj.modulate.a = _spr.modulate.a
+	var anda := v.length() > 0.1 and not en_tabla
+	if v.length() > 0.1:
+		_pj_fila = _fila_idle(v)
+	var fila := _pj_fila + (0 if anda else 4)
+	var n := maxi(1, int(_pj_frames[fila]))
+	_pj_t += delta * (9.0 if anda else 6.0)
+	_pj.frame = fila * _pj.hframes + (int(_pj_t) % n)
+	_pj.position.y = (-10.0 + 2.0 * sin(Time.get_ticks_msec() / 160.0)) if en_tabla else 0.0
 
 func _dir_col(v: Vector2) -> int:
 	var a := fposmod(rad_to_deg(v.angle()), 360.0)

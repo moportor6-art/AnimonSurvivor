@@ -1,0 +1,52 @@
+{
+ "personajes": [
+  {"id": "trey", "nombre": "Trey", "titulo": "Lumen novato", "desc": "Equilibrado. El único con el lanzamiento original del Holoken y la Holotabla.", "pasiva": {}, "desbloqueo": {}},
+  {"id": "ales", "nombre": "Ales", "titulo": "Exploradora de Borgo Iride", "desc": "Ágil: +12 % de velocidad y +30 % de radio para recoger.", "pasiva": {"vel": 1.12, "iman": 1.3}, "desbloqueo": {"mision": "r1_smellwing"}, "escala": 1.0},
+  {"id": "max", "nombre": "Max", "titulo": "Instructor Lumen", "desc": "Robusto: +35 % de PV y +25 % de daño del Holoken, pero −8 % de velocidad.", "pasiva": {"pv": 1.35, "holoken_dano": 0.25, "vel": 0.92}, "desbloqueo": {"mision": "r5_capturas"}, "escala": 0.8},
+  {"id": "julia", "nombre": "Julia", "titulo": "Capitana de escuadrón", "desc": "Líder: +25 % de dinero y +10 % de experiencia.", "pasiva": {"dinero": 1.25, "xp": 1.1}, "desbloqueo": {"mision": "r18_ganar"}, "escala": 1.0},
+  {"id": "kapan", "nombre": "Kapan", "titulo": "Científico de Borgo Iride", "desc": "Sabio: +25 % de experiencia y +15 % de probabilidad de Bilia.", "pasiva": {"xp": 1.25, "captura": 1.15}, "desbloqueo": {"misiones": 8}, "escala": 1.0},
+  {"id": "niki", "nombre": "Niki", "titulo": "Lumen rival", "desc": "Implacable: +15 % de daño del equipo, pero −15 % de PV.", "pasiva": {"dano": 0.15, "pv": 0.85}, "desbloqueo": {"mision": "r14_sobrevivir"}, "escala": 1.0},
+  {"id": "bash", "nombre": "Bash", "titulo": "Lumen de Voltar", "desc": "Cazador: +5 % de velocidad y +50 % de radio para recoger.", "pasiva": {"vel": 1.05, "iman": 1.5}, "desbloqueo": {"mision": "r14_horda"}, "escala": 1.0},
+  {"id": "blanco", "nombre": "Blanco", "titulo": "Líder enigmático", "desc": "Dominante: +20 % de daño del equipo y +10 % de PV.", "pasiva": {"dano": 0.2, "pv": 1.1}, "desbloqueo": {"desafios": 3}, "escala": 1.0}
+ ],
+ "misiones": {
+  "campo": [
+   {"id": "c_derrotados", "nombre": "Calentamiento", "desc": "Derrota 300 Animon en una partida.", "tipo": "derrotados", "cantidad": 300, "dinero": 150},
+   {"id": "c_sobrevivir", "nombre": "Aguante", "desc": "Sobrevive 10 minutos.", "tipo": "sobrevivir", "cantidad": 10, "dinero": 200},
+   {"id": "c_evoluciones", "nombre": "Crecer juntos", "desc": "Consigue 2 evoluciones en una partida.", "tipo": "evoluciones", "cantidad": 2, "dinero": 200}
+  ],
+  "ruta1": [
+   {"id": "r1_smellwing", "nombre": "Los Smellwing del río", "desc": "Derrota 40 Smellwing en una partida (los mismos que persiguen a Ales en la historia).", "tipo": "derrotar", "especie": "smellwing", "cantidad": 40, "dinero": 250},
+   {"id": "r1_capturas", "nombre": "Primer equipo", "desc": "Captura 3 Animon en una partida.", "tipo": "capturas", "cantidad": 3, "dinero": 150},
+   {"id": "r1_sobrevivir", "nombre": "Puentes del centro", "desc": "Sobrevive 8 minutos en la Zona 01.", "tipo": "sobrevivir", "cantidad": 8, "dinero": 200},
+   {"id": "r1_jefe", "nombre": "Señor del río", "desc": "Derrota a un jefe en la Zona 01.", "tipo": "jefe", "cantidad": 1, "dinero": 300},
+   {"id": "r1_sin_objetos", "nombre": "Sin ayuda", "desc": "Supera el desafío «Sin objetos» en la Zona 01.", "tipo": "desafio", "desafio": "sin_objetos", "dinero": 400}
+  ],
+  "ruta5": [
+   {"id": "r5_capturas", "nombre": "Reclutamiento", "desc": "Captura 6 Animon en una partida en la Zona 05.", "tipo": "capturas", "cantidad": 6, "dinero": 300},
+   {"id": "r5_derrotados", "nombre": "Defensa de la plaza", "desc": "Derrota 800 Animon en una partida.", "tipo": "derrotados", "cantidad": 800, "dinero": 300},
+   {"id": "r5_nivel", "nombre": "Lumen experto", "desc": "Llega al nivel 20 de Lumen en una partida.", "tipo": "nivel", "cantidad": 20, "dinero": 300},
+   {"id": "r5_contrarreloj", "nombre": "Contra el reloj", "desc": "Supera el desafío «Contrarreloj» en la Zona 05.", "tipo": "desafio", "desafio": "contrarreloj", "dinero": 450}
+  ],
+  "ruta18": [
+   {"id": "r18_jefes", "nombre": "Cazajefes del norte", "desc": "Derrota a 2 jefes en una partida.", "tipo": "jefe", "cantidad": 2, "dinero": 400},
+   {"id": "r18_ganar", "nombre": "Praderas conquistadas", "desc": "Gana en la Zona 18.", "tipo": "ganar", "cantidad": 1, "dinero": 500},
+   {"id": "r18_monotipo", "nombre": "Pureza", "desc": "Supera el desafío «Monotipo» en la Zona 18.", "tipo": "desafio", "desafio": "monotipo", "dinero": 500},
+   {"id": "r18_evoluciones", "nombre": "Evolución en la nieve", "desc": "Consigue 3 evoluciones en una partida.", "tipo": "evoluciones", "cantidad": 3, "dinero": 300}
+  ],
+  "ruta14": [
+   {"id": "r14_sobrevivir", "nombre": "Playa ardiente", "desc": "Sobrevive 10 minutos en la Zona 14 con ★★★★ o más.", "tipo": "sobrevivir", "cantidad": 10, "estrellas": 4, "dinero": 500},
+   {"id": "r14_horda", "nombre": "La marea", "desc": "Aguanta 12 minutos en el desafío «Horda infinita» en la Zona 14.", "tipo": "desafio", "desafio": "horda", "dinero": 600},
+   {"id": "r14_derrotados", "nombre": "Arrasar la costa", "desc": "Derrota 1500 Animon en una partida.", "tipo": "derrotados", "cantidad": 1500, "dinero": 500},
+   {"id": "r14_fragil", "nombre": "Cristal", "desc": "Supera el desafío «Trey frágil» en la Zona 14.", "tipo": "desafio", "desafio": "fragil", "dinero": 600}
+  ]
+ },
+ "desafios": [
+  {"id": "sin_objetos", "nombre": "Sin objetos", "desc": "No aparecen ni se pueden usar consumibles.", "objetivo": "Gana la partida.", "dinero_mult": 1.4, "primera": 300},
+  {"id": "monotipo", "nombre": "Monotipo", "desc": "Solo puedes capturar Animon del mismo tipo elemental que tu inicial, y no se llevan Animon del Aniespacio.", "objetivo": "Gana la partida.", "dinero_mult": 1.5, "primera": 350},
+  {"id": "contrarreloj", "nombre": "Contrarreloj", "desc": "Derrota 500 Animon antes de 8 minutos. Si no llegas, pierdes.", "objetivo": "500 derrotados en 8 min.", "derrotados": 500, "minutos": 8, "dinero_mult": 1.3, "primera": 300},
+  {"id": "horda", "nombre": "Horda infinita", "desc": "Sin jefe final ni Segador: la horda crece sin fin. Termina cuando cae Trey.", "objetivo": "Aguanta 12 minutos.", "minutos": 12, "dinero_mult": 1.2, "primera": 400},
+  {"id": "fragil", "nombre": "Trey frágil", "desc": "Trey juega con solo el 40 % de su vida máxima.", "objetivo": "Gana la partida.", "pv_mult": 0.4, "dinero_mult": 1.8, "primera": 450},
+  {"id": "sin_holoken", "nombre": "Sin Holoken", "desc": "El Holoken no se puede lanzar: todo depende de tus Animon.", "objetivo": "Gana la partida.", "dinero_mult": 1.4, "primera": 350}
+ ]
+}

@@ -16,6 +16,8 @@ const LootSystem := preload("res://scripts/progression/loot_system.gd")
 const CaptureSystem := preload("res://scripts/progression/capture_system.gd")
 const ObjectSystem := preload("res://scripts/progression/object_system.gd")
 const Holoken := preload("res://scripts/combat/holoken.gd")
+const Contratos := preload("res://scripts/meta/contratos.gd")
+const MisionesRun := preload("res://scripts/progression/misiones.gd")
 const Meta := preload("res://scripts/meta/meta.gd")
 const Quirks := preload("res://scripts/animon/quirks.gd")
 const Activos := preload("res://scripts/progression/activos.gd")
@@ -46,6 +48,7 @@ var loot
 var capture
 var objetos
 var holoken
+var misiones
 var activos
 var habilidades
 ## estadísticas de la partida (dinero y logros)
@@ -83,9 +86,14 @@ func _ready() -> void:
 	else:
 		companions.agregar(Data.starter, Config.i("equipo", "nivel_inicial"))
 		Meta.registrar_captura(Data.starter, false)
-		_extras_aniespacio()
+		if not Contratos.activo("monotipo"):
+			_extras_aniespacio()
 		Meta.sumar("partidas")
-		hud.mostrar_banner("¡Sobrevive %d minutos en %s con %s!" % [int(run.duracion / 60.0), mapa.def.get("nombre", "el campo"), Data.animon[Data.starter]["nombre"]])
+		var dz := Contratos.dz(Contratos.desafio)
+		if not dz.is_empty():
+			hud.mostrar_banner("Desafío «%s»: %s" % [dz["nombre"], dz["objetivo"]])
+		else:
+			hud.mostrar_banner("¡Sobrevive %d minutos en %s con %s!" % [int(run.duracion / 60.0), mapa.def.get("nombre", "el campo"), Data.animon[Data.starter]["nombre"]])
 	_revisar_logros()
 	Audio.clima(clima.actual)
 	_musica_partida(true)
@@ -147,6 +155,7 @@ func _crear_sistemas() -> void:
 	hud.name = "HUD"
 	add_child(hud)
 	ui = _sistema(UIManager, "UIManager")
+	misiones = _sistema(MisionesRun, "Misiones")
 
 	fx.setup(mundo)
 	spawner.setup(mundo, tamer)
@@ -162,6 +171,8 @@ func _crear_sistemas() -> void:
 	objetos.setup(tamer, companions, spawner, loot, fx, run, xp_sys)
 	hud.conectar_objetos(objetos)
 	combat.objetos = objetos
+	misiones.setup(self)
+	tamer.usar_personaje(Contratos.actual())
 	holoken = Holoken.new()
 	holoken.name = "Holoken"
 	mundo.add_child(holoken)
@@ -226,6 +237,9 @@ func _crear_sistemas() -> void:
 func _conectar() -> void:
 	tamer.murio.connect(func(): run.terminar(false))
 	run.termino.connect(_al_terminar)
+	misiones.mision_cumplida.connect(_al_mision)
+	misiones.desafio_superado.connect(_al_desafio)
+	misiones.personajes_nuevos.connect(func(l): for p in l: hud.mostrar_banner("¡Nuevo personaje: %s!" % p["nombre"]))
 	combat.enemigo_derrotado.connect(_al_derrotar)
 	loot.recogido.connect(_al_recoger)
 	xp_sys.subio_nivel.connect(_al_subir_nivel)
@@ -284,7 +298,9 @@ func _process(delta: float) -> void:
 	projectiles.actualizar()
 	loot.actualizar(delta)
 	objetos.actualizar(delta)
-	holoken.actualizar(delta)
+	if not Contratos.activo("sin_holoken"):
+		holoken.actualizar(delta)
+	misiones.actualizar(delta)
 	activos.actualizar(delta)
 	habilidades.actualizar(delta)
 	_t_logros -= delta
@@ -444,6 +460,7 @@ func _leer_input() -> Vector2:
 # ---------------------------------------------------------------- eventos
 func _al_derrotar(info: Dictionary) -> void:
 	run.derrotados += 1
+	misiones.al_derrotar(info)
 	Meta.registrar_derrota(info["id"])
 	var en = info.get("enemigo")
 	if en != null:
@@ -468,7 +485,7 @@ func _al_derrotar(info: Dictionary) -> void:
 	objetos.al_derrotar(info)
 	if info["clase"] == "jefe":
 		hud.mostrar_banner("¡Derrotaste al jefe %s!" % Data.animon[info["id"]]["nombre"])
-		if waves.es_jefe_final(info["enemigo"]):
+		if waves.es_jefe_final(info["enemigo"]) and not Contratos.activo("horda"):
 			run.terminar(true)
 
 func _al_recoger(tipo: String, valor: float, especie: String, nv: int) -> void:
@@ -501,6 +518,7 @@ func _al_subir_nivel(_n: int) -> void:
 
 func _al_evolucionar(a: String, b: String) -> void:
 	Meta.sumar("evoluciones")
+	misiones.al_evolucionar()
 	Audio.sfx("evolucion")
 	Audio.grito(b)
 	Meta.registrar_captura(b, false)
@@ -522,6 +540,11 @@ func _al_terminar(victoria: bool) -> void:
 	Audio.clima("")
 	Audio.bucle("")
 	Meta.sumar("victorias" if victoria else "derrotas")
+	var dz := Contratos.dz(Contratos.desafio)
+	if dz.get("id", "") == "horda":
+		Meta.maximo("horda_" + Data.mapa_id, int(run.tiempo / 60.0))
+		Meta.maximo("horda_max", int(run.tiempo / 60.0))
+	misiones.al_terminar(victoria)
 	Meta.sumar("rematados_holoken", holoken.rematados)
 	if victoria:
 		var linea: String = Data.animon[Data.starter]["linea"]
@@ -531,7 +554,7 @@ func _al_terminar(victoria: bool) -> void:
 				break
 	var s := {"derrotados": run.derrotados, "elites": stats["elites"], "jefes": stats["jefes"], "capturas": run.capturas,
 		"minutos": run.tiempo / 60.0, "victoria": victoria}
-	var ganado := int(Meta.dinero_partida(s) * (1.0 + Config.f("progreso_mapa", "dinero_por_estrella") * waves.estrellas_extra()))
+	var ganado := int(Meta.dinero_partida(s) * (1.0 + Config.f("progreso_mapa", "dinero_por_estrella") * waves.estrellas_extra()) * Contratos.pasiva("dinero") * float(dz.get("dinero_mult", 1.0)))
 	var venta: int = objetos.valor_botin()
 	ganado += venta
 	Meta.sumar_dinero(ganado)
@@ -549,7 +572,7 @@ func _al_terminar(victoria: bool) -> void:
 		Guardado.borrar(Guardado.ranura_activa)
 	var nuevos := Meta.revisar()
 	Meta.guardar()
-	ui.resumen_meta = {"dinero": ganado, "venta": venta, "logros": nuevos}
+	ui.resumen_meta = {"dinero": ganado, "venta": venta, "logros": nuevos, "misiones": _misiones_hechas, "desafio": dz, "desafio_ok": misiones.desafio_ok}
 	ui.abrir_fin(victoria)
 
 ## Mejoras permanentes de la tienda
@@ -564,6 +587,37 @@ func _aplicar_tienda() -> void:
 		objetos.obtener("pozione", Meta.extra("bolsa"))
 	if Meta.extra("revitabaya") > 0:
 		objetos.obtener("revitalbacca", Meta.extra("revitabaya"))
+	_aplicar_contratos()
+
+## 0.16: pasiva del personaje elegido y reglas del desafío
+func _aplicar_contratos() -> void:
+	tamer.pv_max *= Contratos.pasiva("pv")
+	tamer.velocidad *= Contratos.pasiva("vel")
+	upgrades.mods["iman"] *= Contratos.pasiva("iman")
+	upgrades.mods["dano"] += Contratos.pasiva("dano", 0.0)
+	upgrades.mods["holoken_dano"] += Contratos.pasiva("holoken_dano", 0.0)
+	xp_sys.mult_base *= Contratos.pasiva("xp")
+	var dz := Contratos.dz(Contratos.desafio)
+	tamer.pv_max *= float(dz.get("pv_mult", 1.0))
+	tamer.pv = tamer.pv_max
+	if dz.get("id", "") == "horda":
+		run.duracion = 1.0e9
+	if dz.get("id", "") == "sin_objetos":
+		objetos.inv.clear()
+	objetos.bloqueado_desafio = dz.get("id", "") == "sin_objetos"
+
+var _misiones_hechas: Array = []
+
+func _al_mision(m: Dictionary, nuevos: Array) -> void:
+	_misiones_hechas.append(m)
+	Audio.sfx("logro")
+	hud.mostrar_banner("¡Misión cumplida: %s! (+%d %s)" % [m["nombre"], int(m.get("dinero", 0)), Meta.defs["moneda"].to_lower()])
+	for p in nuevos:
+		hud.mostrar_banner("¡Nuevo personaje: %s!" % p["nombre"])
+
+func _al_desafio(d: Dictionary, dinero: int) -> void:
+	Audio.sfx("logro")
+	hud.mostrar_banner("¡Desafío «%s» superado!%s" % [d["nombre"], (" (+%d)" % dinero) if dinero > 0 else ""])
 
 func _revisar_logros() -> void:
 	for l in Meta.revisar():
@@ -586,6 +640,9 @@ func _al_poder_holoken(tipo: int) -> void:
 		hud.mostrar_banner("Holoken imbuido de poder de %s" % Holoken.NOMBRE_PODER[tipo])
 
 func _al_capturar_bilia(id: String, nv: int, bilia: String) -> void:
+	if Contratos.activo("monotipo") and not _comparte_tipo(id, Data.starter):
+		hud.mostrar_banner("Monotipo: %s no comparte tipo con tu inicial" % Data.animon[id]["nombre"])
+		return
 	Meta.sumar("capturas_bilia")
 	fx.captura(tamer.global_position + Vector2(0, -40), Data.TIPO_COLOR[int(Data.animon[id]["tipos"][1])])
 	capture.procesar(id, nv, bilia == "perdido")
@@ -621,3 +678,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		if ui != null and not ui.abierto() and run != null and not run.terminada:
 			ui.abrir_pausa()
+
+## Monotipo: mismo tipo elemental que el inicial
+func _comparte_tipo(a: String, b: String) -> bool:
+	return int(Data.animon[a]["tipos"][1]) == int(Data.animon[b]["tipos"][1])
