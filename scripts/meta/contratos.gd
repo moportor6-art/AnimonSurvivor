@@ -35,6 +35,8 @@ static func pj(id: String) -> Dictionary:
 
 static func desbloqueado(id: String) -> bool:
 	_asegurar()
+	if Meta.dev_todo():
+		return true
 	var d: Dictionary = pj(id).get("desbloqueo", {})
 	if d.is_empty():
 		return true

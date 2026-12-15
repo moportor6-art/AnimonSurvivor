@@ -140,6 +140,32 @@ static func estilo_boton(b: Button) -> void:
 		b.add_theme_color_override(c, CREMA)
 	b.add_theme_color_override("icon_pressed_color", MARINO)
 
+## 1.1: margen seguro (izquierda, arriba, derecha, abajo) en unidades del viewport: muesca, esquinas redondeadas
+## y barras del sistema (DisplayServer.get_display_safe_area) más un mínimo para que nada toque el borde.
+static func margen_seguro(n: Node, minimo := 22.0) -> Vector4:
+	var vp: Vector2 = n.get_viewport().get_visible_rect().size
+	var win: Window = n.get_window()
+	if win == null:
+		return Vector4(minimo, minimo, minimo, minimo)
+	return margen_de(DisplayServer.get_display_safe_area(), DisplayServer.screen_get_size(), Vector2(win.position), Vector2(win.size), vp, minimo)
+
+## Cálculo puro (se prueba aparte): zona segura `sa` de una pantalla de `pantalla` píxeles, con la ventana
+## en `wp` de tamaño `ws` y un viewport de `vp`. Si la ventana se sale de la pantalla (ventana de PC grande)
+## no se usa la zona segura, solo el mínimo.
+static func margen_de(sa: Rect2i, pantalla: Vector2i, wp: Vector2, ws: Vector2, vp: Vector2, minimo := 22.0) -> Vector4:
+	var m := Vector4(minimo, minimo, minimo, minimo)
+	if ws.x <= 0.0 or ws.y <= 0.0 or sa.size.x <= 0 or sa.size.y <= 0:
+		return m
+	if wp.x < -2.0 or wp.y < -2.0 or wp.x + ws.x > pantalla.x + 2.0 or wp.y + ws.y > pantalla.y + 2.0:
+		return m
+	var k := Vector2(vp.x / ws.x, vp.y / ws.y)
+	var izq := maxf(0.0, float(sa.position.x) - wp.x) * k.x
+	var arr := maxf(0.0, float(sa.position.y) - wp.y) * k.y
+	var der := maxf(0.0, (wp.x + ws.x) - float(sa.end.x)) * k.x
+	var aba := maxf(0.0, (wp.y + ws.y) - float(sa.end.y)) * k.y
+	var tope := Vector2(vp.x * 0.09, vp.y * 0.12)
+	return Vector4(maxf(minimo, minf(izq + 6.0, tope.x)), maxf(minimo, minf(arr + 6.0, tope.y)), maxf(minimo, minf(der + 6.0, tope.x)), maxf(minimo, minf(aba + 6.0, tope.y)))
+
 static func tex(n: String) -> Texture2D:
 	return load("res://assets/ui/hud/%s.png" % n)
 

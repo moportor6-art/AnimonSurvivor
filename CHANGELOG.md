@@ -1,5 +1,27 @@
 # Changelog de Animon Survivor
 
+## 1.0.1 — Menú de inicio rediseñado, editor de menú y botones de desarrollador (llega como parche)
+
+### Menú de inicio rediseñado
+- **Margen seguro** en los cuatro lados: nada toca ya el borde de la pantalla. Se respeta la zona segura del sistema (muesca, esquinas redondeadas, barras) y hay un margen mínimo de 22 px.
+- **Logo en la esquina** (arriba a la izquierda) con el texto de versión al lado. En pantallas muy anchas (móviles 20:9) el menú se reparte solo en una **columna a la izquierda** (logo, texto y «Editar menú») para que las cartas ocupen todo el alto.
+- **Cartas de los iniciales mucho más grandes**: el menú calcula en 2, 3 o 6 columnas la distribución que las deja más grandes y las centra. En 1280×720 pasan de ~160 a ~195 px de ancho de imagen y en móvil (2400×1080) a ~300 px.
+- **Ficha del Animon, ¡A JUGAR!, Historia, Partidas guardadas, Tienda, Logros, Animonpedia, Opciones, Actualizar y Salir** a la derecha, más altos y sin apretarse.
+- Si cambia el tamaño de la ventana o se gira el móvil, todo se recoloca.
+
+### Editor de menú («Editar menú», arriba a la derecha)
+- Cada pieza del menú (logo, texto, cartas, ficha, Jugar e Historia, Tienda y Opciones) se puede **mover arrastrando, cambiar de tamaño, atenuar y ocultar**. Cartas, Jugar y los botones de Tienda/Opciones nunca se ocultan, para poder jugar siempre.
+- Perfil táctil y perfil PC, **preajustes** (Espejo, Compacto, Transparente), **3 diseños propios** (guardar/cargar), deshacer y restablecer pieza o todo. Mismo estilo que el editor de HUD.
+- El diseño se guarda en las opciones (`menu`, `disenos_menu`).
+
+### Botones de desarrollador
+- **Se activan tocando 7 veces el texto de versión** del menú (otras 7 lo ocultan). Aparece el botón **DEV** arriba a la derecha y la pestaña «Desarrollador» en Opciones.
+- **Todo desbloqueado**: interruptor que desbloquea todos los personajes (Trey, Ales, Nada, Julia, Max, Niki, Kapan, Blanco, Bash) y los 6 Animon iniciales sin misiones ni logros. Se puede quitar.
+- **Borrar todo el avance** para empezar de 0: dinero, tienda, logros, personajes, misiones, desafíos, historia, afecto, Aniespacio y partidas guardadas. **No toca las opciones** (gráficos, sonido, controles, HUD y menú). Doble confirmación: aviso y luego **mantener pulsado 2,5 s** el botón rojo.
+
+### Pruebas
+- `tools/pruebas/menu_prueba.gd`: margen seguro (cálculo), menú en 5 tamaños de pantalla (todo dentro del margen, sin solapes, cartas ≥ 120 px), botones de desarrollador, 7 toques y editor de menú. 51 comprobaciones.
+
 ## 1.0 — Capítulo 1, HUD como el original, Nada, Afecto y Sincronía (llega como parche)
 
 ### HUD como el original

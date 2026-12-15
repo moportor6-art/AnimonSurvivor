@@ -41,7 +41,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | 0.19 | **Eventos en el mapa**: tiendas y clubs Lumen (`ProductDatabase`) dentro de las partidas, beneficios temporales de los campamentos, candados ancestrales y teletransportes, Flauta mística, periódico e imágenes de historia (`ShowPicture`) | ✅ |
 | **0.20** | **Soporte de mando** (moverse, menús, pausa y habilidades con el mando, por código para que llegue por parche) e **Iotamor y Pymant** con sus sprites, tipos, características y skills originales | ✅ |
 | **1.0** | **Capítulo 1 completo, HUD como el original y versión estable**: Cierra el capítulo 1 (Borgo Iride y Bosque Escarlata) y deja el juego estable con la interfaz del original. Incluye a Nada como personaje jugable con su poder de manipular el Anivis. | ✅ |
-| **1.1** | **Capítulo Magnolia (capital de Talea)**: 40 escenas (`MG_Main_*`). Combates: gruñidos, Eman, Kines y Blanco (dos veces). Club Lumen y la tienda de la capital. **Extra pedido (primero, paso corto):** menú de inicio rediseñado (logo en la esquina libre, cartas más grandes y calculadas según el espacio, margen seguro sin bordes recortados, pruebas en 3 pantallas) y botones de desarrollador ocultos (desbloquear todos los personajes, borrar todo el avance con doble confirmación). | |
+| **1.0.1** | **Menú de inicio rediseñado, editor de menú y botones de desarrollador** (pedido): margen seguro, logo en la esquina, cartas más grandes (distribución calculada), «Editar menú» (mover, tamaño, opacidad, ocultar, perfiles, preajustes y 3 diseños), «Todo desbloqueado» y «Borrar todo el avance» (doble confirmación) ocultos tras 7 toques en la versión. | ✅ |
+| **1.1** | **Capítulo Magnolia (capital de Talea)**: 40 escenas (`MG_Main_*`). Combates: gruñidos, Eman, Kines y Blanco (dos veces). Club Lumen y la tienda de la capital. *(El menú rediseñado, el editor de menú y los botones de desarrollador ya salieron en la **1.0.1**.)* | |
 | **1.2** | **Capítulo Costa Linda**: 21 escenas (`CL_Main_*`). Cuatro combates, jefe y combate de escuadrón. | |
 | **1.3** | **Capítulo Mirasilva**: 24 escenas (`MS_Main_*`). Combates contra Rezza, Mango y Baza, y combate de escuadrón. | |
 | **1.4** | **Capítulo Arsilia**: 37 escenas (`AL_Main_*`). El juicio y combate de escuadrón. | |
@@ -70,7 +71,7 @@ Cierra el capítulo 1 (Borgo Iride y Bosque Escarlata) y deja el juego estable c
 - **Extra**: DGL, escáner y emociones: menú con el estilo del DGL, escanear enemigos y emociones de los Animon que siguen a Trey (pasa de la 1.0).
 - **Extra**: APK y EXE completas (nueva base del actualizador), cuando esté la clave de firma de la APK original.
 - **Extra**: Cocina: ingredientes → 112 recetas originales en las fuentes.
-- **Extra (pedido) — se hace PRIMERO, como paso corto antes del capítulo Magnolia, para probarlo en el móvil**: **menú de inicio rediseñado y botones de desarrollador**:
+- **Extra (pedido) — HECHO en la 1.0.1 (antes del capítulo)**: **menú de inicio rediseñado, editor de menú y botones de desarrollador**:
   - **Margen seguro** en los cuatro lados de todas las interfaces: hoy las orillas salen recortadas (la tarjeta de la izquierda y el panel derecho tocan el borde); respetar muesca y esquinas redondeadas (zona segura del sistema).
   - **Logo del juego en la esquina libre** (arriba a la izquierda, pequeño, junto al texto «Fangame… · v1.0 · Elige tu Animon inicial» en una línea) en lugar del centro de arriba. El espacio liberado pasa a la **rejilla de cartas** y al **panel derecho**.
   - **Cartas de los iniciales más grandes** en el móvil, con el nombre debajo. Tamaño **calculado según el espacio libre** (no fijo): si 3×2 no cabe, se reordena o se usa scroll.

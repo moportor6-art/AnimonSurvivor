@@ -42,6 +42,36 @@ static func reiniciar() -> void:
 		DirAccess.remove_absolute(RUTA)
 	_asegurar()
 
+## 1.1 (desarrollador): borra TODO el avance (dinero, tienda, logros, personajes, misiones, desafíos, historia,
+## afecto, Aniespacio y partidas guardadas). No toca las opciones (gráficos, sonido, controles, HUD, menú).
+static func borrar_todo() -> void:
+	reiniciar()
+	nuevos = []
+	var G = load("res://scripts/meta/guardado.gd")
+	for n in range(1, 10):
+		G.borrar(n)
+	G.cargar_al_iniciar = {}
+	G.extras_elegidos = []
+	G.ranura_activa = 1
+	var C = load("res://scripts/meta/contratos.gd")
+	C.defs = {}
+	C.personaje = "trey"
+	C.desafio = ""
+	var H = load("res://scripts/historia/historia.gd")
+	H.combate = {}
+	H.resultado = ""
+	Data.starter = "cadedro"
+
+## 1.1 (desarrollador): con esto activo todos los personajes y Animon iniciales quedan desbloqueados
+static func dev_todo() -> bool:
+	_asegurar()
+	return bool(datos.get("dev_todo", false))
+
+static func dev_poner_todo(b: bool) -> void:
+	_asegurar()
+	datos["dev_todo"] = b
+	guardar()
+
 # ---------------------------------------------------------------- dinero y tienda
 static func dinero() -> int:
 	_asegurar()
@@ -255,7 +285,7 @@ static func recompensa(l: Dictionary) -> int:
 static func inicial_desbloqueado(id: String) -> bool:
 	_asegurar()
 	var D: Dictionary = defs["desbloqueos"]
-	if not bool(D["activos"]):
+	if not bool(D["activos"]) or bool(datos.get("dev_todo", false)):
 		return true
 	var req: String = D["iniciales"].get(id, "")
 	return req == "" or logrado(req)

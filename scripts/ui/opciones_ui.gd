@@ -47,6 +47,8 @@ func abrir(pestana := "") -> void:
 	_controles()
 	_guardado()
 	_actualizador()
+	if bool(Opciones.g("dev")):
+		_desarrollador()
 	_tabs.add_theme_constant_override("icon_max_width", 22)
 	for par in [[0, "visto"], [1, "audio"], [2, "control"], [3, "deshacer"], [4, "lumen"]]:
 		_tabs.set_tab_icon(par[0], Kit.tex(par[1]))
@@ -146,6 +148,20 @@ func _guardado() -> void:
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(n)
 	Kit.boton(v, "Restablecer todas las opciones", _restablecer, 48)
+
+## 1.1: pestaña «Desarrollador» (solo si se activó con 7 toques en el texto de versión del menú)
+func _desarrollador() -> void:
+	var v := _pagina("Desarrollador")
+	var n := Kit.label(16)
+	n.text = "Herramientas para probar: desbloquear todos los personajes y borrar todo el avance (con doble confirmación)."
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(n)
+	Kit.boton(v, "Abrir herramientas de desarrollador", _abrir_dev, 52).name = "BotonDevOpciones"
+
+func _abrir_dev() -> void:
+	var D = load("res://scripts/ui/dev_ui.gd").new()
+	add_child(D)
+	D.abrir()
 
 func _restablecer() -> void:
 	Opciones.restablecer()

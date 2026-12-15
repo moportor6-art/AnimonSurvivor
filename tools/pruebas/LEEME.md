@@ -31,3 +31,15 @@ Captura de pantalla de una partida para comparar los mapas con `docs/referencias
 xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s tools/pruebas/captura.gd -- mapa=ruta1 seg=4 x=1300 y=1700 out=/tmp/c.png
 ```
 `x`/`y`: dónde poner a Trey (píxeles del mapa; sin ellos, el inicio). Abre todos los sectores, Trey no recibe daño y se cierran las ventanas.
+
+## `menu_prueba.gd` (1.0.1)
+Menú de inicio, editor de menú y botones de desarrollador (necesita pantalla; en un servidor, `xvfb-run`):
+
+```
+xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s tools/pruebas/menu_prueba.gd
+```
+- Margen seguro (cálculo puro con una muesca de ejemplo).
+- El menú en 1280×720, 2400×1080, 1600×1200, 1024×768 y 1920×800: todo dentro del margen, sin piezas solapadas, cartas de al menos 120 px y el botón «Editar menú» a la vista.
+- Desarrollador: «Todo desbloqueado» (personajes e iniciales), «Borrar todo el avance» (no toca las opciones) y los 7 toques.
+- Editor de menú: tamaño, opacidad, ocultar (cartas y Jugar no se pueden ocultar), mover, espejo, guardar/cargar diseño y restablecer.
+Devuelve código 1 si algo falla.

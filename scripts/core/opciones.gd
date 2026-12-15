@@ -29,6 +29,9 @@ const DEFECTO := {
 	"perfil_forzado": "",     # "" = automático (táctil/pc), o "tactil" / "pc"
 	"hud": {"tactil": {}, "pc": {}},
 	"disenos": [{}, {}, {}],
+	"menu": {"tactil": {}, "pc": {}},   # 1.1: diseño del menú de inicio (editor de menú)
+	"disenos_menu": [{}, {}, {}],
+	"dev": false,                       # 1.1: sección de desarrollador visible
 }
 
 var datos := {}
@@ -56,6 +59,11 @@ func cargar() -> void:
 		datos["hud"]["tactil"] = {}
 	if not datos["hud"].has("pc"):
 		datos["hud"]["pc"] = {}
+	if not (datos["menu"] is Dictionary):
+		datos["menu"] = {}
+	for pf in ["tactil", "pc"]:
+		if not datos["menu"].has(pf):
+			datos["menu"][pf] = {}
 	aplicar()
 
 func guardar(emitir := true) -> void:
