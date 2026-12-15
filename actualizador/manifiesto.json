@@ -1,13 +1,13 @@
 {
- "version": "1.1.1",
+ "version": "1.1.2",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "1.1.1: plaza de Magnolia jugable y combates del capítulo 2 en ella",
+ "notas": "1.1.2: barrio periférico de Magnolia y Lumen de la región",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.1.pck",
-  "tam": 233012832,
-  "sha256": "f77ce54e0f1f6d3775ba078c3704663a75aedc8b32c13fe36e2d8ef4fbb43b03"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.2.pck",
+  "tam": 245341632,
+  "sha256": "9f3489b4becd83356a7e1fea20ebe65c00ed9e2e335291c636dbc5ba7b2ed9af"
  },
  "apk": {
   "version": "0.12",
