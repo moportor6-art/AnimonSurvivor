@@ -1,20 +1,20 @@
 {
- "version": "0.9.1",
+ "version": "0.10",
  "base_apk": "0.3",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-14",
- "notas": "0.9.1: cambio inteligente al capturar con el equipo lleno",
+ "notas": "0.10: enemigos con arquetipos y comportamientos, jefes con fases originales, atributos, Animon perdidos y evanescentes, formas alternativas y Segador",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.9.1.pck",
-  "tam": 3742736,
-  "sha256": "4425f0ec9e235ad9b6d306a30827c60d9d472105943e08fef88e58ac55746dc7"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.10.pck",
+  "tam": 4177056,
+  "sha256": "fdb829d2e9209d23e2e585ff0dab195bcaf07a29cb64f113be5ef9ae233eb052"
  },
  "apk": {
-  "version": "0.9",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.9/AnimonSurvivor-0.9.apk"
+  "version": "0.10",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.10/AnimonSurvivor-0.10.apk"
  },
  "windows": {
-  "version": "0.9",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.9/AnimonSurvivor-0.9-windows.zip"
+  "version": "0.10",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.10/AnimonSurvivor-0.10-windows.zip"
  }
 }
