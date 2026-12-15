@@ -1,20 +1,20 @@
 {
- "version": "0.10",
+ "version": "0.11",
  "base_apk": "0.3",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-14",
- "notas": "0.10: enemigos con arquetipos y comportamientos, jefes con fases originales, atributos, Animon perdidos y evanescentes, formas alternativas y Segador",
+ "notas": "0.11: mapas originales (Zona 05, 18 y 14) con colisiones, mapa de Talea, clima y día/noche originales, minimapa con flecha al jefe, guardado con ranuras/exportar/importar, Aniespacio, fuentes e interactuables del Holoken",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.10.pck",
-  "tam": 4177056,
-  "sha256": "fdb829d2e9209d23e2e585ff0dab195bcaf07a29cb64f113be5ef9ae233eb052"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.11.pck",
+  "tam": 25933584,
+  "sha256": "4ac7719186dd0919391d14c817e1c7bda4fbc483d4faf1a88887c1ef8898dc38"
  },
  "apk": {
-  "version": "0.10",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.10/AnimonSurvivor-0.10.apk"
+  "version": "0.11",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.11/AnimonSurvivor-0.11.apk"
  },
  "windows": {
-  "version": "0.10",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.10/AnimonSurvivor-0.10-windows.zip"
+  "version": "0.11",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.11/AnimonSurvivor-0.11-windows.zip"
  }
 }
