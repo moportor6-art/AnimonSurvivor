@@ -1,13 +1,13 @@
 {
- "version": "0.11",
+ "version": "0.11.1",
  "base_apk": "0.3",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-14",
- "notas": "0.11: mapas originales (Zona 05, 18 y 14) con colisiones, mapa de Talea, clima y día/noche originales, minimapa con flecha al jefe, guardado con ranuras/exportar/importar, Aniespacio, fuentes e interactuables del Holoken",
+ "notas": "0.11.1: Holotabla visible y usable en marcha, enemigos cruzan los bordes del mapa, uso inteligente de objetos, dificultad por mapa",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.11.pck",
-  "tam": 25933584,
-  "sha256": "4ac7719186dd0919391d14c817e1c7bda4fbc483d4faf1a88887c1ef8898dc38"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.11.1.pck",
+  "tam": 25937808,
+  "sha256": "ca7b9e28ce0826e9be4aef02c0562bf98022ae82d32972f1ced9b5af7eafabd4"
  },
  "apk": {
   "version": "0.11",
