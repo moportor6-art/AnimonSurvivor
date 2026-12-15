@@ -14,7 +14,8 @@ import hashlib, json, os, re, shutil, subprocess, sys, tempfile, datetime
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_RAW = "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/"
 CARPETAS = ("scripts/", "scenes/", "data/", "assets/")
-NO_PARCHEABLES = ("project.godot", "export_presets.cfg", "scripts/core/actualizador.gd")
+# export_presets.cfg solo afecta a las APK/EXE completas, no al contenido del parche
+NO_PARCHEABLES = ("project.godot", "scripts/core/actualizador.gd")
 TEXTO_PLANO = (".json", ".txt", ".csv")
 
 
