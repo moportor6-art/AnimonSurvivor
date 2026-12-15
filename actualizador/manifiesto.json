@@ -1,13 +1,13 @@
 {
- "version": "1.0.1",
+ "version": "1.1",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Menú de inicio rediseñado (margen seguro, logo en la esquina, cartas más grandes), editor de menú y botones de desarrollador",
+ "notas": "1.1: capítulo 2 Magnolia, 29 Animon nuevos, Nada con Anivis automático, Holoken con hilo visible y plantas con su ancho",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.0.1.pck",
-  "tam": 194945488,
-  "sha256": "9334d65fcd28ec6984013ca4432719ace36d9dd16048b46cade2c8b41ba32810"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.pck",
+  "tam": 219781584,
+  "sha256": "734d5ca957ddcca76dfff6efee5145be313118a77271c5f09e726698dadad4f1"
  },
  "apk": {
   "version": "0.12",
