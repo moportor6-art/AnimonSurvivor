@@ -15,12 +15,31 @@ uniform float desp = 0.0;
 uniform bool por_vertice = false;
 uniform float corte = 1000.0;
 uniform float pendiente = 1.0;
+uniform sampler2D oclusion : filter_nearest;
+uniform bool ocluir = false;
+uniform float margen = 48.0;
+uniform vec4 silueta : source_color = vec4(0.3, 0.45, 0.8, 0.6);
+varying vec2 wd;
+varying float pie;
 void vertex() {
 	vec2 o = por_vertice ? (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy : MODEL_MATRIX[3].xy;
 	float h = h_min + textureLod(alturas, clamp(o / tam, vec2(0.0), vec2(1.0)), 0.0).r * h_rango;
 	h = h < corte ? h : corte + (h - corte) * pendiente;
 	mat2 m = mat2(MODEL_MATRIX[0].xy, MODEL_MATRIX[1].xy);
 	VERTEX += inverse(m) * vec2(0.0, -h * desp);
+	wd = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	pie = MODEL_MATRIX[3].y;
+}
+void fragment() {
+	// 0.18.2: si en este píxel se ve suelo de más al sur que los pies (acantilado, meseta), lo tapa: silueta
+	if (ocluir) {
+		vec2 e = texture(oclusion, clamp(wd / tam, vec2(0.0), vec2(1.0))).rg;
+		float oz = (e.r * 65280.0 + e.g * 255.0) / 65535.0 * tam.y;
+		if (oz > pie + margen) {
+			COLOR.rgb = mix(COLOR.rgb, silueta.rgb, 0.65);
+			COLOR.a *= silueta.a;
+		}
+	}
 }
 """
 
@@ -47,9 +66,20 @@ static func material(mapa, por_vertice: bool) -> ShaderMaterial:
 	m.set_shader_parameter("pendiente", float(V.get("pendiente", 1.0)))
 	return m
 
-## Aplica la altura a todo lo que cuelga del mundo (también a lo que se cree después)
-static func aplicar(mundo: Node2D, mapa, por_vertice: Array) -> void:
+## Aplica la altura a todo lo que cuelga del mundo (también a lo que se cree después).
+## ocluidos (0.18.2): nodos que se ven en silueta cuando un acantilado o una meseta de delante los tapa.
+static func aplicar(mundo: Node2D, mapa, por_vertice: Array, ocluidos: Array = []) -> void:
 	mundo.material = material(mapa, false)
+	var ruta_o: String = mapa.def["carpeta"] + "oclusion.png"
+	if ResourceLoader.exists(ruta_o):
+		for n in ocluidos:
+			if n == null:
+				continue
+			var mo := material(mapa, false)
+			mo.set_shader_parameter("oclusion", Data.tex(ruta_o))
+			mo.set_shader_parameter("ocluir", true)
+			n.material = mo
+			n.set_meta("vista3d", true)
 	var mv := material(mapa, true)
 	_mv = mv
 	for n in por_vertice:

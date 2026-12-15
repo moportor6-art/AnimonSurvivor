@@ -44,6 +44,7 @@ func cargar(id: String) -> void:
 	# 0.18: vista 3D (suelo horneado en oblicua) si el mapa la tiene y está activada
 	vista3d = load("res://scripts/world/vista3d.gd").disponible(datos)
 	var tes: Array = datos["vista3d"]["teselas"] if vista3d else datos["teselas"]
+	var sprites := []
 	for t in tes:
 		var s := Sprite2D.new()
 		s.texture = Data.tex(dir + t[0])
@@ -51,7 +52,9 @@ func cargar(id: String) -> void:
 		s.position = Vector2(float(t[1]), float(t[2]))
 		s.set_meta("sin_altura", true)
 		add_child(s)
+		sprites.append(s)
 	if vista3d:
+		load("res://scripts/world/suelo.gd").aplicar(self, sprites)  # 0.18.2: colores y agua del original
 		var ia: Image = Data.tex(dir + str(datos["vista3d"]["alturas"])).get_image()
 		ia.convert(Image.FORMAT_L8)
 		_alt = ia

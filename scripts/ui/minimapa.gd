@@ -34,16 +34,28 @@ func _ready() -> void:
 	_clima_lb.add_theme_color_override("font_outline_color", Color.BLACK)
 	_clima_lb.add_theme_constant_override("outline_size", 4)
 	add_child(_clima_lb)
+	# 0.18.2: etiqueta en cápsula oscura como la del original ("Zona 05 • …")
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.06, 0.08, 0.12, 0.78)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	_clima_lb.add_theme_stylebox_override("normal", sb)
 
 func _process(_d: float) -> void:
 	if not is_visible_in_tree():
 		return
 	var r := size.x * 0.5
 	_clima_ic.position = Vector2(4, size.x + 2)
-	_clima_lb.position = Vector2(36, size.x + 6)
+	_clima_lb.position = Vector2(34, size.x + 4)
 	if clima != null:
 		_clima_ic.texture = Data.tex(clima.icono())
-		_clima_lb.text = "%s · %s" % [clima.nombre(), clima.hora_texto()]
+		var zona: String = mapa.def.get("nombre", "") if mapa != null and mapa.activo else ""
+		_clima_lb.text = ("%s • " % zona if zona != "" else "") + "%s · %s" % [clima.nombre(), clima.hora_texto()]
+		if material == null and mapa != null and mapa.vista3d:
+			material = load("res://scripts/world/suelo.gd").material_minimapa(mapa)
 	queue_redraw()
 
 func _a_mini(p: Vector2, centro: Vector2) -> Vector2:

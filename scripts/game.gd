@@ -233,7 +233,7 @@ func _crear_sistemas() -> void:
 	habilidades.skillfx = skillfx
 	skillfx.camara.connect(_camara_fx)
 	if mapa.vista3d:
-		load("res://scripts/world/vista3d.gd").aplicar(mundo, mapa, [habilidades])
+		load("res://scripts/world/vista3d.gd").aplicar(mundo, mapa, [habilidades], [tamer])
 	_destello = ColorRect.new()
 	_destello.color = Color(1, 1, 1, 0)
 	_destello.mouse_filter = Control.MOUSE_FILTER_IGNORE

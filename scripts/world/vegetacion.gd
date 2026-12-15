@@ -9,6 +9,7 @@ extends Node2D
 var mapa = null
 var tamer = null
 var arboles: Array = []   # Sprite2D
+var _sombras: Array = []  # 0.18.2: sombra suave de cada árbol (x, y, radio)
 var _t := 0.0
 
 func cargar(p_mapa, mundo: Node2D, p_tamer) -> void:
@@ -23,16 +24,23 @@ func cargar(p_mapa, mundo: Node2D, p_tamer) -> void:
 	var V := Config.seccion("vegetacion")
 	var dens: float = {"alta": 1.0, "media": 0.6, "baja": 0.3, "no": 0.0}.get(str(Opciones.g("vegetacion")), 1.0)
 	var ppu := float(mapa.datos["ppu"])
-	z_index = -1
+	z_index = 0  # 0.18.2: con -1 quedaba debajo de las teselas del suelo (el mapa ya está en -2) y no se veía
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
+	# 0.18.2: en la vista 3D las matas toman el verde de la zona y se oscurecen hacia la base, como en el original
+	var tinte := Color(1, 1, 1)
+	if mapa.vista3d:
+		tinte = load("res://scripts/world/suelo.gd").color_verde(mapa)
 	# hierba y flores
 	if dens > 0.0:
 		for tx in d["detalles"]:
 			var tex: Texture2D = Data.tex(dir + "veg/%s.png" % tx)
 			if tex == null:
 				continue
+			var es_hierba: bool = mapa.vista3d and (tx.begins_with("T_Bush") or tx.contains("Grass"))
+			if es_hierba:
+				tex = _base_oscura(tex, float(V.get("hierba_base", 0.55)))
 			var lista: Array = d["detalles"][tx]
 			var sel := []
 			for it in lista:
@@ -56,6 +64,8 @@ func cargar(p_mapa, mundo: Node2D, p_tamer) -> void:
 				mm.set_instance_transform_2d(i, xf)
 				var v := rng.randf_range(0.9, 1.08)
 				var c := Color(float(it[4]), float(it[5]), float(it[6])) * v if it.size() >= 7 else Color(v, v, v)
+				if es_hierba:
+					c = c * tinte * float(V.get("hierba_brillo", 1.15))
 				c.a = 1.0
 				mm.set_instance_color(i, c)
 			var mi := MultiMeshInstance2D.new()
@@ -80,7 +90,32 @@ func cargar(p_mapa, mundo: Node2D, p_tamer) -> void:
 			s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			mundo.add_child(s)
 			arboles.append(s)
+			_sombras.append(Vector3(s.position.x, s.position.y, tex.get_width() * e * 0.42))
 			mapa.bloquear_circulo(s.position, float(V["tronco_radio"]) * ppu)
+
+## 0.18.2: sombras suaves de los árboles en el suelo, hacia arriba a la izquierda como en el original
+func _draw() -> void:
+	var a := float(Config.g("vegetacion", "sombra_alfa", 0.22))
+	for v in _sombras:
+		var c := Vector2(v.x - v.z * 0.35, v.y - v.z * 0.12)
+		draw_set_transform(c, 0.0, Vector2(1.0, 0.5))
+		draw_circle(Vector2.ZERO, v.z, Color(0.02, 0.08, 0.02, a * 0.6))
+		draw_circle(Vector2.ZERO, v.z * 0.7, Color(0.02, 0.08, 0.02, a * 0.5))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+## 0.18.2: copia de la textura de la mata más oscura hacia la base (las matas del original tienen sombra abajo)
+static func _base_oscura(tex: Texture2D, base: float) -> Texture2D:
+	var im := tex.get_image()
+	if im.is_compressed():
+		im.decompress()
+	im.convert(Image.FORMAT_RGBA8)
+	var h := im.get_height()
+	for y in h:
+		var k := lerpf(1.08, base, pow(float(y) / float(max(1, h - 1)), 1.3))
+		for x in im.get_width():
+			var c := im.get_pixel(x, y)
+			im.set_pixel(x, y, Color(c.r * k, c.g * k, c.b * k, c.a))
+	return ImageTexture.create_from_image(im)
 
 func _process(delta: float) -> void:
 	_t -= delta

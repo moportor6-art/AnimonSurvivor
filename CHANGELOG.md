@@ -1,5 +1,51 @@
 # Changelog de Animon Survivor
 
+## 0.18.2 — Mapas en 3D, acabado (llega como parche)
+
+Hecho comparando con 51 capturas del juego original (`docs/referencias_3d/`) y el cliente de LumenTale.
+
+### Colores del original
+- El suelo horneado salía **verde lima** y muy claro: ahora la hierba toma el **verde de cada zona** del original, con manchas suaves de luz y sombra, y el resto del suelo se oscurece un poco.
+  - Zona 01, 05 y 18: verde de bosque.
+  - Zona 14: verde ocre.
+- Los colores de cada zona están en `data/mapas.json > suelo > verde`, y los comunes en `balance.json > suelo`.
+- El turquesa de la Fortaleza Lumen no cambia.
+
+### Agua animada
+- Azul oscuro con **ondas que se mueven**, **cáusticas**, **destellos que parpadean** y **espuma blanca en la orilla** (una línea en el borde y otra que va y viene).
+- Dónde hay agua lo dice `assets/mapas/<zona>/agua.png`, que sale del propio horneado con `tools/hornear/agua_mascara.py`. Los puentes y barandillas azules no cuentan como agua.
+
+### Hierba y árboles
+- **Arreglo:** la hierba, las flores y el trigo de cada zona (más de 30.000 matas en la Zona 01) **no se veían**: quedaban debajo de las teselas del suelo desde la 0.18. Ahora se ven.
+- Las matas toman el verde de la zona, son más grandes y más densas, y se oscurecen hacia la base, como en el original.
+- **Sombras suaves de los árboles** en el suelo, hacia arriba a la izquierda como en las capturas.
+- Ajustes en `balance.json > vegetacion`: `densidad`, `escala_hierba`, `hierba_base`, `hierba_brillo` y `sombra_alfa`.
+
+### Trey detrás de acantilados y mesetas
+- Cuando un acantilado, una meseta o un muro que está **delante** lo tapa, Trey se ve en **silueta azul**. Los árboles ya se volvían transparentes.
+- Sale de `oclusion.png`, calculado con las alturas de la zona (`tools/hornear/oclusion.py`). Le pasa a un 1 % del área de la Zona 01, a un 16 % de la Fortaleza (por sus muros) y a casi nada de las otras dos.
+
+### Zonas recortadas
+- La **Zona 18** tenía un 8 % de suelo transitable **en blanco** (bordes izquierdo y superior, fuera de la malla original) y un 1 % en negro. La Zona 14 también tenía un trozo pequeño.
+- Ahora ese suelo tiene hierba de la propia zona, fundida con el borde, en las teselas 3D, en las 2D y en el minimapa (`tools/hornear/rellenar.py`).
+
+### Minimapa
+- Usa el mismo verde y el agua azul oscura que el mapa. Los iconos y las marcas no cambian.
+- La etiqueta va en una **cápsula oscura** con el nombre de la zona, como en el original: «Zona 01 • Despejado · Día».
+
+### Pruebas
+- Nuevo `tools/pruebas/captura.gd`: captura de una partida en cualquier punto del mapa para comparar con las referencias (instrucciones en `tools/pruebas/LEEME.md`).
+- Bot de partida en la Zona 18 sin errores.
+- `jefes_economia_unidad.gd` 8/8.
+- Capturas de las 4 zonas revisadas a mano.
+
+### Compatibilidad y pendiente
+- Todo esto solo se activa con **Gráficos › Mapas en 3D**. En 2D solo cambia que ahora se ve la hierba y las sombras de los árboles.
+- Son tres texturas pequeñas por zona y shaders sencillos (GL Compatibility), sin pasadas a pantalla completa. Falta medir los FPS en un móvil real.
+- No hecho:
+  - el desenfoque de fondo de las capturas (la vista de maqueta), porque cuesta mucho en móvil;
+  - los acantilados no tapan a los Animon ni a los enemigos, solo a Trey.
+
 ## 0.18.1 — Rebalanceo de economía y jefes (llega como parche)
 
 ### Medido antes del cambio (bot, partida de 30 min, perfil nuevo)

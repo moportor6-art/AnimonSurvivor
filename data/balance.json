@@ -868,10 +868,13 @@
   "destello_alfa": 0.12
  },
  "vegetacion": {
-  "densidad": 0.7,
-  "escala_hierba": 0.55,
+  "densidad": 1.0,
+  "escala_hierba": 0.85,
   "escala_arboles": 0.55,
-  "tronco_radio": 0.35
+  "tronco_radio": 0.35,
+  "hierba_base": 0.62,
+  "hierba_brillo": 1.5,
+  "sombra_alfa": 0.22
  },
  "progreso_mapa": {
   "niveles_max": 5,
@@ -904,5 +907,17 @@
   "campamento_niveles_extra": 4,
   "campamento_dinero": 120,
   "campamento_capitan_mult": 1.0
+ },
+ "suelo": {
+  "verde": [
+   0.45,
+   0.55,
+   0.2
+  ],
+  "exposicion": 0.92,
+  "manchas": 0.22,
+  "agua_hondo": "12304e",
+  "agua_claro": "214d75",
+  "espuma": 1.0
  }
 }

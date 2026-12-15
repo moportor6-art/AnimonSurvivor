@@ -23,3 +23,11 @@ Imprime una línea por minuto y al final `[bot] RESUMEN {...}` (también en `use
 Objetivos de la 0.18.1: llenar la tienda debe llevar decenas de partidas; un jefe normal 20–40 s de combate y el final 45–90 s.
 
 El bot es más flojo que una persona: a veces su equipo cae ante el primer jefe y la partida se estanca. Para medir la economía hace falta una partida en la que el equipo pase del primer jefe.
+
+## `captura.gd` (0.18.2)
+Captura de pantalla de una partida para comparar los mapas con `docs/referencias_3d/` (necesita pantalla; en un servidor, `xvfb-run`):
+
+```
+xvfb-run -a godot --path . --rendering-driver opengl3 --resolution 1280x720 -s tools/pruebas/captura.gd -- mapa=ruta1 seg=4 x=1300 y=1700 out=/tmp/c.png
+```
+`x`/`y`: dónde poner a Trey (píxeles del mapa; sin ellos, el inicio). Abre todos los sectores, Trey no recibe daño y se cierran las ventanas.

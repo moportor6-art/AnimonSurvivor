@@ -18,3 +18,9 @@ con f comprimiendo lo que pasa de `corte`). Ejemplo para la Zona 01:
 `xvfb-run -a godot --path proj --rendering-driver opengl3 -s hornear3d.gd -- --gltf p01/mapa_i.gltf --mats p01 --out z3d.png --x0 -150 --z0 -160 --x1 160 --z1 95 --ppu 24 --tile 1000 --cizalla 0.7 --lado 0.8 --corte 10 --pend 0.3`
 Luego se corta en teselas `s3d_X_Y.jpg` de 2048 px y se exporta `alturas.png` (rejilla_h suavizada, 8 bits) y el bloque
 `vista3d` de `mapa.json` (teselas, alturas, h_min, h_max, cizalla, corte, pendiente).
+
+## Acabado de la vista 3D (0.18.2)
+Sobre las teselas ya horneadas, sin volver a hornear:
+- `agua_mascara.py <carpeta>`: `agua.png` (R agua, G agua difuminada para la espuma) a 1/4 del mapa; imprime la mediana de la hierba para ajustar `data/mapas.json > suelo > verde`.
+- `oclusion.py <carpeta>`: `oclusion.png` (z del suelo que se ve en cada píxel de la vista oblicua, 16 bits en R+G) para la silueta de Trey.
+- `rellenar.py <carpeta>`: rellena con hierba de la zona el suelo transitable que quedó en blanco o negro (teselas 3D, 2D y minimapa).
