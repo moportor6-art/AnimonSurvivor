@@ -44,7 +44,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **1.0.1** | **Menú de inicio rediseñado, editor de menú y botones de desarrollador** (pedido): margen seguro, logo en la esquina, cartas más grandes (distribución calculada), «Editar menú» (mover, tamaño, opacidad, ocultar, perfiles, preajustes y 3 diseños), «Todo desbloqueado» y «Borrar todo el avance» (doble confirmación) ocultos tras 7 toques en la versión. | ✅ |
 | **1.1** ✅ | **Capítulo Magnolia (capital de Talea)**: 35 escenas (`MG_Main_*`), 21 combates (gruñidos, Eman, 9 Lumen de AARI, Kines, Blanco ×2, Eterjian, Majetsune), 29 Animon nuevos, Nada con Anivis automático y arreglos de Holoken y plantas. |  |
 | **1.1.1** ✅ | **Plaza de Magnolia jugable** (2D horneada; los combates del capítulo 2 se juegan ahí). |  |
-| **1.1.2** | **Resto de Magnolia**: vista 3D y más zonas, Lumen regionales y campamentos, Club Lumen y tienda de la capital, misiones secundarias, logros y tutoriales de AARI/batalla. | |
+| **1.1.2** ✅ | **Barrio periférico de Magnolia** y Lumen/campamento de la región. |  |
+| **1.1.3** | **Resto de Magnolia**: zona comercial y rústica (colisiones), vista 3D, AARI y estadio, Club Lumen, misiones secundarias y logros. | |
 | (1.1, nota) |  *(El menú rediseñado, el editor de menú y los botones de desarrollador ya salieron en la **1.0.1**.)* | |
 | **1.2** | **Capítulo Costa Linda**: 21 escenas (`CL_Main_*`). Cuatro combates, jefe y combate de escuadrón. | |
 | **1.3** | **Capítulo Mirasilva**: 24 escenas (`MS_Main_*`). Combates contra Rezza, Mango y Baza, y combate de escuadrón. | |

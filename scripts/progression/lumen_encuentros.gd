@@ -78,6 +78,12 @@ func actualizar(delta: float) -> void:
 
 func _iniciar_rival() -> void:
 	var lista: Array = datos.get("rivales", [])
+	# 1.1.2: los mapas de una región (p. ej. Magnolia) usan los Lumen de esa región
+	var reg := str(game.mapa.def.get("lumen_region", ""))
+	if reg != "":
+		var de_reg: Array = lista.filter(func(r): return str(r.get("region", "")) == reg)
+		if not de_reg.is_empty():
+			lista = de_reg
 	if lista.is_empty():
 		return
 	_rival = lista[randi() % lista.size()].duplicate()
@@ -153,6 +159,10 @@ func _crear_campamento() -> void:
 	if lista.is_empty():
 		return
 	camp = lista[randi() % lista.size()]
+	var cid := str(game.mapa.def.get("lumen_camp", ""))
+	for c in lista:
+		if cid != "" and str(c.get("id", "")) == cid:
+			camp = c
 	var ini: Vector2 = game.mapa.inicio()
 	var mejor := Vector2.INF
 	for i in 60:

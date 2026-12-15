@@ -1,5 +1,13 @@
 # Changelog de Animon Survivor
 
+## 1.1.2 — Barrio periférico de Magnolia y Lumen de la región (llega como parche)
+- **Segundo mapa de Magnolia: barrio periférico** (`Magnolia_Periferia_Map`): calles, plaza de la fuente, pista de arena, casas y estanques, horneado del cliente con sus colisiones. Se desbloquea tras 5 minutos en la plaza de Magnolia. Nivel de enemigos +4.
+- **Lumen de la región**: en los mapas de Magnolia aparecen los **Lumen rivales de Magnolia** (equipos originales, ahora con más Animon propios: 155 puestos cubiertos, antes 121) y el **campamento del escuadrón Magnolia**. La tienda de la capital y el beneficio del campamento ya funcionaban en estos mapas.
+- Los mapas pueden declarar `lumen_region` y `lumen_camp` en `data/mapas.json`.
+- Limitaciones: igual que la plaza (2D, sin vegetación instanciada ni agua; parterres blancos).
+### Pendiente de Magnolia
+- Zona comercial (lago) y barrio rústico: se horneó el suelo pero el cálculo de zonas transitables sale casi todo bloqueado (1 % y 21 %); hay que ajustar las colisiones. Vista 3D, zona AARI y estadio, Club Lumen, misiones secundarias y logros.
+
 ## 1.1.1 — Plaza de Magnolia jugable (llega como parche)
 - **Primer mapa de Magnolia**: la plaza central (`Magnolia_Piazza_Map`) horneada del cliente original (fuente, jardín circular, calles, edificios y puentes, con sus colisiones). Mide 256×256 unidades; el suelo se ve completo y se puede jugar. **Los 19 combates del capítulo 2 se juegan aquí** (antes usaban la plaza de Pueblo Iris).
 - Mapa nuevo en la selección de zonas: **Magnolia** (se desbloquea tras 5 minutos en la Zona 05). Sus enemigos son los Animon de Magnolia (Venomera, Konbian, Inkrow, Luxecko, Nefandle, Anizord…). Nivel de enemigos +3.

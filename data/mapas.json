@@ -266,7 +266,70 @@
     ]
    },
    "tienda": "magnolia",
-   "campamento": "P05"
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia2",
+   "nombre": "Magnolia",
+   "sub": "Barrio periférico",
+   "carpeta": "res://assets/mapas/magnolia2/",
+   "pin": [
+    0.46,
+    0.6
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear",
+    "rain",
+    "heavy_rain",
+    "fog",
+    "harsh_sun",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {
+    "mapa": "magnolia1",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 2,
+   "nivel_extra": 4,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
   }
  ],
  "dificultades": [
