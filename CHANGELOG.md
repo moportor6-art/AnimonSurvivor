@@ -1,5 +1,24 @@
 # Changelog de Animon Survivor
 
+## 0.14.1 — Sin muros invisibles y clima que se va (llega como parche)
+
+### Mapas: puentes, escaleras y plazas
+- Los **puentes** (y lo que había detrás), escaleras, plazas elevadas y playas tenían un **muro invisible**. Las colisiones se generaban cortando todo lo que no estuviera a la altura media del mapa y quedándose con una sola isla.
+- Nueva rejilla (`tools/hornear/colision2.py`): se puede pasar de una celda a otra si el escalón no supera 1 unidad (rampas, escaleras y puentes sí; acantilados no). Los colliders del original que **no tienen nada visible encima** (muros invisibles) se ignoran.
+- Zona transitable: Zona 01 55 % → **86 %**, Zona 05 34 % → **73 %**, Zona 14 27 % → **86 %**, Zona 18 56 % → **93 %**. Las islas del norte de la Zona 01, las mesetas y pasarelas de la 14 y la plaza de la 05 ya se recorren, y los sectores se abren sobre la rejilla nueva.
+
+### Clima
+- La niebla (y cualquier clima) empezaba al minuto 2–3 y **ya no se iba**. Ahora cada clima dura **50–90 s** y vuelve a despejarse **100–160 s** antes del siguiente (`balance.json > clima > duracion / pausa`).
+- **Niebla mucho más tenue** (velo 0,2 → 0,08, nubes 0,13 → 0,05).
+- Opciones › Gráficos › **Intensidad visual del clima** (0–100 %, por defecto 70 %). Los efectos en combate del clima no cambian.
+
+### Pruebas
+- Nueva `_test/colisiones.gd` 16/16: zona transitable mínima por mapa, **todo lo transitable alcanzable a pie desde el inicio**, último sector sin barreras, la niebla se va y es tenue. Smoke 118/118, mapas 57/57, audio 11/11, animaciones 12/12. Captura de Trey cruzando un puente de la Zona 01.
+
+### Pendiente
+- Vallas muy bajas (< 1 unidad) ahora se pueden cruzar.
+- La 0.16 añadirá la auditoría a todos los mapas nuevos, misiones por mapa y desafíos.
+
 ## 0.14 — Recursos de mapa y clima originales, Zona 01 y progreso por mapa (llega como parche)
 
 ### Suelo corregido

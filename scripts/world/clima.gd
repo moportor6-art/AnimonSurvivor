@@ -46,8 +46,17 @@ func setup(mundo: Node2D, mapa_def: Dictionary) -> void:
 	_part.position = Vector2(640, -20)
 	add_child(_part)
 	t_dia = Config.f("ciclo", "duracion_seg") * Config.f("ciclo", "empieza")
-	t_clima = Config.f("clima", "cambio_seg") * 0.5
+	t_clima = _rango("pausa")
 	poner("clear")
+	Opciones.cambiadas.connect(func(): poner(actual))
+
+## 0.14.1: el clima ya no se queda toda la partida; dura un rato y vuelve a despejarse
+func _rango(k: String) -> float:
+	var r: Array = Config.seccion("clima").get(k, [120, 180])
+	return randf_range(float(r[0]), float(r[1]))
+
+func _int() -> float:
+	return clampf(float(Opciones.g("clima_intensidad")), 0.0, 1.0)
 
 func cfg(k: String) -> Dictionary:
 	return Config.seccion("clima")["efectos"].get(k, {})
@@ -72,12 +81,17 @@ func poner(c: String) -> void:
 			_lluvia(Color(0.92, 0.76, 0.45, 0.35), 700.0, 160, Vector2(1, 0.2), 0.5, "nube", 1, 1)
 			_velo.color = Color(0.85, 0.65, 0.3, 0.22)
 		"fog":
-			_velo.color = Color(0.85, 0.88, 0.92, 0.2)
-			_lluvia(Color(1, 1, 1, 0.13), 35.0, 22, Vector2(1, 0.1), 2.6, "nube", 1, 1)
+			_velo.color = Color(0.85, 0.88, 0.92, 0.08)
+			_lluvia(Color(1, 1, 1, 0.05), 35.0, 10, Vector2(1, 0.1), 2.2, "nube", 1, 1)
 		"harsh_sun":
 			_velo.color = Color(1.0, 0.85, 0.4, 0.1)
 		"rainbow":
 			_velo.color = Color(0.9, 0.7, 1.0, 0.06)
+	var k := _int()
+	_velo.color.a *= k
+	_part.color.a *= k
+	if k <= 0.01:
+		_part.emitting = false
 	cambio_clima.emit(c)
 
 ## Texturas de partícula: gota alargada (lluvia, granizo, arena) o copo redondo (nieve, ceniza)
@@ -130,10 +144,14 @@ func actualizar(delta: float) -> void:
 	# clima
 	t_clima -= delta
 	if t_clima <= 0.0:
-		t_clima = Config.f("clima", "cambio_seg")
-		var nuevo := "clear" if randf() < Config.f("clima", "prob_despejado") else str(posibles[randi() % posibles.size()])
-		if not preferir.is_empty() and randf() < Config.f("clima", "prob_preferido"):
-			nuevo = str(preferir[randi() % preferir.size()])
+		var nuevo := "clear"
+		if actual == "clear":
+			var lst: Array = posibles.filter(func(x): return x != "clear")
+			if not preferir.is_empty() and randf() < Config.f("clima", "prob_preferido"):
+				nuevo = str(preferir[randi() % preferir.size()])
+			elif not lst.is_empty() and randf() >= Config.f("clima", "prob_despejado"):
+				nuevo = str(lst[randi() % lst.size()])
+		t_clima = _rango("pausa") if nuevo == "clear" else _rango("duracion")
 		if nuevo != actual:
 			poner(nuevo)
 	# día y noche

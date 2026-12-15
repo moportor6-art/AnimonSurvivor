@@ -719,7 +719,6 @@
   "empieza": 0.0
  },
  "clima": {
-  "cambio_seg": 300,
   "prob_despejado": 0.4,
   "efectos": {
    "rain": {
@@ -780,7 +779,15 @@
    },
    "clear": {}
   },
-  "prob_preferido": 0.6
+  "prob_preferido": 0.6,
+  "duracion": [
+   50,
+   90
+  ],
+  "pausa": [
+   100,
+   160
+  ]
  },
  "guardado": {
   "ranuras": 3,

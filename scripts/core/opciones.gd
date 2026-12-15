@@ -12,6 +12,7 @@ const DEFECTO := {
 	"fx_skills": "alta",
 	"fx_camara": true,
 	"vegetacion": "alta",
+	"clima_intensidad": 0.7,
 	"objetos_auto": true,
 	"auto_skills": true,
 	"cambio_inteligente": false,
