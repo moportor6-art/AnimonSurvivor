@@ -6,6 +6,7 @@ const Meta := preload("res://scripts/meta/meta.gd")
 signal capturado(id: String, nivel: int)
 signal necesita_eleccion(id: String, nivel: int)
 signal xp_compensacion(valor: float)
+signal decision(id: String, reemplazado: String)
 
 var run
 var companions
@@ -38,8 +39,58 @@ func procesar(id: String, nv: int) -> void:
 	if not companions.lleno():
 		companions.agregar(id, nv)
 		capturado.emit(id, nv)
+	elif Opciones.g("cambio_inteligente"):
+		cambio_inteligente(id, nv)
 	else:
 		necesita_eleccion.emit(id, nv)
+
+## Cambio inteligente: compara al capturado con cada Animon del equipo en el contexto del resto
+## (estadísticas, nivel, rol que falta, tipos nuevos y sinergias) y reemplaza al que menos aporta.
+## Si el equipo ya es mejor, lo libera (+XP). Pesos en balance.json > cambio_inteligente.
+func cambio_inteligente(id: String, nv: int) -> void:
+	var m = mejor_reemplazo(id, nv)
+	if m == null:
+		liberar(nv)
+		decision.emit(id, "")
+	else:
+		var viejo: String = m.id
+		reemplazar(m, id, nv)
+		decision.emit(id, viejo)
+
+func mejor_reemplazo(id: String, nv: int):
+	var C := Config.seccion("cambio_inteligente")
+	var mejor = null
+	var md := float(C["umbral"])
+	for m in companions.equipo:
+		if bool(C["proteger_inicial"]) and Data.animon[m.id]["linea"] == Data.animon[Data.starter]["linea"]:
+			continue
+		var resto: Array = companions.equipo.filter(func(x): return x != m)
+		var delta := puntaje(id, nv, resto) - puntaje(m.id, m.nivel, resto)
+		if delta > md:
+			md = delta
+			mejor = m
+	return mejor
+
+func puntaje(id: String, nv: int, resto: Array) -> float:
+	var C := Config.seccion("cambio_inteligente")
+	var p := float(Data.poder_total(id)) / float(C["stats_referencia"]) * float(C["peso_stats"]) * (1.0 + nv * float(C["nivel_peso"]))
+	var rol := Data.rol(id)
+	var mismos := 0
+	var tipos := {}
+	for o in resto:
+		if Data.rol(o.id) == rol:
+			mismos += 1
+		for t in Data.animon[o.id]["tipos"]:
+			tipos[int(t)] = int(tipos.get(int(t), 0)) + 1
+	p += float(C["rol_faltante"]) if mismos == 0 else float(C["rol_repetido"]) * (mismos - 1)
+	for t in Data.animon[id]["tipos"]:
+		if int(t) <= 0:
+			continue
+		if not tipos.has(int(t)):
+			p += float(C["tipo_nuevo"])
+		else:
+			p += float(C["sinergia"])
+	return p
 
 func reemplazar(m, id: String, nv: int) -> void:
 	companions.reemplazar(m, id, nv)

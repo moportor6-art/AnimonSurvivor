@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 0.9.1 — Cambio inteligente al capturar (llega como parche)
+- Con el equipo lleno, la ventana de captura tiene el botón **"Cambio inteligente"** y dice a quién reemplazaría.
+- Al usarlo (o con Opciones › Gráficos › "Cambio inteligente al capturar con el equipo lleno") **ya no aparece la ventana**: el juego compara al capturado con cada Animon del equipo en el contexto del resto (estadísticas y nivel, rol que falta, tipos nuevos y sinergias), reemplaza al que menos aporta o lo libera (+XP) si tu equipo ya es mejor, y avisa con un mensaje.
+- Tu Animon inicial (y su línea evolutiva) nunca se reemplaza solo.
+- Pesos configurables en `balance.json > cambio_inteligente`.
+- Smoke: 102/102.
+
 ## 0.9 — Holotabla, objetos activos, Holoken por tienda y skills a elección (llega como parche)
 
 Todo lo que se compra usa el **dinero del juego**; no hay nada con dinero real.

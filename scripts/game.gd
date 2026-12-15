@@ -155,6 +155,7 @@ func _conectar() -> void:
 	companions.cayo.connect(_al_caer)
 	capture.capturado.connect(func(id, _nv): Meta.registrar_captura(id))
 	activos.capturado.connect(_al_capturar_bilia)
+	capture.decision.connect(func(id, viejo): hud.mostrar_banner(("Cambio inteligente: %s reemplaza a %s" % [Data.animon[id]["nombre"], Data.animon[viejo]["nombre"]]) if viejo != "" else ("Cambio inteligente: %s liberado (+XP), tu equipo ya es mejor" % Data.animon[id]["nombre"])))
 	companions.skill_nueva.connect(func(m, s): ui.pedir_skill(m, s))
 	objetos.memopiedra.connect(_al_memopiedra)
 

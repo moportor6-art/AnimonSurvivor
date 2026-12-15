@@ -11,6 +11,7 @@ const DEFECTO := {
 	"escena_evolucion": true,
 	"objetos_auto": true,
 	"auto_skills": true,
+	"cambio_inteligente": false,
 	"vol_musica": 0.8,
 	"vol_efectos": 0.8,
 	"joy_modo": "flotante",  # flotante | fijo

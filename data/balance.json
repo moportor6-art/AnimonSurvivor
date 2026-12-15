@@ -499,5 +499,16 @@
   "bilia_velox_min": 5,
   "bilia_experience": 1.0,
   "bilia_experience_niveles": 3
+ },
+ "cambio_inteligente": {
+  "peso_stats": 1.0,
+  "stats_referencia": 600,
+  "nivel_peso": 0.03,
+  "rol_faltante": 0.35,
+  "rol_repetido": -0.1,
+  "tipo_nuevo": 0.1,
+  "sinergia": 0.05,
+  "umbral": 0.05,
+  "proteger_inicial": true
  }
 }

@@ -179,11 +179,29 @@ func _abrir_captura(id: String, nv: int) -> void:
 		b.custom_minimum_size.x = 260
 		b.icon = Data.icono(m.id)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	Kit.boton(v, "Liberarlo (+XP)", _liberar, 48)
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	var bl := Kit.boton(h, "Liberarlo (+XP)", _liberar, 48)
+	bl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var bi := Kit.boton(h, "Cambio inteligente", _cambio_inteligente.bind(id, nv), 48)
+	bi.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bi.tooltip_text = "Elige solo al Animon más apto y ya no vuelve a preguntar (se cambia en Opciones)"
+	var sug = capture.mejor_reemplazo(id, nv)
+	var n := Kit.label(15)
+	n.text = "Cambio inteligente: " + ("reemplazaría a %s. Activa el modo y ya no se te preguntará (se desactiva en Opciones)." % Data.animon[sug.id]["nombre"] if sug != null else "lo liberaría (tu equipo ya es mejor). Activa el modo y ya no se te preguntará (se desactiva en Opciones).")
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	n.custom_minimum_size = Vector2(540, 0)
+	n.modulate = Color(1, 0.85, 0.5)
+	v.add_child(n)
 
 func _reemplazar(m, id: String, nv: int) -> void:
 	capture.reemplazar(m, id, nv)
 	cerrar()
+
+func _cambio_inteligente(id: String, nv: int) -> void:
+	Opciones.poner("cambio_inteligente", true)
+	cerrar()
+	capture.cambio_inteligente(id, nv)
 
 func _liberar() -> void:
 	cerrar()

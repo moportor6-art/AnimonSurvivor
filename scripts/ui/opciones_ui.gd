@@ -111,6 +111,7 @@ func _graficos() -> void:
 	_casilla(v, "Mostrar FPS", "mostrar_fps")
 	_casilla(v, "Escena de evolución", "escena_evolucion")
 	_casilla(v, "Aprender skills automáticamente (si no, eliges qué skill reemplazar)", "auto_skills")
+	_casilla(v, "Cambio inteligente al capturar con el equipo lleno (sin preguntar)", "cambio_inteligente")
 
 func _sonido() -> void:
 	var v := _pagina("Sonido")
