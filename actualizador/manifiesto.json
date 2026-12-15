@@ -1,13 +1,13 @@
 {
- "version": "0.18",
+ "version": "0.19",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Mapas en 3D: vista inclinada con relieve en las 4 zonas, agua nueva y opción 3D/2D",
+ "notas": "0.19: tienda Lumen, beneficios de campamento, candados ancestrales, teletransportes, Flauta mística y La gaceta Lumen. 0.18.2: gráficos del original (colores, agua, hierba, sombras). 0.18.1: economía y jefes",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.18.pck",
-  "tam": 179423296,
-  "sha256": "230c01107cb77d8b103097ed312b615626131cecb8929a07422ffbbb1240871b"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.19.pck",
+  "tam": 192762640,
+  "sha256": "899a58a484f696b2f16c24898f22d1e04b03a9b2aac28a285e4a398d15f9db92"
  },
  "apk": {
   "version": "0.12",
