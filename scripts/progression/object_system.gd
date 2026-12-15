@@ -13,6 +13,7 @@ const Meta := preload("res://scripts/meta/meta.gd")
 signal cambio
 signal usado(id: String, objetivo)
 signal cofre_abierto(recompensas: Array, clase: String)
+signal memopiedra
 
 const GRUPOS := ["cura", "revivir", "disolvente", "repelente", "comida"]
 const GRUPO_NOMBRE := {"cura": "Curar", "revivir": "Revivir", "disolvente": "Disolver", "repelente": "Repeler", "comida": "Comida"}
@@ -31,6 +32,11 @@ var _cofre_t := 0.0
 var _instascudo_t := 0.0
 var _auto_t := 0.0
 var usos := 0
+## botín vendible (gemas, materiales, ingredientes): id -> cantidad
+var botin := {}
+## Piritas: tipo -> cantidad ; entrenamiento: categoría de skill -> cantidad
+var piritas := {}
+var entrenamiento := {}
 
 var tamer
 var companions
@@ -80,6 +86,8 @@ static func grupo(id: String) -> String:
 			return "comida"
 		"equipable":
 			return "equipable"
+		"pirita", "entrenamiento", "material", "ingrediente", "bilia", "memo", "clave":
+			return o["categoria"]
 	for e in o["efectos"]:
 		match e["clase"]:
 			"ChangeHP": return "cura"
@@ -120,6 +128,21 @@ func cantidad_grupo(g: String) -> int:
 		n += inv[id]
 	return n
 
+## Piritas: +% a las skills de su tipo (la común, a las skills sin tipo)
+func mult_pirita(tipo: int) -> float:
+	return 1.0 + cfg("pirita_bono") * int(piritas.get(tipo, 0))
+
+## Objetos de entrenamiento: +% por categoría (0 físico: Compi balancín, 1 especial: Magiamuleto, 2 estado: Pelaje grueso)
+func mult_entrenamiento(categoria: int) -> float:
+	return 1.0 + cfg("entrenamiento_bono") * int(entrenamiento.get(categoria, 0))
+
+## Dinero al vender el botín al terminar la partida
+func valor_botin() -> int:
+	var v := 0.0
+	for id in botin:
+		v += float(Data.objetos[id]["precio"]) * botin[id]
+	return int(round(v * cfg("venta_factor") * Meta.bono("venta")))
+
 ## Objeto que se mostraría/usaría en un grupo (el más fuerte disponible)
 func principal(g: String) -> String:
 	var l := ids_grupo(g)
@@ -139,6 +162,29 @@ func obtener(id: String, n := 1) -> void:
 		_repartir_equipables()
 		cambio.emit()
 		return
+	match g:
+		"pirita":
+			var t := int(Data.objetos[id]["tipo"])
+			piritas[t] = int(piritas.get(t, 0)) + n
+			cambio.emit()
+			return
+		"entrenamiento":
+			var k := int(Data.objetos[id]["categoria_skill"])
+			entrenamiento[k] = int(entrenamiento.get(k, 0)) + n
+			cambio.emit()
+			return
+		"material", "ingrediente":
+			botin[id] = int(botin.get(id, 0)) + n
+			cambio.emit()
+			return
+		"memo":
+			for i in n:
+				memopiedra.emit()
+			return
+		"bilia":
+			inv[id] = int(inv.get(id, 0)) + n
+			cambio.emit()
+			return
 	inv[id] = min(int(inv.get(id, 0)) + n, int(cfg("max_por_objeto")))
 	cambio.emit()
 
@@ -472,9 +518,15 @@ func al_derrotar(info: Dictionary) -> void:
 		"jefe":
 			soltar_cofre(pos + Vector2(0, 30), "jefe")
 		"elite":
+			if randf() < cfg("prob_memo_elite"):
+				loot.soltar("objeto", pos + Vector2(-20, 0), 0, "memo_pietra")
 			if randf() < cfg("cofre_prob_elite") * Meta.bono("botin"):
 				soltar_cofre(pos + Vector2(0, 20), "elite")
 		_:
+			if randf() < cfg("prob_material_comun") * Meta.bono("botin"):
+				var mid := _sortear(["material", "ingrediente"])
+				if mid != "":
+					loot.soltar("objeto", pos + Vector2(8, 0), 0, mid)
 			if randf() < cfg("prob_objeto_comun") * Meta.bono("botin"):
 				var id := _sortear(["consumible"])
 				if id != "":
@@ -493,6 +545,9 @@ func _sortear(cats: Array) -> String:
 			cat = c
 			break
 	var lista: Array = Data.objetos_cat.get(cat, [])
+	if cat == "bilia":
+		var B := Config.seccion("bilias")
+		lista = lista.filter(func(x): return B.has(x) and x != "bilia")
 	if lista.is_empty():
 		return ""
 	# los objetos baratos salen más (precio original como rareza)
@@ -513,7 +568,7 @@ func abrir_cofre(clase: String) -> Array:
 	var n := int(cfg("cofre_recompensas_jefe")) if clase == "jefe" else int(cfg("cofre_recompensas")) + (1 if clase == "elite" else 0)
 	var res := []
 	for i in n:
-		var cats := ["consumible", "comida", "equipable"]
+		var cats := ["consumible", "comida", "equipable", "pirita", "entrenamiento", "material", "memo", "bilia"]
 		# el cofre del jefe garantiza un equipable
 		if clase == "jefe" and i == 0:
 			cats = ["equipable"]

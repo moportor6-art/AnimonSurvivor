@@ -221,6 +221,18 @@ func abrir_pausa() -> void:
 		for id in objetos.equipables:
 			inv.append("[img=24]%s[/img]libre" % Data.objetos[id]["icono"])
 		t += "\n[b]Bolsa:[/b] " + ("  ".join(inv) if not inv.is_empty() else "vacía")
+		var extra := []
+		for tp in objetos.piritas:
+			extra.append("[img=18]res://assets/ui/tipos/%d.png[/img]+%d%%" % [tp, int(round((objetos.mult_pirita(tp) - 1.0) * 100))] if tp > 0 else "Sin tipo +%d%%" % int(round((objetos.mult_pirita(0) - 1.0) * 100)))
+		for k in objetos.entrenamiento:
+			extra.append("%s +%d%%" % [["Físico", "Especial", "Curación"][k], int(round((objetos.mult_entrenamiento(k) - 1.0) * 100))])
+		if not extra.is_empty():
+			t += "\n[b]Piritas y entrenamiento:[/b] " + "  ".join(extra)
+		if not objetos.botin.is_empty():
+			var nb := 0
+			for id in objetos.botin:
+				nb += objetos.botin[id]
+			t += "\n[b]Botín para vender:[/b] %d objetos (unos %d de dinero)" % [nb, objetos.valor_botin()]
 	info.text = t
 	v.add_child(info)
 	Kit.boton(v, "Continuar", cerrar, 56)
@@ -233,8 +245,76 @@ func abrir_pausa() -> void:
 	v.add_child(h2)
 	var ba := Kit.boton(h2, "Objetos: " + ("AUTO" if Opciones.g("objetos_auto") else "MANUAL"), _alternar_auto, 46)
 	ba.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var bk := Kit.boton(h2, "Skills", _abrir_skills_pausa, 46)
+	bk.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var bm := Kit.boton(h2, "Volver al menú", _al_menu, 46)
 	bm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+# ---- skills: aprender / reemplazar (modo manual y Memopiedra)
+func _txt_skill(s: Dictionary) -> String:
+	return "%s %s [b]%s[/b] %d" % [Kit.bb_categoria(int(s["categoria"])), "[img=18]res://assets/ui/tipos/%d.png[/img]" % int(s["tipo"]) if int(s["tipo"]) > 0 else "", s["nombre"], int(s["poder"])]
+
+func pedir_skill(m, s: Dictionary, titulo := "") -> void:
+	pedir(_abrir_skill.bind(m, s, titulo))
+
+func _abrir_skill(m, s: Dictionary, titulo: String) -> void:
+	var v := _abrir(titulo if titulo != "" else "%s quiere aprender una skill" % Data.animon[m.id]["nombre"])
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.custom_minimum_size = Vector2(560, 0)
+	r.add_theme_font_size_override("normal_font_size", 18)
+	r.text = "[center]%s\n[color=#c9d3e6]%s[/color][/center]" % [_txt_skill(s), s.get("desc", "")]
+	v.add_child(r)
+	for i in m.skills.size():
+		var b := Kit.boton(v, "", _elegir_skill.bind(m, s, i), 48)
+		b.text = "Olvidar %s (%d)" % [m.skills[i]["nombre"], int(m.skills[i]["poder"])]
+	Kit.boton(v, "No aprenderla", _elegir_skill.bind(m, s, -1), 44)
+
+func _elegir_skill(m, s: Dictionary, ranura: int) -> void:
+	companions.fijar_skill(m, s, ranura)
+	cerrar()
+
+## Pausa › Skills: cambiar las skills equipadas (recuperar olvidadas)
+func _abrir_skills_pausa() -> void:
+	cerrar()
+	pedir(_abrir_lista_skills)
+
+func _abrir_lista_skills() -> void:
+	var v := _abrir("Skills del equipo")
+	var nota := Kit.label(16)
+	nota.text = "Toca una skill para equiparla en lugar de otra." + ("" if not Opciones.g("auto_skills") else " (Con auto-aprender activado, al subir de nivel se vuelven a elegir solas.)")
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota.custom_minimum_size = Vector2(560, 0)
+	v.add_child(nota)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(600, 380)
+	v.add_child(sc)
+	var lista := VBoxContainer.new()
+	sc.add_child(lista)
+	for m in companions.equipo:
+		var t := Kit.label(19)
+		t.text = "%s (Nv %d)" % [Data.animon[m.id]["nombre"], m.nivel]
+		t.add_theme_color_override("font_color", Kit.NARANJA)
+		lista.add_child(t)
+		var h := HFlowContainer.new()
+		lista.add_child(h)
+		var equipadas := []
+		for s in m.skills:
+			equipadas.append(s["nombre"])
+		for s in m.aprendibles():
+			var b := Button.new()
+			b.text = "%s %d%s" % [s["nombre"], int(s["poder"]), " (equipada)" if equipadas.has(s["nombre"]) else ""]
+			b.focus_mode = Control.FOCUS_NONE
+			b.disabled = equipadas.has(s["nombre"])
+			b.add_theme_font_size_override("font_size", 16)
+			b.pressed.connect(_cambiar_desde_lista.bind(m, s))
+			h.add_child(b)
+	Kit.boton(v, "Volver", func(): cerrar(); abrir_pausa(), 46)
+
+func _cambiar_desde_lista(m, s: Dictionary) -> void:
+	cerrar()
+	pedir(_abrir_skill.bind(m, s, "Equipar %s a %s" % [s["nombre"], Data.animon[m.id]["nombre"]]))
 
 func _alternar_auto() -> void:
 	Opciones.poner("objetos_auto", not Opciones.g("objetos_auto"))
@@ -282,7 +362,7 @@ func abrir_fin(victoria: bool) -> void:
 		r.fit_content = true
 		r.custom_minimum_size = Vector2(560, 0)
 		r.add_theme_font_size_override("normal_font_size", 18)
-		var t := "[center][img=26]res://assets/ui/meta/moneda.png[/img] [color=#ffd36b]+%d %s[/color]  (total %d)[/center]" % [int(resumen_meta["dinero"]), Meta.defs["moneda"].to_lower(), Meta.dinero()]
+		var t := "[center][img=26]res://assets/ui/meta/moneda.png[/img] [color=#ffd36b]+%d %s[/color]  (total %d)%s[/center]" % [int(resumen_meta["dinero"]), Meta.defs["moneda"].to_lower(), Meta.dinero(), ("  · venta del botín +%d" % int(resumen_meta.get("venta", 0))) if int(resumen_meta.get("venta", 0)) > 0 else ""]
 		for lg in resumen_meta["logros"]:
 			t += "\n[img=22]res://assets/ui/meta/logro_%d.png[/img] Logro: [b]%s[/b] (+%d)" % [clampi(int(lg["rareza"]), 0, 3), lg["nombre"], Meta.recompensa(lg)]
 		r.text = t

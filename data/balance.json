@@ -312,7 +312,18 @@
   "inicial": {
    "pozione": 2,
    "revitalbacca": 1
-  }
+  },
+  "peso_pirita": 12,
+  "peso_entrenamiento": 8,
+  "peso_material": 20,
+  "peso_memo": 6,
+  "peso_bilia": 14,
+  "peso_ingrediente": 12,
+  "pirita_bono": 0.08,
+  "entrenamiento_bono": 0.05,
+  "venta_factor": 0.03,
+  "prob_material_comun": 0.01,
+  "prob_memo_elite": 0.15
  },
  "equipables": {
   "carta_tipo": 0.25,
@@ -397,7 +408,8 @@
     "combo": 0.3,
     "combo_max": 4
    }
-  }
+  },
+  "poderes_por_tienda": true
  },
  "quirks": {
   "activos": true,
@@ -446,5 +458,46 @@
   "magma_seg": 60,
   "hound": 1.2,
   "titfortat": 1.25
+ },
+ "activos": {
+  "holotabla": {
+   "dur": 3.0,
+   "dur_por_nivel": 0.6,
+   "vel_mult": 1.7,
+   "vel_por_nivel": 0.1,
+   "cd": 22.0,
+   "cd_por_nivel": -2.0,
+   "atropellar_nivel": 3,
+   "atropellar_radio": 26,
+   "atropellar_empuje": 420,
+   "atropellar_aturdir": 0.5
+  },
+  "codificador": {
+   "mult": 1.5,
+   "mult_por_nivel": 0.25,
+   "seg": 20.0,
+   "cd": 90.0
+  },
+  "reliquia": {
+   "frac_pv": 0.5
+  },
+  "bilia": {
+   "cd": 18.0,
+   "radio": 240,
+   "prob_base": 0.25,
+   "prob_max": 0.9,
+   "solo_aturdidos": true,
+   "enfurecer_atq": 1
+  },
+  "poder": {}
+ },
+ "bilias": {
+  "bilia": 1.0,
+  "bilia_mas": 1.6,
+  "bilia_ex": 2.5,
+  "bilia_velox": 2.0,
+  "bilia_velox_min": 5,
+  "bilia_experience": 1.0,
+  "bilia_experience_niveles": 3
  }
 }

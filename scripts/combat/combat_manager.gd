@@ -27,7 +27,7 @@ func dano_skill(m, s: Dictionary, mods: Dictionary) -> float:
 	var sin := 1.0
 	if companions:
 		sin = companions.sinergia(int(s["tipo"]))
-	return float(s["poder"]) * (float(S["dano_base"]) + m.nivel * float(S["dano_por_nivel"])) * (atk / float(S["atk_referencia"])) * stab * sin * float(mods["dano"]) * m.estados.producto("potencia") * m.mult_equipo(s)
+	return float(s["poder"]) * (float(S["dano_base"]) + m.nivel * float(S["dano_por_nivel"])) * (atk / float(S["atk_referencia"])) * stab * sin * float(mods["dano"]) * m.estados.producto("potencia") * m.mult_equipo(s) * (objetos.mult_pirita(int(s["tipo"])) * objetos.mult_entrenamiento(int(s["categoria"])) if objetos != null else 1.0)
 
 func cooldown_skill(m, s: Dictionary, mods: Dictionary) -> float:
 	var S := Config.seccion("skills")

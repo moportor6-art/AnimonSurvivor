@@ -40,6 +40,8 @@ var _golpeados: Array = []
 var _rebotes := 0
 var _poder := 0
 var _rot := 0
+## poder fijado a mano (habilidad "Control del Holoken"); 0 = alternar
+var poder_fijo := 0
 var poderes_usados := {}  # tipo -> veces (para logros)
 var golpes := 0
 var rematados := 0
@@ -79,9 +81,10 @@ func activo() -> bool:
 func poderes_disponibles() -> Array:
 	var r := []
 	var P: Dictionary = Config.seccion("holoken")["poderes"]
+	var tienda: bool = bool(Config.seccion("holoken").get("poderes_por_tienda", false))
 	for m in companions.equipo:
 		for t in Data.animon[m.id]["tipos"]:
-			if int(t) > 0 and P.has(str(t)) and not r.has(int(t)):
+			if int(t) > 0 and P.has(str(t)) and not r.has(int(t)) and (not tienda or Meta.nivel("poder_%d" % int(t)) > 0):
 				r.append(int(t))
 	r.sort()
 	return r
@@ -90,7 +93,7 @@ func poder_actual() -> int:
 	return _poder
 
 func alcance() -> float:
-	return cfg("alcance") * upgrades.mods["holoken_alcance"]
+	return cfg("alcance") * (upgrades.mods["holoken_alcance"] + Meta.bono("holoken_alcance") - 1.0)
 
 func dano() -> float:
 	var nv: float = 1.0
@@ -104,7 +107,7 @@ func actualizar(delta: float) -> void:
 	match _estado:
 		"":
 			_cd -= delta
-			if _cd <= 0.0:
+			if _cd <= 0.0 and puede_lanzar():
 				_lanzar()
 		"ida":
 			var paso := cfg("velocidad") * delta
@@ -121,8 +124,12 @@ func actualizar(delta: float) -> void:
 				_al_volver()
 	_dibujar()
 
+## En el original no se puede usar el Holoken sobre la Holotabla (salvo la mejora "Equilibrio Lumen")
+func puede_lanzar() -> bool:
+	return not tamer.en_tabla or Meta.nivel("trey_tabla_holoken") > 0
+
 func _max_golpes() -> int:
-	return int(cfg("max_golpes")) + int(upgrades.mods["holoken_multi"])
+	return int(cfg("max_golpes")) + int(upgrades.mods["holoken_multi"]) + Meta.extra("holoken_golpes")
 
 func _lanzar() -> void:
 	var r := alcance()
@@ -132,7 +139,9 @@ func _lanzar() -> void:
 		return
 	var disp := poderes_disponibles()
 	_poder = 0
-	if not disp.is_empty():
+	if poder_fijo > 0 and disp.has(poder_fijo):
+		_poder = poder_fijo
+	elif not disp.is_empty():
 		_poder = disp[_rot % disp.size()]
 		_rot += 1
 	_pos = tamer.global_position + Vector2(0, -22)
@@ -172,7 +181,7 @@ func _comprobar_golpes() -> void:
 func _golpear(e) -> void:
 	var d := dano()
 	var empuje := cfg("empuje")
-	var aturdir := cfg("aturdir_seg")
+	var aturdir := cfg("aturdir_seg") * Meta.bono("holoken_aturdir")
 	var tipo := _poder if _poder > 0 else int(cfg("tipo_sin_poder"))
 	match _poder:
 		5:

@@ -17,6 +17,43 @@
    ]
   },
   {
+   "id": "farina",
+   "nombre": "Harina",
+   "desc": "Una bolsa de harina bien molida, producida en campos locales. Ideal para preparar una gran variedad de masas.",
+   "categoria": "ingrediente",
+   "precio": 20,
+   "icono": "res://assets/items/obj/farina.png",
+   "efectos": []
+  },
+  {
+   "id": "pirite_comune",
+   "nombre": "Pirita común",
+   "desc": "Un trozo de pirita común que contiene una pequeña cantidad de Anivis. Mejora algunas de las habilidades que no son de tipo elemental.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_comune.png",
+   "efectos": [],
+   "tipo": 0
+  },
+  {
+   "id": "molluschi",
+   "nombre": "Moluscos",
+   "desc": "Mariscos ricos en sabor. Se pueden usar en muchas recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/molluschi.png",
+   "efectos": []
+  },
+  {
+   "id": "rubino",
+   "nombre": "Rubí",
+   "desc": "Una piedra preciosa de increíble valor asociada con la pasión y la vitalidad. Se encuentra en depósitos extremadamente ricos en mineral y se vende por una gran cantidad de dinero.",
+   "categoria": "material",
+   "precio": 2500,
+   "icono": "res://assets/items/obj/rubino.png",
+   "efectos": []
+  },
+  {
    "id": "gamberoni",
    "nombre": "Gamberoni",
    "desc": "",
@@ -118,6 +155,24 @@
    }
   },
   {
+   "id": "ananas",
+   "nombre": "Piña",
+   "desc": "Una fruta tropical dulce y jugosa de carne dorada. Procedente de las verdes plantaciones de Mirasilva.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/ananas.png",
+   "efectos": []
+  },
+  {
+   "id": "zucca",
+   "nombre": "Calabaza",
+   "desc": "Una verdura dulce. Ideal para sopas, purés o tartas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/zucca.png",
+   "efectos": []
+  },
+  {
    "id": "frisella",
    "nombre": "Frisella",
    "desc": "",
@@ -132,6 +187,57 @@
      "clase": "OverworldSpeedBuffItemEffect"
     }
    ]
+  },
+  {
+   "id": "bilia_felicis",
+   "nombre": "Bilia Felicis",
+   "desc": "Una bilia diseñada específicamente para un mejor rendimiento a la hora de atrapar Animon Felicis.",
+   "categoria": "bilia",
+   "precio": 1800,
+   "icono": "res://assets/items/obj/bilia_felicis.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 4.0,
+     "AttributeBoosted": 2,
+     "clase": "BiliaAttributeCatchRateModifier"
+    }
+   ]
+  },
+  {
+   "id": "pirite_antica",
+   "nombre": "Pirita antigua",
+   "desc": "Un trozo de pirita con poder elemental tipo Ancestral en su interior. Mejora las habilidades de tipo Ancestral.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_antica.png",
+   "efectos": [],
+   "tipo": 8
+  },
+  {
+   "id": "bilia_sereum",
+   "nombre": "Bilia Sereum",
+   "desc": "Una bilia diseñada específicamente para un mejor rendimiento a la hora de atrapar Animon Sereum.",
+   "categoria": "bilia",
+   "precio": 1800,
+   "icono": "res://assets/items/obj/bilia_sereum.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 4.0,
+     "AttributeBoosted": 1,
+     "clase": "BiliaAttributeCatchRateModifier"
+    }
+   ]
+  },
+  {
+   "id": "zucchero",
+   "nombre": "Azúcar",
+   "desc": "Azúcar refinado. Se puede usar en varias recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/zucchero.png",
+   "efectos": []
   },
   {
    "id": "clessidra_arcana",
@@ -171,6 +277,15 @@
    ]
   },
   {
+   "id": "uovo",
+   "nombre": "Huevo",
+   "desc": "Un simple huevo.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/uovo.png",
+   "efectos": []
+  },
+  {
    "id": "patate_e_provola",
    "nombre": "Patate e Provola",
    "desc": "",
@@ -185,6 +300,16 @@
      "clase": "ChangeStat"
     }
    ]
+  },
+  {
+   "id": "flauto_arcano",
+   "nombre": "Flauta mística",
+   "desc": "Una flauta peculiar, decorada al detalle, con un aura ancestral.",
+   "categoria": "clave",
+   "precio": 0,
+   "icono": "res://assets/items/obj/flauto_arcano.png",
+   "efectos": [],
+   "activo": "flauta"
   },
   {
    "id": "repellente",
@@ -270,6 +395,16 @@
    ]
   },
   {
+   "id": "pirite_acida",
+   "nombre": "Pirita corrosiva",
+   "desc": "Un trozo de pirita con poder elemental tipo Virus en su interior. Mejora las habilidades de tipo Virus.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_acida.png",
+   "efectos": [],
+   "tipo": 6
+  },
+  {
    "id": "marinara",
    "nombre": "Marinara",
    "desc": "",
@@ -284,6 +419,24 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "quarzo",
+   "nombre": "Cuarzo",
+   "desc": "Una piedra que se forma de manera común en la naturaleza. Debido a sus múltiples usos, posee cierto valor y se puede vender por una cantidad decente de dinero.",
+   "categoria": "material",
+   "precio": 1500,
+   "icono": "res://assets/items/obj/quarzo.png",
+   "efectos": []
+  },
+  {
+   "id": "anivite_mas",
+   "nombre": "Anivita +",
+   "desc": "Anivita extraída a través de métodos especiales que mantienen su estructura y hacen que retenga más Anivis que la anivita normal.",
+   "categoria": "material",
+   "precio": 500,
+   "icono": "res://assets/items/obj/anivite_mas.png",
+   "efectos": []
   },
   {
    "id": "margherita",
@@ -315,6 +468,16 @@
    }
   },
   {
+   "id": "pirite_spirtuale",
+   "nombre": "Pirita espiritual",
+   "desc": "Un trozo de pirita con poder elemental tipo Anómalo en su interior. Mejora las habilidades de tipo Anómalo.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_spirtuale.png",
+   "efectos": [],
+   "tipo": 4
+  },
+  {
    "id": "spiedini",
    "nombre": "Spiedini",
    "desc": "",
@@ -337,6 +500,15 @@
      "clase": "BattleShieldItemEffect"
     }
    ]
+  },
+  {
+   "id": "pomodoro",
+   "nombre": "Tomate",
+   "desc": "Una fruta roja y jugosa esencial en muchas recetas, desde salsas a ensaladas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pomodoro.png",
+   "efectos": []
   },
   {
    "id": "orrida",
@@ -384,6 +556,15 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "crostacei",
+   "nombre": "Crustáceos",
+   "desc": "Crustáceos atrapados en mar abierto. Se pueden cocinar y usar en varias recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/crostacei.png",
+   "efectos": []
   },
   {
    "id": "pesto",
@@ -442,6 +623,16 @@
    ]
   },
   {
+   "id": "pirite_informatica",
+   "nombre": "Pirita tecnológica",
+   "desc": "Un trozo de pirita con poder elemental tipo Digital en su interior. Mejora las habilidades de tipo Digital.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_informatica.png",
+   "efectos": [],
+   "tipo": 12
+  },
+  {
    "id": "revitalbacca_ex",
    "nombre": "Revitabaya EX",
    "desc": "Una baya muy rara que rebosa Anivis, con inmensas propiedades curativas.",
@@ -472,6 +663,15 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "papavero_viola",
+   "nombre": "Amapola morada",
+   "desc": "Una flor de pétalos morados, famosa por su belleza y poderes regenerativos. Común en los campos de Pueblo Iris.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/papavero_viola.png",
+   "efectos": []
   },
   {
    "id": "fruttomagico",
@@ -579,6 +779,15 @@
    }
   },
   {
+   "id": "carne_rossa",
+   "nombre": "Carne roja",
+   "desc": "Un trozo de carne roja cruda. Se puede cocinar y usar en recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/carne_rossa.png",
+   "efectos": []
+  },
+  {
    "id": "scaloppine",
    "nombre": "Scaloppine",
    "desc": "",
@@ -603,6 +812,15 @@
    ]
   },
   {
+   "id": "melone",
+   "nombre": "Melón",
+   "desc": "Una fruta dulce y refrescante con una carne jugosa. Cultivada de manera experimental en Ciudad Speranova.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/melone.png",
+   "efectos": []
+  },
+  {
    "id": "casatiello",
    "nombre": "Casatiello",
    "desc": "",
@@ -617,6 +835,16 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "pirite_infernale",
+   "nombre": "Pirita infernal",
+   "desc": "Un trozo de pirita con poder elemental tipo Demonio en su interior. Mejora las habilidades de tipo Demonio.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_infernale.png",
+   "efectos": [],
+   "tipo": 10
   },
   {
    "id": "risotto_del_bosco",
@@ -690,6 +918,15 @@
      "clase": "BattleShieldItemEffect"
     }
    ]
+  },
+  {
+   "id": "smeraldo",
+   "nombre": "Esmeralda",
+   "desc": "Una piedra preciosa de increíble valor asociada con el crecimiento y la recuperación. Se encuentra en depósitos extremadamente ricos en mineral y se vende por una gran cantidad de dinero.",
+   "categoria": "material",
+   "precio": 5000,
+   "icono": "res://assets/items/obj/smeraldo.png",
+   "efectos": []
   },
   {
    "id": "genovese",
@@ -772,6 +1009,15 @@
    ]
   },
   {
+   "id": "limone",
+   "nombre": "Limón",
+   "desc": "Un limón acidísimo, común de Costa Linda. Se puede usar en varias recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/limone.png",
+   "efectos": []
+  },
+  {
    "id": "polletto",
    "nombre": "Polletto",
    "desc": "",
@@ -807,6 +1053,52 @@
      "clase": "GiveExpAmountItemEffect"
     }
    ]
+  },
+  {
+   "id": "cioccolato",
+   "nombre": "Chocolate",
+   "desc": "Una barra de chocolate muy oscuro. Se puede usar en varias recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/cioccolato.png",
+   "efectos": []
+  },
+  {
+   "id": "anivite",
+   "nombre": "Anivita",
+   "desc": "Anivis acumulado de manera natural. Debido a su estructura inestable, es difícil de extraer y tiende a fragmentarse.",
+   "categoria": "material",
+   "precio": 200,
+   "icono": "res://assets/items/obj/anivite.png",
+   "efectos": []
+  },
+  {
+   "id": "cipolla",
+   "nombre": "Cebolla",
+   "desc": "Una verdura aromática de sabor fuerte; esencial en muchas elaboraciones.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/cipolla.png",
+   "efectos": []
+  },
+  {
+   "id": "anivite_ex",
+   "nombre": "Anivita EX",
+   "desc": "Anivita supercomprimida, extraída con equipo especializado. Rebosa Anivis puro.",
+   "categoria": "material",
+   "precio": 1200,
+   "icono": "res://assets/items/obj/anivite_ex.png",
+   "efectos": []
+  },
+  {
+   "id": "pelliccia_folta",
+   "nombre": "Pelaje grueso",
+   "desc": "Un trozo de pelaje que usan los Animon para cubrirse y entrenar habilidades de estado.",
+   "categoria": "entrenamiento",
+   "precio": 150,
+   "icono": "res://assets/items/obj/pelliccia_folta.png",
+   "efectos": [],
+   "categoria_skill": 2
   },
   {
    "id": "risotto_cremisi",
@@ -891,6 +1183,15 @@
    ]
   },
   {
+   "id": "formaggio",
+   "nombre": "Queso",
+   "desc": "Un trozo de queso elaborado con ingredientes de gran calidad. Se puede usar en varias recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/formaggio.png",
+   "efectos": []
+  },
+  {
    "id": "repellente_mas",
    "nombre": "Repelente +",
    "desc": "Un repelente potente que aleja a los Animon del usuario. Su efecto dura más de lo normal.",
@@ -965,6 +1266,41 @@
     "clase": "guante",
     "tipo": 0
    }
+  },
+  {
+   "id": "residuo",
+   "nombre": "Sobras",
+   "desc": "Restos orgánicos de un experimento culinario. Son inservibles, pero se pueden reciclar para recibir una recompensa.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/residuo.png",
+   "efectos": []
+  },
+  {
+   "id": "pirite_naturale",
+   "nombre": "Pirita natural",
+   "desc": "Un trozo de pirita con poder elemental tipo Hierba en su interior. Mejora las habilidades de tipo Hierba.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_naturale.png",
+   "efectos": [],
+   "tipo": 13
+  },
+  {
+   "id": "bilia_horrens",
+   "nombre": "Bilia Horrens",
+   "desc": "Una bilia diseñada específicamente para un mejor rendimiento a la hora de atrapar Animon Horrens.",
+   "categoria": "bilia",
+   "precio": 1800,
+   "icono": "res://assets/items/obj/bilia_horrens.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 4.0,
+     "AttributeBoosted": 3,
+     "clase": "BiliaAttributeCatchRateModifier"
+    }
+   ]
   },
   {
    "id": "pollo_quirite",
@@ -1070,6 +1406,21 @@
    ]
   },
   {
+   "id": "cimelio_mistico",
+   "nombre": "Reliquia mística",
+   "desc": "Un jarrón antiguo de aspecto místico capaz de revivir a un Animon gracias a un ritual.",
+   "categoria": "clave",
+   "precio": 0,
+   "icono": "res://assets/items/obj/cimelio_mistico.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "clase": "FusionReceptacleItemEffect"
+    }
+   ],
+   "activo": "reliquia"
+  },
+  {
    "id": "carbonara",
    "nombre": "Carbonara",
    "desc": "",
@@ -1084,6 +1435,15 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "pesce",
+   "nombre": "Pescado",
+   "desc": "Pescado fresco. Se puede cocinar y usar en recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pesce.png",
+   "efectos": []
   },
   {
    "id": "impanatigghi",
@@ -1155,6 +1515,25 @@
      "clase": "BattleShieldItemEffect"
     }
    ]
+  },
+  {
+   "id": "peperone",
+   "nombre": "Pimiento",
+   "desc": "Verdura fresca y nutritiva. Ideal para elaborar varios platos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/peperone.png",
+   "efectos": []
+  },
+  {
+   "id": "magiamuleto",
+   "nombre": "Magiamuleto",
+   "desc": "Un amuleto mágico que usan los Animon para mejorar sus aptitudes y entrenar habilidades especiales.",
+   "categoria": "entrenamiento",
+   "precio": 150,
+   "icono": "res://assets/items/obj/magiamuleto.png",
+   "efectos": [],
+   "categoria_skill": 1
   },
   {
    "id": "baby",
@@ -1262,6 +1641,16 @@
    ]
   },
   {
+   "id": "holoboard",
+   "nombre": "Holotabla",
+   "desc": "Una tabla supertecnológica capaz de aprovechar el poder del Anivis para levitar y moverse a gran velocidad.",
+   "categoria": "clave",
+   "precio": 0,
+   "icono": "res://assets/items/obj/holoboard.png",
+   "efectos": [],
+   "activo": "holotabla"
+  },
+  {
    "id": "pasta",
    "nombre": "Pasta",
    "desc": "",
@@ -1318,6 +1707,15 @@
    ]
   },
   {
+   "id": "uva",
+   "nombre": "Uvas",
+   "desc": "Frutas pequeñas, dulces y jugosas. Se pueden consumir frescas o usarse para producir vino en los viñedos de Ciudad Arsilia.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/uva.png",
+   "efectos": []
+  },
+  {
    "id": "macedonia_nord",
    "nombre": "Macedonia norteña",
    "desc": "",
@@ -1332,6 +1730,15 @@
      "clase": "ChangeStat"
     }
    ]
+  },
+  {
+   "id": "diamante",
+   "nombre": "Diamante",
+   "desc": "La piedra preciosa por excelencia, asociada a la pureza gracias a su esplendor. Es muy difícil de encontrar incluso en depósitos ricos en mineral, lo que aumenta aún más su valor.",
+   "categoria": "material",
+   "precio": 10000,
+   "icono": "res://assets/items/obj/diamante.png",
+   "efectos": []
   },
   {
    "id": "pollo_delicato",
@@ -1356,6 +1763,41 @@
    ]
   },
   {
+   "id": "metallo",
+   "nombre": "Metal",
+   "desc": "Un trozo de metal reciclado. Sirve para fabricar varios objetos.",
+   "categoria": "material",
+   "precio": 50,
+   "icono": "res://assets/items/obj/metallo.png",
+   "efectos": []
+  },
+  {
+   "id": "pirite_ardente",
+   "nombre": "Pirita ardiente",
+   "desc": "Un trozo de pirita con poder elemental tipo Fuego en su interior. Mejora las habilidades de tipo Fuego.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_ardente.png",
+   "efectos": [],
+   "tipo": 9
+  },
+  {
+   "id": "bilia_velox",
+   "nombre": "Bilia veloz",
+   "desc": "Una bilia que aprovecha las cualidades explosivas del Anivis para aumentar la posibilidad de capturar un Animon más rápido. Sin embargo, si se usa demasiado tarde, tendrá el mismo efecto que una bilia normal.",
+   "categoria": "bilia",
+   "precio": 1500,
+   "icono": "res://assets/items/obj/bilia_velox.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 1.0,
+     "BType": 0,
+     "clase": "BiliaCustomCatchRateModifier"
+    }
+   ]
+  },
+  {
    "id": "cartardente",
    "nombre": "Carta ardiente",
    "desc": "Una carta mística que aumenta el daño de los ataques de tipo Fuego.",
@@ -1367,6 +1809,15 @@
     "clase": "carta_tipo",
     "tipo": 9
    }
+  },
+  {
+   "id": "plastica",
+   "nombre": "Plástico",
+   "desc": "Un trozo de plástico reciclado. Sirve para fabricar varios objetos.",
+   "categoria": "material",
+   "precio": 50,
+   "icono": "res://assets/items/obj/plastica.png",
+   "efectos": []
   },
   {
    "id": "baci_di_dama",
@@ -1453,6 +1904,15 @@
    ]
   },
   {
+   "id": "pepe",
+   "nombre": "Pimienta",
+   "desc": "Pimienta aromática muy intensa, lista para ser molida. Se puede usar en varias recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pepe.png",
+   "efectos": []
+  },
+  {
    "id": "curamali",
    "nombre": "Curatodo",
    "desc": "Objeto que recupera los PV del portador tras cada acción.",
@@ -1522,6 +1982,15 @@
    ]
   },
   {
+   "id": "patate",
+   "nombre": "Patatas",
+   "desc": "Tubérculos versátiles. Ideales para hornear, freír o hervir.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/patate.png",
+   "efectos": []
+  },
+  {
    "id": "pizzaiola",
    "nombre": "Carne con salsa",
    "desc": "",
@@ -1562,6 +2031,15 @@
    ]
   },
   {
+   "id": "zucchina",
+   "nombre": "Calabacín",
+   "desc": "Una verdura de sabor sutil. Ideal para asar, freír o en sopas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/zucchina.png",
+   "efectos": []
+  },
+  {
    "id": "castagnole",
    "nombre": "Castagnole",
    "desc": "",
@@ -1575,6 +2053,54 @@
      "clase": "GiveExpAmountItemEffect"
     }
    ]
+  },
+  {
+   "id": "pirite_gelida",
+   "nombre": "Pirita gélida",
+   "desc": "Un trozo de pirita con poder elemental tipo Hielo en su interior. Mejora las habilidades de tipo Hielo.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_gelida.png",
+   "efectos": [],
+   "tipo": 7
+  },
+  {
+   "id": "bilia_ex",
+   "nombre": "Bilia EX",
+   "desc": "Una bilia de última generación, mejorada y diseñada para un rendimiento excelente. Mejor aún que la bilia +.",
+   "categoria": "bilia",
+   "precio": 1000,
+   "icono": "res://assets/items/obj/bilia_ex.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 2.5,
+     "clase": "BiliaScalarCatchRateModifier"
+    },
+    {
+     "Type": 0,
+     "Name": "Holoken Reps Modifier",
+     "RepsModifier": -3,
+     "RepsBooster": 9,
+     "clase": "BiliaHolokenRepsModifier"
+    },
+    {
+     "Type": 0,
+     "Name": "Holoken Length Modifier",
+     "LengthModifier": 1.2000000476837158,
+     "clase": "BiliaHolokenLengthModifier"
+    }
+   ]
+  },
+  {
+   "id": "pirite_flessibile",
+   "nombre": "Pirita flexible",
+   "desc": "Un trozo de pirita con poder elemental tipo Chakra en su interior. Mejora las habilidades de tipo Chakra.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_flessibile.png",
+   "efectos": [],
+   "tipo": 1
   },
   {
    "id": "sparadice",
@@ -1662,6 +2188,15 @@
    ]
   },
   {
+   "id": "mela",
+   "nombre": "Manzana",
+   "desc": "Una fruta crujiente y jugosa de Ciudad Voltar. Famosa por su dulzor y versatilidad.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/mela.png",
+   "efectos": []
+  },
+  {
    "id": "fruttovigore",
    "nombre": "Vitalifruta",
    "desc": "Una fruta peculiar y potente que crece de manera aleatoria en distintos árboles.",
@@ -1676,6 +2211,41 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "bilia_mestus",
+   "nombre": "Bilia Mestus",
+   "desc": "Una bilia diseñada específicamente para un mejor rendimiento a la hora de atrapar Animon Mestus.",
+   "categoria": "bilia",
+   "precio": 1800,
+   "icono": "res://assets/items/obj/bilia_mestus.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 4.0,
+     "AttributeBoosted": 5,
+     "clase": "BiliaAttributeCatchRateModifier"
+    }
+   ]
+  },
+  {
+   "id": "pirite_elettrica",
+   "nombre": "Pirita eléctrica",
+   "desc": "Un trozo de pirita con poder elemental tipo Chispa en su interior. Mejora las habilidades de tipo Chispa.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_elettrica.png",
+   "efectos": [],
+   "tipo": 2
+  },
+  {
+   "id": "carne_bianca",
+   "nombre": "Carne blanca",
+   "desc": "Un trozo de carne blanca cruda. Se puede cocinar y usar en recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/carne_bianca.png",
+   "efectos": []
   },
   {
    "id": "risotto_classico",
@@ -1717,6 +2287,15 @@
    ]
   },
   {
+   "id": "arancia",
+   "nombre": "Naranja",
+   "desc": "Una fruta cítrica rica en vitaminas, con un sabor fresco y ácido. Crece en los campos de Memorenia.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/arancia.png",
+   "efectos": []
+  },
+  {
    "id": "salame_imperiale",
    "nombre": "Salame Imperiale",
    "desc": "",
@@ -1731,6 +2310,15 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "vetro",
+   "nombre": "Cristal",
+   "desc": "Un trozo de cristal reciclado. Sirve para fabricar varios objetos.",
+   "categoria": "material",
+   "precio": 50,
+   "icono": "res://assets/items/obj/vetro.png",
+   "efectos": []
   },
   {
    "id": "pometta",
@@ -1820,6 +2408,15 @@
    }
   },
   {
+   "id": "morlatta",
+   "nombre": "Bayamora",
+   "desc": "Una fruta extremadamente jugosa con un sabor único. Común en el Bosque Escarlata.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/morlatta.png",
+   "efectos": []
+  },
+  {
    "id": "dispel",
    "nombre": "Disolvente",
    "desc": "Un preparado elaborado con anivita molida.",
@@ -1881,6 +2478,22 @@
    ]
   },
   {
+   "id": "bilia_lost",
+   "nombre": "Bilia perdida",
+   "desc": "Una bilia eficaz en extremo para capturar Animon perdidos, pero no para Animon normales.",
+   "categoria": "bilia",
+   "precio": 6000,
+   "icono": "res://assets/items/obj/bilia_lost.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "CatchRateModifier": 1.0,
+     "BType": 3,
+     "clase": "BiliaCustomCatchRateModifier"
+    }
+   ]
+  },
+  {
    "id": "cotolino",
    "nombre": "Cotolino",
    "desc": "",
@@ -1894,6 +2507,15 @@
      "clase": "GiveExpAmountItemEffect"
     }
    ]
+  },
+  {
+   "id": "spezie",
+   "nombre": "Especias",
+   "desc": "Una olla que contiene varias especias. Se puede usar en varias recetas.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/spezie.png",
+   "efectos": []
   },
   {
    "id": "ciucculignan",
@@ -2010,6 +2632,25 @@
    ]
   },
   {
+   "id": "melanzana",
+   "nombre": "Berenjena",
+   "desc": "Verdura fresca y nutritiva. Ideal para elaborar varios platos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/melanzana.png",
+   "efectos": []
+  },
+  {
+   "id": "pirite_leggera",
+   "nombre": "Pirita ligera",
+   "desc": "Un trozo de pirita con poder elemental tipo Aura en su interior. Mejora las habilidades de tipo Aura.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_leggera.png",
+   "efectos": [],
+   "tipo": 3
+  },
+  {
    "id": "frittatino",
    "nombre": "Frittatino",
    "desc": "",
@@ -2022,6 +2663,22 @@
      "Amount": 1,
      "StatToChange": 2,
      "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "bilia_scan",
+   "nombre": "Bilia de escaneo",
+   "desc": "Una bilia que, a través de una compleja conexión con el DGL de un Lumen, puede ampliar el conocimiento sobre el Animon capturado en la AniWiki.",
+   "categoria": "bilia",
+   "precio": 1500,
+   "icono": "res://assets/items/obj/bilia_scan.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 1.0,
+     "BType": 2,
+     "clase": "BiliaCustomCatchRateModifier"
     }
    ]
   },
@@ -2122,6 +2779,25 @@
    ]
   },
   {
+   "id": "bilanciastatua",
+   "nombre": "Compi balancín",
+   "desc": "Una estatua de piedra que usan los Animon para jugar y entrenar ataques físicos.",
+   "categoria": "entrenamiento",
+   "precio": 150,
+   "icono": "res://assets/items/obj/bilanciastatua.png",
+   "efectos": [],
+   "categoria_skill": 0
+  },
+  {
+   "id": "riso",
+   "nombre": "Arroz",
+   "desc": "Un cereal que constituye la base de muchas recetas, disponible en distintas variedades.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/riso.png",
+   "efectos": []
+  },
+  {
    "id": "cacio_e_pepe",
    "nombre": "Cacio e Pepe",
    "desc": "",
@@ -2138,6 +2814,15 @@
    ]
   },
   {
+   "id": "frutta_secca",
+   "nombre": "Fruta seca",
+   "desc": "Un tipo de fruta deshidratada que retiene la mayor parte de sus propiedades nutricionales. Ideal para un tentempié o como ingrediente en distintos platos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/frutta_secca.png",
+   "efectos": []
+  },
+  {
    "id": "dispel_ex",
    "nombre": "Disolvente EX",
    "desc": "Un disolvente mejorado con Anivis puro extraído de revitabayas.",
@@ -2151,6 +2836,47 @@
      "clase": "DispelItemEffect"
     }
    ]
+  },
+  {
+   "id": "aglio",
+   "nombre": "Ajo",
+   "desc": "Un bulbo de aroma intenso. Se usa para dar sabor a una gran variedad de platos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/aglio.png",
+   "efectos": []
+  },
+  {
+   "id": "bilia_mas",
+   "nombre": "Bilia +",
+   "desc": "Una bilia mejorada, más eficaz que el resto. Hace que sea más fácil capturar Animon que con una bilia normal.",
+   "categoria": "bilia",
+   "precio": 400,
+   "icono": "res://assets/items/obj/bilia_mas.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 1.5,
+     "clase": "BiliaScalarCatchRateModifier"
+    },
+    {
+     "Type": 0,
+     "Name": "Holoken Reps Modifier",
+     "RepsModifier": -1,
+     "RepsBooster": 5,
+     "clase": "BiliaHolokenRepsModifier"
+    }
+   ]
+  },
+  {
+   "id": "pirite_marina",
+   "nombre": "Pirita acuática",
+   "desc": "Un trozo de pirita con poder elemental tipo Agua en su interior. Mejora las habilidades de tipo Agua.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_marina.png",
+   "efectos": [],
+   "tipo": 11
   },
   {
    "id": "ortolana",
@@ -2182,6 +2908,15 @@
    }
   },
   {
+   "id": "percoca",
+   "nombre": "Percoca",
+   "desc": "Un melocotón con carne firme y sabrosa y una característica piel negra. Común en las colinas de Altipetra.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/percoca.png",
+   "efectos": []
+  },
+  {
    "id": "radicannone",
    "nombre": "Raíztola",
    "desc": "Un objeto que aumenta el ataque especial del portador, pero que obliga al Animon a permanecer en el campo de batalla sin posibilidad de huir.",
@@ -2195,6 +2930,31 @@
    }
   },
   {
+   "id": "sale",
+   "nombre": "Sal",
+   "desc": "Un mineral cristalino esencial en la cocina. Se usa para dar sabor y preservar la comida.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/sale.png",
+   "efectos": []
+  },
+  {
+   "id": "bilia_experience",
+   "nombre": "Bilia de experiencia",
+   "desc": "Una bilia que aprovecha el Anivis en el ambiente para acumular energía al atrapar un Animon. El Animon capturado con esta bilia es ligeramente más fuerte.",
+   "categoria": "bilia",
+   "precio": 1500,
+   "icono": "res://assets/items/obj/bilia_experience.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 1.0,
+     "BType": 4,
+     "clase": "BiliaCustomCatchRateModifier"
+    }
+   ]
+  },
+  {
    "id": "multisagoma",
    "nombre": "Silucadena",
    "desc": "Una cadena especial que inspira a quien la sostiene a convertir los ataques a un único objetivo en una cadena de ataques a objetivos adyacentes, a expensas de cualquier efecto.",
@@ -2206,6 +2966,15 @@
     "clase": "silucadena",
     "tipo": 0
    }
+  },
+  {
+   "id": "topazio",
+   "nombre": "Topacio",
+   "desc": "Una piedra preciosa de increíble valor asociada con la luz y la verdad. Se encuentra en depósitos extremadamente ricos en mineral y se vende por una gran cantidad de dinero.",
+   "categoria": "material",
+   "precio": 2500,
+   "icono": "res://assets/items/obj/topazio.png",
+   "efectos": []
   },
   {
    "id": "norma",
@@ -2222,6 +2991,15 @@
      "clase": "ChangeStat"
     }
    ]
+  },
+  {
+   "id": "funghi",
+   "nombre": "Champiñones",
+   "desc": "Verduras de tierra. Se pueden usar en una amplia gama de platos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/funghi.png",
+   "efectos": []
   },
   {
    "id": "aristancia",
@@ -2248,6 +3026,38 @@
    ]
   },
   {
+   "id": "cifratore_esp",
+   "nombre": "Codificador de EXP",
+   "desc": "Una cámara que graba batallas y transforma la información obtenida en energía que luego se proporciona al Animon para hacerlo más fuerte.",
+   "categoria": "clave",
+   "precio": 0,
+   "icono": "res://assets/items/obj/cifratore_esp.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "ExpGained": 10000,
+     "clase": "ExpGiverItemEffect"
+    }
+   ],
+   "activo": "codificador"
+  },
+  {
+   "id": "bilia_furor",
+   "nombre": "Bilia Furor",
+   "desc": "Una bilia diseñada específicamente para un mejor rendimiento a la hora de atrapar Animon Furor.",
+   "categoria": "bilia",
+   "precio": 1800,
+   "icono": "res://assets/items/obj/bilia_furor.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 4.0,
+     "AttributeBoosted": 4,
+     "clase": "BiliaAttributeCatchRateModifier"
+    }
+   ]
+  },
+  {
    "id": "polpino",
    "nombre": "Polpino",
    "desc": "",
@@ -2264,6 +3074,15 @@
    ]
   },
   {
+   "id": "memo_pietra",
+   "nombre": "Memopiedra",
+   "desc": "Una piedra de origen desconocido que puede almacenar información sobre las habilidades de los Animon.",
+   "categoria": "memo",
+   "precio": 3000,
+   "icono": "res://assets/items/obj/memo_pietra.png",
+   "efectos": []
+  },
+  {
    "id": "soffritto",
    "nombre": "Sofrito",
    "desc": "",
@@ -2278,6 +3097,15 @@
      "clase": "IncreaseAnimonStatRoll"
     }
    ]
+  },
+  {
+   "id": "zaffiro",
+   "nombre": "Zafiro",
+   "desc": "Una piedra preciosa de increíble valor asociada con la magia y el alma. Se encuentra en depósitos extremadamente ricos en mineral y se vende por una gran cantidad de dinero.",
+   "categoria": "material",
+   "precio": 2500,
+   "icono": "res://assets/items/obj/zaffiro.png",
+   "efectos": []
   },
   {
    "id": "caprese",
@@ -2302,6 +3130,15 @@
      "clase": "ChangeHP"
     }
    ]
+  },
+  {
+   "id": "legumi",
+   "nombre": "Legumbres",
+   "desc": "Semillas comestibles ricas en proteínas. Se usan en sopas, ensaladas o guisos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/legumi.png",
+   "efectos": []
   },
   {
    "id": "cannolo",
@@ -2394,6 +3231,32 @@
    ]
   },
   {
+   "id": "pirite_dura",
+   "nombre": "Pirita dura",
+   "desc": "Un trozo de pirita con poder elemental tipo Roca en su interior. Mejora las habilidades de tipo Roca.",
+   "categoria": "pirita",
+   "precio": 50,
+   "icono": "res://assets/items/obj/pirite_dura.png",
+   "efectos": [],
+   "tipo": 5
+  },
+  {
+   "id": "bilia_craft",
+   "nombre": "Bilia de fabricación",
+   "desc": "Una bilia que permite recuperar los objetos que dejan caer los Animon y que, de otra forma, se perderían.",
+   "categoria": "bilia",
+   "precio": 1500,
+   "icono": "res://assets/items/obj/bilia_craft.png",
+   "efectos": [
+    {
+     "Type": 2,
+     "CatchRateModifier": 1.0,
+     "BType": 1,
+     "clase": "BiliaCustomCatchRateModifier"
+    }
+   ]
+  },
+  {
    "id": "cime_di_rapa",
    "nombre": "Cime di Rapa",
    "desc": "",
@@ -2410,6 +3273,15 @@
    ]
   },
   {
+   "id": "tartufo",
+   "nombre": "Trufa",
+   "desc": "Un hongo muy preciado de intenso sabor. Se usa para aderezar y mejorar el sabor de muchos platos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/tartufo.png",
+   "efectos": []
+  },
+  {
    "id": "zuppane",
    "nombre": "Zuppa di Pane",
    "desc": "",
@@ -2423,6 +3295,15 @@
      "clase": "GiveExpAmountItemEffect"
     }
    ]
+  },
+  {
+   "id": "olio",
+   "nombre": "Aceite de oliva",
+   "desc": "Aceite de oliva virgen extra de las colinas de Talea. Se usa en muchas recetas como aliño.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/olio.png",
+   "efectos": []
   },
   {
    "id": "caff_sospeso",
@@ -2480,6 +3361,15 @@
    ]
   },
   {
+   "id": "fragola",
+   "nombre": "Fresa",
+   "desc": "Una pequeña fruta de sabor dulce con un punto amargo. Se cultiva en los invernaderos de Ciudad Paradine.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/fragola.png",
+   "efectos": []
+  },
+  {
    "id": "lasagna",
    "nombre": "Lasaña",
    "desc": "",
@@ -2492,6 +3382,29 @@
      "Amount": 1,
      "StatToChange": 24,
      "clase": "IncreaseAnimonStatRoll"
+    }
+   ]
+  },
+  {
+   "id": "bilia",
+   "nombre": "Bilia",
+   "desc": "Una pequeña esfera de cristal que se usa con el Holoken. Interacciona con el Anivis para capturar un Animon y enviarlo a otra dimensión; luego, almacena la conexión en su interior.",
+   "categoria": "bilia",
+   "precio": 150,
+   "icono": "res://assets/items/obj/bilia.png",
+   "efectos": [
+    {
+     "Type": 0,
+     "Name": "Holoken Reps Modifier",
+     "RepsModifier": 0,
+     "RepsBooster": 2,
+     "clase": "BiliaHolokenRepsModifier"
+    },
+    {
+     "Type": 0,
+     "Name": "Holoken Length Modifier",
+     "LengthModifier": 0.800000011920929,
+     "clase": "BiliaHolokenLengthModifier"
     }
    ]
   },
@@ -2528,6 +3441,15 @@
    ]
   },
   {
+   "id": "foglie_verdi",
+   "nombre": "Hortaliza de hoja",
+   "desc": "Verdura con hojas nutritivas. Ideal para ensaladas y acompañamientos.",
+   "categoria": "ingrediente",
+   "precio": 50,
+   "icono": "res://assets/items/obj/foglie_verdi.png",
+   "efectos": []
+  },
+  {
    "id": "pozione",
    "nombre": "Poción",
    "desc": "Un preparado elaborado con flores de Pueblo Iris.",
@@ -2544,6 +3466,15 @@
      "clase": "ChangeHP"
     }
    ]
+  },
+  {
+   "id": "fico",
+   "nombre": "Higo",
+   "desc": "Una fruta dulce con piel suave de Magnolia. Una delicia tanto fresca como seca.",
+   "categoria": "ingrediente",
+   "precio": 125,
+   "icono": "res://assets/items/obj/fico.png",
+   "efectos": []
   }
  ]
 }

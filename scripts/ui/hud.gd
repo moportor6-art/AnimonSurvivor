@@ -23,6 +23,7 @@ const DEFS := {
 	"skills": {"nombre": "Avisos de skill", "x": 0.72, "y": 0.26, "w": 340, "h": 200},
 	"joystick": {"nombre": "Joystick fijo", "x": 0.06, "y": 0.6, "w": 180, "h": 180},
 	"objetos": {"nombre": "Objetos (bolsa)", "x": 0.6, "y": 0.86, "w": 500, "h": 84},
+	"activos": {"nombre": "Holotabla y habilidades", "x": 0.72, "y": 0.72, "w": 350, "h": 80},
 }
 const BASE := {"esc": 1.0, "rot": 0.0, "op": 1.0, "oculto": false}
 
@@ -48,6 +49,9 @@ var caja_objetos: HBoxContainer
 var _slots := {}
 var _btn_auto: Button
 var _obj_t := 0.0
+var activos = null
+var caja_activos: HBoxContainer
+var _slots_act := {}
 
 func _ready() -> void:
 	layer = 10
@@ -147,6 +151,12 @@ func _construir_contenido() -> void:
 	caja_skills.add_theme_constant_override("separation", 4)
 	_llenar(piezas["skills"], caja_skills)
 
+	caja_activos = HBoxContainer.new()
+	caja_activos.add_theme_constant_override("separation", 4)
+	caja_activos.alignment = BoxContainer.ALIGNMENT_END
+	_llenar(piezas["activos"], caja_activos)
+	piezas["activos"].mouse_filter = Control.MOUSE_FILTER_PASS
+
 	caja_objetos = HBoxContainer.new()
 	caja_objetos.add_theme_constant_override("separation", 4)
 	caja_objetos.alignment = BoxContainer.ALIGNMENT_END
@@ -194,6 +204,42 @@ func conectar_objetos(o) -> void:
 	o.cambio.connect(actualizar_objetos)
 	actualizar_objetos()
 
+## Botones de objetos activos y habilidades de Trey (solo los desbloqueados en la tienda)
+func conectar_activos(a) -> void:
+	activos = a
+	for id in a.disponibles:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(66, 76)
+		b.focus_mode = Control.FOCUS_NONE
+		b.expand_icon = true
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_constant_override("icon_max_width", 46)
+		var sb := StyleBoxTexture.new()
+		sb.texture = Kit.tex("ranura")
+		sb.set_content_margin_all(5)
+		for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+			b.add_theme_stylebox_override(st, sb)
+		b.pressed.connect(func(): activos.usar(id))
+		b.tooltip_text = a.NOMBRE[id]
+		caja_activos.add_child(b)
+		_slots_act[id] = b
+	a.cambio.connect(actualizar_activos)
+	actualizar_activos()
+
+func actualizar_activos() -> void:
+	if activos == null:
+		return
+	for id in _slots_act:
+		var b: Button = _slots_act[id]
+		b.icon = Data.tex(activos.icono(id))
+		b.text = activos.texto(id)
+		var listo: bool = activos.puede(id)
+		b.modulate = Color.WHITE if listo else Color(0.55, 0.55, 0.6, 0.9)
+		if activos.activo_t.get(id, 0.0) > 0.0:
+			b.modulate = Color(0.6, 1.0, 1.0)
+
 ## Icono del mejor objeto de cada grupo, cantidad y recarga
 func actualizar_objetos() -> void:
 	if objetos == null:
@@ -213,10 +259,8 @@ func actualizar_objetos() -> void:
 
 ## Para que el joystick flotante no robe los toques de la bolsa
 func toca_boton(pos: Vector2) -> bool:
-	if not piezas.has("objetos") or not piezas["objetos"].visible:
-		return false
-	for b in _slots.values() + [_btn_auto]:
-		if b != null and b.visible and b.get_global_rect().has_point(pos):
+	for b in _slots.values() + [_btn_auto] + _slots_act.values():
+		if b != null and b.is_visible_in_tree() and b.get_global_rect().has_point(pos):
 			return true
 	return false
 
@@ -374,6 +418,7 @@ func actualizar(delta: float, run, xp_sys, tamer) -> void:
 	if _obj_t <= 0.0:
 		_obj_t = 0.2
 		actualizar_objetos()
+		actualizar_activos()
 	actualizar_equipo()
 	if piezas["fps"].visible:
 		lb_fps.text = "FPS %d" % Engine.get_frames_per_second()

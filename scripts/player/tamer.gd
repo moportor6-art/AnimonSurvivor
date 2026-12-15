@@ -17,6 +17,8 @@ var _lanzar: Sprite2D
 var _t_lanzar := 0.0
 var _fila_lanzar := 0
 var sigilo := 0.0
+var en_tabla := false
+var _tabla: Sprite2D
 var _col := 1
 var _t := 0.0
 var _frame := 0
@@ -53,12 +55,32 @@ func _ready() -> void:
 	_lanzar.offset = Vector2(-20, -66)
 	_lanzar.visible = false
 	add_child(_lanzar)
+	# Holotabla original (Trey_Holoboard_*: 8 direcciones x 3 frames). La tabla en sí es un efecto 3D en el original:
+	# aquí se dibuja como una línea holográfica bajo los pies (alternativa documentada).
+	_tabla = Sprite2D.new()
+	_tabla.texture = Data.tex("res://assets/trey/trey_holotabla.png")
+	_tabla.hframes = 8
+	_tabla.vframes = 3
+	_tabla.centered = false
+	_tabla.offset = Vector2(-20, -70)
+	_tabla.visible = false
+	add_child(_tabla)
 	for i in 120:
 		trail.append(global_position)
 
 func _draw() -> void:
 	draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.45))
 	draw_circle(Vector2.ZERO, 11, Color(0, 0, 0, 0.3))
+	if en_tabla:
+		# Holotabla: tabla holográfica bajo los pies (color del HoloboardLineMaterial)
+		var p := 0.75 + 0.25 * sin(Time.get_ticks_msec() / 90.0)
+		draw_set_transform(Vector2(0, -7), 0, Vector2(1, 0.38))
+		draw_circle(Vector2.ZERO, 19, Color(0.3, 0.95, 1.0, 0.22 * p))
+		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+		var w := 17.0
+		draw_line(Vector2(-w, -7), Vector2(w, -7), Color(0.12, 0.2, 0.3), 6.0)
+		draw_line(Vector2(-w, -7), Vector2(w, -7), Color(0.35, 0.95, 1.0, p), 3.0)
+		draw_line(Vector2(-w + 3, -4), Vector2(w - 3, -4), Color(0.3, 0.9, 1.0, 0.35 * p), 2.0)
 
 func _process(delta: float) -> void:
 	var v := dir_input
@@ -92,7 +114,17 @@ func _process(delta: float) -> void:
 		_spr.visible = false
 		_idle.visible = true
 		_idle.frame = _dir_idle * 7 + int(_t_idle) % 7
-	if _t_lanzar > 0.0:
+	if en_tabla:
+		_spr.visible = false
+		_idle.visible = false
+		_lanzar.visible = false
+		_tabla.visible = true
+		if v.length() > 0.1:
+			_col = _dir_col(v)
+		_tabla.frame = (int(Time.get_ticks_msec() / 110) % 3) * 8 + _col
+		_tabla.modulate.a = _spr.modulate.a
+		queue_redraw()
+	elif _t_lanzar > 0.0:
 		_t_lanzar -= delta
 		_spr.visible = false
 		_idle.visible = false
@@ -100,6 +132,9 @@ func _process(delta: float) -> void:
 		_lanzar.frame = _fila_lanzar * 5 + clampi(int((1.0 - _t_lanzar / 0.32) * 5.0), 0, 4)
 	else:
 		_lanzar.visible = false
+	if not en_tabla and _tabla.visible:
+		_tabla.visible = false
+		queue_redraw()
 	if global_position.distance_to(_ultimo_trail) > 4.0:
 		_ultimo_trail = global_position
 		trail.push_front(global_position)

@@ -18,6 +18,7 @@ const ObjectSystem := preload("res://scripts/progression/object_system.gd")
 const Holoken := preload("res://scripts/combat/holoken.gd")
 const Meta := preload("res://scripts/meta/meta.gd")
 const Quirks := preload("res://scripts/animon/quirks.gd")
+const Activos := preload("res://scripts/progression/activos.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
 
@@ -38,6 +39,7 @@ var loot
 var capture
 var objetos
 var holoken
+var activos
 ## estadísticas de la partida (dinero y logros)
 var stats := {"elites": 0, "jefes": 0}
 var _t_logros := 0.0
@@ -120,6 +122,10 @@ func _crear_sistemas() -> void:
 	mundo.add_child(holoken)
 	holoken.setup(tamer, spawner, combat, companions, upgrades, fx, loot)
 	ui.holoken = holoken
+	companions.objetos = objetos
+	activos = _sistema(Activos, "Activos")
+	activos.setup(tamer, companions, xp_sys, holoken, spawner, combat, capture, objetos, fx, run)
+	hud.conectar_activos(activos)
 	ui.objetos = objetos
 	ui.setup(hud, upgrades, capture, companions, xp_sys, run, hud)
 
@@ -148,6 +154,9 @@ func _conectar() -> void:
 	holoken.poder_usado.connect(_al_poder_holoken)
 	companions.cayo.connect(_al_caer)
 	capture.capturado.connect(func(id, _nv): Meta.registrar_captura(id))
+	activos.capturado.connect(_al_capturar_bilia)
+	companions.skill_nueva.connect(func(m, s): ui.pedir_skill(m, s))
+	objetos.memopiedra.connect(_al_memopiedra)
 
 # ---------------------------------------------------------------- bucle
 func _process(delta: float) -> void:
@@ -163,6 +172,7 @@ func _process(delta: float) -> void:
 	loot.actualizar(delta)
 	objetos.actualizar(delta)
 	holoken.actualizar(delta)
+	activos.actualizar(delta)
 	_t_logros -= delta
 	if _t_logros <= 0.0:
 		_t_logros = 3.0
@@ -258,10 +268,12 @@ func _al_terminar(victoria: bool) -> void:
 	var s := {"derrotados": run.derrotados, "elites": stats["elites"], "jefes": stats["jefes"], "capturas": run.capturas,
 		"minutos": run.tiempo / 60.0, "victoria": victoria}
 	var ganado := Meta.dinero_partida(s)
+	var venta: int = objetos.valor_botin()
+	ganado += venta
 	Meta.sumar_dinero(ganado)
 	var nuevos := Meta.revisar()
 	Meta.guardar()
-	ui.resumen_meta = {"dinero": ganado, "logros": nuevos}
+	ui.resumen_meta = {"dinero": ganado, "venta": venta, "logros": nuevos}
 	ui.abrir_fin(victoria)
 
 ## Mejoras permanentes de la tienda
@@ -294,6 +306,27 @@ func _al_poder_holoken(tipo: int) -> void:
 				n += 1
 		Meta.maximo("poderes_holoken", n)
 		hud.mostrar_banner("Holoken imbuido de poder de %s" % Holoken.NOMBRE_PODER[tipo])
+
+func _al_capturar_bilia(id: String, nv: int, bilia: String) -> void:
+	Meta.sumar("capturas_bilia")
+	fx.captura(tamer.global_position + Vector2(0, -40), Data.TIPO_COLOR[int(Data.animon[id]["tipos"][1])])
+	capture.procesar(id, nv)
+
+## Memopiedra (original): enseña una skill que no se aprende por nivel
+func _al_memopiedra() -> void:
+	var cands: Array = companions.equipo.duplicate()
+	cands.shuffle()
+	for m in cands:
+		var s: Dictionary = companions.aprender_memo(m)
+		if s.is_empty():
+			continue
+		hud.mostrar_banner("Memopiedra: %s puede usar %s" % [Data.animon[m.id]["nombre"], s["nombre"]])
+		if Opciones.g("auto_skills"):
+			m.refrescar_skills()
+		else:
+			ui.pedir_skill(m, s, "Memopiedra: %s aprende %s" % [Data.animon[m.id]["nombre"], s["nombre"]])
+		return
+	hud.mostrar_banner("La Memopiedra no tiene nada nuevo que enseñar")
 
 ## Regalo de despedida (rasgo original): cura a los aliados al quedar debilitado
 func _al_caer(m) -> void:

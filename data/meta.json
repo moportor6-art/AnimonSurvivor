@@ -24,7 +24,8 @@
    "max": 10,
    "valor": 0.05,
    "coste": 120,
-   "crece": 1.45
+   "crece": 1.45,
+   "cat": "general"
   },
   {
    "id": "xp",
@@ -34,7 +35,8 @@
    "max": 8,
    "valor": 0.06,
    "coste": 100,
-   "crece": 1.45
+   "crece": 1.45,
+   "cat": "general"
   },
   {
    "id": "captura",
@@ -44,7 +46,8 @@
    "max": 5,
    "valor": 0.08,
    "coste": 150,
-   "crece": 1.5
+   "crece": 1.5,
+   "cat": "general"
   },
   {
    "id": "botin",
@@ -54,7 +57,8 @@
    "max": 5,
    "valor": 0.1,
    "coste": 150,
-   "crece": 1.5
+   "crece": 1.5,
+   "cat": "general"
   },
   {
    "id": "dinero",
@@ -64,17 +68,19 @@
    "max": 8,
    "valor": 0.1,
    "coste": 100,
-   "crece": 1.5
+   "crece": 1.5,
+   "cat": "general"
   },
   {
    "id": "holoken",
-   "t": "Holoken mejorado",
+   "t": "Holoken reforzado",
    "d": "+10% de daño del Holoken",
    "icono": "res://assets/trey/holoken.png",
    "max": 6,
    "valor": 0.1,
    "coste": 110,
-   "crece": 1.45
+   "crece": 1.45,
+   "cat": "holoken"
   },
   {
    "id": "pv_trey",
@@ -84,7 +90,8 @@
    "max": 6,
    "valor": 0.08,
    "coste": 120,
-   "crece": 1.45
+   "crece": 1.45,
+   "cat": "general"
   },
   {
    "id": "vel_trey",
@@ -94,7 +101,8 @@
    "max": 5,
    "valor": 0.04,
    "coste": 120,
-   "crece": 1.5
+   "crece": 1.5,
+   "cat": "general"
   },
   {
    "id": "iman",
@@ -104,7 +112,8 @@
    "max": 5,
    "valor": 0.1,
    "coste": 90,
-   "crece": 1.45
+   "crece": 1.45,
+   "cat": "general"
   },
   {
    "id": "bolsa",
@@ -114,7 +123,8 @@
    "max": 3,
    "valor": 1,
    "coste": 200,
-   "crece": 1.8
+   "crece": 1.8,
+   "cat": "general"
   },
   {
    "id": "revitabaya",
@@ -124,7 +134,261 @@
    "max": 2,
    "valor": 1,
    "coste": 300,
-   "crece": 2.0
+   "crece": 2.0,
+   "cat": "general"
+  },
+  {
+   "id": "holotabla",
+   "t": "Holotabla",
+   "d": "Desbloquea la Holotabla (botón temporal de velocidad). Cada nivel: más duración, más velocidad y menos recarga; nivel 3 atropella",
+   "icono": "res://assets/items/obj/holoboard.png",
+   "max": 5,
+   "valor": 1,
+   "coste": 250,
+   "crece": 1.6,
+   "cat": "general"
+  },
+  {
+   "id": "codificador",
+   "t": "Codificador de EXP",
+   "d": "Desbloquea el botón del Codificador: más experiencia durante 20 s. Cada nivel la aumenta",
+   "icono": "res://assets/items/obj/cifratore_esp.png",
+   "max": 3,
+   "valor": 1,
+   "coste": 300,
+   "crece": 1.7,
+   "cat": "general"
+  },
+  {
+   "id": "reliquia",
+   "t": "Reliquia mística",
+   "d": "Una carga por nivel y partida: revive a todo el equipo con un ritual",
+   "icono": "res://assets/items/obj/cimelio_mistico.png",
+   "max": 2,
+   "valor": 1,
+   "coste": 450,
+   "crece": 2.0,
+   "cat": "general"
+  },
+  {
+   "id": "venta",
+   "t": "Buen comerciante",
+   "d": "+15% de dinero al vender gemas, materiales e ingredientes",
+   "icono": "dinero",
+   "max": 4,
+   "valor": 0.15,
+   "coste": 150,
+   "crece": 1.5,
+   "cat": "general"
+  },
+  {
+   "id": "holoken_alcance",
+   "t": "Cordón reforzado",
+   "d": "+8% de alcance del Holoken",
+   "icono": "res://assets/trey/holoken.png",
+   "max": 5,
+   "valor": 0.08,
+   "coste": 120,
+   "crece": 1.45,
+   "cat": "holoken"
+  },
+  {
+   "id": "holoken_aturdir",
+   "t": "Holoken aturdidor",
+   "d": "+15% de tiempo de aturdimiento",
+   "icono": "res://assets/trey/holoken.png",
+   "max": 4,
+   "valor": 0.15,
+   "coste": 140,
+   "crece": 1.5,
+   "cat": "holoken"
+  },
+  {
+   "id": "holoken_golpes",
+   "t": "Golpe múltiple",
+   "d": "El Holoken golpea a +1 enemigo por lanzamiento",
+   "icono": "res://assets/trey/holoken.png",
+   "max": 3,
+   "valor": 1,
+   "coste": 200,
+   "crece": 1.7,
+   "cat": "holoken"
+  },
+  {
+   "id": "trey_modo_bilia",
+   "t": "Modo bilia",
+   "d": "Habilidad de Trey: botón para lanzar una Bilia a un enemigo aturdido e intentar capturarlo (como el modo bilia del original)",
+   "icono": "res://assets/items/obj/bilia.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 400,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "trey_elegir_poder",
+   "t": "Control del Holoken",
+   "d": "Habilidad de Trey: botón para fijar el poder del Holoken en lugar de alternarlos",
+   "icono": "res://assets/trey/holoken.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 300,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "trey_tabla_holoken",
+   "t": "Equilibrio Lumen",
+   "d": "Habilidad de Trey: lanzar el Holoken desde la Holotabla (adaptación: en el original no se puede)",
+   "icono": "res://assets/items/obj/holoboard.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 500,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_1",
+   "t": "Poder del Holoken: Chakra",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Chakra de tu equipo",
+   "icono": "res://assets/ui/tipos/1.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_2",
+   "t": "Poder del Holoken: Chispa",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Chispa de tu equipo",
+   "icono": "res://assets/ui/tipos/2.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_3",
+   "t": "Poder del Holoken: Aura",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Aura de tu equipo",
+   "icono": "res://assets/ui/tipos/3.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_4",
+   "t": "Poder del Holoken: Anómalo",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Anómalo de tu equipo",
+   "icono": "res://assets/ui/tipos/4.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_5",
+   "t": "Poder del Holoken: Roca",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Roca de tu equipo",
+   "icono": "res://assets/ui/tipos/5.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_6",
+   "t": "Poder del Holoken: Virus",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Virus de tu equipo",
+   "icono": "res://assets/ui/tipos/6.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_7",
+   "t": "Poder del Holoken: Hielo",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Hielo de tu equipo",
+   "icono": "res://assets/ui/tipos/7.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_8",
+   "t": "Poder del Holoken: Ancestral",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Ancestral de tu equipo",
+   "icono": "res://assets/ui/tipos/8.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_9",
+   "t": "Poder del Holoken: Fuego",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Fuego de tu equipo",
+   "icono": "res://assets/ui/tipos/9.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_10",
+   "t": "Poder del Holoken: Demonio",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Demonio de tu equipo",
+   "icono": "res://assets/ui/tipos/10.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_11",
+   "t": "Poder del Holoken: Agua",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Agua de tu equipo",
+   "icono": "res://assets/ui/tipos/11.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_12",
+   "t": "Poder del Holoken: Digital",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Digital de tu equipo",
+   "icono": "res://assets/ui/tipos/12.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
+  },
+  {
+   "id": "poder_13",
+   "t": "Poder del Holoken: Planta",
+   "d": "El Holoken puede imbuirse con el poder de los Animon de tipo Planta de tu equipo",
+   "icono": "res://assets/ui/tipos/13.png",
+   "max": 1,
+   "valor": 1,
+   "coste": 150,
+   "crece": 1.0,
+   "cat": "holoken"
   }
  ],
  "animonpedia": {

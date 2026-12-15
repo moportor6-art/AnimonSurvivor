@@ -21,6 +21,10 @@ var q_presa = null
 var q_t := 0.0
 var q_debil_t := 0.0
 var q_stun_t := 0.0
+# skills: aprendidas con Memopiedra y elegidas a mano (si "auto-aprender skills" está apagado)
+var extra_skills: Array = []
+var fijadas: Array = []
+var rechazadas: Array = []
 var rol := "atacante"
 var cds: Array = [0.0, 0.0]
 var skills: Array = []
@@ -72,7 +76,22 @@ func refrescar_skills() -> void:
 	var frac := pv / pv_max if pv_max > 0.0 else 1.0
 	if not caido:
 		calcular_pv(frac)
-	skills = Data.skills_activas(id, nivel, Config.i("equipo", "skills_activas"))
+	var n := Config.i("equipo", "skills_activas")
+	var pool := aprendibles()
+	var elegidas := []
+	if not Opciones.g("auto_skills") and not fijadas.is_empty():
+		for nombre in fijadas:
+			for s in pool:
+				if s["nombre"] == nombre:
+					elegidas.append(s)
+					break
+	if elegidas.is_empty():
+		pool.sort_custom(func(a, b): return int(a["poder"]) > int(b["poder"]))
+		elegidas = pool.slice(0, n)
+		fijadas.clear()
+		for s in elegidas:
+			fijadas.append(s["nombre"])
+	skills = elegidas
 	if skills.is_empty():
 		# respaldo si aún no aprende ninguna skill de daño
 		skills = [{"nombre": "Placaje", "tipo": 0, "poder": 40, "categoria": 1, "aoe": 0, "coste": 1}]
@@ -80,6 +99,18 @@ func refrescar_skills() -> void:
 		cds.append(0.0)
 	apoyo = Data.skills_apoyo(id, nivel)
 	estado_skills = Data.skills_estado(id, nivel)
+
+## Skills de daño que sabe usar ahora: las de su nivel (con las heredadas) + las de Memopiedra
+func aprendibles() -> Array:
+	var r: Array = Data.skills_activas(id, nivel, 99)
+	var nombres := {}
+	for s in r:
+		nombres[s["nombre"]] = true
+	for s in extra_skills:
+		if not nombres.has(s["nombre"]) and int(s["poder"]) > 0:
+			r.append(s)
+			nombres[s["nombre"]] = true
+	return r
 
 func stat(i: int) -> float:
 	return float(Data.animon[id]["stats"][i]) * (1.0 + bonus_stat[i])

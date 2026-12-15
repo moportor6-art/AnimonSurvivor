@@ -172,7 +172,8 @@
    ],
    "linea": "lanpit",
    "evoluciona": [],
-   "carta": "res://assets/cards/alpaguet.jpg"
+   "carta": "res://assets/cards/alpaguet.jpg",
+   "memo": []
   },
   {
    "id": "bibrickle",
@@ -361,7 +362,8 @@
    ],
    "linea": "brickle",
    "evoluciona": [],
-   "carta": "res://assets/cards/bibrickle.jpg"
+   "carta": "res://assets/cards/bibrickle.jpg",
+   "memo": []
   },
   {
    "id": "blizzbull",
@@ -474,7 +476,8 @@
    ],
    "linea": "rushog",
    "evoluciona": [],
-   "carta": "res://assets/cards/blizzbull.jpg"
+   "carta": "res://assets/cards/blizzbull.jpg",
+   "memo": []
   },
   {
    "id": "blumester",
@@ -808,7 +811,304 @@
    ],
    "linea": "blumester",
    "evoluciona": [],
-   "carta": "res://assets/cards/blumester.jpg"
+   "carta": "res://assets/cards/blumester.jpg",
+   "memo": [
+    {
+     "id": "ce4f3fd2-3eb4-4311-88f0-10a3bffe202c",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Rayo zetavoltaico",
+     "desc": "",
+     "tipo": 2,
+     "poder": 125,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "bd78a6c6-1e04-449d-a8ec-20de4cea9f79",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "FirstHit": 0,
+       "clase": "Skill_Backer04Effect"
+      }
+     ],
+     "nombre": "Subidón eléctrico",
+     "desc": "",
+     "tipo": 2,
+     "poder": 40,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "01d51561-3c9a-491e-9ee8-f48fe5f24f11",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Impacto voltaico",
+     "desc": "",
+     "tipo": 2,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "5c84ecf1-10cc-40c2-aabd-b38240436022",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Garra eléctrica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "2d10940a-3deb-411c-a986-35f632f50781",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Bola de trueno",
+     "desc": "",
+     "tipo": 2,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "b5d29817-4a4c-44bf-bed6-cb0dec27619d",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer07Effect"
+      }
+     ],
+     "nombre": "Liberación estática",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f992fe49-f9ce-4219-848c-b3a8dc75fc3f",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 2,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.100000023841858,
+       "clase": "ChangeOutgoingDamageEffect"
+      }
+     ],
+     "nombre": "Calentamiento",
+     "desc": "",
+     "tipo": 9,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "4ad48b23-9330-4b6e-9f2c-6b8764f4e522",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Bola de fuego",
+     "desc": "",
+     "tipo": 9,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "6a8ad41f-300b-4842-8ecd-5e89f7cc2e65",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Piropenetración",
+     "desc": "",
+     "tipo": 9,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "be30715f-4c07-4b41-be53-b905256c174d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Trampa de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "cadedro",
@@ -1153,7 +1453,264 @@
      "nivel": 27
     }
    ],
-   "carta": "res://assets/cards/cadedro.jpg"
+   "carta": "res://assets/cards/cadedro.jpg",
+   "memo": [
+    {
+     "id": "b641cadc-56fe-436b-9a5a-8f032d5db429",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.0,
+       "CritAlways": 1,
+       "clase": "ChangeCritChanceEffect"
+      }
+     ],
+     "nombre": "Agua con gas",
+     "desc": "",
+     "tipo": 11,
+     "poder": 50,
+     "precision": 75,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "00564b08-5275-403d-a417-0c22848d2c19",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Clororrayo",
+     "desc": "",
+     "tipo": 13,
+     "poder": 120,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "fea8f88b-01ca-4cca-8ff0-245d2dd22763",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Lluvia penetrante",
+     "desc": "",
+     "tipo": 11,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "c0265b5b-e63b-4785-bb74-723c1a83152e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "SkipAccuracyCheck"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PiercingSquallEffect"
+      }
+     ],
+     "nombre": "Dígito letal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 75,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "a3037b30-91b5-41dd-b4b2-df3dd70ecab2",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.0,
+       "clase": "Skill_GhastlyWaveEffect"
+      }
+     ],
+     "nombre": "Onda vil",
+     "desc": "",
+     "tipo": 4,
+     "poder": 40,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "88d77ae4-d878-449e-bc40-fdd13e169e2d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_DropkickEffect"
+      }
+     ],
+     "nombre": "Patada voladora",
+     "desc": "",
+     "tipo": 1,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "dd4b645d-a358-44cc-aeab-332255464da3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Paso sísmico",
+     "desc": "",
+     "tipo": 5,
+     "poder": 55,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 3,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "bf2537af-3497-493f-94f1-016c54ec1660",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Esfera gélida",
+     "desc": "",
+     "tipo": 7,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "canabble",
@@ -1514,7 +2071,281 @@
    ],
    "linea": "canabble",
    "evoluciona": [],
-   "carta": "res://assets/cards/canabble.jpg"
+   "carta": "res://assets/cards/canabble.jpg",
+   "memo": [
+    {
+     "id": "7f7ed4a8-00ea-4947-9900-ec99a25485de",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Bomba acuática",
+     "desc": "",
+     "tipo": 11,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 3,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "feb9a4d3-2331-4260-b3dc-20c9107b6d88",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido gélido",
+     "desc": "",
+     "tipo": 7,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "94d6a8b0-c706-46ba-b1b9-c08a5f99931d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Icy Slide",
+       "clase": "Skill_IcySlideEffect"
+      }
+     ],
+     "nombre": "Tobogán de hielo",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "c476e38a-eba1-4f9d-802f-822254d335a0",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_BacterialSmashEffect"
+      }
+     ],
+     "nombre": "Bofetada vírica",
+     "desc": "",
+     "tipo": 6,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "b9de31bd-37ca-4b35-a45a-98e9681c3aa8",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Desgarro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "467603ba-c4e3-4411-bef0-5f3374fe324d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Chorro de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 75,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "d74c5163-ebcc-4b74-adc2-535b308b4c6a",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Filo",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "c3b87a62-0597-42e3-a0ad-c949e4345bda",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": -1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 4,
+       "clase": "Skill_PlusUltraEffect"
+      }
+     ],
+     "nombre": "Megaultra",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "712693b9-5274-492a-b155-f9422b4290f9",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 3,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Cor Leonis",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "chagma",
@@ -1857,7 +2688,285 @@
    ],
    "linea": "chagma",
    "evoluciona": [],
-   "carta": "res://assets/cards/chagma.jpg"
+   "carta": "res://assets/cards/chagma.jpg",
+   "memo": [
+    {
+     "id": "37fead5c-428f-4128-8f16-c3648a13749a",
+     "objetivo": 2,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 1,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Carga Qi",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "68568fa0-ac2b-4880-bbbb-1fa4fae81968",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 5,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 10,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Imprudencia",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "24488d64-9fcc-4355-a6a3-9c7acdebaa8e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 0.0,
+       "clase": "Skill_SeriousPunch"
+      }
+     ],
+     "nombre": "Puñetazo serio",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "14a29511-4df3-49d6-bab2-8fb08b640443",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Abdominales",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "88d77ae4-d878-449e-bc40-fdd13e169e2d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_DropkickEffect"
+      }
+     ],
+     "nombre": "Patada voladora",
+     "desc": "",
+     "tipo": 1,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "1132e0da-f699-4d06-b445-70c3cc8e0c74",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Flujo espiritual",
+     "desc": "",
+     "tipo": 1,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "169f14aa-1ea0-4d4b-9015-b76eb7b2ec65",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Proc": 4,
+       "EffectType": 0,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Motivación",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "chompuff",
@@ -2240,7 +3349,248 @@
      "nivel": 20
     }
    ],
-   "carta": "res://assets/cards/chompuff.jpg"
+   "carta": "res://assets/cards/chompuff.jpg",
+   "memo": [
+    {
+     "id": "bd78a6c6-1e04-449d-a8ec-20de4cea9f79",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "FirstHit": 0,
+       "clase": "Skill_Backer04Effect"
+      }
+     ],
+     "nombre": "Subidón eléctrico",
+     "desc": "",
+     "tipo": 2,
+     "poder": 40,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "71bf5f70-298f-466f-9be1-b4d5ef5dd575",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Rayo brillante",
+     "desc": "",
+     "tipo": 3,
+     "poder": 120,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "b5d29817-4a4c-44bf-bed6-cb0dec27619d",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer07Effect"
+      }
+     ],
+     "nombre": "Liberación estática",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "c38272ad-dc39-4a30-9271-3eb6d547d299",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 5.0,
+       "CritAlways": 0,
+       "clase": "ChangeCritChanceEffect"
+      }
+     ],
+     "nombre": "Bloque letal",
+     "desc": "",
+     "tipo": 10,
+     "poder": 80,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "95277bb6-c7f2-4b6a-bf17-20edfbaf7c70",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_TreacheryEffect"
+      }
+     ],
+     "nombre": "Traición",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "49839eec-f632-46a6-9a45-d46c17b66090",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_ReturningShockEffect"
+      }
+     ],
+     "nombre": "Réplica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "2d10940a-3deb-411c-a986-35f632f50781",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Bola de trueno",
+     "desc": "",
+     "tipo": 2,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "cimitrick",
@@ -2580,7 +3930,330 @@
    ],
    "linea": "cimitrick",
    "evoluciona": [],
-   "carta": "res://assets/cards/cimitrick.jpg"
+   "carta": "res://assets/cards/cimitrick.jpg",
+   "memo": [
+    {
+     "id": "5ee1591e-8b82-4917-b537-bab9161c13c3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Oleada infernal",
+     "desc": "",
+     "tipo": 10,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "5c84ecf1-10cc-40c2-aabd-b38240436022",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Garra eléctrica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "a3037b30-91b5-41dd-b4b2-df3dd70ecab2",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.0,
+       "clase": "Skill_GhastlyWaveEffect"
+      }
+     ],
+     "nombre": "Onda vil",
+     "desc": "",
+     "tipo": 4,
+     "poder": 40,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "a83c1e2d-b93b-45ea-96a4-2374ea1086a3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 999,
+       "BuffType": 0,
+       "ProcsDamage": 0,
+       "FixedAmount": 0,
+       "DamagePower": 0,
+       "clase": "DispelEffect"
+      }
+     ],
+     "nombre": "Corrosión",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "8700cbfe-c53e-4d56-b9cf-a3dc367bcf67",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_VectorEffect"
+      }
+     ],
+     "nombre": "Portador",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "17525ffb-92b6-45b8-b761-eee0eca6ee6c",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Trance_Effect"
+      }
+     ],
+     "nombre": "Trance",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "2d10940a-3deb-411c-a986-35f632f50781",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Bola de trueno",
+     "desc": "",
+     "tipo": 2,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "92d37fe8-dee1-452b-b0c3-30471eb56a0a",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -1.0,
+       "FixedAmount": 1,
+       "SingleChange": 0,
+       "clase": "ChangeSPEffect"
+      }
+     ],
+     "nombre": "Electrocución",
+     "desc": "",
+     "tipo": 2,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "c0265b5b-e63b-4785-bb74-723c1a83152e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "SkipAccuracyCheck"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PiercingSquallEffect"
+      }
+     ],
+     "nombre": "Dígito letal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 75,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "cocopa",
@@ -2993,7 +4666,278 @@
    ],
    "linea": "cocopa",
    "evoluciona": [],
-   "carta": "res://assets/cards/cocopa.jpg"
+   "carta": "res://assets/cards/cocopa.jpg",
+   "memo": [
+    {
+     "id": "eff60d5e-a910-41d3-b21c-c6ae9c8bb39a",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 0,
+       "UseTargetHPPercentage": 1,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 100.0,
+       "Reflection": 0.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      }
+     ],
+     "nombre": "Aegis",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "957f2414-2ae7-43d6-9bf6-f5b37f260f8a",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_TrickEffect"
+      }
+     ],
+     "nombre": "Truco",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "b4307d8a-6361-4e42-b75b-f2d5125630cf",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 2,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Dispersio",
+       "SplitDamage": 0,
+       "clase": "Skill_DispersioEffect"
+      }
+     ],
+     "nombre": "Dispersión",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "41eec8db-486d-4192-b373-536a6834c1ed",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Conmoción",
+     "desc": "",
+     "tipo": 2,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "cdca1ef8-b154-45ac-a8c5-40330d5250ef",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 20,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 20.0,
+       "FixedAmount": 0,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 0,
+       "clase": "ChangeHP"
+      }
+     ],
+     "nombre": "Fotosíntesis",
+     "desc": "",
+     "tipo": 13,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "5d25092d-7183-45e1-a2dc-c093699836e4",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Lanza diamantina",
+     "desc": "",
+     "tipo": 5,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "6329e59a-e24e-4de4-814d-c38b60043e95",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": -1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Bingo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 25,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "64c4cdd6-4ddf-4e29-bbcc-38292b6b27dc",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Explosión de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 110,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "crocobit",
@@ -3327,7 +5271,391 @@
      "nivel": 37
     }
    ],
-   "carta": "res://assets/cards/crocobit.jpg"
+   "carta": "res://assets/cards/crocobit.jpg",
+   "memo": [
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "8700cbfe-c53e-4d56-b9cf-a3dc367bcf67",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_VectorEffect"
+      }
+     ],
+     "nombre": "Portador",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "a3037b30-91b5-41dd-b4b2-df3dd70ecab2",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.0,
+       "clase": "Skill_GhastlyWaveEffect"
+      }
+     ],
+     "nombre": "Onda vil",
+     "desc": "",
+     "tipo": 4,
+     "poder": 40,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "beed988a-72ae-438b-872d-28eeec6a9937",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Lag",
+     "desc": "",
+     "tipo": 12,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "310008c2-71a9-4fde-9429-9b8997f16697",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 1,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 10,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Error de descarga",
+     "desc": "",
+     "tipo": 12,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "92d37fe8-dee1-452b-b0c3-30471eb56a0a",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -1.0,
+       "FixedAmount": 1,
+       "SingleChange": 0,
+       "clase": "ChangeSPEffect"
+      }
+     ],
+     "nombre": "Electrocución",
+     "desc": "",
+     "tipo": 2,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "49839eec-f632-46a6-9a45-d46c17b66090",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_ReturningShockEffect"
+      }
+     ],
+     "nombre": "Réplica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f0fb1acc-42c8-4d25-b35a-1644bddb7372",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Turns": 0,
+       "clase": "Skill_BrainrotEffect"
+      }
+     ],
+     "nombre": "Deterioro mental",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "16640444-f505-4190-8424-edff8ca8013e",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PoisonCoatEffect"
+      }
+     ],
+     "nombre": "Capa venenosa",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "2b007e1a-6b12-4959-af0e-7bdae8453be1",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 1,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Acuatobogán",
+     "desc": "",
+     "tipo": 11,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "536fefb3-02be-4db0-9c85-074d172a1b0b",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido acuático",
+     "desc": "",
+     "tipo": 11,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "3d962e75-7b94-4beb-9ee6-8f9ed4bb333b",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 17,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Estreñimiento",
+     "desc": "",
+     "tipo": 11,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "dionybble",
@@ -3572,7 +5900,8 @@
    ],
    "linea": "sapsy",
    "evoluciona": [],
-   "carta": "res://assets/cards/dionybble.jpg"
+   "carta": "res://assets/cards/dionybble.jpg",
+   "memo": []
   },
   {
    "id": "emdraquin",
@@ -3654,7 +5983,8 @@
    ],
    "linea": "unidra",
    "evoluciona": [],
-   "carta": "res://assets/cards/emdraquin.jpg"
+   "carta": "res://assets/cards/emdraquin.jpg",
+   "memo": []
   },
   {
    "id": "ferroll",
@@ -3836,7 +6166,8 @@
    ],
    "linea": "kinedge",
    "evoluciona": [],
-   "carta": "res://assets/cards/ferroll.jpg"
+   "carta": "res://assets/cards/ferroll.jpg",
+   "memo": []
   },
   {
    "id": "fulgaze",
@@ -3947,7 +6278,8 @@
    ],
    "linea": "deniuli",
    "evoluciona": [],
-   "carta": "res://assets/cards/fulgaze.jpg"
+   "carta": "res://assets/cards/fulgaze.jpg",
+   "memo": []
   },
   {
    "id": "garbasilisk",
@@ -4062,7 +6394,8 @@
    ],
    "linea": "smellwing",
    "evoluciona": [],
-   "carta": "res://assets/cards/garbasilisk.jpg"
+   "carta": "res://assets/cards/garbasilisk.jpg",
+   "memo": []
   },
   {
    "id": "ghorious",
@@ -4166,7 +6499,8 @@
    ],
    "linea": "bonkey",
    "evoluciona": [],
-   "carta": "res://assets/cards/ghorious.jpg"
+   "carta": "res://assets/cards/ghorious.jpg",
+   "memo": []
   },
   {
    "id": "griblin",
@@ -4333,7 +6667,8 @@
    ],
    "linea": "soblin",
    "evoluciona": [],
-   "carta": "res://assets/cards/griblin.jpg"
+   "carta": "res://assets/cards/griblin.jpg",
+   "memo": []
   },
   {
    "id": "impetoad",
@@ -4467,7 +6802,8 @@
    ],
    "linea": "tamboad",
    "evoluciona": [],
-   "carta": "res://assets/cards/impetoad.jpg"
+   "carta": "res://assets/cards/impetoad.jpg",
+   "memo": []
   },
   {
    "id": "kerocrack",
@@ -4759,7 +7095,8 @@
      "nivel": 42
     }
    ],
-   "carta": "res://assets/cards/kerocrack.jpg"
+   "carta": "res://assets/cards/kerocrack.jpg",
+   "memo": []
   },
   {
    "id": "knequital",
@@ -5055,7 +7392,349 @@
    ],
    "linea": "knequital",
    "evoluciona": [],
-   "carta": "res://assets/cards/knequital.jpg"
+   "carta": "res://assets/cards/knequital.jpg",
+   "memo": [
+    {
+     "id": "3876450d-7157-4a59-a184-da19db66d855",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Golpe en diagonal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "f43c207a-3462-4050-b6aa-90bba22a656c",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "StackingStrikeEffect"
+      }
+     ],
+     "nombre": "Golpe acumulativo",
+     "desc": "",
+     "tipo": 1,
+     "poder": 55,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "a99c7388-1735-426a-8bc5-337687e6648a",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer08Effect"
+      }
+     ],
+     "nombre": "Chulería",
+     "desc": "",
+     "tipo": 3,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "85ced00f-e735-4013-8a29-6b03d453e037",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Abanico de hierba",
+     "desc": "",
+     "tipo": 13,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "b19630ab-1b13-4d5e-a7b6-f7e46669fdc8",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -1.0,
+       "FixedAmount": 1,
+       "SingleChange": 0,
+       "clase": "ChangeSPEffect"
+      }
+     ],
+     "nombre": "Criolanza",
+     "desc": "",
+     "tipo": 7,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "c0265b5b-e63b-4785-bb74-723c1a83152e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "SkipAccuracyCheck"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PiercingSquallEffect"
+      }
+     ],
+     "nombre": "Dígito letal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 75,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "92d37fe8-dee1-452b-b0c3-30471eb56a0a",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -1.0,
+       "FixedAmount": 1,
+       "SingleChange": 0,
+       "clase": "ChangeSPEffect"
+      }
+     ],
+     "nombre": "Electrocución",
+     "desc": "",
+     "tipo": 2,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "6099edb8-96c5-4628-b7ef-49f596d23d62",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Ataque DOS",
+     "desc": "",
+     "tipo": 12,
+     "poder": 120,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "ef95ed94-8920-47d3-a31d-7f08768ec121",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Flexiones",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "14a29511-4df3-49d6-bab2-8fb08b640443",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Abdominales",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "24488d64-9fcc-4355-a6a3-9c7acdebaa8e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 0.0,
+       "clase": "Skill_SeriousPunch"
+      }
+     ],
+     "nombre": "Puñetazo serio",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "lampecko",
@@ -5413,7 +8092,306 @@
    ],
    "linea": "lampecko",
    "evoluciona": [],
-   "carta": "res://assets/cards/lampecko.jpg"
+   "carta": "res://assets/cards/lampecko.jpg",
+   "memo": [
+    {
+     "id": "dd82e6c7-862b-42d1-affa-e938c0ecc616",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Suave brisa",
+     "desc": "",
+     "tipo": 3,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "b5d29817-4a4c-44bf-bed6-cb0dec27619d",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer07Effect"
+      }
+     ],
+     "nombre": "Liberación estática",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "88007a49-fd47-4edf-a002-c47abf0742a0",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 100.0,
+       "FixedAmount": 0,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 0,
+       "clase": "ChangeHP"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": -1,
+       "SetToAmount": 1,
+       "Behavior": 2,
+       "Amount": 0,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Parche",
+     "desc": "",
+     "tipo": 12,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "dce452c8-e3b2-4624-8c96-d0bb8bd5e2ec",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Destello solar",
+     "desc": "",
+     "tipo": 9,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "41eec8db-486d-4192-b373-536a6834c1ed",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Conmoción",
+     "desc": "",
+     "tipo": 2,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "606bc730-3bc6-4643-b2aa-596b11a565d1",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Vis Bolidis",
+     "desc": "",
+     "tipo": 8,
+     "poder": 140,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 3,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "49839eec-f632-46a6-9a45-d46c17b66090",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_ReturningShockEffect"
+      }
+     ],
+     "nombre": "Réplica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "764e3f59-8bb9-43ee-8066-c187b2b6f447",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Rayo polar",
+     "desc": "",
+     "tipo": 7,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "d010600c-5129-4c51-8038-f4adca214774",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 1,
+       "UseTargetHPPercentage": 0,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 100.0,
+       "Reflection": 1.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      }
+     ],
+     "nombre": "Espejo ártico",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "lobstrike",
@@ -5763,7 +8741,250 @@
    ],
    "linea": "lobstrike",
    "evoluciona": [],
-   "carta": "res://assets/cards/lobstrike.jpg"
+   "carta": "res://assets/cards/lobstrike.jpg",
+   "memo": [
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "9ef420b9-0d7b-4e1c-af93-7f409b238f5c",
+     "objetivo": 2,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PowerShareEffect"
+      }
+     ],
+     "nombre": "Préstamo",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "b5d29817-4a4c-44bf-bed6-cb0dec27619d",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer07Effect"
+      }
+     ],
+     "nombre": "Liberación estática",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "1132e0da-f699-4d06-b445-70c3cc8e0c74",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Flujo espiritual",
+     "desc": "",
+     "tipo": 1,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "14a29511-4df3-49d6-bab2-8fb08b640443",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Abdominales",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "24488d64-9fcc-4355-a6a3-9c7acdebaa8e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 0.0,
+       "clase": "Skill_SeriousPunch"
+      }
+     ],
+     "nombre": "Puñetazo serio",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "7d0cdc5e-3c8b-4d60-b531-395ed392b732",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_DataBreachEffect"
+      }
+     ],
+     "nombre": "Filtración Datos",
+     "desc": "",
+     "tipo": 12,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "lopyuna",
@@ -5888,7 +9109,63 @@
    ],
    "linea": "almyuna",
    "evoluciona": [],
-   "carta": "res://assets/cards/lopyuna.jpg"
+   "carta": "res://assets/cards/lopyuna.jpg",
+   "memo": [
+    {
+     "id": "15062d10-2e00-4040-bef7-9b3934708db1",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -100.0,
+       "FixedAmount": 0,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 0,
+       "clase": "Skill_PermafrostEffect"
+      }
+     ],
+     "nombre": "Permafrost",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 10,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8546faf8-7515-4089-af18-8a85da179736",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_CurseEffect"
+      }
+     ],
+     "nombre": "Maldición",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 5,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "meloquinia",
@@ -6073,7 +9350,8 @@
    ],
    "linea": "melotica",
    "evoluciona": [],
-   "carta": "res://assets/cards/meloquinia.jpg"
+   "carta": "res://assets/cards/meloquinia.jpg",
+   "memo": []
   },
   {
    "id": "mewaii",
@@ -6436,7 +9714,415 @@
    ],
    "linea": "mewaii",
    "evoluciona": [],
-   "carta": "res://assets/cards/mewaii.jpg"
+   "carta": "res://assets/cards/mewaii.jpg",
+   "memo": [
+    {
+     "id": "2181794b-1e48-4949-be54-b723e58be721",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 40.0,
+       "FixedAmount": 1,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 1,
+       "clase": "ChangeHP"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 1,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 20.0,
+       "FixedAmount": 1,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 1,
+       "clase": "ChangeHP"
+      }
+     ],
+     "nombre": "Hidroterapia",
+     "desc": "",
+     "tipo": 11,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "d010600c-5129-4c51-8038-f4adca214774",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 1,
+       "UseTargetHPPercentage": 0,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 100.0,
+       "Reflection": 1.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      }
+     ],
+     "nombre": "Espejo ártico",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "9b87d799-2adf-42bd-bf38-b967981cc8ac",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 2,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.0,
+       "clase": "Skill_TonicWater"
+      }
+     ],
+     "nombre": "Agua tonificadora",
+     "desc": "",
+     "tipo": 11,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "647d1ea4-8d23-49fb-bed3-1bd111092aba",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Hidrojet",
+     "desc": "",
+     "tipo": 11,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "169f14aa-1ea0-4d4b-9015-b76eb7b2ec65",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Proc": 4,
+       "EffectType": 0,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Motivación",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "c2c50f5b-3f37-4948-8f8a-6c33b9fe51bf",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 10,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Nostalgia",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "be30715f-4c07-4b41-be53-b905256c174d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Trampa de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "668674d5-12b6-4cf5-8d17-8dfbf0420d1d",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 2,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Endurecimiento",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "49839eec-f632-46a6-9a45-d46c17b66090",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_ReturningShockEffect"
+      }
+     ],
+     "nombre": "Réplica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "9ef420b9-0d7b-4e1c-af93-7f409b238f5c",
+     "objetivo": 2,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PowerShareEffect"
+      }
+     ],
+     "nombre": "Préstamo",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "a3037b30-91b5-41dd-b4b2-df3dd70ecab2",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.0,
+       "clase": "Skill_GhastlyWaveEffect"
+      }
+     ],
+     "nombre": "Onda vil",
+     "desc": "",
+     "tipo": 4,
+     "poder": 40,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "a83c1e2d-b93b-45ea-96a4-2374ea1086a3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 999,
+       "BuffType": 0,
+       "ProcsDamage": 0,
+       "FixedAmount": 0,
+       "DamagePower": 0,
+       "clase": "DispelEffect"
+      }
+     ],
+     "nombre": "Corrosión",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "mimiral",
@@ -6795,7 +10481,315 @@
    ],
    "linea": "mimiral",
    "evoluciona": [],
-   "carta": "res://assets/cards/mimiral.jpg"
+   "carta": "res://assets/cards/mimiral.jpg",
+   "memo": [
+    {
+     "id": "169f14aa-1ea0-4d4b-9015-b76eb7b2ec65",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Proc": 4,
+       "EffectType": 0,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Motivación",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "ee99e3a1-548d-415a-94d3-acd80a01939b",
+     "objetivo": 1,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 2,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Palmadita",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "be30715f-4c07-4b41-be53-b905256c174d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Trampa de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "28db9573-3936-44c2-a040-0652f60a5367",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Cabezazo",
+     "desc": "",
+     "tipo": 5,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "a6be3c3a-65a7-4c51-b027-c80e2e80d4b5",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Backer00",
+       "clase": "Skill_Backer00Effect"
+      }
+     ],
+     "nombre": "Dimensión desviada",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "4318a36a-aa10-4500-9e1f-373cd6249e70",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 50.0,
+       "FixedAmount": 0,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 1,
+       "clase": "ChangeHP"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 4,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Ibuprofeno",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "97c06f1c-d002-439e-888e-dbc435d74d65",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 50.0,
+       "FixedAmount": 0,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 1,
+       "clase": "ChangeHP"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Analgésico",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "morsiver",
@@ -7133,7 +11127,315 @@
    ],
    "linea": "morsiver",
    "evoluciona": [],
-   "carta": "res://assets/cards/morsiver.jpg"
+   "carta": "res://assets/cards/morsiver.jpg",
+   "memo": [
+    {
+     "id": "8546faf8-7515-4089-af18-8a85da179736",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_CurseEffect"
+      }
+     ],
+     "nombre": "Maldición",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 5,
+     "nivel": 1
+    },
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "3249e385-6414-4ea7-96e8-5695f2b77d43",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Recoil": 30.0,
+       "RecoilCap": 20.0,
+       "clase": "RecoilEffect"
+      }
+     ],
+     "nombre": "Golpe mental",
+     "desc": "",
+     "tipo": 4,
+     "poder": 45,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 3,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "a92a2c58-82de-4c25-8609-adcba006e577",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Carga ardiente",
+     "desc": "",
+     "tipo": 9,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "4ad48b23-9330-4b6e-9f2c-6b8764f4e522",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Bola de fuego",
+     "desc": "",
+     "tipo": 9,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "99d6c97e-07ce-4925-948d-af021e433502",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 5,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Fiammofrecce",
+       "Proc": 4,
+       "EffectType": 1,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Flecha llameante",
+     "desc": "",
+     "tipo": 9,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "287d4cf4-18d2-4812-8e62-83af1e873222",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer01Effect"
+      }
+     ],
+     "nombre": "Balas flamígeras",
+     "desc": "",
+     "tipo": 9,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "d7a7b691-5e18-42c7-b219-6cebba5e63c4",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido abrasador",
+     "desc": "",
+     "tipo": 9,
+     "poder": 75,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "5be57f96-3c44-46ef-ada6-7f77acb7fdb4",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Misdirection"
+      }
+     ],
+     "nombre": "Distracción",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "d81d653a-adc1-43e4-9f42-153ce321e904",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Hoja demoniaca",
+     "desc": "",
+     "tipo": 10,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "nelumbier",
@@ -7309,7 +11611,8 @@
    ],
    "linea": "cadedro",
    "evoluciona": [],
-   "carta": "res://assets/cards/nelumbier.jpg"
+   "carta": "res://assets/cards/nelumbier.jpg",
+   "memo": []
   },
   {
    "id": "obsidedge",
@@ -7481,7 +11784,8 @@
    ],
    "linea": "mollupom",
    "evoluciona": [],
-   "carta": "res://assets/cards/obsidedge.jpg"
+   "carta": "res://assets/cards/obsidedge.jpg",
+   "memo": []
   },
   {
    "id": "ozelash",
@@ -7806,7 +12110,256 @@
    ],
    "linea": "ozelash",
    "evoluciona": [],
-   "carta": "res://assets/cards/ozelash.jpg"
+   "carta": "res://assets/cards/ozelash.jpg",
+   "memo": [
+    {
+     "id": "b5d29817-4a4c-44bf-bed6-cb0dec27619d",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer07Effect"
+      }
+     ],
+     "nombre": "Liberación estática",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "49839eec-f632-46a6-9a45-d46c17b66090",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_ReturningShockEffect"
+      }
+     ],
+     "nombre": "Réplica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "bf3d19bd-6eb5-48a9-924b-00d3be29c31e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Magnetical Wave",
+       "clase": "Skill_MagneticalWaveEffect"
+      }
+     ],
+     "nombre": "Onda magnética",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "5c84ecf1-10cc-40c2-aabd-b38240436022",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Garra eléctrica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "275f0d2a-0986-4a20-b15e-0b8a4cf79cc5",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 2,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Ascua",
+     "desc": "",
+     "tipo": 9,
+     "poder": 45,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "dd4b645d-a358-44cc-aeab-332255464da3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Paso sísmico",
+     "desc": "",
+     "tipo": 5,
+     "poder": 55,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 3,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f43c207a-3462-4050-b6aa-90bba22a656c",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "StackingStrikeEffect"
+      }
+     ],
+     "nombre": "Golpe acumulativo",
+     "desc": "",
+     "tipo": 1,
+     "poder": 55,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "3876450d-7157-4a59-a184-da19db66d855",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Golpe en diagonal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "patround",
@@ -8000,7 +12553,8 @@
    ],
    "linea": "chompuff",
    "evoluciona": [],
-   "carta": "res://assets/cards/patround.jpg"
+   "carta": "res://assets/cards/patround.jpg",
+   "memo": []
   },
   {
    "id": "puffella",
@@ -8343,7 +12897,311 @@
    ],
    "linea": "puffella",
    "evoluciona": [],
-   "carta": "res://assets/cards/puffella.jpg"
+   "carta": "res://assets/cards/puffella.jpg",
+   "memo": [
+    {
+     "id": "85ced00f-e735-4013-8a29-6b03d453e037",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Abanico de hierba",
+     "desc": "",
+     "tipo": 13,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "764e3f59-8bb9-43ee-8066-c187b2b6f447",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Rayo polar",
+     "desc": "",
+     "tipo": 7,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "1132e0da-f699-4d06-b445-70c3cc8e0c74",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Flujo espiritual",
+     "desc": "",
+     "tipo": 1,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "7c6452ef-1106-4608-ab80-45afbde51409",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 5,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_BlowingUpliftEffect"
+      }
+     ],
+     "nombre": "Brisa",
+     "desc": "",
+     "tipo": 3,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f7b75677-077b-4e40-b0f7-93e0f1c937c6",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PiercingSquallEffect"
+      }
+     ],
+     "nombre": "Ráfaga penetrante",
+     "desc": "",
+     "tipo": 3,
+     "poder": 55,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "eabb399f-5f72-448a-8517-b1c4c167490b",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Tajo energético",
+     "desc": "",
+     "tipo": 1,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "3876450d-7157-4a59-a184-da19db66d855",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Golpe en diagonal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "ac671781-faa9-4702-a740-65166037da99",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Cold Heart",
+       "clase": "Skill_ColdHeartEffect"
+      }
+     ],
+     "nombre": "Corazón de hielo",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "d1181eae-114a-43b0-8275-6de538db6eeb",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Provocatio Anima",
+       "clase": "Skill_ProvocatioAnimaEffect"
+      }
+     ],
+     "nombre": "Provocatio Anima",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "957f2414-2ae7-43d6-9bf6-f5b37f260f8a",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_TrickEffect"
+      }
+     ],
+     "nombre": "Truco",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "17525ffb-92b6-45b8-b761-eee0eca6ee6c",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Trance_Effect"
+      }
+     ],
+     "nombre": "Trance",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "queccha",
@@ -8670,7 +13528,295 @@
    ],
    "linea": "queccha",
    "evoluciona": [],
-   "carta": "res://assets/cards/queccha.jpg"
+   "carta": "res://assets/cards/queccha.jpg",
+   "memo": [
+    {
+     "id": "88d77ae4-d878-449e-bc40-fdd13e169e2d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_DropkickEffect"
+      }
+     ],
+     "nombre": "Patada voladora",
+     "desc": "",
+     "tipo": 1,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "c2c50f5b-3f37-4948-8f8a-6c33b9fe51bf",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 10,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Nostalgia",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "3876450d-7157-4a59-a184-da19db66d855",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Golpe en diagonal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "be30715f-4c07-4b41-be53-b905256c174d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Trampa de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "d74c5163-ebcc-4b74-adc2-535b308b4c6a",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Filo",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "17525ffb-92b6-45b8-b761-eee0eca6ee6c",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Trance_Effect"
+      }
+     ],
+     "nombre": "Trance",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "68568fa0-ac2b-4880-bbbb-1fa4fae81968",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 5,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 10,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Imprudencia",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "49f384ed-2d84-439b-a3f9-feabc0f203f7",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Attraspore",
+       "clase": "Skill_SporetractEffect"
+      }
+     ],
+     "nombre": "Esporas",
+     "desc": "",
+     "tipo": 13,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "quidvil",
@@ -9010,7 +14156,293 @@
    ],
    "linea": "quidvil",
    "evoluciona": [],
-   "carta": "res://assets/cards/quidvil.jpg"
+   "carta": "res://assets/cards/quidvil.jpg",
+   "memo": [
+    {
+     "id": "95277bb6-c7f2-4b6a-bf17-20edfbaf7c70",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_TreacheryEffect"
+      }
+     ],
+     "nombre": "Traición",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "b1d533ba-e58a-437b-a34d-483744ebf804",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Disparo ácido",
+     "desc": "",
+     "tipo": 6,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f0fd7d95-1af0-4ec7-b210-e60e62f2d216",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Torrente furioso",
+     "desc": "",
+     "tipo": 11,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "5ee1591e-8b82-4917-b537-bab9161c13c3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Oleada infernal",
+     "desc": "",
+     "tipo": 10,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "06dedf6e-191c-4bab-8167-f68cb49e36cd",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -2.0,
+       "FixedAmount": 1,
+       "SingleChange": 1,
+       "clase": "ChangeSPEffect"
+      }
+     ],
+     "nombre": "Rugido demoniaco",
+     "desc": "",
+     "tipo": 10,
+     "poder": 45,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8546faf8-7515-4089-af18-8a85da179736",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_CurseEffect"
+      }
+     ],
+     "nombre": "Maldición",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 5,
+     "nivel": 1
+    },
+    {
+     "id": "b61ca3f9-d879-425f-b168-a367b7db8e41",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Hidrovórtice",
+     "desc": "",
+     "tipo": 11,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "2b007e1a-6b12-4959-af0e-7bdae8453be1",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 1,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Acuatobogán",
+     "desc": "",
+     "tipo": 11,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "1132e0da-f699-4d06-b445-70c3cc8e0c74",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Flujo espiritual",
+     "desc": "",
+     "tipo": 1,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8700cbfe-c53e-4d56-b9cf-a3dc367bcf67",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_VectorEffect"
+      }
+     ],
+     "nombre": "Portador",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "rainxy",
@@ -9267,7 +14699,355 @@
    ],
    "linea": "rainxy",
    "evoluciona": [],
-   "carta": "res://assets/cards/rainxy.jpg"
+   "carta": "res://assets/cards/rainxy.jpg",
+   "memo": [
+    {
+     "id": "f992fe49-f9ce-4219-848c-b3a8dc75fc3f",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 2,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.100000023841858,
+       "clase": "ChangeOutgoingDamageEffect"
+      }
+     ],
+     "nombre": "Calentamiento",
+     "desc": "",
+     "tipo": 9,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "712693b9-5274-492a-b155-f9422b4290f9",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 3,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Cor Leonis",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "acad2ca1-b55b-4fc5-b578-f307ee25c107",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Excisio",
+     "desc": "",
+     "tipo": 8,
+     "poder": 140,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 3,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "45507a04-ade7-4156-ae79-b73f35f19e8e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 5,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Riptide",
+       "Proc": 4,
+       "EffectType": 1,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Aguas revueltas",
+     "desc": "",
+     "tipo": 11,
+     "poder": 10,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "3d962e75-7b94-4beb-9ee6-8f9ed4bb333b",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 17,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Estreñimiento",
+     "desc": "",
+     "tipo": 11,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "3249e385-6414-4ea7-96e8-5695f2b77d43",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Recoil": 30.0,
+       "RecoilCap": 20.0,
+       "clase": "RecoilEffect"
+      }
+     ],
+     "nombre": "Golpe mental",
+     "desc": "",
+     "tipo": 4,
+     "poder": 45,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 3,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "2d10940a-3deb-411c-a986-35f632f50781",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Bola de trueno",
+     "desc": "",
+     "tipo": 2,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "be30715f-4c07-4b41-be53-b905256c174d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Trampa de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "3876450d-7157-4a59-a184-da19db66d855",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Golpe en diagonal",
+     "desc": "",
+     "tipo": 1,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "7af76249-ae0d-481e-b514-9988a201247c",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Orbe malévolo",
+     "desc": "",
+     "tipo": 10,
+     "poder": 90,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "203e24bd-be40-418d-b223-993fa9b27681",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 1,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Turbovértice",
+     "desc": "",
+     "tipo": 8,
+     "poder": 80,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "rushog",
@@ -9586,7 +15366,270 @@
      "nivel": 36
     }
    ],
-   "carta": "res://assets/cards/rushog.jpg"
+   "carta": "res://assets/cards/rushog.jpg",
+   "memo": [
+    {
+     "id": "94d6a8b0-c706-46ba-b1b9-c08a5f99931d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Icy Slide",
+       "clase": "Skill_IcySlideEffect"
+      }
+     ],
+     "nombre": "Tobogán de hielo",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "d74c5163-ebcc-4b74-adc2-535b308b4c6a",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Filo",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "ac671781-faa9-4702-a740-65166037da99",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Cold Heart",
+       "clase": "Skill_ColdHeartEffect"
+      }
+     ],
+     "nombre": "Corazón de hielo",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "bf2537af-3497-493f-94f1-016c54ec1660",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.25,
+       "SkipsFirst": 1,
+       "clase": "ChangeIncomingDamageEffect"
+      }
+     ],
+     "nombre": "Esfera gélida",
+     "desc": "",
+     "tipo": 7,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "be30715f-4c07-4b41-be53-b905256c174d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Trampa de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "7d0cdc5e-3c8b-4d60-b531-395ed392b732",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_DataBreachEffect"
+      }
+     ],
+     "nombre": "Filtración Datos",
+     "desc": "",
+     "tipo": 12,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "6099edb8-96c5-4628-b7ef-49f596d23d62",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Ataque DOS",
+     "desc": "",
+     "tipo": 12,
+     "poder": 120,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "c65743f9-256c-4c9e-b900-89b5a7cb6496",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Golpe radiante",
+     "desc": "",
+     "tipo": 3,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "salabel",
@@ -9886,7 +15929,225 @@
    ],
    "linea": "salabel",
    "evoluciona": [],
-   "carta": "res://assets/cards/salabel.jpg"
+   "carta": "res://assets/cards/salabel.jpg",
+   "memo": [
+    {
+     "id": "6329e59a-e24e-4de4-814d-c38b60043e95",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": -1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Bingo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 25,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "5be57f96-3c44-46ef-ada6-7f77acb7fdb4",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Misdirection"
+      }
+     ],
+     "nombre": "Distracción",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "d81d653a-adc1-43e4-9f42-153ce321e904",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Hoja demoniaca",
+     "desc": "",
+     "tipo": 10,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "467603ba-c4e3-4411-bef0-5f3374fe324d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Chorro de barro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 75,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "b9de31bd-37ca-4b35-a45a-98e9681c3aa8",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Desgarro",
+     "desc": "",
+     "tipo": 5,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "5c84ecf1-10cc-40c2-aabd-b38240436022",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Garra eléctrica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 65,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "sapsy",
@@ -10377,7 +16638,311 @@
      "nivel": 28
     }
    ],
-   "carta": "res://assets/cards/sapsy.jpg"
+   "carta": "res://assets/cards/sapsy.jpg",
+   "memo": [
+    {
+     "id": "36a9545b-0566-4171-9139-e8c34da3ac13",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "DrainAmount": 0.5,
+       "clase": "DrainEffect"
+      }
+     ],
+     "nombre": "Absorción",
+     "desc": "",
+     "tipo": 13,
+     "poder": 40,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "00564b08-5275-403d-a417-0c22848d2c19",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Clororrayo",
+     "desc": "",
+     "tipo": 13,
+     "poder": 120,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "ef95ed94-8920-47d3-a31d-7f08768ec121",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Flexiones",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "14a29511-4df3-49d6-bab2-8fb08b640443",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Abdominales",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "24488d64-9fcc-4355-a6a3-9c7acdebaa8e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 0.0,
+       "clase": "Skill_SeriousPunch"
+      }
+     ],
+     "nombre": "Puñetazo serio",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "28db9573-3936-44c2-a040-0652f60a5367",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Cabezazo",
+     "desc": "",
+     "tipo": 5,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "dd4b645d-a358-44cc-aeab-332255464da3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Paso sísmico",
+     "desc": "",
+     "tipo": 5,
+     "poder": 55,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 3,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "eff60d5e-a910-41d3-b21c-c6ae9c8bb39a",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 0,
+       "UseTargetHPPercentage": 1,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 100.0,
+       "Reflection": 0.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      }
+     ],
+     "nombre": "Aegis",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "4ead9181-160b-435d-ac0e-ae64b930d3b7",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 30.0,
+       "FixedAmount": 0,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 0,
+       "clase": "ChangeHP"
+      },
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Vigorcura",
+       "Proc": 4,
+       "EffectType": 0,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Cura",
+     "desc": "",
+     "tipo": 13,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "smellwing",
@@ -10731,7 +17296,321 @@
      "nivel": 18
     }
    ],
-   "carta": "res://assets/cards/smellwing.jpg"
+   "carta": "res://assets/cards/smellwing.jpg",
+   "memo": [
+    {
+     "id": "5be57f96-3c44-46ef-ada6-7f77acb7fdb4",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Misdirection"
+      }
+     ],
+     "nombre": "Distracción",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f0fb1acc-42c8-4d25-b35a-1644bddb7372",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Turns": 0,
+       "clase": "Skill_BrainrotEffect"
+      }
+     ],
+     "nombre": "Deterioro mental",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "6099edb8-96c5-4628-b7ef-49f596d23d62",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Ataque DOS",
+     "desc": "",
+     "tipo": 12,
+     "poder": 120,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "dd4b645d-a358-44cc-aeab-332255464da3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Paso sísmico",
+     "desc": "",
+     "tipo": 5,
+     "poder": 55,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 3,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "17525ffb-92b6-45b8-b761-eee0eca6ee6c",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Trance_Effect"
+      }
+     ],
+     "nombre": "Trance",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "e340b1e7-adb6-4ee9-a2da-c86ab051efc3",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Regista",
+       "Proc": 4,
+       "EffectType": 0,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Dirección",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "c38272ad-dc39-4a30-9271-3eb6d547d299",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 5.0,
+       "CritAlways": 0,
+       "clase": "ChangeCritChanceEffect"
+      }
+     ],
+     "nombre": "Bloque letal",
+     "desc": "",
+     "tipo": 10,
+     "poder": 80,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "8546faf8-7515-4089-af18-8a85da179736",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_CurseEffect"
+      }
+     ],
+     "nombre": "Maldición",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 5,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8700cbfe-c53e-4d56-b9cf-a3dc367bcf67",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_VectorEffect"
+      }
+     ],
+     "nombre": "Portador",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f992fe49-f9ce-4219-848c-b3a8dc75fc3f",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 2,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Multiplier": 1.100000023841858,
+       "clase": "ChangeOutgoingDamageEffect"
+      }
+     ],
+     "nombre": "Calentamiento",
+     "desc": "",
+     "tipo": 9,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "soblin",
@@ -11080,7 +17959,335 @@
      "nivel": 28
     }
    ],
-   "carta": "res://assets/cards/soblin.jpg"
+   "carta": "res://assets/cards/soblin.jpg",
+   "memo": [
+    {
+     "id": "020dab0d-d5f5-46f9-9783-58ad71080357",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 48,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Iluminación",
+     "desc": "",
+     "tipo": 3,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "94d6a8b0-c706-46ba-b1b9-c08a5f99931d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Icy Slide",
+       "clase": "Skill_IcySlideEffect"
+      }
+     ],
+     "nombre": "Tobogán de hielo",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "15062d10-2e00-4040-bef7-9b3934708db1",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -100.0,
+       "FixedAmount": 0,
+       "ForceShowChange": 0,
+       "ScaleWithUserHP": 0,
+       "clase": "Skill_PermafrostEffect"
+      }
+     ],
+     "nombre": "Permafrost",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 10,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "957f2414-2ae7-43d6-9bf6-f5b37f260f8a",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_TrickEffect"
+      }
+     ],
+     "nombre": "Truco",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "7d4d442e-3a15-4d6f-a8a5-f00f8fdc6f39",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_WraithfulSpiteEffect"
+      }
+     ],
+     "nombre": "Desquite",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "b19630ab-1b13-4d5e-a7b6-f7e46669fdc8",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": -1.0,
+       "FixedAmount": 1,
+       "SingleChange": 0,
+       "clase": "ChangeSPEffect"
+      }
+     ],
+     "nombre": "Criolanza",
+     "desc": "",
+     "tipo": 7,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f0fd7d95-1af0-4ec7-b210-e60e62f2d216",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Torrente furioso",
+     "desc": "",
+     "tipo": 11,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "5be57f96-3c44-46ef-ada6-7f77acb7fdb4",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Misdirection"
+      }
+     ],
+     "nombre": "Distracción",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "c8883b17-f65c-4635-a496-02b9c11308a7",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 1,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Mirada maliciosa",
+     "desc": "",
+     "tipo": 10,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "sphytter",
@@ -11216,7 +18423,8 @@
    ],
    "linea": "shakpak",
    "evoluciona": [],
-   "carta": "res://assets/cards/sphytter.jpg"
+   "carta": "res://assets/cards/sphytter.jpg",
+   "memo": []
   },
   {
    "id": "strinpilla",
@@ -11582,7 +18790,344 @@
    ],
    "linea": "strinpilla",
    "evoluciona": [],
-   "carta": "res://assets/cards/strinpilla.jpg"
+   "carta": "res://assets/cards/strinpilla.jpg",
+   "memo": [
+    {
+     "id": "9ef420b9-0d7b-4e1c-af93-7f409b238f5c",
+     "objetivo": 2,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PowerShareEffect"
+      }
+     ],
+     "nombre": "Préstamo",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "7c6452ef-1106-4608-ab80-45afbde51409",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 5,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_BlowingUpliftEffect"
+      }
+     ],
+     "nombre": "Brisa",
+     "desc": "",
+     "tipo": 3,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "ffc7fc9f-7b76-4e6d-a199-e3e981f068ff",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_GleamingWindEffect"
+      }
+     ],
+     "nombre": "Viento radiante",
+     "desc": "",
+     "tipo": 3,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "1132e0da-f699-4d06-b445-70c3cc8e0c74",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Flujo espiritual",
+     "desc": "",
+     "tipo": 1,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "b9921e51-c089-489a-9327-70e81923ef51",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Viento cortante",
+     "desc": "",
+     "tipo": 3,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "71bf5f70-298f-466f-9be1-b4d5ef5dd575",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Rayo brillante",
+     "desc": "",
+     "tipo": 3,
+     "poder": 120,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "cd9821c9-b84a-4e78-99b8-fb71e898ac42",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 1,
+       "UseTargetHPPercentage": 0,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 50.0,
+       "Reflection": 0.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 2,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Magna Parma",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "d1181eae-114a-43b0-8275-6de538db6eeb",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Provocatio Anima",
+       "clase": "Skill_ProvocatioAnimaEffect"
+      }
+     ],
+     "nombre": "Provocatio Anima",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "a99c7388-1735-426a-8bc5-337687e6648a",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer08Effect"
+      }
+     ],
+     "nombre": "Chulería",
+     "desc": "",
+     "tipo": 3,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "7d4d442e-3a15-4d6f-a8a5-f00f8fdc6f39",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_WraithfulSpiteEffect"
+      }
+     ],
+     "nombre": "Desquite",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "a6be3c3a-65a7-4c51-b027-c80e2e80d4b5",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Backer00",
+       "clase": "Skill_Backer00Effect"
+      }
+     ],
+     "nombre": "Dimensión desviada",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "tamboad",
@@ -11986,7 +19531,342 @@
      "nivel": 30
     }
    ],
-   "carta": "res://assets/cards/tamboad.jpg"
+   "carta": "res://assets/cards/tamboad.jpg",
+   "memo": [
+    {
+     "id": "9ef420b9-0d7b-4e1c-af93-7f409b238f5c",
+     "objetivo": 2,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PowerShareEffect"
+      }
+     ],
+     "nombre": "Préstamo",
+     "desc": "",
+     "tipo": 1,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "287d4cf4-18d2-4812-8e62-83af1e873222",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer01Effect"
+      }
+     ],
+     "nombre": "Balas flamígeras",
+     "desc": "",
+     "tipo": 9,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "ee99e3a1-548d-415a-94d3-acd80a01939b",
+     "objetivo": 1,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 2,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Palmadita",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "d1181eae-114a-43b0-8275-6de538db6eeb",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Provocatio Anima",
+       "clase": "Skill_ProvocatioAnimaEffect"
+      }
+     ],
+     "nombre": "Provocatio Anima",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "41eec8db-486d-4192-b373-536a6834c1ed",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Conmoción",
+     "desc": "",
+     "tipo": 2,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "eff60d5e-a910-41d3-b21c-c6ae9c8bb39a",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 0,
+       "UseTargetHPPercentage": 1,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 100.0,
+       "Reflection": 0.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      }
+     ],
+     "nombre": "Aegis",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "e2d3ea32-9b41-4e65-aa40-43edc323aa53",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Patada rancia",
+     "desc": "",
+     "tipo": 6,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "16640444-f505-4190-8424-edff8ca8013e",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_PoisonCoatEffect"
+      }
+     ],
+     "nombre": "Capa venenosa",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "a83c1e2d-b93b-45ea-96a4-2374ea1086a3",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Amount": 999,
+       "BuffType": 0,
+       "ProcsDamage": 0,
+       "FixedAmount": 0,
+       "DamagePower": 0,
+       "clase": "DispelEffect"
+      }
+     ],
+     "nombre": "Corrosión",
+     "desc": "",
+     "tipo": 6,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "83219b61-a964-4f7d-9a52-d5906b39879a",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "PS",
+       "clase": "Skill_PyrexicSprayEffect"
+      }
+     ],
+     "nombre": "Espray febril",
+     "desc": "",
+     "tipo": 6,
+     "poder": 15,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "12459b7a-ffff-4fc2-b518-702ea47174a7",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Golpe directo",
+     "desc": "",
+     "tipo": 1,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "toxigall",
@@ -12203,7 +20083,34 @@
      "nivel": 38
     }
    ],
-   "carta": "res://assets/cards/toxigall.jpg"
+   "carta": "res://assets/cards/toxigall.jpg",
+   "memo": [
+    {
+     "id": "7d0cdc5e-3c8b-4d60-b531-395ed392b732",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_DataBreachEffect"
+      }
+     ],
+     "nombre": "Filtración Datos",
+     "desc": "",
+     "tipo": 12,
+     "poder": 70,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "toypette",
@@ -12547,7 +20454,292 @@
    ],
    "linea": "toypette",
    "evoluciona": [],
-   "carta": "res://assets/cards/toypette.jpg"
+   "carta": "res://assets/cards/toypette.jpg",
+   "memo": [
+    {
+     "id": "c3afecea-fd3d-471e-8de3-e80fc880bb98",
+     "objetivo": 0,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Level": 0,
+       "_skipFirst": 0,
+       "clase": "Skill_BaitEffect"
+      }
+     ],
+     "nombre": "Cebo",
+     "desc": "",
+     "tipo": 4,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "8e00c515-4af2-4b57-b487-b37c6053a8e2",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_SnowsweepEffect"
+      }
+     ],
+     "nombre": "Quitanieves",
+     "desc": "",
+     "tipo": 7,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "764e3f59-8bb9-43ee-8066-c187b2b6f447",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Rayo polar",
+     "desc": "",
+     "tipo": 7,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "94d6a8b0-c706-46ba-b1b9-c08a5f99931d",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Icy Slide",
+       "clase": "Skill_IcySlideEffect"
+      }
+     ],
+     "nombre": "Tobogán de hielo",
+     "desc": "",
+     "tipo": 7,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "eab6e900-1bfc-4ca2-80e0-53678ea6d05e",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stacks": 0,
+       "Temperature": 0.0,
+       "MinTemperature": -273.1499938964844,
+       "TTTemperature": 90.0,
+       "FireIncreaseBaseValue": 50.0,
+       "IceIncreaseBaseValue": -40.0,
+       "WaterIncreaseBaseValue": -20.0,
+       "StackTemperatureCoefficient": 0.30000001192092896,
+       "clase": "OverclockEffect"
+      }
+     ],
+     "nombre": "Sobrecarga",
+     "desc": "",
+     "tipo": 12,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "58fbb433-b4ec-4645-b127-4ee964db2ebf",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": -1,
+       "SetToAmount": 1,
+       "Behavior": -1,
+       "Amount": 0,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Reinicio",
+     "desc": "",
+     "tipo": 12,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "beed988a-72ae-438b-872d-28eeec6a9937",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 16,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": -2,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Lag",
+     "desc": "",
+     "tipo": 12,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "9330a53a-8459-4128-965a-b9a90fdb543d",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 2,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 0,
+       "UseTargetHPPercentage": 0,
+       "ShieldStrenght": 0.0,
+       "Mitigation": 100.0,
+       "Reflection": 0.0,
+       "ReflectedDamage": 0,
+       "clase": "Skill_FirewallEffect"
+      }
+     ],
+     "nombre": "Cortafuegos",
+     "desc": "",
+     "tipo": 12,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   },
   {
    "id": "trepagator",
@@ -12659,7 +20851,8 @@
    ],
    "linea": "crocobit",
    "evoluciona": [],
-   "carta": "res://assets/cards/trepagator.jpg"
+   "carta": "res://assets/cards/trepagator.jpg",
+   "memo": []
   },
   {
    "id": "unidra",
@@ -13003,7 +21196,419 @@
    ],
    "linea": "unidra",
    "evoluciona": [],
-   "carta": "res://assets/cards/unidra.jpg"
+   "carta": "res://assets/cards/unidra.jpg",
+   "memo": [
+    {
+     "id": "169f14aa-1ea0-4d4b-9015-b76eb7b2ec65",
+     "objetivo": 4,
+     "cd": 1,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 3,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Proc": 4,
+       "EffectType": 0,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Motivación",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "eff60d5e-a910-41d3-b21c-c6ae9c8bb39a",
+     "objetivo": 1,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 0,
+       "UseTargetHPPercentage": 1,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 100.0,
+       "Reflection": 0.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      }
+     ],
+     "nombre": "Aegis",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "12fb526c-fbc5-4dde-825f-2dabb71cef7f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 32,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Punto focal",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 1,
+     "nivel": 1
+    },
+    {
+     "id": "f613585c-5a9f-42a8-86a2-5866a6c4dbef",
+     "objetivo": 3,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Nonsense"
+      }
+     ],
+     "nombre": "Bobadas",
+     "desc": "",
+     "tipo": 0,
+     "poder": 35,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "8be08b95-5d0d-4444-994c-1bf905f2971f",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_FieldsweepEffect"
+      }
+     ],
+     "nombre": "Barrido de campo",
+     "desc": "",
+     "tipo": 0,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "112fbaf3-e0d1-4f9b-866d-4c15c4c7a60e",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido delta",
+     "desc": "",
+     "tipo": 0,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "0de8b1e3-e0bb-47f1-9e93-0f2739a04405",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Electrorrayo",
+     "desc": "",
+     "tipo": 2,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "d7a7b691-5e18-42c7-b219-6cebba5e63c4",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Estallido abrasador",
+     "desc": "",
+     "tipo": 9,
+     "poder": 75,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "287d4cf4-18d2-4812-8e62-83af1e873222",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_Backer01Effect"
+      }
+     ],
+     "nombre": "Balas flamígeras",
+     "desc": "",
+     "tipo": 9,
+     "poder": 30,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "99d6c97e-07ce-4925-948d-af021e433502",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 5,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Fiammofrecce",
+       "Proc": 4,
+       "EffectType": 1,
+       "DamageAmount": 0.0,
+       "FixedAmount": 1,
+       "Level": 0,
+       "UserSnapshots": 1,
+       "TargetSnapshots": 0,
+       "clase": "ApplyEoT"
+      }
+     ],
+     "nombre": "Flecha llameante",
+     "desc": "",
+     "tipo": 9,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 1,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "b61ca3f9-d879-425f-b168-a367b7db8e41",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Hidrovórtice",
+     "desc": "",
+     "tipo": 11,
+     "poder": 85,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "f0fd7d95-1af0-4ec7-b210-e60e62f2d216",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Torrente furioso",
+     "desc": "",
+     "tipo": 11,
+     "poder": 100,
+     "precision": 90,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "fea8f88b-01ca-4cca-8ff0-245d2dd22763",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Lluvia penetrante",
+     "desc": "",
+     "tipo": 11,
+     "poder": 50,
+     "precision": 100,
+     "categoria": 1,
+     "aoe": 1,
+     "coste": 4,
+     "nivel": 1
+    },
+    {
+     "id": "49839eec-f632-46a6-9a45-d46c17b66090",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 4,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "clase": "Skill_ReturningShockEffect"
+      }
+     ],
+     "nombre": "Réplica",
+     "desc": "",
+     "tipo": 2,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 3,
+     "nivel": 1
+    },
+    {
+     "id": "41eec8db-486d-4192-b373-536a6834c1ed",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 1,
+     "dot": 0,
+     "efectos": [],
+     "nombre": "Conmoción",
+     "desc": "",
+     "tipo": 2,
+     "poder": 60,
+     "precision": 100,
+     "categoria": 0,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "cd9821c9-b84a-4e78-99b8-fb71e898ac42",
+     "objetivo": 4,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "UseUserHPPercentage": 1,
+       "UseTargetHPPercentage": 0,
+       "ShieldStrenght": 50.0,
+       "Mitigation": 50.0,
+       "Reflection": 0.0,
+       "ReflectedDamage": 0,
+       "clase": "ShieldEffect"
+      },
+      {
+       "Duration": 0,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "",
+       "Stat": 2,
+       "SetToAmount": 0,
+       "Behavior": 0,
+       "Amount": 1,
+       "clase": "ChangeStat"
+      }
+     ],
+     "nombre": "Magna Parma",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    },
+    {
+     "id": "d1181eae-114a-43b0-8275-6de538db6eeb",
+     "objetivo": 0,
+     "cd": 0,
+     "contacto": 0,
+     "dot": 0,
+     "efectos": [
+      {
+       "Duration": 1,
+       "TargetsUser": 0,
+       "AOEType": 0,
+       "EffectName": "Provocatio Anima",
+       "clase": "Skill_ProvocatioAnimaEffect"
+      }
+     ],
+     "nombre": "Provocatio Anima",
+     "desc": "",
+     "tipo": 8,
+     "poder": 0,
+     "precision": 100,
+     "categoria": 2,
+     "aoe": 0,
+     "coste": 2,
+     "nivel": 1
+    }
+   ]
   }
  ]
 }

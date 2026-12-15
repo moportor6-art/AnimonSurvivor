@@ -57,12 +57,14 @@ func _construir() -> void:
 	_tabs.add_theme_font_size_override("font_size", 19)
 	_tabs.add_theme_constant_override("icon_max_width", 24)
 	v.add_child(_tabs)
-	_tienda()
+	_tienda("general", "Tienda")
 	_logros()
 	_animonpedia()
+	_tienda("holoken", "Holoken y Trey")
 	_tabs.set_tab_icon(0, Meta.icono("dinero"))
 	_tabs.set_tab_icon(1, Meta.icono("logros"))
 	_tabs.set_tab_icon(2, Meta.icono("notas"))
+	_tabs.set_tab_icon(3, Meta.icono("res://assets/trey/holoken.png"))
 	_tabs.current_tab = _pestana
 	_tabs.tab_changed.connect(func(i): _pestana = i)
 	Kit.boton(v, "Cerrar", cerrar, 46)
@@ -106,15 +108,20 @@ func _texto(bb: String, ancho := 0) -> RichTextLabel:
 	return l
 
 # ---------------------------------------------------------------- tienda
-func _tienda() -> void:
-	var v := _pagina("Tienda")
-	v.add_child(_texto("[color=#c9d3e6]Gasta el %s que ganas en cada partida en mejoras permanentes.[/color]" % Meta.defs["moneda"].to_lower()))
+func _tienda(cat: String, nombre: String) -> void:
+	var v := _pagina(nombre)
+	if cat == "holoken":
+		v.add_child(_texto("[color=#c9d3e6]El Holoken empieza solo lanzando y aturdiendo. Desbloquea sus poderes (como en el original, se imbuye con los tipos de tu equipo), mejóralo y aprende habilidades de Trey con el %s del juego.[/color]" % Meta.defs["moneda"].to_lower()))
+	else:
+		v.add_child(_texto("[color=#c9d3e6]Gasta el %s que ganas en cada partida en mejoras permanentes.[/color]" % Meta.defs["moneda"].to_lower()))
 	var g := GridContainer.new()
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 12)
 	g.add_theme_constant_override("v_separation", 8)
 	v.add_child(g)
 	for t in Meta.tienda():
+		if t.get("cat", "general") != cat:
+			continue
 		var h := HBoxContainer.new()
 		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_theme_constant_override("separation", 8)

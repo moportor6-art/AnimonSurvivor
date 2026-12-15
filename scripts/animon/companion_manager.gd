@@ -6,6 +6,7 @@ const Quirks := preload("res://scripts/animon/quirks.gd")
 
 signal equipo_cambiado
 signal evoluciono(viejo: String, nuevo: String)
+signal skill_nueva(m, s)
 signal aprendio(companion, skill: Dictionary)
 signal cayo(companion)
 signal reanimado(companion)
@@ -35,6 +36,7 @@ var projectiles
 var spawner
 var upgrades
 var run
+var objetos
 var en_emergencia := false
 var _angulo := 0.0
 
@@ -109,6 +111,36 @@ func nivel_max(m) -> int:
 	var E := Config.seccion("equipo")
 	return int(float(E["nivel_max_base"]) + run.minuto() * float(E["nivel_max_por_min"])) + m.bonus_cap
 
+## Fija una skill en una ranura (modo manual / Memopiedra). ranura = -1: no aprenderla
+func fijar_skill(m, s: Dictionary, ranura: int) -> void:
+	if ranura < 0:
+		if not m.rechazadas.has(s["nombre"]):
+			m.rechazadas.append(s["nombre"])
+		return
+	m.rechazadas.erase(s["nombre"])
+	m.fijadas.erase(s["nombre"])
+	while m.fijadas.size() <= ranura:
+		m.fijadas.append("")
+	m.fijadas[ranura] = s["nombre"]
+	m.fijadas = m.fijadas.filter(func(x): return x != "")
+	m.refrescar_skills()
+	aprendio.emit(m, s)
+
+## Memopiedra: enseña al Animon una skill que no aprende por nivel (lista "memo" original)
+func aprender_memo(m) -> Dictionary:
+	var conocidas := {}
+	for s in m.aprendibles():
+		conocidas[s["nombre"]] = true
+	var opciones := []
+	for s in Data.animon[m.id].get("memo", []):
+		if int(s["poder"]) > 0 and not conocidas.has(s["nombre"]):
+			opciones.append(s)
+	if opciones.is_empty():
+		return {}
+	var s: Dictionary = opciones[randi() % opciones.size()]
+	m.extra_skills.append(s)
+	return s
+
 func entrenar(m, n: int) -> void:
 	m.bonus_cap += n
 	subir(m, n)
@@ -118,6 +150,9 @@ func subir(m, n: int) -> void:
 	if n <= 0:
 		return
 	var antes := []
+	var pool_antes := []
+	for s in m.aprendibles():
+		pool_antes.append(s["nombre"])
 	for s in m.skills:
 		antes.append(s["nombre"])
 	for k in m.apoyo:
@@ -133,9 +168,20 @@ func subir(m, n: int) -> void:
 			evoluciono.emit(viejo, m.id)
 			break
 	m.refrescar_skills()
-	for s in m.skills:
-		if not antes.has(s["nombre"]):
-			aprendio.emit(m, s)
+	if Opciones.g("auto_skills"):
+		for s in m.skills:
+			if not antes.has(s["nombre"]):
+				aprendio.emit(m, s)
+	else:
+		# modo manual: cada skill nueva pide elegir qué skill reemplazar
+		for s in m.aprendibles():
+			if not pool_antes.has(s["nombre"]) and not m.fijadas.has(s["nombre"]) and not m.rechazadas.has(s["nombre"]):
+				if m.fijadas.size() < Config.i("equipo", "skills_activas"):
+					m.fijadas.append(s["nombre"])
+					m.refrescar_skills()
+					aprendio.emit(m, s)
+				else:
+					skill_nueva.emit(m, s)
 	for k in m.apoyo:
 		for s in m.apoyo[k]:
 			if not antes.has(s["nombre"]):
@@ -512,7 +558,7 @@ func _curar(m, s: Dictionary, obj) -> void:
 		else:
 			total += amount * (1.0 + m.nivel * Config.f("roles", "cura_fija_por_nivel"))
 		break
-	total *= m.estados.producto("curacion") * Quirks.mult_cura(equipo)
+	total *= m.estados.producto("curacion") * Quirks.mult_cura(equipo) * (objetos.mult_entrenamiento(2) if objetos != null else 1.0)
 	if m.lleva("tirita"):
 		total *= 1.0 + Config.f("equipables", "tirita")
 	obj.curar(total)

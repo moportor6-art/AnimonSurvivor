@@ -1,5 +1,40 @@
 # Changelog de Animon Survivor
 
+## 0.9 — Holotabla, objetos activos, Holoken por tienda y skills a elección (llega como parche)
+
+Todo lo que se compra usa el **dinero del juego**; no hay nada con dinero real.
+
+### Holotabla (objeto clave original)
+- Botón temporal: Trey sube a la Holotabla unos segundos y va mucho más rápido; luego recarga.
+- Sprites originales `Trey_Holoboard_*` en 8 direcciones. La tabla en el original es un efecto 3D: aquí es una línea holográfica bajo los pies (alternativa documentada).
+- Como en el tutorial original, **no se puede usar el Holoken sobre la tabla** (la mejora "Equilibrio Lumen" lo permite, marcada como adaptación).
+- Tienda: nivel 1 la desbloquea; cada nivel da más duración y velocidad y menos recarga; desde el nivel 3 atropella y aturde.
+
+### Más botones (pieza nueva del HUD "Holotabla y habilidades", editable)
+- **Codificador de EXP:** más experiencia durante 20 s.
+- **Reliquia mística:** revive a todo el equipo (cargas por partida).
+- **Modo bilia** (modo original del Holoken): lanza la mejor Bilia de la bolsa a un enemigo aturdido para capturarlo; si falla, se enfurece como en el original.
+- **Control del Holoken:** fija un poder o vuelve a alternarlos.
+
+### Holoken por tienda (nueva pestaña "Holoken y Trey")
+- El Holoken **ya no empieza con todo**: los 13 poderes se compran uno a uno.
+- Mejoras: daño, alcance, aturdimiento y golpes por lanzamiento. Habilidades de Trey: modo bilia, control del Holoken y Equilibrio Lumen.
+
+### Skills
+- Opción **"Aprender skills automáticamente"** (Opciones › Gráficos). Apagada: cada skill nueva abre una ventana para elegir cuál olvidar o no aprenderla.
+- Pausa › **Skills**: cambiar las skills equipadas y recuperar las olvidadas.
+- **Memopiedra** (original): enseña una skill que la especie no aprende por nivel (351 skills de la lista original de Memopiedra). Cae de élites y cofres.
+
+### Resto de objetos originales
+- **Piritas** (14): +8 % de daño a las skills de su tipo (la común, a las sin tipo) durante la partida.
+- **Entrenamiento:** Compi balancín (físico), Magiamuleto (especial) y Pelaje grueso (curación) del equipo.
+- **Bilias especiales:** +, EX, veloz (mejor en los primeros minutos) y de experiencia (el capturado llega con más nivel).
+- **Gemas, materiales e ingredientes:** botín que se vende solo al terminar la partida (precio original × 0.03). Mejora "Buen comerciante".
+- Arreglo: **Trey en reposo con mochila en las 4 direcciones** (`idle_trey_back/left/right` originales).
+
+### Pruebas
+- Smoke: 100/100 (14 nuevas).
+
 ## 0.8 — Holoken de Trey, rasgos originales y meta-progresión (llega como parche)
 
 ### Holoken de Trey (el "yo-yo" de los Lumen)
