@@ -32,6 +32,7 @@ const EnemyScript := preload("res://scripts/enemies/enemy.gd")
 const SkillFX := preload("res://scripts/fx/skill_fx.gd")
 const Vegetacion := preload("res://scripts/world/vegetacion.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
+const EventosMapa := preload("res://scripts/world/eventos_mapa.gd")
 
 var mundo: Node2D
 var suelo: Sprite2D
@@ -52,6 +53,7 @@ var objetos
 var holoken
 var misiones
 var lumen
+var eventos  # 0.19: tiendas, candados, teletransportes y periódico
 var activos
 var habilidades
 ## estadísticas de la partida (dinero y logros)
@@ -225,6 +227,12 @@ func _crear_sistemas() -> void:
 	if Historia.combate.is_empty():
 		lumen.setup(self)
 	lumen.aviso.connect(func(t): hud.mostrar_banner(t))
+	eventos = EventosMapa.new()
+	eventos.name = "EventosMapa"
+	add_child(eventos)
+	if Historia.combate.is_empty():
+		eventos.setup(self)
+	eventos.aviso.connect(func(t): hud.mostrar_banner(t))
 	skillfx = SkillFX.new()
 	skillfx.name = "SkillFX"
 	mundo.add_child(skillfx)
@@ -245,6 +253,7 @@ func _crear_sistemas() -> void:
 	hud.minimapa.mapa = mapa
 	hud.minimapa.clima = clima
 	hud.minimapa.tamer = tamer
+	hud.minimapa.eventos = eventos
 	hud.minimapa.spawner = spawner
 	hud.minimapa.loot = loot
 	ui.juego = self
@@ -317,6 +326,7 @@ func _process(delta: float) -> void:
 		holoken.actualizar(delta)
 	misiones.actualizar(delta)
 	lumen.actualizar(delta)
+	eventos.actualizar(delta)
 	activos.actualizar(delta)
 	habilidades.actualizar(delta)
 	_t_logros -= delta
@@ -464,6 +474,8 @@ func _al_interactuar(tipo: String, pos: Vector2) -> void:
 				if e.activo and not e.es_jefe():
 					e.empuje = (e.global_position - pos).normalized() * float(M["ventilador_empuje"])
 					e.aturdido = max(e.aturdido, 0.4)
+		_:
+			eventos.al_interactuar(tipo, pos)
 
 func _al_cambiar_clima(c: String) -> void:
 	if c != "clear":
@@ -596,7 +608,7 @@ func _al_terminar(victoria: bool) -> void:
 				break
 	var s := {"derrotados": run.derrotados, "elites": stats["elites"], "jefes": stats["jefes"], "capturas": run.capturas,
 		"minutos": run.tiempo / 60.0, "victoria": victoria}
-	var ganado := int(Meta.dinero_partida(s) * (1.0 + Config.f("progreso_mapa", "dinero_por_estrella") * waves.estrellas_extra()) * Contratos.pasiva("dinero") * float(dz.get("dinero_mult", 1.0)))
+	var ganado := int(Meta.dinero_partida(s) * (1.0 + Config.f("progreso_mapa", "dinero_por_estrella") * waves.estrellas_extra()) * Contratos.pasiva("dinero") * Contratos.temporal("dinero") * float(dz.get("dinero_mult", 1.0)))
 	var venta: int = objetos.valor_botin()
 	ganado += venta
 	Meta.sumar_dinero(ganado)

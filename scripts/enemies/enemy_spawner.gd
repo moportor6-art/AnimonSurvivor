@@ -1,5 +1,7 @@
 extends Node
 
+const Contratos := preload("res://scripts/meta/contratos.gd")
+
 const Meta := preload("res://scripts/meta/meta.gd")
 ## EnemySpawner: crea/recicla enemigos (pooling), los mueve, separa y gestiona el contacto con Trey.
 
@@ -90,7 +92,7 @@ func _opciones(id: String, clase: String, op: Dictionary) -> Dictionary:
 		r["comportamiento"] = "pasivo"
 	elif x < float(C["prob_ladron"]) + float(C["prob_pasivo"]) + float(C["prob_huye"]):
 		r["comportamiento"] = "huye"
-	if Data.tiene_perdido(id) and randf() < Config.f("perdidos", "prob") * (Config.f("ciclo", "noche_perdidos") if clima != null and clima.noche else 1.0):
+	if Data.tiene_perdido(id) and randf() < Config.f("perdidos", "prob") * Contratos.temporal("perdidos") * (Config.f("ciclo", "noche_perdidos") if clima != null and clima.noche else 1.0):
 		r["perdido"] = true
 	return r
 

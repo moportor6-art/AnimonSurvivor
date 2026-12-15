@@ -190,6 +190,8 @@ func _actualizar_campamento(delta: float) -> void:
 		Meta.sumar_dinero(dinero)
 		Meta.sumar("campamentos")
 		camp_estado = "conquistado"
+		if game.eventos != null:
+			game.eventos.campamento_conquistado(camp_pos)  # 0.19: beneficio temporal y tienda del campamento
 		musica = ""
 		game.mapa.campamento = Vector2.INF
 		aviso.emit("¡Campamento del escuadrón %s conquistado! (+%d)" % [camp["nombre"], dinero])

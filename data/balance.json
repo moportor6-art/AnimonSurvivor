@@ -919,5 +919,31 @@
   "agua_hondo": "12304e",
   "agua_claro": "214d75",
   "espuma": 1.0
+ },
+ "eventos_mapa": {
+  "activo": true,
+  "tienda_min": [
+   3,
+   11,
+   19,
+   26
+  ],
+  "tienda_seg": 120,
+  "tienda_radio": 80,
+  "tienda_objetos": 6,
+  "tienda_precio_mult": 1.0,
+  "regalo_prob": 0.35,
+  "candados": 2,
+  "candado_golpes": 4,
+  "flauta_prob": 0.5,
+  "flauta_radio": 340,
+  "flauta_seg": 6.0,
+  "teletransportes": 1,
+  "teleport_dist_min": 900,
+  "teleport_radio": 38,
+  "teleport_espera": 4.0,
+  "periodico_min": 6,
+  "periodico_xp": 40,
+  "tam_prop": 64
  }
 }

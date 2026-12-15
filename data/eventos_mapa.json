@@ -1,0 +1,1426 @@
+{
+ "tiendas": {
+  "general": [
+   {
+    "id": "bilia",
+    "precio": 1
+   },
+   {
+    "id": "pirite_flessibile",
+    "precio": 50
+   },
+   {
+    "id": "pozione",
+    "precio": 300
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 300
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "bilia_lost",
+    "precio": 800
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   }
+  ],
+  "altipetra": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "polpettino",
+    "precio": 1000
+   },
+   {
+    "id": "impanatigghi",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "arsilia": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "pappa",
+    "precio": 1000
+   },
+   {
+    "id": "cantucci",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "borgoiride": [
+   {
+    "id": "pozione",
+    "precio": 300
+   },
+   {
+    "id": "bilia",
+    "precio": 300
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   }
+  ],
+  "costalinda": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "patate_e_provola",
+    "precio": 1000
+   },
+   {
+    "id": "fagioli_e_cozze",
+    "precio": 1000
+   },
+   {
+    "id": "capresino",
+    "precio": 1000
+   },
+   {
+    "id": "casatiello",
+    "precio": 1000
+   },
+   {
+    "id": "maccarunata",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "magnolia": [
+   {
+    "id": "memo_pietra",
+    "precio": 1
+   },
+   {
+    "id": "attivascudo",
+    "precio": 1
+   },
+   {
+    "id": "polsiera_antica",
+    "precio": 1
+   },
+   {
+    "id": "clessidra_arcana",
+    "precio": 1
+   },
+   {
+    "id": "multisagoma",
+    "precio": 1
+   },
+   {
+    "id": "supercerotto",
+    "precio": 1
+   },
+   {
+    "id": "grangiubbotto",
+    "precio": 1
+   },
+   {
+    "id": "sparadice",
+    "precio": 1
+   },
+   {
+    "id": "radicannone",
+    "precio": 1
+   },
+   {
+    "id": "cartinfausta",
+    "precio": 1
+   },
+   {
+    "id": "cartenergica",
+    "precio": 1
+   },
+   {
+    "id": "cartardente",
+    "precio": 1
+   },
+   {
+    "id": "cartagelata",
+    "precio": 1
+   },
+   {
+    "id": "curamali",
+    "precio": 1
+   },
+   {
+    "id": "artiglio_selvaggio",
+    "precio": 1
+   },
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "carbonara",
+    "precio": 1000
+   },
+   {
+    "id": "cacio_e_pepe",
+    "precio": 1000
+   },
+   {
+    "id": "amatriciana",
+    "precio": 1000
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "zuccata",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "capricciosa",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "polpettino",
+    "precio": 1000
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "fagioli_e_cozze",
+    "precio": 1000
+   },
+   {
+    "id": "casatiello",
+    "precio": 1000
+   },
+   {
+    "id": "frutti_di_mare",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "revitalbacca_ex",
+    "precio": 5000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "memorenia": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "frutti_di_mare",
+    "precio": 1000
+   },
+   {
+    "id": "panellino",
+    "precio": 1000
+   },
+   {
+    "id": "salame_imperiale",
+    "precio": 1000
+   },
+   {
+    "id": "marinara",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "mirasilva": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "patate_e_cozze",
+    "precio": 1000
+   },
+   {
+    "id": "frittatino",
+    "precio": 1000
+   },
+   {
+    "id": "polpino",
+    "precio": 1000
+   },
+   {
+    "id": "tarallolci",
+    "precio": 1000
+   },
+   {
+    "id": "ortolana",
+    "precio": 1000
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "paradine": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "tortilla",
+    "precio": 1000
+   },
+   {
+    "id": "baby",
+    "precio": 1000
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "speranova": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "fuorisede",
+    "precio": 1000
+   },
+   {
+    "id": "salame_imperiale",
+    "precio": 1000
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ],
+  "voltar": [
+   {
+    "id": "bilia",
+    "precio": 150
+   },
+   {
+    "id": "bilanciastatua",
+    "precio": 150
+   },
+   {
+    "id": "magiamuleto",
+    "precio": 150
+   },
+   {
+    "id": "pelliccia_folta",
+    "precio": 150
+   },
+   {
+    "id": "pozione",
+    "precio": 250
+   },
+   {
+    "id": "dispel",
+    "precio": 300
+   },
+   {
+    "id": "repellente",
+    "precio": 500
+   },
+   {
+    "id": "pasta",
+    "precio": 500
+   },
+   {
+    "id": "pane",
+    "precio": 500
+   },
+   {
+    "id": "bilia_ex",
+    "precio": 1000
+   },
+   {
+    "id": "gamberi_cocktail",
+    "precio": 1000
+   },
+   {
+    "id": "spinaciata",
+    "precio": 1000
+   },
+   {
+    "id": "baci_di_dama",
+    "precio": 1000
+   },
+   {
+    "id": "focaccia",
+    "precio": 1000
+   },
+   {
+    "id": "lasagna",
+    "precio": 1000
+   },
+   {
+    "id": "bruschetta",
+    "precio": 1000
+   },
+   {
+    "id": "savoiardi",
+    "precio": 1000
+   },
+   {
+    "id": "margherita",
+    "precio": 1000
+   },
+   {
+    "id": "dispel_ex",
+    "precio": 1200
+   },
+   {
+    "id": "revitalbacca",
+    "precio": 1200
+   },
+   {
+    "id": "bilia_craft",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_experience",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_velox",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_scan",
+    "precio": 1500
+   },
+   {
+    "id": "bilia_felicis",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_mestus",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_furor",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_horrens",
+    "precio": 1800
+   },
+   {
+    "id": "bilia_sereum",
+    "precio": 1800
+   },
+   {
+    "id": "pozione_ex",
+    "precio": 2000
+   },
+   {
+    "id": "repellente_ex",
+    "precio": 5000
+   }
+  ]
+ },
+ "campamentos": {
+  "P09": {
+   "efecto": "xp",
+   "pct": 15,
+   "seg": 1800,
+   "texto": "Aumenta la EXP ganada un 15 %."
+  },
+  "P13": {
+   "efecto": "dano",
+   "pct": 20,
+   "seg": 300,
+   "texto": "Aumenta el daño infligido un 20 %."
+  },
+  "P05": {
+   "efecto": "perdidos",
+   "pct": 20,
+   "seg": 1800,
+   "texto": "Aumenta la probabilidad de encontrar un Animon perdido un 20 %."
+  },
+  "P18": {
+   "efecto": "xp",
+   "pct": 15,
+   "seg": 1800,
+   "texto": "Aumenta la EXP ganada un 15 %."
+  },
+  "P01": {
+   "efecto": "xp",
+   "pct": 10,
+   "seg": 1800,
+   "texto": "Aumenta la EXP ganada un 10 %."
+  },
+  "P25": {
+   "efecto": "captura",
+   "pct": 30,
+   "seg": 1800,
+   "texto": "Aumenta el índice de captura de Animon un 30 %."
+  },
+  "P23": {
+   "efecto": "botin",
+   "pct": 30,
+   "seg": 1800,
+   "texto": "Aumenta los objetos que dejan caer otros Animon un 30 %."
+  },
+  "P11": {
+   "efecto": "dinero",
+   "pct": 30,
+   "seg": 1800,
+   "texto": "Aumenta el dinero ganado un 30 %."
+  }
+ },
+ "periodico": {
+  "cabecera": "«La gaceta Lumen»",
+  "aviso": "¡Hay una nueva edición del periódico!",
+  "titulares": [
+   "¿Revueltas en los mares de Costa Linda por causa de los mares...?",
+   "¡Altipetra rompe una tradición centenaria!",
+   "¡Pueblo Iris en ruinas!",
+   "El sumo sacerdote de Mirasilva... ¡¿es un estafador?!",
+   "¡Intento de secuestro del heredero del trono de Mythos!",
+   "¡Varios miembros del consejo de Ciudad Arsilia acusados de corrupción!",
+   "¡Frustran un ataque terrorista en la central eléctrica de Ciudad Voltar!",
+   "¡Corazón del Edén cierra sus puertas! ¡El IIAA envía ayuda humanitaria a Ciudad Paradine!",
+   "¡Ataque en el corazón de Logos! Eminencia: «Caminamos con la cabeza alta».",
+   "El combate de Talea: ¡estos son los 10 finalistas!",
+   "Altipetra llora a su sacerdotisa. La capitana Elodie de luto.",
+   "Los miembros arrestados del consejo de Ciudad Arsilia se niegan a hablar.",
+   "La reconstrucción de Pueblo Iris va viento en popa. El IIAA: «Unidos avanzamos».",
+   "Incidente en palacio de Mirasilva: desaparece el sumo sacerdote.",
+   "Ciudad Paradine: retiran los cargos contra Corazón del Edén por falta de pruebas.",
+   "Comunicado de prensa de Blanco, el presidente del IIAA, en la plaza de Magnolia: «¡Pueblo Iris es el hogar de gente fuerte!».",
+   "Las exportaciones de Mirasilva crecen: «Una nueva era dorada para nuestra ciudad», dice el consejero Arbor.",
+   "¡Costa Linda está de celebración! Estas son las fechas de todos los eventos y festivales por venir.",
+   "Altipetra: uno de los siete misterios de Talea. Aún hoy en día, el anciano Burnori se niega a hacer declaraciones sobre su tierra.",
+   "Nueva alineación del escuadrón Lumen de Ciudad Arsilia: ¿el comienzo de una nueva era bajo un nuevo capitán?",
+   "Pueblo Iris: encuentran el cuerpo de Kapan. Blanco: «Un arqueólogo, científico y amigo».",
+   "¡Audiencia récord para Superjuguetes Superpoderosos: el tema de Anne encabeza las listas!",
+   "Ciudad Paradine: anunciadas cinco nuevas patentes de bilia. El IIAA es el nuevo socio mayoritario.",
+   "Animon inquietos en Ciudad Speranova: el capitán Darda invita al capitán Bucky para debatir posible innovaciones estratégicas.",
+   "Talea sumida en el caos en vísperas de la final.",
+   "¡Estos diez inventos de Ciudad Speranova te cambiarán la vida!",
+   "Crece la tensión entre Logos y Mythos por unos residuos. Los ciudadanos: «¡No somos vuestro vertedero!».",
+   "Últimos resultados de los combates: Memorenia contra Ciudad Arsilia 4–0, Altipetra contra Ciudad Paradine 2–2, Ciudad Speranova contra Ciudad Voltar 3–1.",
+   "Vigésimo quinto aniversario del IIAA, la compañía que cambió Talea.",
+   "El vicepresidente Marco: «Nuestra misión es la paz. Blanco nos inspira día a día».",
+   "Ciudad Voltar: el Babatúnel cerrado temporalmente por infestación de Animon.",
+   "Mythos: Nipo y Elodie anuncian un triatlón. ¡Surf, sandtracking y desafíos Lumen!",
+   "En profundidad: la dinastía real de Mythos. ¿Quién es el verdadero heredero al trono?",
+   "¡El juego de cartas intercambiables de Animon en el punto de mira tras el lanzamiento de su nueva expansión! Conocemos todos los detalles de la leyenda del «coleccionista errante».",
+   "El capitán Nipo captura a una famosa banda de cazadores furtivos en Costa Linda: «¡No permitiré que pongan nuestra ciudad en peligro!».",
+   "Memorenia devastadora. En profundidad: el poder de un equipo de siglos de antigüedad.",
+   "¡Hay una edición nueva de La gaceta Lumen! Echa un vistazo al tablón para leerla."
+  ],
+  "fotos": [
+   "res://assets/eventos/periodico_storia_01b.jpg",
+   "res://assets/eventos/periodico_varie_fountain.jpg",
+   "res://assets/eventos/periodico_storia_01a.jpg",
+   "res://assets/eventos/periodico_varie_taleamap.jpg",
+   "res://assets/eventos/periodico_bad_01.jpg",
+   "res://assets/eventos/periodico_generic_1b.jpg",
+   "res://assets/eventos/periodico_varie_memorenia.jpg",
+   "res://assets/eventos/periodico_generic_08.jpg",
+   "res://assets/eventos/periodico_generic_08b.jpg",
+   "res://assets/eventos/periodico_citta_02b.jpg",
+   "res://assets/eventos/periodico_storia_02.jpg",
+   "res://assets/eventos/periodico_bad_02.jpg",
+   "res://assets/eventos/periodico_citta_02c.jpg",
+   "res://assets/eventos/periodico_citta_03.jpg",
+   "res://assets/eventos/periodico_storia_03.jpg",
+   "res://assets/eventos/periodico_varie_bins.jpg",
+   "res://assets/eventos/periodico_generic_9.jpg",
+   "res://assets/eventos/periodico_varie_suviuspeak.jpg",
+   "res://assets/eventos/periodico_varie_area11.jpg",
+   "res://assets/eventos/periodico_storia_04.jpg",
+   "res://assets/eventos/periodico_citta_04.jpg",
+   "res://assets/eventos/periodico_bad_03.jpg",
+   "res://assets/eventos/periodico_generic_06a.jpg",
+   "res://assets/eventos/periodico_storia_05.jpg",
+   "res://assets/eventos/periodico_hpbar.jpg",
+   "res://assets/eventos/periodico_citta_09.jpg",
+   "res://assets/eventos/periodico_generic_02b.jpg",
+   "res://assets/eventos/periodico_generic_02.jpg",
+   "res://assets/eventos/periodico_uovo.jpg",
+   "res://assets/eventos/periodico_varie_ruins.jpg",
+   "res://assets/eventos/periodico_generic_4.jpg",
+   "res://assets/eventos/periodico_varie_area22.jpg",
+   "res://assets/eventos/periodico_storia_06.jpg",
+   "res://assets/eventos/periodico_citta_06.jpg",
+   "res://assets/eventos/periodico_generic_1e.jpg",
+   "res://assets/eventos/periodico_generic_1a.jpg",
+   "res://assets/eventos/periodico_generic_1f.jpg",
+   "res://assets/eventos/periodico_bad_04.jpg",
+   "res://assets/eventos/periodico_storia_07.jpg",
+   "res://assets/eventos/periodico_citta_07.jpg",
+   "res://assets/eventos/periodico_almyuna.jpg",
+   "res://assets/eventos/periodico_cocopa.jpg",
+   "res://assets/eventos/periodico_toxigall.jpg",
+   "res://assets/eventos/periodico_deniuli.jpg",
+   "res://assets/eventos/periodico_generic_05b_alt.jpg",
+   "res://assets/eventos/periodico_generic_05a.jpg",
+   "res://assets/eventos/periodico_citta_08a.jpg",
+   "res://assets/eventos/periodico_citta_08b.jpg",
+   "res://assets/eventos/periodico_storia_08.jpg",
+   "res://assets/eventos/periodico_bad_05.jpg",
+   "res://assets/eventos/periodico_storia_09.jpg",
+   "res://assets/eventos/periodico_bad_06.jpg",
+   "res://assets/eventos/periodico_varie_backer.jpg"
+  ]
+ },
+ "textos": {
+  "SHOP_LABEL": "Tienda",
+  "SHOP_THANKS_TEXT": "¡Gracias por tu compra!",
+  "SHOP_PLEASURE_TEXT": "¡Pues claro! {0}, ¿has dicho? ¿Cuántas unidades quieres?",
+  "TELEPORT_BUTTON_PROMPT": "Teletransportar",
+  "SHOP_BONUS_MESSAGE": "Aquí tienes un regalito. ¡Invita la casa!",
+  "flauta_nombre": "Flauta mística"
+ }
+}

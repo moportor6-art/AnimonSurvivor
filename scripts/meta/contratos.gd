@@ -72,6 +72,12 @@ static func n_personajes() -> int:
 	return n
 
 ## Multiplicador o suma de la pasiva del personaje elegido
+## 0.19: beneficios temporales de la partida (campamento conquistado): {clave: multiplicador}
+static var temporales := {}
+
+static func temporal(k: String) -> float:
+	return float(temporales.get(k, 1.0))
+
 static func pasiva(k: String, def := 1.0) -> float:
 	return float(pj(personaje).get("pasiva", {}).get(k, def))
 

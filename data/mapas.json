@@ -22,7 +22,9 @@
    "region": "",
    "dificultad": 1,
    "nivel_extra": 0,
-   "pv_mult": 1.0
+   "pv_mult": 1.0,
+   "tienda": "general",
+   "campamento": "P09"
   },
   {
    "id": "ruta1",
@@ -62,7 +64,9 @@
      0.538,
      0.222
     ]
-   }
+   },
+   "tienda": "borgoiride",
+   "campamento": "P01"
   },
   {
    "id": "ruta5",
@@ -109,7 +113,9 @@
      0.551,
      0.157
     ]
-   }
+   },
+   "tienda": "magnolia",
+   "campamento": "P05"
   },
   {
    "id": "ruta18",
@@ -153,7 +159,9 @@
      0.62,
      0.24
     ]
-   }
+   },
+   "tienda": "voltar",
+   "campamento": "P18"
   },
   {
    "id": "ruta14",
@@ -197,7 +205,9 @@
      0.49,
      0.33
     ]
-   }
+   },
+   "tienda": "memorenia",
+   "campamento": "P13"
   }
  ],
  "dificultades": [

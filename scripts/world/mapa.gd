@@ -255,6 +255,13 @@ func golpe_holoken(pos: Vector2, radio: float, poder: int) -> void:
 	for it in interactuables:
 		if not it["vivo"] or it["pos"].distance_to(pos) > radio + 20.0:
 			continue
+		# 0.19: los props de los eventos (candados, teletransportes) llevan su poder y avisan si no es el suyo
+		if it.has("poder"):
+			if poder == int(it["poder"]):
+				interactuado.emit(it["tipo"], it["pos"])
+			elif poder != 0:
+				interactuado.emit(it["tipo"] + "_fallo", it["pos"])
+			continue
 		var ok: bool = (it["tipo"] == "cristal" and poder == 5) or (it["tipo"] == "bomba" and poder == 9) or (it["tipo"] == "ventilador" and poder == 3)
 		if ok:
 			it["vivo"] = it["tipo"] == "ventilador"

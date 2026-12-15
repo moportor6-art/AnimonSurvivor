@@ -1,5 +1,51 @@
 # Changelog de Animon Survivor
 
+## 0.19 — Eventos en el mapa (llega como parche)
+
+Datos sacados del cliente original: acciones `ShopAction` de los grafos de eventos, `CampData`, los modelos `SM_Potere_Holoken_Antico_Pedana` y `SM_Potere_Holoken_Anomalo_Teleport`, y los textos en español de la localización oficial. Herramienta: `tools/eventos/compilar_mapa.py`.
+
+### Tienda Lumen
+- En los minutos **3, 11, 19 y 26** aparece un **Lumen vendedor** cerca de Trey durante 2 minutos, con el letrero «Tienda». Al acercarte se abre la tienda.
+- Vende **6 productos de la tienda original de la región de la zona**, a su **precio original** y pagando con el **dinero del juego**. La lista incluye consumibles, Bilias, comida, objetos de entrenamiento, equipables y piritas (los ingredientes y materiales no, porque en el survivor solo se venden).
+  - Zona 01: Borgo Iride.
+  - Zona 05: Magnolia.
+  - Zona 18: Voltar.
+  - Zona 14: Memorenia.
+- A veces la casa invita: «Aquí tienes un regalito. ¡Invita la casa!».
+- Textos y sonido de compra originales.
+
+### Beneficio temporal del campamento
+- Al conquistar el campamento de escuadrón llega su **beneficio original** (`CampData`), con su texto. Además aparece una tienda junto al campamento con regalo de la casa.
+  - Zona 01: +10 % de EXP durante 30 min.
+  - Zona 05: +20 % de Animon perdidos durante 30 min.
+  - Zona 18: +15 % de EXP durante 30 min.
+  - Zona 14: +20 % de daño durante 5 min.
+- El resto de efectos originales también funcionan: captura, botín y dinero.
+
+### Candados ancestrales y teletransportes
+- **2 candados ancestrales** por mapa (pedestal original con sus 4 números). Cada golpe del Holoken con el **poder Ancestral** enciende un número, con los sonidos originales de acierto y fallo. Al cuarto se abre y deja un **cofre de élite**. Con otro poder, avisa de qué poder necesita.
+- **Una pareja de teletransportes anómalos** lejos uno del otro. El **poder Anómalo** los enciende y, al pisar uno, Trey aparece en el otro.
+- **Flauta mística:** al abrir un candado, a veces suena su melodía y duerme 6 s a los Animon de alrededor (los jefes no). En el original es un objeto de la historia: esto es una adaptación.
+
+### «La gaceta Lumen»
+- En el minuto 6 aparece el **periódico** en el suelo. Al recogerlo se lee un **titular original** (37) con una **foto original** de los periódicos del juego (53), y da algo de EXP.
+
+### Minimapa
+- Marcas de la tienda, los candados, los teletransportes (encendidos o no) y el periódico.
+
+### Configuración
+- Todo en `balance.json > eventos_mapa`: minutos de la tienda, objetos, precios, regalo, candados, golpes, Flauta, teletransportes, periódico.
+- En `data/mapas.json`, cada zona dice qué tienda (`tienda`) y qué campamento (`campamento`) usa.
+
+### Pruebas
+- Nueva `tools/pruebas/eventos_mapa_prueba.gd`: partida real en las zonas 01, 05 y 14 sin fallos. Comprueba que la tienda se abre, que comprar cobra, que el beneficio se aplica y se retira, el candado (solo con el poder Ancestral) y su cofre, el teletransporte de ida, el periódico y las marcas.
+- `jefes_economia_unidad.gd` 8/8 y bot de 7 min sin errores.
+
+### Pendiente
+- Las posiciones de candados y teletransportes son aleatorias, porque las de las zonas originales no se han extraído.
+- La Flauta es una adaptación.
+- Los candados y teletransportes necesitan los poderes Ancestral y Anómalo del Holoken (se compran en la tienda permanente), como en el original.
+
 ## 0.18.2 — Mapas en 3D, acabado (llega como parche)
 
 Hecho comparando con 51 capturas del juego original (`docs/referencias_3d/`) y el cliente de LumenTale.

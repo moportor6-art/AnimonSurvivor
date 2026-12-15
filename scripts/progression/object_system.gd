@@ -1,6 +1,7 @@
 extends Node
 
 const Meta := preload("res://scripts/meta/meta.gd")
+const Contratos := preload("res://scripts/meta/contratos.gd")
 ## ObjectSystem: objetos originales de LumenTale (data/objetos.json, extraídos de ItemData).
 ## - Consumibles: Pociones (cura), Revitabayas (revivir), Disolventes (quitar estados negativos),
 ##   Repelentes (alejar enemigos) y frutas (mejora permanente de una estadística).
@@ -558,7 +559,7 @@ func _instascudo(m) -> void:
 func _cofres(delta: float) -> void:
 	_cofre_t -= delta
 	if _cofre_t <= 0.0:
-		_cofre_t = cfg("cofre_cada_seg") / Meta.bono("botin")
+		_cofre_t = cfg("cofre_cada_seg") / (Meta.bono("botin") * Contratos.temporal("botin"))
 		var rango: Array = Config.seccion("objetos")["cofre_distancia"]
 		var pos: Vector2 = tamer.global_position + Vector2.RIGHT.rotated(randf() * TAU) * randf_range(float(rango[0]), float(rango[1]))
 		if mapa != null and mapa.activo:
@@ -573,7 +574,7 @@ func al_derrotar(info: Dictionary) -> void:
 	# botín original de cada especie (ItemDropInfos: Piritas y objetos de entrenamiento)
 	var B := Config.seccion("botin_especie")
 	var tabla: Array = Data.animon[info["id"]].get("botin", [])
-	if not tabla.is_empty() and randf() < float(B.get(info["clase"], 0.0)) * Meta.bono("botin"):
+	if not tabla.is_empty() and randf() < float(B.get(info["clase"], 0.0)) * Meta.bono("botin") * Contratos.temporal("botin"):
 		for i in (int(B["cant_jefe"]) if info["clase"] == "jefe" else 1):
 			var dr: Dictionary = tabla[randi() % tabla.size()]
 			if Data.objetos.has(dr["objeto"]):
@@ -584,14 +585,14 @@ func al_derrotar(info: Dictionary) -> void:
 		"elite":
 			if randf() < cfg("prob_memo_elite"):
 				loot.soltar("objeto", pos + Vector2(-20, 0), 0, "memo_pietra")
-			if randf() < cfg("cofre_prob_elite") * Meta.bono("botin"):
+			if randf() < cfg("cofre_prob_elite") * Meta.bono("botin") * Contratos.temporal("botin"):
 				soltar_cofre(pos + Vector2(0, 20), "elite")
 		_:
-			if randf() < cfg("prob_material_comun") * Meta.bono("botin"):
+			if randf() < cfg("prob_material_comun") * Meta.bono("botin") * Contratos.temporal("botin"):
 				var mid := _sortear(["material", "ingrediente"])
 				if mid != "":
 					loot.soltar("objeto", pos + Vector2(8, 0), 0, mid)
-			if randf() < cfg("prob_objeto_comun") * Meta.bono("botin"):
+			if randf() < cfg("prob_objeto_comun") * Meta.bono("botin") * Contratos.temporal("botin"):
 				var id := _sortear(["consumible"])
 				if id != "":
 					loot.soltar("objeto", pos + Vector2(-8, 0), 0, id)

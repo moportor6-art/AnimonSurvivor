@@ -5,6 +5,7 @@ extends Control
 
 var mapa = null
 var clima = null
+var eventos = null  # 0.19
 var tamer = null
 var spawner = null
 var loot = null
@@ -102,6 +103,13 @@ func _draw() -> void:
 		qc += c
 		draw_colored_polygon(PackedVector2Array([qc + Vector2(0, -7), qc + Vector2(7, 0), qc + Vector2(0, 7), qc + Vector2(-7, 0)]), Color(1, 0.55, 0.1))
 		draw_polyline(PackedVector2Array([qc + Vector2(0, -7), qc + Vector2(7, 0), qc + Vector2(0, 7), qc + Vector2(-7, 0), qc + Vector2(0, -7)]), Color.WHITE, 1.5)
+	# 0.19: eventos del mapa (tienda, candados, teletransportes, periódico)
+	if eventos != null and eventos.activo:
+		for mk in eventos.marcas():
+			var q: Vector2 = c + _a_mini(mk[0], centro)
+			if q.distance_to(c) < r - 5:
+				draw_circle(q, 4.5, Color(0, 0, 0, 0.6))
+				draw_circle(q, 3.2, mk[1])
 	# cofres y élites
 	if loot != null:
 		for p in loot.activos:
