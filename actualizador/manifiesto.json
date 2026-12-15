@@ -1,20 +1,20 @@
 {
- "version": "0.8",
+ "version": "0.9",
  "base_apk": "0.3",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-14",
- "notas": "0.8: Holoken de Trey (lanzamiento y 13 poderes originales), rasgos originales, dinero, tienda permanente, logros originales, desbloqueos y Animonpedia",
+ "notas": "0.9: Holotabla, Codificador de EXP, Reliquia mística, modo bilia, Holoken por tienda, skills a elección, Memopiedra, Piritas y botín",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.8.pck",
-  "tam": 2803568,
-  "sha256": "a6ad4db9d5910ac08921304d9ef07cbd4a7952bffc2258798bae3177988d3e87"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.9.pck",
+  "tam": 3740208,
+  "sha256": "f6b5a95b0657213322774e5b181c506fdb8e2b75bcbdff5c2f736c21796f2836"
  },
  "apk": {
-  "version": "0.8",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.8/AnimonSurvivor-0.8.apk"
+  "version": "0.9",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.9/AnimonSurvivor-0.9.apk"
  },
  "windows": {
-  "version": "0.8",
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.8/AnimonSurvivor-0.8-windows.zip"
+  "version": "0.9",
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/0.9/AnimonSurvivor-0.9-windows.zip"
  }
 }
