@@ -24,6 +24,9 @@ var sector := 0
 var n_sectores := 1
 var limite := 1 << 30
 var _borde := PackedVector2Array()
+var vista3d := false
+var _alt: Image = null
+var _alt_k := 0.0
 var campamento := Vector2.INF  # 0.15: campamento de escuadrón Lumen (minimapa)
 
 func cargar(id: String) -> void:
@@ -38,12 +41,21 @@ func cargar(id: String) -> void:
 	cel_px = float(datos["cel"]) * float(datos["ppu"])
 	tam = Vector2(float(datos["ancho"]), float(datos["alto"]))
 	z_index = -2
-	for t in datos["teselas"]:
+	# 0.18: vista 3D (suelo horneado en oblicua) si el mapa la tiene y está activada
+	vista3d = load("res://scripts/world/vista3d.gd").disponible(datos)
+	var tes: Array = datos["vista3d"]["teselas"] if vista3d else datos["teselas"]
+	for t in tes:
 		var s := Sprite2D.new()
 		s.texture = Data.tex(dir + t[0])
 		s.centered = false
 		s.position = Vector2(float(t[1]), float(t[2]))
+		s.set_meta("sin_altura", true)
 		add_child(s)
+	if vista3d:
+		var ia: Image = Data.tex(dir + str(datos["vista3d"]["alturas"])).get_image()
+		ia.convert(Image.FORMAT_L8)
+		_alt = ia
+		_alt_k = float(datos["vista3d"]["cizalla"]) * float(datos["ppu"])
 	var img: Image = Data.tex(dir + "colision.png").get_image()
 	img.convert(Image.FORMAT_L8)
 	rw = img.get_width()
@@ -51,6 +63,19 @@ func cargar(id: String) -> void:
 	rejilla = img.get_data()
 	_mini = Data.tex(dir + "mini.jpg")
 	activo = true
+
+## 0.18: desplazamiento vertical en pantalla por la altura del suelo (vista 3D); 0 en 2D
+func elevacion(p: Vector2) -> float:
+	if _alt == null:
+		return 0.0
+	var V: Dictionary = datos["vista3d"]
+	var x := clampi(int(p.x / tam.x * _alt.get_width()), 0, _alt.get_width() - 1)
+	var y := clampi(int(p.y / tam.y * _alt.get_height()), 0, _alt.get_height() - 1)
+	var h: float = float(V["h_min"]) + _alt.get_pixel(x, y).r * (float(V["h_max"]) - float(V["h_min"]))
+	var c: float = float(V.get("corte", 1000.0))
+	if h > c:
+		h = c + (h - c) * float(V.get("pendiente", 1.0))
+	return h * _alt_k
 
 func minimapa() -> Texture2D:
 	return _mini

@@ -608,14 +608,14 @@
  },
  "skills_enemigas": {
   "normal_cada": [7.0, 14.0],
-  "normal_prob": 0.2,
-  "normal_dano": 0.45,
+  "normal_prob": 0.15,
+  "normal_dano": 0.4,
   "alcance": 330,
   "embestida_alcance": 120,
   "embestida_vel": 380,
   "zona_radio": 42,
   "zona_aviso": 0.9,
-  "zona_mult": 0.9,
+  "zona_mult": 0.8,
   "abanico": 0.7
  },
  "elite_hab": {

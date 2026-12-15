@@ -14,6 +14,7 @@ const DEFECTO := {
 	"vegetacion": "alta",
 	"clima_intensidad": 0.7,
 	"sacudida_intensidad": 0.4,
+	"vista3d": true,
 	"objetos_auto": true,
 	"auto_skills": true,
 	"cambio_inteligente": false,

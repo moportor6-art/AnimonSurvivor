@@ -225,8 +225,6 @@ func usar_skill(e, mult := 1.0, extra := 1.0) -> void:
 	var n := 1
 	var poder := int(s.get("poder", 60))
 	if poder >= 90:
-		n = 5
-	elif poder >= 60:
 		n = 3
 	n = int(round(n * extra)) | 1
 	var ab: float = float(R["abanico"]) * (1.0 if n > 1 else 0.0)

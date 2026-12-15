@@ -1,5 +1,22 @@
 # Changelog de Animon Survivor
 
+## 0.18 — Mapas en 3D, primera parte (llega como parche)
+
+### Vista 3D (vista inclinada como LumenTale)
+- Las **4 zonas** (01, 05, 14 y 18) se ven ahora **inclinadas, con relieve**: los **acantilados y sus paredes**, puentes con barandillas, escaleras, farolas, rocas, muros y torres de la Fortaleza se ven **de lado**, como en el original, en lugar de desde arriba.
+- Se hornean desde la **malla 3D original** de cada zona con sus materiales (acantilados toon, caminos, bordes de hierba) y una **cámara cenital con cizalla**, así que el mapa encaja exactamente con las colisiones de siempre: no cambia por dónde se puede andar.
+- **Agua nueva** azul con reflejos suaves (antes casi blanca).
+- **Trey, el equipo, los enemigos, los árboles, la hierba, los objetos y los proyectiles suben y bajan con el terreno**: al cruzar un puente o subir a una meseta se dibujan a la altura del suelo (shader de altura con `alturas.png` de cada zona). La cámara también sube con Trey.
+- Lo muy alto (la torre de la Fortaleza) se comprime para que no tape media pantalla.
+- Opción **Gráficos › Mapas en 3D** (activada por defecto). Apagada, vuelven los mapas cenitales de antes.
+- Herramienta `tools/hornear/hornear3d.gd` documentada en `tools/hornear/LEEME.md`.
+
+### Ajuste
+- Skills enemigas algo más suaves (menos abanicos de 5 balas y menos daño de las zonas): la 0.17.1 se pasaba de difícil a partir del minuto 4.
+
+### Pruebas
+- Nueva `_test/vista3d.gd` 13/13 (teselas y alturas de las 4 zonas, relieve, opción 2D, shader en el mundo, suelo fijo, balas por vértice). El resto sin fallos.
+
 ## 0.17.1 — Menús con scroll, sin temblor, Moka de Ales y skills enemigas (llega como parche)
 
 ### Menús

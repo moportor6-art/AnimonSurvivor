@@ -232,6 +232,8 @@ func _crear_sistemas() -> void:
 	companions.skillfx = skillfx
 	habilidades.skillfx = skillfx
 	skillfx.camara.connect(_camara_fx)
+	if mapa.vista3d:
+		load("res://scripts/world/vista3d.gd").aplicar(mundo, mapa, [habilidades])
 	_destello = ColorRect.new()
 	_destello.color = Color(1, 1, 1, 0)
 	_destello.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -393,6 +395,9 @@ func _sectores() -> void:
 ## Fuentes, Holoken contra objetos del mapa, granizo y autoguardado
 func _mundo(delta: float) -> void:
 	_sectores()
+	if mapa.vista3d:
+		# la cámara sigue a Trey también cuando sube a una meseta o un puente
+		camara.position.y = lerpf(camara.position.y, -mapa.elevacion(tamer.global_position), clampf(delta * 6.0, 0.0, 1.0))
 	_t_sin_sacudida -= delta
 	_t_sin_destello -= delta
 	if _sacudida > 0.0:

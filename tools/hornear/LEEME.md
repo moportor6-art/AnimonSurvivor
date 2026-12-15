@@ -11,3 +11,10 @@ Herramientas usadas para pasar las zonas 3D del cliente de LumenTale a mapas 2D 
 
 Las salidas van a `assets/mapas/<id>/` (suelo partido en teselas de 2048 px + `mini.jpg` para el minimapa).
 Limitación conocida: la vegetación instanciada por GPU (hierba y árboles) no sale en el horneado; los árboles sí bloquean por sus colliders.
+
+## Vista 3D (0.18)
+`hornear3d.gd` hornea el suelo en proyección oblicua (cámara cenital + cizalla en el shader: z' = z − f(y)·cizalla,
+con f comprimiendo lo que pasa de `corte`). Ejemplo para la Zona 01:
+`xvfb-run -a godot --path proj --rendering-driver opengl3 -s hornear3d.gd -- --gltf p01/mapa_i.gltf --mats p01 --out z3d.png --x0 -150 --z0 -160 --x1 160 --z1 95 --ppu 24 --tile 1000 --cizalla 0.7 --lado 0.8 --corte 10 --pend 0.3`
+Luego se corta en teselas `s3d_X_Y.jpg` de 2048 px y se exporta `alturas.png` (rejilla_h suavizada, 8 bits) y el bloque
+`vista3d` de `mapa.json` (teselas, alturas, h_min, h_max, cizalla, corte, pendiente).
