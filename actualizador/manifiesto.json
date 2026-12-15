@@ -1,13 +1,13 @@
 {
- "version": "0.17",
+ "version": "0.17.1",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Historia capítulo 1 (32 escenas originales, cinemáticas, tutoriales, 5 combates), Lumen rivales y campamentos de escuadrón",
+ "notas": "Menús con scroll y arrastre táctil, sin temblor de pantalla, Moka de Ales y skills enemigas originales",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.17.pck",
-  "tam": 127298752,
-  "sha256": "44243de2df32ee2c6986bffc6bd8913046df98af0c7b2c14124e1087e1795dad"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.17.1.pck",
+  "tam": 127336704,
+  "sha256": "f95518957087a278dc3fca7da6c0129a96ec4d1b58025923150cd2dc149a97e1"
  },
  "apk": {
   "version": "0.12",
