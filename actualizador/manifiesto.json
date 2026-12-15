@@ -1,13 +1,13 @@
 {
- "version": "1.1.4",
+ "version": "1.1.5",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "1.1.4: vista 3D de los mapas de Magnolia",
+ "notas": "1.1.5: Club Lumen, Estadio y AARI",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.4.pck",
-  "tam": 324357680,
-  "sha256": "a155b3298457a9b0f3c0f5a5417f42bc7ae0ac6c52b4fc668be332eab2378957"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.5.pck",
+  "tam": 339632928,
+  "sha256": "576c3aadfe8530e54f759e0a2cce19d5293f0b0480812e569641f3ae89688156"
  },
  "apk": {
   "version": "0.12",
