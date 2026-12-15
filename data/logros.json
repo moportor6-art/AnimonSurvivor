@@ -157,8 +157,8 @@
    "id": "DEFEAT_BLUMESTER_SOUTH",
    "nombre": "El Sol",
    "desc": "Lucha y gana en una batalla contra Blumester.",
-   "nota": "Derrota a Blumester como jefe o élite",
-   "contador": "jefe_blumester",
+   "nota": "Derrota a Blumester en su forma Sur (cambio de fase) como jefe o élite",
+   "contador": "jefe_blumester_s",
    "objetivo": 1,
    "rareza": 1
   },
@@ -197,6 +197,96 @@
    "contador": "especies_registradas",
    "objetivo": -1,
    "rareza": 2
+  },
+  {
+   "id": "DEFEAT_ANIMON_SOUL",
+   "nombre": "Primer encuentro",
+   "desc": "Derrota o captura a un Animon evanescente.",
+   "nota": "",
+   "contador": "evanescentes",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "DEFEAT_SOUL_25",
+   "nombre": "Disuasión espectral",
+   "desc": "Derrota o captura a 25 Animon evanescentes.",
+   "nota": "",
+   "contador": "evanescentes",
+   "objetivo": 25,
+   "rareza": 1
+  },
+  {
+   "id": "DEFEAT_SOUL_50",
+   "nombre": "El Lumen definitivo",
+   "desc": "Derrota o captura a 50 Animon evanescentes.",
+   "nota": "",
+   "contador": "evanescentes",
+   "objetivo": 50,
+   "rareza": 2
+  },
+  {
+   "id": "OBTAIN_LOST",
+   "nombre": "Una vez en la vida",
+   "desc": "Captura a un Animon perdido.",
+   "nota": "",
+   "contador": "perdidos",
+   "objetivo": 1,
+   "rareza": 2
+  },
+  {
+   "id": "FELICIS_USE",
+   "nombre": "Exultante",
+   "desc": "Usa el rasgo Felicis 20 veces.",
+   "nota": "Activa el rasgo Felicis de tus Animon 20 veces",
+   "contador": "rasgo_felicis",
+   "objetivo": 20,
+   "rareza": 1
+  },
+  {
+   "id": "MESTUS_USE",
+   "nombre": "En el vertedero",
+   "desc": "Usa el rasgo Mestus 20 veces.",
+   "nota": "Activa el rasgo Mestus de tus Animon 20 veces",
+   "contador": "rasgo_mestus",
+   "objetivo": 20,
+   "rareza": 1
+  },
+  {
+   "id": "FUROR_USE",
+   "nombre": "Frenesí",
+   "desc": "Usa el rasgo Furor 20 veces.",
+   "nota": "Activa el rasgo Furor de tus Animon 20 veces",
+   "contador": "rasgo_furor",
+   "objetivo": 20,
+   "rareza": 1
+  },
+  {
+   "id": "HORRENS_USE",
+   "nombre": "Terror",
+   "desc": "Usa el rasgo Horrens 20 veces.",
+   "nota": "Activa el rasgo Horrens de tus Animon 20 veces",
+   "contador": "rasgo_horrens",
+   "objetivo": 20,
+   "rareza": 1
+  },
+  {
+   "id": "SEREUM_USE",
+   "nombre": "Nirvana",
+   "desc": "Usa el rasgo Sereum 20 veces.",
+   "nota": "Activa el rasgo Sereum de tus Animon 20 veces",
+   "contador": "rasgo_sereum",
+   "objetivo": 20,
+   "rareza": 1
+  },
+  {
+   "id": "DEFEAT_BLUMESTER_NORTH",
+   "nombre": "Templanza",
+   "desc": "Lucha y gana en una batalla contra Blumester.",
+   "nota": "Derrota a Blumester en su forma Norte (la de siempre; como jefe cambia a Sur en su última fase, así que sirve como élite)",
+   "contador": "jefe_blumester_base",
+   "objetivo": 1,
+   "rareza": 1
   },
   {
    "id": "LUMENTALE_ALL",

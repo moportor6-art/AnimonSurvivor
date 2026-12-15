@@ -498,7 +498,15 @@
   "bilia_velox": 2.0,
   "bilia_velox_min": 5,
   "bilia_experience": 1.0,
-  "bilia_experience_niveles": 3
+  "bilia_experience_niveles": 3,
+  "bilia_felicis": 1.0,
+  "bilia_mestus": 1.0,
+  "bilia_furor": 1.0,
+  "bilia_horrens": 1.0,
+  "bilia_sereum": 1.0,
+  "bilia_lost": 10.0,
+  "bilia_lost_normal": 0.2,
+  "perdido_sin_bilia_perdida": 0.3
  },
  "cambio_inteligente": {
   "peso_stats": 1.0,
@@ -510,5 +518,165 @@
   "sinergia": 0.05,
   "umbral": 0.05,
   "proteger_inicial": true
+ },
+ "arquetipos": {
+  "rapido": {
+   "pv_mult": 0.7,
+   "vel_mult": 1.5,
+   "color": "9fe8ff",
+   "prob": 0.12,
+   "agi_min": 70
+  },
+  "resistente": {
+   "pv_mult": 1.9,
+   "vel_mult": 0.8,
+   "escala": 1.12,
+   "color": "c9b28a",
+   "prob": 0.1,
+   "def_min": 75
+  },
+  "curandero": {
+   "color": "8dff9c",
+   "prob": 0.08,
+   "cura_pct": 0.12,
+   "radio": 120,
+   "cada": 4.0
+  },
+  "distancia": {
+   "color": "ffb3f0",
+   "prob": 0.12,
+   "cada": 2.6,
+   "vel_bala": 190,
+   "dano_mult": 0.8
+  },
+  "explosivo": {
+   "color": "ff8a4a",
+   "prob": 0.07,
+   "radio": 62,
+   "dano_mult": 2.2,
+   "activar": 34,
+   "tipos": [
+    9,
+    5,
+    2
+   ]
+  },
+  "invocador": {
+   "color": "c99bff",
+   "prob": 0.05,
+   "cada": 8.0,
+   "cantidad": 3,
+   "tipos": [
+    4,
+    10,
+    6
+   ]
+  }
+ },
+ "arquetipos_ia": {
+  "desde_min": 1.0,
+  "prob_por_min": 0.012,
+  "prob_max": 0.45,
+  "distancia_min": 150,
+  "distancia_max": 230,
+  "huir_umbral": 0.3,
+  "huir_seg": 3.0
+ },
+ "comportamientos": {
+  "prob_huye": 0.15,
+  "prob_pasivo": 0.06,
+  "prob_ladron": 0.02,
+  "ladron_radio": 260,
+  "ladron_toma": 40,
+  "ladron_bonus": 1.5,
+  "pasivo_captura_mult": 1.6,
+  "manada_cada_seg": 55,
+  "manada_desde_seg": 120,
+  "manada_cantidad": [
+   4,
+   7
+  ],
+  "despawn_huidos": 700
+ },
+ "elite_hab": {
+  "cada": 5.0,
+  "rafaga": 5,
+  "abanico": 0.9,
+  "embestida_vel": 420,
+  "embestida_seg": 0.6,
+  "buff_seg": 6
+ },
+ "jefe_fases": {
+  "defecto": 3,
+  "vel_por_fase": 0.12,
+  "dano_por_fase": 0.2,
+  "invocar": 4,
+  "onda_radio": 150,
+  "onda_empuje": 360,
+  "anillo_balas": 12,
+  "anillo_cada": 6.0,
+  "magma_max": 0.6,
+  "magma_por_seg": 0.01,
+  "desenvaine_mult": 1.5
+ },
+ "jefes_originales": {
+  "knequital": {
+   "fases": 4,
+   "rasgo": "Draw"
+  },
+  "blumester": {
+   "fases": 4,
+   "rasgo": "PhaseSwitch",
+   "forma_fase": "s"
+  },
+  "morsiver": {
+   "fases": 4,
+   "rasgo": "MagmaHeart"
+  }
+ },
+ "segador": {
+  "especie": "ghorious",
+  "tras_seg": 60,
+  "vel": 60,
+  "aceleracion": 4,
+  "dano": 9999,
+  "escala": 2.6
+ },
+ "evanescentes": {
+  "desde_seg": 180,
+  "cada_seg": 95,
+  "vida_seg": 25,
+  "xp_mult": 4,
+  "cantidad": 1
+ },
+ "perdidos": {
+  "prob": 0.004,
+  "xp_mult": 3,
+  "bilia_seguro": true
+ },
+ "formas_alternativas": {
+  "prob": 0.35
+ },
+ "botin_especie": {
+  "normal": 0.006,
+  "elite": 0.25,
+  "jefe": 1.0,
+  "cant_jefe": 2
+ },
+ "atributos": {
+  "lista": [
+   "felicis",
+   "mestus",
+   "furor",
+   "horrens",
+   "sereum"
+  ],
+  "prob_rasgo": 0.15,
+  "felicis_cura": 0.03,
+  "mestus_pv": 0.05,
+  "mestus_mult": 1.4,
+  "furor_mult": 1.5,
+  "equilibrio_por_atributo": 0.03,
+  "bilia_atributo_mult": 3.0
  }
 }

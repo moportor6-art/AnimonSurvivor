@@ -28,8 +28,9 @@ func setup(p_tipo: String, p_valor: float, p_especie := "", p_nivel := 1) -> voi
 			_spr.texture = Data.tex("res://assets/items/exp.png")
 			_actualizar_xp()
 		"bilia":
-			_spr.texture = Data.tex("res://assets/items/bilia.png")
-			_spr.scale = Vector2.ONE * 0.38
+			# valor 1 = Bilia de un Animon perdido (icono original de la Bilia perdida)
+			_spr.texture = Data.tex("res://assets/items/obj/bilia_lost.png" if valor > 0.5 else "res://assets/items/bilia.png")
+			_spr.scale = Vector2.ONE * (0.42 if valor > 0.5 else 0.38)
 		"cura":
 			_spr.texture = Data.tex("res://assets/items/heal.png")
 			_spr.scale = Vector2.ONE * 0.55

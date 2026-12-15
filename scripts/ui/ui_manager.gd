@@ -225,7 +225,7 @@ func abrir_pausa() -> void:
 		var icp: String = Data.animon[m.id].get("icono", "")
 		if m.equipado != "" and Data.objetos[m.equipado]["icono"] != "":
 			t += "[img=22]%s[/img]" % Data.objetos[m.equipado]["icono"]
-		t += ("[img=26]%s[/img] " % icp if icp != "" else "") + "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n      %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Kit.bb_tipos(m.id, 16), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], (" · [color=#ffd36b]%s[/color]" % Quirks.nombre(m.quirk) if m.quirk != "" else "") + (" (debilitado)" if m.caido else ""), "   ".join(sk)]
+		t += ("[img=26]%s[/img] " % icp if icp != "" else "") + "[b]%s[/b] Nv %d · %s · [color=#%s]%s[/color]%s\n      %s\n" % [Data.animon[m.id]["nombre"], m.nivel, Kit.bb_tipos(m.id, 16), Data.ROL_COLOR[m.rol].to_html(false), Data.ROL_NOMBRE[m.rol], (" · [color=#ffd36b]%s[/color]" % Quirks.nombre(m.quirk) if m.quirk != "" else "") + (" · [img=16]res://assets/items/obj/bilia_%s.png[/img]%s" % [m.atributo, m.atributo.capitalize()] if m.atributo != "" else "") + (" · [color=#d9a8ff]Perdido[/color]" if m.perdido else "") + (" (debilitado)" if m.caido else ""), "   ".join(sk)]
 	t += "\n[color=#ffd36b]" + companions.sinergias_texto() + "[/color]"
 	if holoken != null:
 		var pw := []

@@ -1,5 +1,37 @@
 # Changelog de Animon Survivor
 
+## 0.10 — Enemigos con identidad: arquetipos, jefes con fases, atributos, perdidos, evanescentes y Segador (llega como parche)
+
+### Arquetipos (según los datos originales de cada especie)
+- **Rápido** (AGI alta), **resistente** (DEF/PV altos), **curandero** (si su especie tiene skills de curación: cura a los cercanos), **a distancia** (si tiene skills especiales a distancia: mantiene la distancia y dispara proyectiles de su tipo), **explosivo** (Fuego, Roca, Chispa: estalla al acercarse o al caer) e **invocador** (Anómalo, Demonio, Virus: llama Animon débiles).
+- Aparecen más con el tiempo; cada uno lleva un aro de color.
+- **Proyectiles enemigos** con el color de su tipo; dañan a Trey y a los Animon (tipo contra debilidades y DEF).
+
+### Comportamientos
+- **Manadas** de la misma especie, **ladrones** que roban Lumen del suelo y huyen (si los atrapas devuelven lo robado ×1.5), los que **huyen heridos** y **pasivos** que solo atacan si les pegas (más fáciles de capturar).
+
+### Élites y jefes
+- **Élites con habilidades** según sus skills: ráfaga a distancia, mejora propia o embestida.
+- **Jefes con fases** (`BossData.ExtraHealthBars`): Knequital, Blumester y Morsiver usan sus fases originales (4); el resto, 3. En cada fase: más velocidad y daño, onda que empuja, invocaciones y anillos de proyectiles. La barra del jefe muestra la fase.
+- **Rasgos de jefe originales:** Desenvaine (Knequital saca sus espadas en la última fase), Cambio de fase (Blumester se da la vuelta y pasa a su **forma Sur**) y Espíritu flamígero (Morsiver hace más daño cuanto más dura el combate).
+
+### Animon
+- **Atributos originales** (Felicis, Mestus, Furor, Horrens y Sereum) en cada Animon, con sus **rasgos de atributo** del tutorial original (Felicis cura a los aliados, Mestus usa PV para más daño, Furor más daño, Horrens ignora resistencias, Sereum asegura el crítico). Bono de **equipo equilibrado** por atributos distintos. Se ven en la pausa.
+- **Animon perdidos:** variante rara con su **paleta original** (`LostPalette`, 30 especies) y su aro. Siempre dejan su **Bilia perdida**; capturado, el Animon conserva su color. En modo bilia, la Bilia perdida es ideal para ellos.
+- **Bilias de atributo:** ×3 si coinciden con el atributo del Animon.
+- **Formas alternativas** con sus sprites originales: Norte/Sur (Blumester, Canabble, Cimitrick, Rushog) y las formas de Toypette.
+- **Animon evanescentes:** aparecen cada cierto tiempo, se vuelven intangibles a ratos y se van si no los derrotas; dan mucha experiencia.
+- **Botín original de cada especie** (`ItemDropInfos`: Piritas y objetos de entrenamiento).
+
+### Segador
+- Si el jefe final sigue vivo 60 s después del tiempo del mapa, llega el **Segador**: imparable, cada vez más rápido y mortal.
+
+### Logros originales nuevos (33 en total)
+- Primer encuentro, Disuasión espectral y El Lumen definitivo (evanescentes), Una vez en la vida (perdido), los 5 de rasgos de atributo (Exultante, En el vertedero, Frenesí, Terror, Nirvana) y Templanza (Blumester Norte).
+
+### Pruebas
+- Smoke: 117/117. Bot de 7 minutos estable (lógica ~1 ms por frame).
+
 ## 0.9.1 — Cambio inteligente al capturar (llega como parche)
 - Con el equipo lleno, la ventana de captura tiene el botón **"Cambio inteligente"** y dice a quién reemplazaría.
 - Al usarlo (o con Opciones › Gráficos › "Cambio inteligente al capturar con el equipo lleno") **ya no aparece la ventana**: el juego compara al capturado con cada Animon del equipo en el contexto del resto (estadísticas y nivel, rol que falta, tipos nuevos y sinergias), reemplaza al que menos aporta o lo libera (+XP) si tu equipo ya es mejor, y avisa con un mensaje.

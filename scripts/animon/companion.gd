@@ -15,6 +15,8 @@ var bonus_stat := [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 var t_instascudo := 0.0
 # rasgo original (quirk) y su estado
 var quirk := ""
+var atributo := ""
+var perdido := false
 var q_bono := 0.0
 var q_usado := false
 var q_presa = null
@@ -61,7 +63,7 @@ func setup(especie: String, nv: int) -> void:
 		_spr = AnimatedSprite2D.new()
 		_spr.centered = false
 		add_child(_spr)
-	_spr.sprite_frames = Data.frames(id)
+	_spr.sprite_frames = Data.frames_variante(id, "", perdido)
 	_spr.offset = Data.offset(id)
 	_spr.play("down")
 	calcular_pv(frac if not caido else 0.0)

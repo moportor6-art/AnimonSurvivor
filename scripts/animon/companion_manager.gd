@@ -1,6 +1,7 @@
 extends Node
 
 const Quirks := preload("res://scripts/animon/quirks.gd")
+const Meta := preload("res://scripts/meta/meta.gd")
 ## CompanionManager: equipo de Animon, formación por roles, ataques automáticos, skills de apoyo
 ## originales (curar, escudos, provocar), caída/reanimación, niveles y evolución.
 
@@ -37,6 +38,7 @@ var spawner
 var upgrades
 var run
 var objetos
+var perdido_siguiente := false
 var en_emergencia := false
 var _angulo := 0.0
 
@@ -62,6 +64,9 @@ func agregar(id: String, nv: int):
 	var m = Companion.new()
 	m.position = tamer.global_position + Vector2(randf_range(-20, 20), 20)
 	mundo.add_child(m)
+	m.perdido = perdido_siguiente
+	perdido_siguiente = false
+	m.atributo = _atributo_al_azar()
 	m.setup(id, nv)
 	m.quirk = Quirks.asignar(id)
 	for k in m.cds.size():
@@ -79,6 +84,9 @@ func reemplazar(m, id: String, nv: int) -> void:
 	m.caido = false
 	m.pv = 0.0
 	m.pv_max = 0.0
+	m.perdido = perdido_siguiente
+	perdido_siguiente = false
+	m.atributo = _atributo_al_azar()
 	m.setup(id, nv)
 	m.calcular_pv(1.0)
 	m.reanimaciones = 0
@@ -310,7 +318,10 @@ func _atacar(m, delta: float) -> void:
 		if obj == null:
 			m.cds[k] = 0.15
 			continue
-		var dano: float = combat.dano_skill(m, s, upgrades.mods) * Quirks.mult_dano(m, s, equipo)
+		var dano: float = combat.dano_skill(m, s, upgrades.mods) * Quirks.mult_dano(m, s, equipo) * mult_equilibrio()
+		var ra := rasgo_atributo(m, s, dano)
+		s = ra[0]
+		dano = ra[1]
 		if Quirks.falla(m):
 			fx_fallo(m)
 		elif int(s.get("contacto", 0)) == 1:
@@ -325,6 +336,44 @@ func _atacar(m, delta: float) -> void:
 		# Curatodo: recupera PV tras cada acción
 		if m.lleva("curatodo"):
 			m.curar(m.pv_max * Config.f("equipables", "curatodo_pct"))
+
+func _atributo_al_azar() -> String:
+	var l: Array = Config.seccion("atributos")["lista"]
+	return l[randi() % l.size()]
+
+## Equipo equilibrado (tutorial original de atributos): +% de daño por cada atributo distinto
+func mult_equilibrio() -> float:
+	var a := {}
+	for m in equipo:
+		if m.atributo != "":
+			a[m.atributo] = true
+	return 1.0 + Config.f("atributos", "equilibrio_por_atributo") * max(0, a.size() - 1)
+
+## Rasgos de atributo (originales): Felicis cura a los aliados, Mestus usa PV para más daño, Furor más daño,
+## Horrens ignora resistencias, Sereum asegura el crítico. Se activan con probabilidad al atacar.
+func rasgo_atributo(m, s: Dictionary, dano: float) -> Array:
+	var At := Config.seccion("atributos")
+	if m.atributo == "" or randf() >= float(At["prob_rasgo"]):
+		return [s, dano]
+	var s2 := s.duplicate()
+	match m.atributo:
+		"felicis":
+			for o in activos():
+				o.curar(o.pv_max * float(At["felicis_cura"]))
+		"mestus":
+			if m.pv > m.pv_max * float(At["mestus_pv"]) * 2.0:
+				m.pv -= m.pv_max * float(At["mestus_pv"])
+				dano *= float(At["mestus_mult"])
+		"furor":
+			dano *= float(At["furor_mult"])
+		"horrens":
+			s2["_horrens"] = true
+		"sereum":
+			s2["_crit"] = true
+	Meta.sumar("rasgo_" + m.atributo)
+	if Opciones.g("numeros_dano"):
+		combat.fx.texto(m.global_position + Vector2(0, -44), "Rasgo " + m.atributo.capitalize(), Color(1, 0.85, 0.5), 0.6)
+	return [s2, dano]
 
 func fx_fallo(m) -> void:
 	if Opciones.g("numeros_dano"):

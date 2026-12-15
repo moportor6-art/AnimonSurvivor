@@ -49,11 +49,30 @@ func contar(tipo: String) -> int:
 	return n
 
 ## Reparto de botín según la clase del enemigo derrotado
+## Un ladrón se lleva una gema del suelo
+func robar(p) -> void:
+	activos.erase(p)
+	_pool.liberar(p)
+
 func al_derrotar(info: Dictionary) -> void:
 	var X := Config.seccion("xp")
 	var pos: Vector2 = info["pos"]
 	var nv: int = info["nivel"]
 	var gema := float(X["gema_base"]) + nv * float(X["gema_por_nivel"])
+	var e = info.get("enemigo")
+	if e != null:
+		# Animon perdido: siempre deja su Bilia perdida
+		if e.perdido:
+			soltar("bilia", pos + Vector2(0, -10), 1.0, info["id"], nv)
+			for i in int(Config.f("perdidos", "xp_mult")):
+				soltar("xp", pos + Vector2(randf_range(-20, 20), randf_range(-20, 20)), gema * 2.0)
+		if e.evanescente:
+			for i in int(Config.f("evanescentes", "xp_mult")):
+				soltar("xp", pos + Vector2(randf_range(-24, 24), randf_range(-24, 24)), gema * 2.0)
+		if e.robado > 0:
+			soltar("xp", pos + Vector2(6, 6), e.robado * Config.f("comportamientos", "ladron_bonus"))
+		if e.perdido or e.evanescente:
+			return
 	match info["clase"]:
 		"jefe":
 			soltar("bilia", pos + Vector2(-20, 0), 0, info["id"], nv)
@@ -73,7 +92,8 @@ func al_derrotar(info: Dictionary) -> void:
 			if randf() < Config.f("curacion", "prob_comun"):
 				soltar("cura", pos + Vector2(8, 0), Config.f("curacion", "cura_comun"))
 			var aturdido: bool = info.has("enemigo") and info["enemigo"].aturdido > 0.0
-			if capture.puede_soltar(info["id"], contar("bilia")) and randf() < capture.probabilidad(info["id"]) * (Config.f("holoken", "captura_aturdido_mult") if aturdido else 1.0):
+			var pasivo: bool = info.has("enemigo") and info["enemigo"].comportamiento == "pasivo"
+			if capture.puede_soltar(info["id"], contar("bilia")) and randf() < capture.probabilidad(info["id"]) * (Config.f("holoken", "captura_aturdido_mult") if aturdido else 1.0) * (Config.f("comportamientos", "pasivo_captura_mult") if pasivo else 1.0):
 				soltar("bilia", pos + Vector2(0, -6), 0, info["id"], nv)
 				capture.registrar_bilia()
 

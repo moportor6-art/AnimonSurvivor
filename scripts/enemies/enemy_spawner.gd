@@ -15,6 +15,8 @@ var tamer
 var companions
 var combat
 var _pool
+var habilidades
+var run
 
 func setup(p_mundo: Node2D, p_tamer) -> void:
 	mundo = p_mundo
@@ -26,14 +28,76 @@ func conectar(p_companions, p_combat) -> void:
 	grid = Grid.new(Config.f("enemigos", "celda_grid"))
 	_pool = Pool.new(func(): return Enemy.new(), mundo)
 
-func crear(id: String, nv: int, pos: Vector2, clase := "normal"):
+func crear(id: String, nv: int, pos: Vector2, clase := "normal", op := {}):
 	Meta.ver(id)
 	var e = _pool.obtener()
 	total_creados += 1
 	e.global_position = pos
-	e.setup(id, nv, clase)
+	e.setup(id, nv, clase, _opciones(id, clase, op))
 	activos.append(e)
 	return e
+
+## Arquetipo, comportamiento, forma, atributo y variante perdida según datos y tiempo de partida
+func _opciones(id: String, clase: String, op: Dictionary) -> Dictionary:
+	var r := op.duplicate()
+	var At: Dictionary = Config.seccion("atributos")
+	if not r.has("atributo"):
+		var l: Array = At["lista"]
+		r["atributo"] = l[randi() % l.size()]
+	if not r.has("forma") and not Data.animon[id].get("formas", []).is_empty() and randf() < Config.f("formas_alternativas", "prob"):
+		var fs: Array = Data.animon[id]["formas"]
+		r["forma"] = fs[randi() % fs.size()]["id"]
+	if clase == "jefe":
+		var jo: Dictionary = Config.seccion("jefes_originales").get(id, {})
+		r["fases"] = int(jo.get("fases", Config.i("jefe_fases", "defecto")))
+		r["rasgo_jefe"] = jo.get("rasgo", "")
+		return r
+	if clase != "normal" or r.has("arquetipo") or r.get("segador", false) or r.get("evanescente", false):
+		return r
+	var minuto: float = run.minuto() if run else 0.0
+	var I := Config.seccion("arquetipos_ia")
+	if minuto >= float(I["desde_min"]) and randf() < min(float(I["prob_max"]), minuto * float(I["prob_por_min"])):
+		var cands := arquetipos_posibles(id)
+		if not cands.is_empty():
+			r["arquetipo"] = cands[randi() % cands.size()]
+	var C := Config.seccion("comportamientos")
+	var x := randf()
+	if x < float(C["prob_ladron"]):
+		r["comportamiento"] = "ladron"
+	elif x < float(C["prob_ladron"]) + float(C["prob_pasivo"]):
+		r["comportamiento"] = "pasivo"
+	elif x < float(C["prob_ladron"]) + float(C["prob_pasivo"]) + float(C["prob_huye"]):
+		r["comportamiento"] = "huye"
+	if Data.tiene_perdido(id) and randf() < Config.f("perdidos", "prob"):
+		r["perdido"] = true
+	return r
+
+## Arquetipos que encajan con la especie según sus datos originales (stats y skills)
+func arquetipos_posibles(id: String) -> Array:
+	var AR := Config.seccion("arquetipos")
+	var st: Array = Data.animon[id]["stats"]
+	var tipos: Array = Data.animon[id]["tipos"]
+	var r := []
+	if float(st[5]) >= float(AR["rapido"]["agi_min"]):
+		r.append("rapido")
+	if float(st[2]) >= float(AR["resistente"]["def_min"]) or float(st[0]) >= 90.0:
+		r.append("resistente")
+	if not Data.skills_apoyo(id, 99)["cura_aliados"].is_empty():
+		r.append("curandero")
+	for s in Data.skills_activas(id, 99, 6):
+		if int(s.get("contacto", 0)) == 0 and int(s["categoria"]) == 1:
+			r.append("distancia")
+			break
+	for t in tipos:
+		if AR["explosivo"]["tipos"].has(int(t)) and not r.has("explosivo"):
+			r.append("explosivo")
+		if AR["invocador"]["tipos"].has(int(t)) and not r.has("invocador"):
+			r.append("invocador")
+	var res := []
+	for a in r:
+		if randf() < float(AR[a]["prob"]) * 5.0:
+			res.append(a)
+	return res
 
 func liberar(e) -> void:
 	if not e.activo:
@@ -52,7 +116,7 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 	var contacto := Config.f("supervivencia", "radio_contacto")
 	var provoc: Array = companions.provocadores() if companions else []
 	var vivos: Array = companions.activos() if companions else []
-	for e in activos:
+	for e in activos.duplicate():
 		if not e.activo:
 			continue
 		# objetivo: Trey, salvo que un tanque/provocador lo atraiga
@@ -62,6 +126,13 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 				obj = p[0].global_position
 				break
 		e.paso(obj, delta)
+		if e.evanescente and e.vida_t > float(e.get_meta("vida_max", 25.0)):
+			liberar(e)
+			continue
+		if habilidades:
+			habilidades.actualizar_enemigo(e, delta)
+			if not e.activo:
+				continue
 		if not e.estados.lista.is_empty():
 			var dot: float = e.estados.actualizar(delta)
 			if dot > 0.0:
@@ -70,12 +141,16 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 					continue
 		grid.insertar(e, e.global_position)
 		var d: float = e.global_position.distance_to(pj)
-		if d < e.radio + 10.0 and e.aturdido <= 0.0 and tamer.sigilo <= 0.0:
-			tamer.recibir_dano(e.dano_contacto)
-		elif d > despawn and not e.es_jefe():
+		var inofensivo: bool = (e.comportamiento == "pasivo" and not e.enojado) or e.intangible()
+		if d < e.radio + 10.0 and e.aturdido <= 0.0 and tamer.sigilo <= 0.0 and not inofensivo:
+			tamer.recibir_dano(e.dano_contacto * e.dano_mult)
+		elif d > despawn and not e.es_jefe() and not e.segador:
+			if (e.comportamiento == "ladron" and e.robado > 0) or e.evanescente:
+				liberar(e)
+				continue
 			e.global_position = reubicar.call()
 		for m in vivos:
-			if e.aturdido <= 0.0 and not m.caido and m.invuln <= 0.0 and e.global_position.distance_to(m.global_position) < e.radio + contacto:
+			if e.aturdido <= 0.0 and not inofensivo and not m.caido and m.invuln <= 0.0 and e.global_position.distance_to(m.global_position) < e.radio + contacto:
 				combat.dano_a_companion(e, m)
 	_separar()
 

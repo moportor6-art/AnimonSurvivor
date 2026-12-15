@@ -19,6 +19,7 @@ const Holoken := preload("res://scripts/combat/holoken.gd")
 const Meta := preload("res://scripts/meta/meta.gd")
 const Quirks := preload("res://scripts/animon/quirks.gd")
 const Activos := preload("res://scripts/progression/activos.gd")
+const Habilidades := preload("res://scripts/enemies/habilidades.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
 
@@ -40,6 +41,7 @@ var capture
 var objetos
 var holoken
 var activos
+var habilidades
 ## estadísticas de la partida (dinero y logros)
 var stats := {"elites": 0, "jefes": 0}
 var _t_logros := 0.0
@@ -126,6 +128,12 @@ func _crear_sistemas() -> void:
 	activos = _sistema(Activos, "Activos")
 	activos.setup(tamer, companions, xp_sys, holoken, spawner, combat, capture, objetos, fx, run)
 	hud.conectar_activos(activos)
+	habilidades = Habilidades.new()
+	habilidades.name = "Habilidades"
+	mundo.add_child(habilidades)
+	habilidades.setup(spawner, tamer, companions, combat, fx, loot)
+	spawner.habilidades = habilidades
+	spawner.run = run
 	ui.objetos = objetos
 	ui.setup(hud, upgrades, capture, companions, xp_sys, run, hud)
 
@@ -158,6 +166,8 @@ func _conectar() -> void:
 	capture.decision.connect(func(id, viejo): hud.mostrar_banner(("Cambio inteligente: %s reemplaza a %s" % [Data.animon[id]["nombre"], Data.animon[viejo]["nombre"]]) if viejo != "" else ("Cambio inteligente: %s liberado (+XP), tu equipo ya es mejor" % Data.animon[id]["nombre"])))
 	companions.skill_nueva.connect(func(m, s): ui.pedir_skill(m, s))
 	objetos.memopiedra.connect(_al_memopiedra)
+	habilidades.aviso.connect(hud.mostrar_banner)
+	habilidades.invocar.connect(func(id, nv, pos): spawner.crear(id if id != "" else waves.especie_debil(), nv, pos, "normal", {"arquetipo": ""}))
 
 # ---------------------------------------------------------------- bucle
 func _process(delta: float) -> void:
@@ -174,6 +184,7 @@ func _process(delta: float) -> void:
 	objetos.actualizar(delta)
 	holoken.actualizar(delta)
 	activos.actualizar(delta)
+	habilidades.actualizar(delta)
 	_t_logros -= delta
 	if _t_logros <= 0.0:
 		_t_logros = 3.0
@@ -197,6 +208,14 @@ func _leer_input() -> Vector2:
 func _al_derrotar(info: Dictionary) -> void:
 	run.derrotados += 1
 	Meta.registrar_derrota(info["id"])
+	var en = info.get("enemigo")
+	if en != null:
+		if en.arquetipo == "explosivo":
+			habilidades.al_morir(en)
+		if en.evanescente:
+			Meta.sumar("evanescentes")
+		if en.clase != "normal":
+			Meta.sumar("jefe_%s_%s" % [info["id"], en.forma if en.forma != "" else "base"])
 	match info["clase"]:
 		"elite":
 			stats["elites"] += 1
@@ -224,7 +243,7 @@ func _al_recoger(tipo: String, valor: float, especie: String, nv: int) -> void:
 			fx.texto(tamer.global_position + Vector2(0, -70), "+%d PV" % int(valor), Color(0.4, 1, 0.5), 0.9)
 		"bilia":
 			fx.captura(tamer.global_position + Vector2(0, -40), Data.TIPO_COLOR[int(Data.animon[especie]["tipos"][1])])
-			capture.procesar(especie, nv)
+			capture.procesar(especie, nv, valor > 0.5)
 		"objeto":
 			if especie != "":
 				objetos.obtener(especie)
@@ -311,7 +330,7 @@ func _al_poder_holoken(tipo: int) -> void:
 func _al_capturar_bilia(id: String, nv: int, bilia: String) -> void:
 	Meta.sumar("capturas_bilia")
 	fx.captura(tamer.global_position + Vector2(0, -40), Data.TIPO_COLOR[int(Data.animon[id]["tipos"][1])])
-	capture.procesar(id, nv)
+	capture.procesar(id, nv, bilia == "perdido")
 
 ## Memopiedra (original): enseña una skill que no se aprende por nivel
 func _al_memopiedra() -> void:

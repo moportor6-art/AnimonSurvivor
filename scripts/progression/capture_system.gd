@@ -30,13 +30,19 @@ func registrar_bilia() -> void:
 	_ultima_bilia = run.tiempo
 
 ## Al recoger una Bilia
-func procesar(id: String, nv: int) -> void:
+var perdido_pendiente := false
+
+func procesar(id: String, nv: int, perdido := false) -> void:
 	nv = max(nv, companions.nivel_promedio() - Config.i("captura", "nivel_minimo_vs_promedio"))
-	if companions.linea_en_equipo(id):
+	perdido_pendiente = perdido
+	if perdido:
+		Meta.sumar("perdidos")
+	if companions.linea_en_equipo(id) and not perdido:
 		xp_compensacion.emit(Config.f("captura", "xp_si_repetido") + nv)
 		return
 	run.capturas += 1
 	if not companions.lleno():
+		companions.perdido_siguiente = perdido_pendiente
 		companions.agregar(id, nv)
 		capturado.emit(id, nv)
 	elif Opciones.g("cambio_inteligente"):
@@ -93,6 +99,7 @@ func puntaje(id: String, nv: int, resto: Array) -> float:
 	return p
 
 func reemplazar(m, id: String, nv: int) -> void:
+	companions.perdido_siguiente = perdido_pendiente
 	companions.reemplazar(m, id, nv)
 	capturado.emit(id, nv)
 

@@ -44,6 +44,7 @@ var _banner_t := 0.0
 var jefe_nombre: Label
 var jefe_barra: TextureProgressBar
 var _jefe = null
+var _jefe_txt := ""
 var objetos = null
 var caja_objetos: HBoxContainer
 var _slots := {}
@@ -431,6 +432,11 @@ func actualizar(delta: float, run, xp_sys, tamer) -> void:
 		else:
 			jefe_barra.max_value = _jefe.pv_max
 			jefe_barra.value = _jefe.pv
+			var fn := Data.nombre_forma(_jefe.id, _jefe.forma)
+			var t := _jefe_txt.split("  ·")[0].split(" (")[0] + ((" (%s)" % fn) if fn != "" else "") + "  ·  Nv %d" % _jefe.nivel
+			if _jefe.fases > 1:
+				t += "  ·  Fase %d/%d" % [_jefe.fase, _jefe.fases]
+			jefe_nombre.text = t
 
 func mostrar_banner(t: String) -> void:
 	banner.text = t
@@ -477,7 +483,8 @@ func _actualizar_avisos_skill(delta: float) -> void:
 
 func mostrar_jefe(e, final: bool) -> void:
 	_jefe = e
-	jefe_nombre.text = "%s%s  ·  Nv %d" % ["JEFE FINAL: " if final else "JEFE: ", Data.animon[e.id]["nombre"], e.nivel]
+	_jefe_txt = "%s%s%s  ·  Nv %d" % ["JEFE FINAL: " if final else "JEFE: ", Data.animon[e.id]["nombre"], (" (%s)" % Data.nombre_forma(e.id, e.forma)) if Data.nombre_forma(e.id, e.forma) != "" else "", e.nivel]
+	jefe_nombre.text = _jefe_txt
 	aplicar_diseno()
 
 func ocultar_jefe() -> void:

@@ -74,11 +74,33 @@ func tex(path: String) -> Texture2D:
 		_tex[path] = load(path)
 	return _tex[path]
 
-func frames(id: String) -> SpriteFrames:
-	if _frames.has(id):
-		return _frames[id]
+## Hoja de una forma alternativa (Norte/Sur, formas de Toypette) o de la variante perdida (paleta original LostPalette)
+func frames_variante(id: String, forma := "", perdido := false) -> SpriteFrames:
+	if perdido and ResourceLoader.exists("res://assets/animon_lost/%s.png" % id):
+		return frames(id, "res://assets/animon_lost/%s.png" % id)
+	if forma != "":
+		for f in animon[id].get("formas", []):
+			if f["id"] == forma:
+				return frames(id, f["archivo"])
+	return frames(id)
+
+func tiene_perdido(id: String) -> bool:
+	return ResourceLoader.exists("res://assets/animon_lost/%s.png" % id)
+
+func nombre_forma(id: String, forma: String) -> String:
+	if forma == "":
+		return animon[id].get("forma_base", "")
+	for f in animon[id].get("formas", []):
+		if f["id"] == forma:
+			return f["nombre"]
+	return ""
+
+func frames(id: String, archivo := "") -> SpriteFrames:
+	var clave := id + archivo
+	if _frames.has(clave):
+		return _frames[clave]
 	var sp: Dictionary = animon[id]["sprite"]
-	var t := tex(sp["archivo"])
+	var t := tex(sp["archivo"] if archivo == "" else archivo)
 	var sf := SpriteFrames.new()
 	var dirs := ["down", "up", "left", "right"]
 	for r in 4:
@@ -91,7 +113,7 @@ func frames(id: String) -> SpriteFrames:
 			at.atlas = t
 			at.region = Rect2(c * sp["w"], r * sp["h"], sp["w"], sp["h"])
 			sf.add_frame(an, at)
-	_frames[id] = sf
+	_frames[clave] = sf
 	return sf
 
 func offset(id: String) -> Vector2:

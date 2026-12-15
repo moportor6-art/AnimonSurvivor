@@ -173,7 +173,21 @@
    "linea": "lanpit",
    "evoluciona": [],
    "carta": "res://assets/cards/alpaguet.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_marina",
+     "min": 5,
+     "max": 9
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 3,
+     "max": 5
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "bibrickle",
@@ -363,7 +377,21 @@
    "linea": "brickle",
    "evoluciona": [],
    "carta": "res://assets/cards/bibrickle.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_antica",
+     "min": 7,
+     "max": 10
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 5
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "blizzbull",
@@ -477,7 +505,21 @@
    "linea": "rushog",
    "evoluciona": [],
    "carta": "res://assets/cards/blizzbull.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_gelida",
+     "min": 4,
+     "max": 8
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "blumester",
@@ -1108,7 +1150,16 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [
+    {
+     "id": "s",
+     "nombre": "Sur",
+     "archivo": "res://assets/animon_formas/blumester_s.png"
+    }
+   ],
+   "botin": [],
+   "forma_base": "Norte"
   },
   {
    "id": "cadedro",
@@ -1710,7 +1761,21 @@
      "coste": 4,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_naturale",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "canabble",
@@ -2345,7 +2410,27 @@
      "coste": 4,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [
+    {
+     "id": "s",
+     "nombre": "Sur",
+     "archivo": "res://assets/animon_formas/canabble_s.png"
+    }
+   ],
+   "botin": [
+    {
+     "objeto": "pirite_marina",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": "Norte"
   },
   {
    "id": "chagma",
@@ -2966,7 +3051,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_flessibile",
+     "min": 4,
+     "max": 7
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 2,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "chompuff",
@@ -3590,7 +3689,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_informatica",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "cimitrick",
@@ -4253,7 +4366,27 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [
+    {
+     "id": "s",
+     "nombre": "Sur",
+     "archivo": "res://assets/animon_formas/cimitrick_s.png"
+    }
+   ],
+   "botin": [
+    {
+     "objeto": "pirite_acida",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": "Norte"
   },
   {
    "id": "cocopa",
@@ -4937,7 +5070,21 @@
      "coste": 3,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_naturale",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "crocobit",
@@ -5655,7 +5802,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_acida",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "dionybble",
@@ -5901,7 +6062,21 @@
    "linea": "sapsy",
    "evoluciona": [],
    "carta": "res://assets/cards/dionybble.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_flessibile",
+     "min": 4,
+     "max": 8
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 2,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "emdraquin",
@@ -5984,7 +6159,21 @@
    "linea": "unidra",
    "evoluciona": [],
    "carta": "res://assets/cards/emdraquin.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_antica",
+     "min": 6,
+     "max": 10
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 3,
+     "max": 5
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "ferroll",
@@ -6167,7 +6356,21 @@
    "linea": "kinedge",
    "evoluciona": [],
    "carta": "res://assets/cards/ferroll.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_elettrica",
+     "min": 5,
+     "max": 8
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "fulgaze",
@@ -6279,7 +6482,21 @@
    "linea": "deniuli",
    "evoluciona": [],
    "carta": "res://assets/cards/fulgaze.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_infernale",
+     "min": 3,
+     "max": 7
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "garbasilisk",
@@ -6395,7 +6612,21 @@
    "linea": "smellwing",
    "evoluciona": [],
    "carta": "res://assets/cards/garbasilisk.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_acida",
+     "min": 4,
+     "max": 9
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "ghorious",
@@ -6500,7 +6731,21 @@
    "linea": "bonkey",
    "evoluciona": [],
    "carta": "res://assets/cards/ghorious.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_spirtuale",
+     "min": 5,
+     "max": 10
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 5
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "griblin",
@@ -6668,7 +6913,21 @@
    "linea": "soblin",
    "evoluciona": [],
    "carta": "res://assets/cards/griblin.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_gelida",
+     "min": 4,
+     "max": 8
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "impetoad",
@@ -6803,7 +7062,21 @@
    "linea": "tamboad",
    "evoluciona": [],
    "carta": "res://assets/cards/impetoad.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_ardente",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "kerocrack",
@@ -7096,7 +7369,21 @@
     }
    ],
    "carta": "res://assets/cards/kerocrack.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_ardente",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "knequital",
@@ -7734,7 +8021,21 @@
      "coste": 4,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_leggera",
+     "min": 7,
+     "max": 14
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 5,
+     "max": 9
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "lampecko",
@@ -8391,7 +8692,21 @@
      "coste": 3,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_elettrica",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "lobstrike",
@@ -8984,7 +9299,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_flessibile",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "lopyuna",
@@ -9165,7 +9494,21 @@
      "coste": 5,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_gelida",
+     "min": 3,
+     "max": 7
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "meloquinia",
@@ -9351,7 +9694,21 @@
    "linea": "melotica",
    "evoluciona": [],
    "carta": "res://assets/cards/meloquinia.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_dura",
+     "min": 3,
+     "max": 8
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 2,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "mewaii",
@@ -10122,7 +10479,21 @@
      "coste": 3,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_acida",
+     "min": 3,
+     "max": 5
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "mimiral",
@@ -10789,7 +11160,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_marina",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "morsiver",
@@ -11435,7 +11820,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_ardente",
+     "min": 7,
+     "max": 14
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 5,
+     "max": 9
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "nelumbier",
@@ -11612,7 +12011,21 @@
    "linea": "cadedro",
    "evoluciona": [],
    "carta": "res://assets/cards/nelumbier.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_naturale",
+     "min": 4,
+     "max": 8
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "obsidedge",
@@ -11785,7 +12198,21 @@
    "linea": "mollupom",
    "evoluciona": [],
    "carta": "res://assets/cards/obsidedge.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_dura",
+     "min": 5,
+     "max": 9
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "ozelash",
@@ -12359,7 +12786,21 @@
      "coste": 1,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_elettrica",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "patround",
@@ -12554,7 +12995,21 @@
    "linea": "chompuff",
    "evoluciona": [],
    "carta": "res://assets/cards/patround.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_informatica",
+     "min": 4,
+     "max": 8
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "puffella",
@@ -13201,7 +13656,21 @@
      "coste": 4,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_leggera",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "queccha",
@@ -13816,7 +14285,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_dura",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "quidvil",
@@ -14442,7 +14925,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_infernale",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "rainxy",
@@ -15047,7 +15544,21 @@
      "coste": 3,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_antica",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "rushog",
@@ -15629,7 +16140,27 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [
+    {
+     "id": "s",
+     "nombre": "Sur",
+     "archivo": "res://assets/animon_formas/rushog_s.png"
+    }
+   ],
+   "botin": [
+    {
+     "objeto": "pirite_gelida",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": "Norte"
   },
   {
    "id": "salabel",
@@ -16147,7 +16678,21 @@
      "coste": 1,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_infernale",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "sapsy",
@@ -16942,7 +17487,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_flessibile",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "smellwing",
@@ -17610,7 +18169,26 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_acida",
+     "min": 2,
+     "max": 5
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "objeto": "pirite_comune",
+     "min": 1,
+     "max": 5
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "soblin",
@@ -18287,7 +18865,21 @@
      "coste": 4,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_gelida",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "sphytter",
@@ -18424,7 +19016,21 @@
    "linea": "shakpak",
    "evoluciona": [],
    "carta": "res://assets/cards/sphytter.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_elettrica",
+     "min": 4,
+     "max": 8
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 2,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "strinpilla",
@@ -19127,7 +19733,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_antica",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "tamboad",
@@ -19866,7 +20486,21 @@
      "coste": 4,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_ardente",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "pelliccia_folta",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "toxigall",
@@ -20110,7 +20744,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_acida",
+     "min": 3,
+     "max": 7
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "toypette",
@@ -20739,7 +21387,32 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [
+    {
+     "id": "r",
+     "nombre": "Forma redonda",
+     "archivo": "res://assets/animon_formas/toypette_r.png"
+    },
+    {
+     "id": "t",
+     "nombre": "Forma triangular",
+     "archivo": "res://assets/animon_formas/toypette_t.png"
+    }
+   ],
+   "botin": [
+    {
+     "objeto": "pirite_informatica",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "magiamuleto",
+     "min": 1,
+     "max": 3
+    }
+   ],
+   "forma_base": "Forma cuadrada"
   },
   {
    "id": "trepagator",
@@ -20852,7 +21525,21 @@
    "linea": "crocobit",
    "evoluciona": [],
    "carta": "res://assets/cards/trepagator.jpg",
-   "memo": []
+   "memo": [],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_informatica",
+     "min": 4,
+     "max": 8
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 2,
+     "max": 4
+    }
+   ],
+   "forma_base": ""
   },
   {
    "id": "unidra",
@@ -21608,7 +22295,21 @@
      "coste": 2,
      "nivel": 1
     }
-   ]
+   ],
+   "formas": [],
+   "botin": [
+    {
+     "objeto": "pirite_antica",
+     "min": 3,
+     "max": 6
+    },
+    {
+     "objeto": "bilanciastatua",
+     "min": 1,
+     "max": 2
+    }
+   ],
+   "forma_base": ""
   }
  ]
 }

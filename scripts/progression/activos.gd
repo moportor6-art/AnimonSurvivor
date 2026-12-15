@@ -161,15 +161,29 @@ func _reliquia() -> bool:
 	return hay
 
 # ---------------------------------------------------------------- Modo bilia
-func mejor_bilia() -> String:
+## Mejor Bilia de la bolsa para ese objetivo (sin objetivo: la mejor general)
+func mejor_bilia(obj = null) -> String:
 	var B := Config.seccion("bilias")
 	var mejor := ""
-	var mx := 0.0
+	var mx := 1.0
 	for id in objetos.inv:
-		if objetos.inv[id] > 0 and B.has(id) and float(B[id]) > mx:
-			mx = float(B[id])
-			mejor = id
+		if objetos.inv[id] > 0 and B.has(id) and not id.ends_with("_normal"):
+			var v := mult_para(id, obj) if obj != null else float(B[id]) if id != "bilia_lost" else 0.0
+			if v > mx:
+				mx = v
+				mejor = id
 	return mejor
+
+func mult_para(b: String, obj) -> float:
+	var B := Config.seccion("bilias")
+	var mb := mult_bilia(b if b != "" else "bilia")
+	if b.begins_with("bilia_") and b.trim_prefix("bilia_") == obj.atributo:
+		mb = Config.f("atributos", "bilia_atributo_mult")
+	if b == "bilia_lost":
+		mb = float(B["bilia_lost"]) if obj.perdido else float(B["bilia_lost_normal"])
+	elif obj.perdido:
+		mb *= float(B["perdido_sin_bilia_perdida"])
+	return mb
 
 func mult_bilia(id: String) -> float:
 	var B := Config.seccion("bilias")
@@ -194,10 +208,12 @@ func _bilia() -> bool:
 		fx.texto(tamer.global_position + Vector2(0, -70), "Aturde primero con el Holoken", Color(0.8, 0.8, 0.85), 0.9)
 		return false
 	cds["bilia"] = float(A["cd"])
-	var b := mejor_bilia()
+	# Bilias de atributo: mucho mejores si coinciden con el atributo del Animon; Bilia perdida: solo para perdidos
+	var b := mejor_bilia(obj)
 	if b != "":
 		objetos._consumir(b)
-	var prob: float = min(float(A["prob_max"]), max(float(A["prob_base"]), capture.probabilidad(obj.id) * 6.0) * mult_bilia(b if b != "" else "bilia") * (0.5 if obj.clase == "elite" else 1.0))
+	var mb := mult_para(b, obj)
+	var prob: float = min(float(A["prob_max"]), max(float(A["prob_base"]), capture.probabilidad(obj.id) * 6.0) * mb * (0.5 if obj.clase == "elite" else 1.0))
 	fx.captura(obj.global_position + Vector2(0, -20), Data.TIPO_COLOR[int(Data.animon[obj.id]["tipos"][1])])
 	tamer.animar_lanzamiento((obj.global_position - tamer.global_position).normalized())
 	if randf() < prob:
@@ -205,8 +221,9 @@ func _bilia() -> bool:
 		var nv: int = obj.nivel
 		if b == "bilia_experience":
 			nv += int(Config.seccion("bilias")["bilia_experience_niveles"])
+		var era_perdido: bool = obj.perdido
 		spawner.liberar(obj)
-		capturado.emit(id, nv, b)
+		capturado.emit(id, nv, "perdido" if era_perdido else b)
 	else:
 		# como en el original: si falla, el Animon se enfurece
 		obj.estados.agregar("stat", float(A["enfurecer_atq"]), 8.0, true, 1)

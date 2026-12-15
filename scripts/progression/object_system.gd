@@ -514,6 +514,14 @@ func soltar_cofre(pos: Vector2, clase: String) -> void:
 
 func al_derrotar(info: Dictionary) -> void:
 	var pos: Vector2 = info["pos"]
+	# botín original de cada especie (ItemDropInfos: Piritas y objetos de entrenamiento)
+	var B := Config.seccion("botin_especie")
+	var tabla: Array = Data.animon[info["id"]].get("botin", [])
+	if not tabla.is_empty() and randf() < float(B.get(info["clase"], 0.0)) * Meta.bono("botin"):
+		for i in (int(B["cant_jefe"]) if info["clase"] == "jefe" else 1):
+			var dr: Dictionary = tabla[randi() % tabla.size()]
+			if Data.objetos.has(dr["objeto"]):
+				loot.soltar("objeto", pos + Vector2(randf_range(-26, 26), randf_range(-10, 16)), 0, dr["objeto"])
 	match info["clase"]:
 		"jefe":
 			soltar_cofre(pos + Vector2(0, 30), "jefe")

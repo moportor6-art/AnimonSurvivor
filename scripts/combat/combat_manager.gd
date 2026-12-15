@@ -41,7 +41,7 @@ func dano_a_companion(e, m) -> void:
 	var S := Config.seccion("supervivencia")
 	var mt: float = Data.mult_tipo(e.tipo_ataque, m.id)
 	var defensa: float = float(S["def_referencia"]) / (float(S["def_referencia"]) + m.stat(2) * m.estados.mult(Estados.DEF) * float(S["def_peso"]))
-	var d: float = e.dano_contacto * e.estados.mult(Estados.ATQ) * mt * defensa * m.estados.producto("vulnerable")
+	var d: float = e.dano_contacto * e.dano_mult * e.estados.mult(Estados.ATQ) * mt * defensa * m.estados.producto("vulnerable")
 	if m.rol == "tanque":
 		d *= Config.f("roles", "tanque_reduccion")
 	if m.lleva("chaqueta"):
@@ -55,12 +55,26 @@ func dano_a_companion(e, m) -> void:
 		fx.icono(m.global_position + Vector2(0, -34), "refleja", Color(0.6, 0.9, 1), 0.5, 0.16)
 		golpear(e, reflejado, e.tipo_ataque, (e.global_position - m.global_position).normalized())
 
+## Daño ya calculado a un Animon (proyectiles y explosiones de enemigos): tipo vs debilidades y su DEF
+func dano_directo_companion(m, base: float, tipo: int) -> void:
+	var S := Config.seccion("supervivencia")
+	var mt: float = Data.mult_tipo(tipo, m.id)
+	var defensa: float = float(S["def_referencia"]) / (float(S["def_referencia"]) + m.stat(2) * m.estados.mult(Estados.DEF) * float(S["def_peso"]))
+	var d: float = base * mt * defensa * m.estados.producto("vulnerable")
+	if m.rol == "tanque":
+		d *= Config.f("roles", "tanque_reduccion")
+	m.recibir_dano(d)
+	if Opciones.g("numeros_dano"):
+		fx.texto(m.global_position + Vector2(randf_range(-5, 5), -30), str(int(d)), Color(1, 0.4, 0.4), 0.5)
+
 ## Golpe a un enemigo. s/autor: skill y Animon que la usó (para críticos y efectos originales)
 func golpear(e, d: float, tipo: int, dir: Vector2, s := {}, autor = null) -> void:
 	if not e.activo or e.pv <= 0.0:
 		return
 	var var_dano := Config.f("skills", "variacion_dano")
 	var mt: float = Data.mult_tipo(tipo, e.id)
+	if s.get("_horrens", false):
+		mt = max(mt, 1.0)
 	var total := d * mt * randf_range(1.0 - var_dano, 1.0 + var_dano)
 	# defensa del enemigo modificada por estados (DEF físico / DEF.E especial)
 	if not s.is_empty():
@@ -71,7 +85,7 @@ func golpear(e, d: float, tipo: int, dir: Vector2, s := {}, autor = null) -> voi
 		var C := Config.seccion("criticos")
 		var ce := Data.efecto(s, "ChangeCritChanceEffect")
 		var prob := float(C["prob"]) * float(ce.get("Multiplier", 1.0)) * Quirks.mult_crit_prob(autor)
-		if int(ce.get("CritAlways", 0)) == 1 or randf() < prob:
+		if int(ce.get("CritAlways", 0)) == 1 or s.get("_crit", false) or randf() < prob:
 			critico = true
 			total *= float(C["dano"]) * autor.estados.mult(Estados.CRIT) * Quirks.mult_crit_dano(autor)
 		if "quirk" in autor:

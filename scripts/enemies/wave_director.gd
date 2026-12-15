@@ -15,6 +15,9 @@ var _elite_t := 0.0
 var jefe_final = null
 var jefe_actual = null
 var _spawn_acc := 0.0
+var _manada_t := 0.0
+var _evanescente_t := 0.0
+var segador = null
 
 func setup(p_run, p_spawner, p_tamer, p_camara: Camera2D) -> void:
 	run = p_run
@@ -25,6 +28,8 @@ func setup(p_run, p_spawner, p_tamer, p_camara: Camera2D) -> void:
 		_pool_especies.append(a["id"])
 	_pool_especies.sort_custom(func(x, y): return Data.poder_total(x) < Data.poder_total(y))
 	_horda_t = Config.f("partida", "horda_primera_seg")
+	_manada_t = Config.f("comportamientos", "manada_desde_seg")
+	_evanescente_t = Config.f("evanescentes", "desde_seg")
 	_elite_t = 0.0
 
 func punto_aparicion() -> Vector2:
@@ -42,6 +47,10 @@ func especies_disponibles() -> int:
 func especie_aleatoria() -> String:
 	return _pool_especies[randi() % especies_disponibles()]
 
+## Especie débil para invocaciones (la mitad más baja de las disponibles)
+func especie_debil() -> String:
+	return _pool_especies[randi() % max(1, especies_disponibles() / 2)]
+
 func objetivo() -> int:
 	var E := Config.seccion("enemigos")
 	return int(min(float(E["objetivo_base"]) + run.minuto() * float(E["objetivo_por_min"]), float(E["max_activos"])))
@@ -57,6 +66,46 @@ func actualizar(delta: float) -> void:
 	_hordas(delta)
 	_elites(delta)
 	_jefes()
+	_manadas(delta)
+	_evanescentes(delta)
+	_segador()
+
+## Manadas: grupos de la misma especie que llegan juntos y se mueven en bloque
+func _manadas(delta: float) -> void:
+	_manada_t -= delta
+	if _manada_t > 0.0:
+		return
+	var C := Config.seccion("comportamientos")
+	_manada_t = float(C["manada_cada_seg"])
+	var id := especie_aleatoria()
+	var rango: Array = C["manada_cantidad"]
+	var n := randi_range(int(rango[0]), int(rango[1]))
+	var base := punto_aparicion()
+	for i in n:
+		spawner.crear(id, nivel_enemigo(), base + Vector2(randf_range(-30, 30), randf_range(-30, 30)), "normal", {"comportamiento": "manada"})
+	aviso.emit("¡Una manada de %s!" % Data.animon[id]["nombre"])
+
+## Animon evanescentes (originales): aparecen un rato, parpadean entre visibles e intangibles y se van
+func _evanescentes(delta: float) -> void:
+	_evanescente_t -= delta
+	if _evanescente_t > 0.0:
+		return
+	var V := Config.seccion("evanescentes")
+	_evanescente_t = float(V["cada_seg"])
+	for i in int(V["cantidad"]):
+		var id := especie_aleatoria()
+		var e = spawner.crear(id, nivel_enemigo() + 2, punto_aparicion(), "normal", {"evanescente": true, "arquetipo": ""})
+		e.set_meta("vida_max", float(V["vida_seg"]))
+		aviso.emit("Un %s evanescente apareció..." % Data.animon[id]["nombre"])
+
+## Segador: si el jefe final sigue vivo pasado el tiempo del mapa, llega un enemigo imparable
+func _segador() -> void:
+	if segador != null or run.tiempo < run.duracion + Config.f("segador", "tras_seg"):
+		return
+	var S := Config.seccion("segador")
+	var id: String = S["especie"] if Data.animon.has(S["especie"]) else _pool_especies[-1]
+	segador = spawner.crear(id, 99, punto_aparicion(), "normal", {"segador": true, "arquetipo": ""})
+	aviso.emit("¡El Segador ha llegado! Derrota al jefe final o huye")
 
 func _hordas(delta: float) -> void:
 	_horda_t -= delta
