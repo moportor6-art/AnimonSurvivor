@@ -1,5 +1,13 @@
 # Changelog de Animon Survivor
 
+## 1.1.4 — Vista 3D de los 4 mapas de Magnolia (llega como parche)
+- **Vista 3D inclinada** en la plaza, la periferia, el barrio rústico y el distrito comercial, como en el resto de mapas: se ven las fachadas de los edificios, tejados, farolas y los bordes del lago de lado. Se activa con la opción «Mapas en 3D» (por defecto sí); en 2D siguen igual.
+- Cada mapa lleva su malla de alturas y su mapa de oclusión (lo que está delante tapa a Trey).
+- Nueva herramienta `tools/hornear/ensamblar_3d.py` (teselas 3D + alturas + bloque `vista3d`).
+- Limitaciones: sin agua animada ni vegetación instanciada; en las zonas sin suelo se ve el fondo blanco del horneado.
+### Pendiente de Magnolia
+- Zona AARI y estadio (interiores y pisos), Club Lumen, misiones secundarias y logros de la región (las originales dependen de hablar con personajes y de objetos; hay que adaptarlas al estilo survivor).
+
 ## 1.1.3 — Barrio rústico y distrito comercial de Magnolia (llega como parche)
 - **Dos mapas más de Magnolia**: **barrio rústico** (calles de ladrillo y patios) y **distrito comercial** (calle pentagonal alrededor del lago, con puentes y la plaza central). Se desbloquean en cadena: periferia → rústico → comercial (5 min en cada uno). Nivel de enemigos +5. Con ellos Magnolia tiene **4 mapas jugables**.
 - Arreglo del horneado: `zona.py` acepta `ALTO_MIN` para ignorar muros que quedan bajo el suelo (cuencas del lago y cimientos). Antes bloqueaban casi todo el distrito comercial (1 % transitable); ahora es el 28 %.
