@@ -1,5 +1,30 @@
 # Changelog de Animon Survivor
 
+## 0.17.1 — Menús con scroll, sin temblor, Moka de Ales y skills enemigas (llega como parche)
+
+### Menús
+- **Todas las ventanas** (pausa, subir de nivel, capturas, skills, fin de partida…) ahora tienen el cuerpo **desplazable** y **nunca se salen de la pantalla**; los botones de abajo (Continuar, Opciones, Reintentar…) quedan **fijos y siempre visibles**.
+- **Arrastre con el dedo en todos los menús**, también empezando encima de un botón, con inercia suave. Si arrastras, el botón no se pulsa. Los deslizadores siguen funcionando como antes.
+- **Mapa de Talea (menú para empezar partida)**: la columna derecha ya no se corta; se desplaza y **¡A JUGAR!** / **Volver** quedan siempre abajo. Estrellas, botones y Aniespacio se reparten en varias filas si no caben.
+- Barras de scroll visibles con el estilo de la interfaz.
+- Nueva prueba `_test/menus.gd`: abre cada menú en 3 tamaños de pantalla (1280×720, móvil 2400×1080 y tableta 4:3) y comprueba que nada queda fuera; además prueba el arrastre.
+
+### Temblor de pantalla
+- Las sacudidas de las skills ya no se encadenan: **una como máximo cada 2,5 s**, más cortas y suaves (se apagan en vez de saltar en cada fotograma). Los destellos, uno cada 1,5 s.
+- Nueva opción **Gráficos › Intensidad de las sacudidas de pantalla** (0 = ninguna).
+
+### Ales y Moka
+- **Ales tiene su habilidad original** (tutorial `ALES_TUTORIAL_2`): botón **Moka** en el HUD. Lanza a su robotito al grupo de Animon más denso; al aterrizar se enciende, **distrae a los Animon de alrededor** (van a por él y no tocan a Ales) durante 7 s, y Ales **pasa desapercibido** 1,5 s. Sprites originales de Moka (flotando y apagándose). Enfriamiento de 16 s. Todo en `balance.json > activos > moka`.
+
+### Skills de los enemigos
+- Cada Animon salvaje usa **hasta 3 de sus skills originales** a su nivel y las va **turnando** (antes solo una).
+- La forma del ataque sale de la skill original: **contacto → embestida** con su animación al golpear; **área → zona marcada en el suelo** que estalla tras avisar; **físico → dardos**; **especial → orbes** en ráfaga o abanico según su poder; **especial con efecto → orbe que persigue**. Cada proyectil con su color de tipo y estela.
+- Los Animon normales también lanzan alguna skill de vez en cuando (no solo los de a distancia), los élites usan su repertorio y los jefes alternan sus skills con los anillos.
+- Configurable en `balance.json > skills_enemigas`.
+
+### Pruebas
+- Nuevas `menus.gd` 60/60, `moka.gd` 8/8 y `skills_enemigas.gd` 5/5. Smoke 118/118, mapas 57/57, colisiones 17/17, contratos 19/19, historia 9/9, Lumen 10/10, audio 11/11, animaciones 12/12.
+
 ## 0.17 — Historia y eventos originales (llega como parche)
 Es la antigua 0.15: se publica como 0.17 porque el actualizador solo instala versiones mayores que la 0.16. Los mapas en 3D pasan a la 0.18.
 

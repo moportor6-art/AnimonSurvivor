@@ -70,6 +70,10 @@ var vegetacion
 var _destello: ColorRect
 var _sacudida := 0.0
 var _sacudida_f := 0.0
+var _sacudida_total := 0.0
+var _sacudida_fase := 0.0
+var _t_sin_sacudida := 0.0
+var _t_sin_destello := 0.0
 var _t_musica := 0.0
 var _musica_fin := ""
 
@@ -355,10 +359,19 @@ func _musica_partida(forzar := false) -> void:
 func _camara_fx(tipo: String, fuerza: float, dur: float) -> void:
 	if not Opciones.g("fx_camara"):
 		return
+	# 0.18: sin temblor continuo: pausa mínima entre sacudidas y destellos, fuerza limitada y regulable
+	var k: float = Opciones.g("sacudida_intensidad")
 	if tipo == "sacudida":
-		_sacudida = max(_sacudida, dur + 0.08)
-		_sacudida_f = max(_sacudida_f, fuerza)
+		if _t_sin_sacudida > 0.0 or _sacudida > 0.0 or k <= 0.0:
+			return
+		_t_sin_sacudida = Config.f("skill_fx", "sacudida_enfriamiento")
+		_sacudida = minf(dur + 0.08, Config.f("skill_fx", "sacudida_max_dur"))
+		_sacudida_total = _sacudida
+		_sacudida_f = minf(fuerza, Config.f("skill_fx", "sacudida_max_px")) * k
 	elif tipo == "destello":
+		if _t_sin_destello > 0.0:
+			return
+		_t_sin_destello = Config.f("skill_fx", "destello_enfriamiento")
 		var tw := create_tween()
 		_destello.color.a = Config.f("skill_fx", "destello_alfa")
 		tw.tween_property(_destello, "color:a", 0.0, max(0.12, dur))
@@ -380,9 +393,14 @@ func _sectores() -> void:
 ## Fuentes, Holoken contra objetos del mapa, granizo y autoguardado
 func _mundo(delta: float) -> void:
 	_sectores()
+	_t_sin_sacudida -= delta
+	_t_sin_destello -= delta
 	if _sacudida > 0.0:
 		_sacudida -= delta
-		camara.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _sacudida_f
+		# oscilación suave que se apaga (no un salto al azar en cada fotograma)
+		_sacudida_fase += delta * 38.0
+		var a: float = _sacudida_f * clampf(_sacudida / maxf(_sacudida_total, 0.01), 0.0, 1.0)
+		camara.offset = Vector2(sin(_sacudida_fase), cos(_sacudida_fase * 1.37)) * a
 		if _sacudida <= 0.0:
 			camara.offset = Vector2.ZERO
 			_sacudida_f = 0.0

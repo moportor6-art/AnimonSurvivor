@@ -116,6 +116,9 @@ func liberar(e) -> void:
 func cantidad() -> int:
 	return activos.size()
 
+## Señuelos (Moka de Ales): [nodo, radio]; los enemigos dentro van a por él e ignoran a Trey
+var senuelos: Array = []
+
 func actualizar(delta: float, reubicar: Callable) -> void:
 	grid.limpiar()
 	var pj: Vector2 = tamer.global_position
@@ -128,7 +131,15 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 			continue
 		# objetivo: Trey, salvo que un tanque/provocador lo atraiga
 		var obj := pj
+		var distraido := false
+		for sn in senuelos:
+			if is_instance_valid(sn[0]) and e.global_position.distance_to(sn[0].global_position) <= sn[1] and not e.es_jefe():
+				obj = sn[0].global_position + Vector2(sin(e.vida_t * 2.0 + e.get_instance_id()), cos(e.vida_t * 2.0 + e.get_instance_id())) * 22.0
+				distraido = true
+				break
 		for p in provoc:
+			if distraido:
+				break
 			if e.global_position.distance_to(p[0].global_position) <= p[1]:
 				obj = p[0].global_position
 				break
@@ -149,7 +160,7 @@ func actualizar(delta: float, reubicar: Callable) -> void:
 		grid.insertar(e, e.global_position)
 		var d: float = e.global_position.distance_to(pj)
 		var inofensivo: bool = (e.comportamiento == "pasivo" and not e.enojado) or e.intangible()
-		if d < e.radio + 10.0 and e.aturdido <= 0.0 and tamer.sigilo <= 0.0 and not inofensivo:
+		if d < e.radio + 10.0 and e.aturdido <= 0.0 and tamer.sigilo <= 0.0 and not inofensivo and not distraido:
 			tamer.recibir_dano(e.dano_contacto * e.dano_mult)
 		elif d > despawn and not e.es_jefe() and not e.segador:
 			if (e.comportamiento == "ladron" and e.robado > 0) or e.evanescente:

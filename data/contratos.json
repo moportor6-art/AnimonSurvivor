@@ -1,7 +1,7 @@
 {
  "personajes": [
   {"id": "trey", "nombre": "Trey", "titulo": "Lumen novato", "desc": "Equilibrado. El único con el lanzamiento original del Holoken y la Holotabla.", "pasiva": {}, "desbloqueo": {}},
-  {"id": "ales", "nombre": "Ales", "titulo": "Exploradora de Borgo Iride", "desc": "Ágil: +12 % de velocidad y +30 % de radio para recoger.", "pasiva": {"vel": 1.12, "iman": 1.3}, "desbloqueo": {"mision": "r1_smellwing"}, "escala": 1.0},
+  {"id": "ales", "nombre": "Ales", "titulo": "Exploradora de Borgo Iride", "desc": "Ágil: +12 % de velocidad y +30 % de radio para recoger.", "pasiva": {"vel": 1.12, "iman": 1.3}, "desbloqueo": {"mision": "r1_smellwing"}, "escala": 1.0, "habilidad": "moka", "habilidad_desc": "Moka: lanza a su robot, que distrae a los Animon de alrededor mientras Ales pasa desapercibido."},
   {"id": "max", "nombre": "Max", "titulo": "Instructor Lumen", "desc": "Robusto: +35 % de PV y +25 % de daño del Holoken, pero −8 % de velocidad.", "pasiva": {"pv": 1.35, "holoken_dano": 0.25, "vel": 0.92}, "desbloqueo": {"mision": "r5_capturas"}, "escala": 0.8},
   {"id": "julia", "nombre": "Julia", "titulo": "Capitana de escuadrón", "desc": "Líder: +25 % de dinero y +10 % de experiencia.", "pasiva": {"dinero": 1.25, "xp": 1.1}, "desbloqueo": {"mision": "r18_ganar"}, "escala": 1.0},
   {"id": "kapan", "nombre": "Kapan", "titulo": "Científico de Borgo Iride", "desc": "Sabio: +25 % de experiencia y +15 % de probabilidad de Bilia.", "pasiva": {"xp": 1.25, "captura": 1.15}, "desbloqueo": {"misiones": 8}, "escala": 1.0},

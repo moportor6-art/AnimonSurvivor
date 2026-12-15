@@ -89,7 +89,7 @@ func _personajes() -> Control:
 		l.add_theme_font_size_override("normal_font_size", 14)
 		l.add_theme_font_size_override("bold_font_size", 19)
 		if ok:
-			l.text = "[center][b]%s[/b]\n[i]%s[/i]\n%s[/center]" % [p["nombre"], p["titulo"], p["desc"]]
+			l.text = "[center][b]%s[/b]\n[i]%s[/i]\n%s[/center]" % [p["nombre"], p["titulo"], p["desc"] + ("\n[color=#9fe39f]%s[/color]" % p["habilidad_desc"] if p.has("habilidad_desc") else "")]
 		else:
 			l.text = "[center][b]???[/b]\n[color=#ff8a5c]Bloqueado[/color]\n%s[/center]" % Contratos.requisito(p["id"])
 		col.add_child(l)

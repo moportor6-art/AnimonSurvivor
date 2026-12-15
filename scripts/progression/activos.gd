@@ -7,15 +7,18 @@ extends Node
 ##  - Reliquia mística (original): revive a todo el equipo (cargas por partida).
 ##  - Modo bilia (modo original del Holoken): lanza la mejor Bilia de la bolsa a un enemigo aturdido.
 ##  - Control del Holoken: fija el poder del Holoken o vuelve a alternarlos.
+##  - Moka (0.18, solo Ales, como en el original: ALES_TUTORIAL_2): lanza a su robot Moka; al aterrizar se
+##    enciende y distrae a los Animon de alrededor, que van a por él, y Ales pasa desapercibido un momento.
 ## Todo en balance.json > activos y > bilias.
 
 signal cambio
 signal capturado(id: String, nivel: int, bilia: String)
 
 const Meta := preload("res://scripts/meta/meta.gd")
-const ORDEN := ["holotabla", "codificador", "reliquia", "bilia", "poder"]
+const Contratos := preload("res://scripts/meta/contratos.gd")
+const ORDEN := ["moka", "holotabla", "codificador", "reliquia", "bilia", "poder"]
 const TIENDA := {"holotabla": "holotabla", "codificador": "codificador", "reliquia": "reliquia", "bilia": "trey_modo_bilia", "poder": "trey_elegir_poder"}
-const NOMBRE := {"holotabla": "Holotabla", "codificador": "Codificador de EXP", "reliquia": "Reliquia mística", "bilia": "Modo bilia", "poder": "Poder del Holoken"}
+const NOMBRE := {"holotabla": "Holotabla", "codificador": "Codificador de EXP", "reliquia": "Reliquia mística", "bilia": "Modo bilia", "poder": "Poder del Holoken", "moka": "Moka"}
 
 var disponibles: Array = []
 var cds := {}
@@ -33,6 +36,11 @@ var objetos
 var fx
 var run
 var _vel_extra := 1.0
+var moka: Node2D = null
+var _moka_desde := Vector2.ZERO
+var _moka_hasta := Vector2.ZERO
+var _moka_t := 0.0
+var _moka_fase := ""
 
 func setup(p_tamer, p_companions, p_xp, p_holoken, p_spawner, p_combat, p_capture, p_objetos, p_fx, p_run) -> void:
 	tamer = p_tamer
@@ -46,7 +54,7 @@ func setup(p_tamer, p_companions, p_xp, p_holoken, p_spawner, p_combat, p_captur
 	fx = p_fx
 	run = p_run
 	for id in ORDEN:
-		if Meta.nivel(TIENDA[id]) > 0:
+		if (id == "moka" and tiene_moka()) or (TIENDA.has(id) and Meta.nivel(TIENDA[id]) > 0):
 			disponibles.append(id)
 			cds[id] = 0.0
 			activo_t[id] = 0.0
@@ -58,10 +66,16 @@ func c(id: String, k: String) -> float:
 	return float(Config.seccion("activos")[id][k])
 
 func nivel(id: String) -> int:
+	if not TIENDA.has(id):
+		return 1
 	return Meta.nivel(TIENDA[id])
+
+static func tiene_moka() -> bool:
+	return str(Contratos.pj(Contratos.personaje).get("habilidad", "")) == "moka"
 
 func icono(id: String) -> String:
 	match id:
+		"moka": return "res://assets/personajes/moka_icono.png"
 		"holotabla": return "res://assets/items/obj/holoboard.png"
 		"codificador": return "res://assets/items/obj/cifratore_esp.png"
 		"reliquia": return "res://assets/items/obj/cimelio_mistico.png"
@@ -108,10 +122,103 @@ func usar(id: String) -> bool:
 		"reliquia": ok = _reliquia()
 		"bilia": ok = _bilia()
 		"poder": _ciclar_poder()
+		"moka": ok = _lanzar_moka()
 	if ok:
 		usos[id] = int(usos.get(id, 0)) + 1
 		cambio.emit()
 	return ok
+
+# ---------------------------------------------------------------- Moka (Ales)
+## Destino: el grupo de enemigos más denso al alcance; si no hay, hacia donde mira Ales
+func _destino_moka() -> Vector2:
+	var alc := c("moka", "alcance")
+	var mejor := Vector2.INF
+	var max_n := 0
+	for e in spawner.consultar(tamer.global_position, alc):
+		if not e.activo:
+			continue
+		var n: int = spawner.consultar(e.global_position, c("moka", "radio") * 0.6).size()
+		if n > max_n:
+			max_n = n
+			mejor = e.global_position
+	if mejor == Vector2.INF:
+		var dir: Vector2 = tamer.mirada if tamer.mirada != Vector2.ZERO else Vector2.RIGHT
+		mejor = tamer.global_position + dir.normalized() * alc * 0.7
+	var d: Vector2 = mejor - tamer.global_position
+	if d.length() > alc:
+		mejor = tamer.global_position + d.normalized() * alc
+	return mejor
+
+func _lanzar_moka() -> bool:
+	if moka != null and is_instance_valid(moka):
+		return false
+	moka = Node2D.new()
+	moka.z_index = 20
+	moka.scale = Vector2(1.4, 1.4)
+	var sp := Sprite2D.new()
+	sp.name = "sp"
+	sp.texture = load("res://assets/personajes/moka.png")
+	sp.region_enabled = true
+	sp.region_rect = Rect2(0, 0, 64, 64)
+	sp.offset = Vector2(0, -22)
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	moka.add_child(sp)
+	var sombra := Sprite2D.new()
+	sombra.name = "sombra"
+	moka.add_child(sombra)
+	tamer.get_parent().add_child(moka)
+	_moka_desde = tamer.global_position
+	_moka_hasta = _destino_moka()
+	moka.global_position = _moka_desde
+	_moka_t = 0.0
+	_moka_fase = "vuelo"
+	activo_t["moka"] = c("moka", "vuelo") + c("moka", "dur")
+	tamer.sigilo = max(tamer.sigilo, c("moka", "sigilo"))
+	Audio.sfx("holoken_lanzar")
+	return true
+
+func _actualizar_moka(delta: float) -> void:
+	if moka == null or not is_instance_valid(moka):
+		return
+	_moka_t += delta
+	var sp: Sprite2D = moka.get_node("sp")
+	if _moka_fase == "vuelo":
+		var k: float = clampf(_moka_t / c("moka", "vuelo"), 0.0, 1.0)
+		moka.global_position = _moka_desde.lerp(_moka_hasta, k)
+		sp.position.y = -sin(k * PI) * 46.0
+		sp.rotation = k * TAU
+		if k >= 1.0:
+			_moka_fase = "activo"
+			_moka_t = 0.0
+			sp.rotation = 0.0
+			sp.position.y = 0.0
+			fx.onda(moka.global_position, Color(0.45, 1.0, 0.35, 0.7), c("moka", "radio"))
+			Audio.sfx("moka_happy")
+			spawner.senuelos.append([moka, c("moka", "radio")])
+	elif _moka_fase == "activo":
+		# flota (Moka_Floating) y emite ondas verdes como el original
+		sp.position.y = -4.0 - sin(_moka_t * 5.0) * 3.0
+		if fmod(_moka_t, 1.2) < delta:
+			fx.onda(moka.global_position, Color(0.45, 1.0, 0.35, 0.45), c("moka", "radio"))
+		if _moka_t >= c("moka", "dur"):
+			_moka_fase = "apagado"
+			_moka_t = 0.0
+			sp.region_rect = Rect2(320, 0, 64, 64)  # Moka_Shutdown
+			_quitar_senuelo()
+	elif _moka_fase == "apagado":
+		moka.modulate.a = 1.0 - _moka_t / 0.5
+		if _moka_t >= 0.5:
+			moka.queue_free()
+			moka = null
+			_moka_fase = ""
+			cds["moka"] = c("moka", "cd")
+			activo_t["moka"] = 0.0
+			cambio.emit()
+
+func _quitar_senuelo() -> void:
+	for i in range(spawner.senuelos.size() - 1, -1, -1):
+		if spawner.senuelos[i][0] == moka:
+			spawner.senuelos.remove_at(i)
 
 # ---------------------------------------------------------------- Holotabla
 func _holotabla() -> void:
@@ -244,7 +351,10 @@ func _ciclar_poder() -> void:
 
 # ---------------------------------------------------------------- bucle
 func actualizar(delta: float) -> void:
+	_actualizar_moka(delta)
 	for id in disponibles:
+		if id == "moka" and _moka_fase != "":
+			continue
 		if activo_t[id] > 0.0:
 			activo_t[id] -= delta
 			if id == "holotabla":

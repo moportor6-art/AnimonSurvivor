@@ -110,6 +110,7 @@ func _graficos() -> void:
 	_casilla(v, "Números de daño", "numeros_dano")
 	_opcion(v, "Animaciones de skills originales", "fx_skills", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (móviles)", "Sin animaciones"])
 	_casilla(v, "Sacudidas y destellos de las skills", "fx_camara")
+	_deslizador(v, "Intensidad de las sacudidas de pantalla", "sacudida_intensidad", 0.0, 1.0, 0.1)
 	_deslizador(v, "Intensidad visual del clima (niebla, lluvia...)", "clima_intensidad", 0.0, 1.0, 0.1)
 	_opcion(v, "Vegetación de los mapas", "vegetacion", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (móviles)", "Sin vegetación"])
 	_casilla(v, "Mostrar FPS", "mostrar_fps")

@@ -13,6 +13,7 @@ const DEFECTO := {
 	"fx_camara": true,
 	"vegetacion": "alta",
 	"clima_intensidad": 0.7,
+	"sacudida_intensidad": 0.4,
 	"objetos_auto": true,
 	"auto_skills": true,
 	"cambio_inteligente": false,
@@ -33,6 +34,10 @@ var datos := {}
 
 func _ready() -> void:
 	cargar()
+	# 0.18: arrastre táctil en todos los menús con scroll
+	var a = load("res://scripts/ui/arrastre.gd").new()
+	a.name = "Arrastre"
+	add_child(a)
 
 func cargar() -> void:
 	datos = DEFECTO.duplicate(true)

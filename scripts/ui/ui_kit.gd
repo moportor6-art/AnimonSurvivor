@@ -42,20 +42,61 @@ static func boton(padre: Container, texto: String, f: Callable, alto := 64) -> B
 
 static func panel_modal(titulo: String) -> Array:
 	var panel := PanelContainer.new()
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	panel.custom_minimum_size = Vector2(560, 0)
 	panel.add_theme_stylebox_override("panel", estilo_panel())
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
+	var marco := VBoxContainer.new()
+	marco.add_theme_constant_override("separation", 10)
+	panel.add_child(marco)
 	var l := label(32)
 	l.text = titulo
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override("font_color", NARANJA)
-	v.add_child(l)
+	marco.add_child(l)
+	# 0.18: cuerpo desplazable que nunca se sale de la pantalla
+	var sc := scroll(true)
+	marco.add_child(sc)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(v)
+	var pie := VBoxContainer.new()
+	pie.add_theme_constant_override("separation", 10)
+	marco.add_child(pie)
+	var a = load("res://scripts/ui/ajuste_panel.gd").new()
+	a.panel = panel
+	a.sc = sc
+	a.cuerpo = v
+	a.pie = pie
+	a.titulo = l
+	panel.add_child(a)
 	return [panel, v]
+
+## ScrollContainer con barra visible y cómoda para el dedo (el arrastre lo da scripts/ui/arrastre.gd)
+static func scroll(horizontal := false) -> ScrollContainer:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO if horizontal else ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	estilo_scroll(sc)
+	return sc
+
+static func estilo_scroll(sc: ScrollContainer) -> void:
+	for b in [sc.get_v_scroll_bar(), sc.get_h_scroll_bar()]:
+		var fondo := StyleBoxFlat.new()
+		fondo.bg_color = Color(1, 1, 1, 0.06)
+		fondo.set_corner_radius_all(4)
+		fondo.content_margin_left = 5
+		fondo.content_margin_right = 5
+		fondo.content_margin_top = 5
+		fondo.content_margin_bottom = 5
+		var gr := StyleBoxFlat.new()
+		gr.bg_color = Color(CREMA, 0.55)
+		gr.set_corner_radius_all(4)
+		var gr2 := gr.duplicate()
+		gr2.bg_color = NARANJA
+		b.add_theme_stylebox_override("scroll", fondo)
+		b.add_theme_stylebox_override("grabber", gr)
+		b.add_theme_stylebox_override("grabber_highlight", gr2)
+		b.add_theme_stylebox_override("grabber_pressed", gr2)
 
 
 # ---------------------------------------------------------------- estilo original de LumenTale

@@ -18,6 +18,9 @@ var empuje := Vector2.ZERO
 var activo := false
 var tipo_ataque := 0
 var skill_ataque := {}
+var repertorio: Array = []   # 0.18: sus skills originales de daño a su nivel (hasta 3), se van turnando
+var rep_i := 0
+var skill_t := 0.0
 var aturdido := 0.0
 var holoken_combo := 0
 # 0.10: arquetipo, comportamiento, forma, variantes y jefe con fases
@@ -105,6 +108,9 @@ func setup(especie: String, nv: int, p_clase := "normal", op := {}) -> void:
 	var sk: Array = Data.skills_activas(id, nv, 1)
 	tipo_ataque = int(sk[0]["tipo"]) if not sk.is_empty() else 0
 	skill_ataque = sk[0] if not sk.is_empty() else {}
+	repertorio = Data.skills_activas(id, nv, 3)
+	rep_i = randi() % max(1, repertorio.size())
+	skill_t = randf_range(1.5, 4.0)
 	empuje = Vector2.ZERO
 	_golpe = 0.0
 	_spr.sprite_frames = Data.frames_variante(id, forma, perdido)

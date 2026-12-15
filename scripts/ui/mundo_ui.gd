@@ -17,12 +17,12 @@ var _info: RichTextLabel
 var _mapa_rect: TextureRect
 var _pins := {}
 var _extras: Array = []
-var _caja_box: GridContainer
+var _caja_box: HFlowContainer
 var _lb_estado: Label
 var _btn_jugar: Button
 var _import_txt: TextEdit
 var _estrellas := 0
-var _caja_estrellas: HBoxContainer
+var _caja_estrellas: HFlowContainer
 var _b_pj: Button
 var _b_mis: Button
 var _b_dz: Button
@@ -100,11 +100,18 @@ func _construir_mapa(panel: PanelContainer) -> void:
 		b.add_child(l)
 		_pins[m["id"]] = b
 	marco.resized.connect(_colocar_pins.bind(marco))
-	# columna derecha
+	# columna derecha (0.18: desplazable, con ¡A JUGAR! siempre visible abajo)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 8)
+	h.add_child(col)
+	var scd := Kit.scroll()
+	scd.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(scd)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 8)
-	h.add_child(v)
+	scd.add_child(v)
 	var t := Kit.label(30)
 	t.text = "Mapa de Talea"
 	t.add_theme_color_override("font_color", Kit.NARANJA)
@@ -116,7 +123,7 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	_info.add_theme_font_size_override("bold_font_size", 24)
 	v.add_child(_info)
 	# nivel de dificultad del mapa (se desbloquea al ganar en el anterior)
-	_caja_estrellas = HBoxContainer.new()
+	_caja_estrellas = HFlowContainer.new()
 	v.add_child(_caja_estrellas)
 	# 0.16: personaje, misiones de la zona y desafío
 	var hc := HBoxContainer.new()
@@ -126,6 +133,8 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	_b_dz = Kit.boton(hc, "", _abrir_contratos.bind("desafios"), 44)
 	for b in [_b_pj, _b_mis, _b_dz]:
 		b.add_theme_font_size_override("font_size", 15)
+		b.clip_text = true
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	# ranura
 	var hr := HBoxContainer.new()
 	v.add_child(hr)
@@ -145,16 +154,11 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	la.text = "Aniespacio (Animon extra, máx. %d)" % Config.i("aniespacio", "extras_inicio")
 	la.add_theme_color_override("font_color", Color(0.6, 0.9, 1.0))
 	v.add_child(la)
-	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, 150)
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(sc)
-	_caja_box = GridContainer.new()
-	_caja_box.columns = 6
-	sc.add_child(_caja_box)
+	_caja_box = HFlowContainer.new()
+	v.add_child(_caja_box)
 	_llenar_caja()
 	var hb := HBoxContainer.new()
-	v.add_child(hb)
+	col.add_child(hb)
 	_btn_jugar = Kit.boton(hb, "¡A JUGAR!", _jugar, 58)
 	Kit.boton(hb, "Volver", cerrar, 58)
 	_elegir(_sel if Data.mapa_def(_sel).size() > 0 else "campo")
