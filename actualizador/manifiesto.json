@@ -1,13 +1,13 @@
 {
- "version": "0.17.1",
+ "version": "0.18",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Menús con scroll y arrastre táctil, sin temblor de pantalla, Moka de Ales y skills enemigas originales",
+ "notas": "Mapas en 3D: vista inclinada con relieve en las 4 zonas, agua nueva y opción 3D/2D",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.17.1.pck",
-  "tam": 127336704,
-  "sha256": "f95518957087a278dc3fca7da6c0129a96ec4d1b58025923150cd2dc149a97e1"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-0.18.pck",
+  "tam": 179423296,
+  "sha256": "230c01107cb77d8b103097ed312b615626131cecb8929a07422ffbbb1240871b"
  },
  "apk": {
   "version": "0.12",
