@@ -64,7 +64,7 @@ Todo lo que se compra se paga con el **dinero del juego** (el que se gana en las
 - El Holoken **ya no empieza con todo su potencial**: al principio solo lanza y aturde.
 - Cada **poder del Holoken** (Fuego, Hielo, Chispa…) se desbloquea en la tienda. Sin comprarlo, ese tipo no imbuye el Holoken aunque esté en el equipo.
 - Mejoras permanentes del Holoken: daño, alcance, recarga, golpes por lanzamiento y aturdimiento.
-- **Habilidades de Trey** (compradas): por ejemplo, elegir el poder activo a mano, doble lanzamiento o lanzar mientras va en la Holotabla.
+- **Habilidades de Trey** (compradas): por ejemplo, elegir el poder activo a mano, doble lanzamiento y modo bilia. Lanzar desde la Holotabla sería una mejora extra marcada como adaptación, porque en el original no se puede.
 
 ### Skills
 - Opción **auto-aprender skills** (Opciones › Juego): activada, los Animon aprenden y equipan solos sus mejores skills al subir de nivel (como ahora). Desactivada, al aprender una skill nueva aparece una ventana para elegir qué skill reemplazar (como la **Memopiedra** original), y se pueden recuperar skills olvidadas.
@@ -76,20 +76,68 @@ Todo lo que se compra se paga con el **dinero del juego** (el que se gana en las
 - **Gemas y materiales** (Anivita, Rubí, Esmeralda, Cuarzo, Metal…) e **ingredientes**: botín para vender por dinero, y base para la cocina y la fabricación de la 1.x.
 
 ## Pendiente del juego original (y dónde entra)
-| Sistema original | Versión |
-|---|---|
-| Holotabla, objetos clave activos, Memopiedra, Bilias especiales, Piritas, objetos de entrenamiento | 0.9 |
-| Atributos de Animon (Felicis, Sereum, Horrens, Mestus, Furor) y sus rasgos de atributo | 0.10 |
-| Animon evanescentes y Animon perdidos (variantes raras) | 0.10 |
-| Rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora) | 0.10 |
-| Ciclo día/noche, clima y evoluciones por hora y clima | 0.11 |
-| Campamentos Lumen, capitanes y vicecapitanes | 0.12 |
-| Sincronía (golpe especial Trey + Animon con el icono `Icona_Syncro`) | 1.0 |
-| Cocina (ingredientes → recetas) y fabricación de objetos | 1.x |
-| Cartas holográficas y sobres (colección con las cartas originales) | 1.x |
-| Ritual con la Reliquia mística (fusión / revivir) | 1.x |
-| Aniespacio (decorar con muebles originales) | 2.0 |
-| Escáner (DGL) para ver datos del enemigo | 1.0 |
+Inventario de lo que trae el cliente de LumenTale y todavía no está en el survivor. Datos revisados: `ItemData`, `FormData`, `LumenData` (298 Lumen), `SquadronData`, `CampData` (8 campamentos), `GameCardData` (163 cartas), `CraftingProjectData` (164 proyectos), `FurnitureData` (872 muebles), `AchievementData`, `BossData`, tutoriales y pantallas de carga.
+
+### Objetos y Trey
+| Sistema original | Cómo entra en el survivor | Versión |
+|---|---|---|
+| **Holotabla** | Botón temporal de velocidad. Como en el original, mientras Trey va en la tabla no puede lanzar el Holoken (una mejora comprada podrá cambiarlo, marcada como adaptación) | 0.9 |
+| **Modos del Holoken** (modo bilia / modo Animon) | Modo Animon = aturdir (ya está); modo bilia = lanzar una Bilia a un enemigo aturdido para intentar capturarlo a mano | 0.9 |
+| Memopiedras (y memopiedras vacías) | Enseñar skills que no se aprenden por nivel y recuperar olvidadas; con la opción auto-aprender | 0.9 |
+| Codificador de EXP | Botón temporal: más experiencia; y reparte EXP a los Animon de reserva | 0.9 |
+| Reliquia mística (ritual) | Revivir de emergencia en partida; ritual de fusión (sacrificar hasta 3 Animon y heredar lo mejor) en el menú | 0.9 / 1.x |
+| Bilias especiales (+, EX, veloz, experiencia, fabricación, perdida, escaneo y de atributo) | Mejoran la captura según su texto | 0.9 |
+| Piritas (una por tipo) | Potencian las skills de su tipo | 0.9 |
+| Objetos de entrenamiento (Pelaje grueso, Magiamuleto, Compi balancín) | Suben características del Animon | 0.9 |
+| Gemas, materiales e ingredientes | Botín vendible y materia prima de cocina y fabricación | 0.9 |
+| Gestionar características (entrenamiento de stats) | Pantalla de equipo entre partidas para subir características con materiales | 1.x |
+| Afecto del Animon (`BaseAffection`) | Sube al pelear juntos; da bonos y desbloquea la Sincronía | 1.0 |
+| **Sincronía** (una vez por combate, potencia características y rasgo) | Botón especial una vez por partida o por jefe, con el icono `Icona_Syncro` | 1.0 |
+| DGL (Dispositivo de Gestión Lumen) y escáner | Menú del juego con el estilo del DGL; escanear enemigos para ver sus datos | 1.0 |
+
+### Animon
+| Sistema original | Cómo entra en el survivor | Versión |
+|---|---|---|
+| **Atributos** (Felicis, Mestus, Furor, Horrens, Sereum) | Cada Animon tiene su atributo; bonos por equipo equilibrado | 0.10 |
+| Rasgos de atributo (Furor, Horrens, Sereum, Felicis, Mestus) | Rasgo activable con su logro original ("Usa el rasgo X 20 veces") | 0.10 |
+| **Formas alternativas** (`FormData`: formas Furor/Horrens/Mestus/Sereum/Felicis, Nebulosas azul/violeta/verde, Patrulla, Burn Out, Forma controlada, Esencia variable, fases de jefe) | Variantes y cambios de forma en combate | 0.10 |
+| Tipos ocultos (`PossibleHiddenTypes`) | Segundo tipo oculto raro al capturar | 0.10 |
+| **Animon evanescentes** | Enemigos especiales que aparecen y desaparecen; logros "Primer encuentro" y "El Lumen definitivo" | 0.10 |
+| **Animon perdidos** (`LostPalette`, `LostMenuArtReference`) | Variante rara con su paleta y arte original; Bilia perdida | 0.10 |
+| Animon especiales (Anizord, Gongbog, Chromaura, Natmiss) | Apariciones raras con su logro original | 0.10 |
+| Rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora) | Jefes con fases | 0.10 |
+| Botín de cada Animon (`ItemDropInfos`) | Cada especie suelta sus materiales originales | 0.10 |
+| Aniespacio (cajas) | Reserva de Animon entre partidas: elegir equipo inicial y guardar capturas | 0.11 |
+| Animon que siguen a Trey (`CanFollow`) y emociones | Ya siguen; se añaden los emotes originales | 1.0 |
+| Gritos (`Cry`) | Audio de cada Animon | 1.0 |
+
+### Mundo y combate
+| Sistema original | Cómo entra en el survivor | Versión |
+|---|---|---|
+| Ciclo día/noche y Animon que solo salen a ciertas horas | Cambia los spawns de cada mapa | 0.11 |
+| **Clima original**: lluvia (Agua más fuerte, skills baratas cuestan más), ceniza (Fuego explota), niebla (menos precisión; Hielo, Digital y Virus más fuertes, Aura más débil), tormenta de arena (Aura daña a todos, Roca más fuerte) | Climas por mapa con esos mismos efectos | 0.11 |
+| Manipular Anivis y obstáculos del mapa (bombas frutales, ventiladores de aura, candados ancestrales, plataformas de teletransporte, cristales de anivita) | Interactuables en los mapas que se activan con los poderes del Holoken | 0.11 |
+| Fuentes (descanso y creación) | Punto de descanso en el mapa: curar y cocinar | 0.11 |
+| Mapa de Talea (`UIMap`, puntos de interés) | Selección de mapa con el mapa original | 0.11 |
+| **Lumen rivales** (`LumenData`, 298 Lumen con sus equipos) | Lumen enemigos que aparecen con sus Animon | 0.12 |
+| **Campamentos Lumen**, escuadrones, capitanes y vicecapitanes | Desafíos de conquista con beneficios temporales y tiendas | 0.12 |
+| Misiones y tareas (88 misiones originales) | Objetivos opcionales en las partidas y en el modo historia | 0.12 |
+| Clubs Lumen y tiendas (`ProductDatabase`), casa hortera | Tienda dentro del mapa y tienda especial | 0.12 |
+| Torneo (Ciudad Voltar) | Modo desafío por rondas | 1.x |
+| Minijuegos (entrenamiento Lumen de Voltar, minijuego de Costa Linda) | Minijuegos opcionales con recompensas | 1.x |
+
+### Colección y otros
+| Sistema original | Cómo entra en el survivor | Versión |
+|---|---|---|
+| Cocina (ingredientes → 112 recetas originales) y Experimentar | Crear recetas con los ingredientes del botín | 1.x |
+| Fabricación (164 proyectos originales) | Crear objetos con materiales | 1.x |
+| Reciclaje | Convertir sobras en recompensas | 1.x |
+| Cartas holográficas y sobres (163 cartas, cartas de poder) | Colección con bonos | 1.x |
+| Aniespacio (decoración con 872 muebles) | Base decorable | 2.0 |
+| Recuerdos de Trey (flashbacks) | Modo historia | 1.0 – 1.9 |
+| Música original | Banda sonora del cliente | 1.0 |
+| Otros idiomas del cliente | Textos originales en más idiomas | 1.x |
+| Los 104 logros originales | Se van sumando según entra cada sistema | 0.9 → 2.0 |
 
 ## 0.5 en detalle: IA táctica por rol
 Los Animon dejan de ir todos pegados a Trey. Cada rol tiene su comportamiento, y todas las distancias se configuran en `balance.json`:
