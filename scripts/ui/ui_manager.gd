@@ -262,7 +262,7 @@ func abrir_pausa() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var h2 := HBoxContainer.new()
 	v.add_child(h2)
-	var ba := Kit.boton(h2, "Objetos: " + ("AUTO" if Opciones.g("objetos_auto") else "MANUAL"), _alternar_auto, 46)
+	var ba := Kit.boton(h2, "Objetos: " + ("INTELIGENTE" if Opciones.g("objetos_auto") else "MANUAL"), _alternar_auto, 46)
 	ba.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var bk := Kit.boton(h2, "Skills", _abrir_skills_pausa, 46)
 	bk.size_flags_horizontal = Control.SIZE_EXPAND_FILL

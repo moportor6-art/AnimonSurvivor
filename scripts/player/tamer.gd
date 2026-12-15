@@ -74,15 +74,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.45))
 	draw_circle(Vector2.ZERO, 11, Color(0, 0, 0, 0.3))
 	if en_tabla:
-		# Holotabla: tabla holográfica bajo los pies (color del HoloboardLineMaterial)
-		var p := 0.75 + 0.25 * sin(Time.get_ticks_msec() / 90.0)
-		draw_set_transform(Vector2(0, -7), 0, Vector2(1, 0.38))
-		draw_circle(Vector2.ZERO, 19, Color(0.3, 0.95, 1.0, 0.22 * p))
-		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
-		var w := 17.0
-		draw_line(Vector2(-w, -7), Vector2(w, -7), Color(0.12, 0.2, 0.3), 6.0)
-		draw_line(Vector2(-w, -7), Vector2(w, -7), Color(0.35, 0.95, 1.0, p), 3.0)
-		draw_line(Vector2(-w + 3, -4), Vector2(w - 3, -4), Color(0.3, 0.9, 1.0, 0.35 * p), 2.0)
+		_dibujar_tabla()
 
 func _process(delta: float) -> void:
 	var v := dir_input
@@ -127,6 +119,7 @@ func _process(delta: float) -> void:
 			_col = _dir_col(v)
 		_tabla.frame = (int(Time.get_ticks_msec() / 110) % 3) * 8 + _col
 		_tabla.modulate.a = _spr.modulate.a
+		_tabla.position.y = -10.0 + 2.0 * sin(Time.get_ticks_msec() / 160.0)
 		queue_redraw()
 	elif _t_lanzar > 0.0:
 		_t_lanzar -= delta
@@ -180,3 +173,39 @@ func punto_trail(dist: float) -> Vector2:
 
 func dir_mirada() -> Vector2:
 	return mirada
+
+## Holotabla: tabla holográfica (color del HoloboardLineMaterial original) orientada según la marcha, en perspectiva,
+## con estela. Trey va subido encima (el sprite se eleva unos píxeles), así que la tabla siempre se ve.
+func _dibujar_tabla() -> void:
+	var t := Time.get_ticks_msec() / 1000.0
+	var p := 0.8 + 0.2 * sin(t * 11.0)
+	var ang := mirada.angle()
+	# perspectiva 3/4: lo que va hacia arriba/abajo se acorta
+	var dir := Vector2(cos(ang), sin(ang) * 0.55)
+	var lado := Vector2(-sin(ang), cos(ang) * 0.55) * 10.0
+	var largo := 28.0
+	var c := Vector2(0, -20)
+	# estela de luz detrás
+	for i in range(1, 5):
+		var o := c - dir * (largo * 0.6 + i * 9.0)
+		draw_line(o - lado * 0.6, o + lado * 0.6, Color(0.35, 1.0, 1.0, 0.25 / i), 3.0)
+	# sombra y halo
+	draw_set_transform(Vector2(0, -2), 0, Vector2(1, 0.4))
+	draw_circle(Vector2.ZERO, 30, Color(0.3, 0.95, 1.0, 0.18 * p))
+	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+	# tabla (rombo redondeado) con borde y líneas holográficas
+	var a := c + dir * largo
+	var b := c - dir * largo
+	var pts := PackedVector2Array([a, c + lado, b, c - lado])
+	var curva := PackedVector2Array()
+	for i in 4:
+		var p0: Vector2 = pts[i]
+		var p1: Vector2 = pts[(i + 1) % 4]
+		for k in 5:
+			curva.append(p0.lerp(p1, k / 5.0) + (c - p0.lerp(p1, k / 5.0)) * (0.12 * sin(PI * k / 5.0)))
+	draw_colored_polygon(curva, Color(0.06, 0.22, 0.32, 0.92))
+	curva.append(curva[0])
+	draw_polyline(curva, Color(0.45, 1.0, 1.0, p), 2.5)
+	for k in [-0.5, 0.0, 0.5]:
+		var q: Vector2 = c + dir * largo * k
+		draw_line(q - lado * (1.0 - abs(k)) * 0.8, q + lado * (1.0 - abs(k)) * 0.8, Color(0.4, 1.0, 1.0, 0.55 * p), 1.5)

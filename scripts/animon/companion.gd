@@ -225,7 +225,7 @@ func mover_hacia(obj: Vector2, delta: float, vel_max := 420.0) -> void:
 		var paso := d.normalized() * vel * delta
 		if paso.length() > dist:
 			paso = d
-		global_position = mapa.mover(global_position, global_position + paso) if mapa != null else global_position + paso
+		global_position = mapa.mover(global_position, global_position + paso) if mapa != null and Config.g("mapa", "colision_animon", false) else global_position + paso
 		_anim(d)
 
 func _anim(d: Vector2) -> void:

@@ -42,7 +42,8 @@ func punto_aparicion() -> Vector2:
 	return tamer.global_position + Vector2.RIGHT.rotated(randf() * TAU) * r
 
 func nivel_enemigo() -> int:
-	return 1 + int(run.minuto() * Config.f("enemigos", "nivel_por_min")) + randi() % 2
+	var extra: int = int(mapa.def.get("nivel_extra", 0)) if mapa != null else 0
+	return 1 + extra + int(run.minuto() * Config.f("enemigos", "nivel_por_min")) + randi() % 2
 
 func especies_disponibles() -> int:
 	var n := Config.i("enemigos", "especies_inicio") + int(run.minuto() * Config.f("enemigos", "especies_por_min"))

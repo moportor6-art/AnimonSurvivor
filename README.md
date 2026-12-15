@@ -1,41 +1,52 @@
 # Animon Survivor
 
-Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios / Team17) en formato *survivor* estilo Vampire Survivors, hecho en **Godot 4.3+** para **Android y Windows**.
+Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios / Team17) en formato *survivor* estilo Vampire Survivors, hecho en **Godot 4.3** para **Android y Windows**. Usa los recursos originales del cliente (sprites, datos, textos, mapas, interfaz y, próximamente, audio y animaciones de skills) con autorización del desarrollador y de Tiziano Bellu.
 
-Sin anuncios, sin donaciones, sin ventas. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
+Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego usa **dinero del juego**. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
+
+**Versión actual: 0.11.1** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
-- Mueve a **Trey** con WASD/flechas (PC) o con el joystick táctil (mitad izquierda de la pantalla).
-- Tu equipo de Animon lo sigue y **ataca solo** con sus skills reales del juego (poder, tipo, área, coste).
-- Las **debilidades de tipo** son las del juego original: los números naranjas son golpes eficaces y los grises, resistidos.
-- Recoge **Lumen (EXP)** para subir de nivel y elegir mejoras o entrenar a un Animon.
-- A veces un Animon derrotado suelta una **Bilia**: recógela para **capturarlo**. El equipo tiene un máximo de 6.
-- Los Animon **evolucionan** al nivel original cuando su evolución tiene sprite.
-- Desde el minuto 5 aparecen **élites** (aura dorada). Los jefes llegan en los minutos **10, 20 y 30**; si derrotas al último, ganas.
+- Mueve a **Trey** con WASD/flechas (PC) o con el joystick táctil. Elige la zona en el **mapa original de Talea**.
+- Tu equipo de Animon (hasta 6) lo sigue y **ataca solo** con sus skills reales (poder, tipo, categoría, área, coste, efectos de estado), con IA por rol (atacante, tanque, sanador, especialista).
+- Trey ataca con su **Holoken** (el "yo-yo" de los Lumen) y sus 13 poderes por tipo; tiene objetos activos: **Holotabla** (patinete holográfico de velocidad), Codificador de EXP, Reliquia mística, modo bilia.
+- Recoge **Lumen (EXP)**, sube de nivel, elige mejoras. **Captura** Animon con Bilias (incluidos **perdidos** y formas alternativas). Con el equipo lleno, el **cambio inteligente** decide a quién reemplazar.
+- Los Animon **evolucionan** con las condiciones originales (nivel, lluvia, región, capturas…), aprenden skills (auto o con Memopiedra), tienen rasgos y atributos originales.
+- **Enemigos** con arquetipos y comportamientos, élites con habilidades, jefes originales con fases, evanescentes, perdidos y el **Segador** si te pasas de tiempo.
+- **Clima y día/noche** originales con sus efectos; **fuentes** para descansar e interactuables que se activan con los poderes del Holoken.
+- **Objetos** originales con la bolsa original y **uso inteligente** según la urgencia (o manual).
+- Meta-progresión: **dinero**, **tienda** permanente, **logros** originales, **Animonpedia**, **Aniespacio** (reserva de Animon) y **guardado** con ranuras, respaldo, exportar/importar.
 
-## Contenido (v0.3)
-- 48 especies / 37 líneas evolutivas con sprites de overworld en 4 direcciones.
-- 6 Animon iniciales: Cadedro, Tamboad, Smellwing, Crocobit, Sapsy y Rushog.
-- Textos en español sacados de la localización oficial.
-
-## Exportar
-`export_presets.cfg` ya incluye el filtro `*.json, *.bin` y los presets de Android (arm64) y Windows.
+## Contenido
+| | |
+|---|---|
+| Especies | 48 especies / 37 líneas, sprites de overworld en 4 direcciones, 30 variantes perdidas, 6 formas alternativas |
+| Skills | Datos originales de `SkillData`, 351 skills de Memopiedra |
+| Objetos | 231 objetos originales (consumibles, comida/recetas, equipables, piritas, entrenamiento, bilias, materiales, ingredientes, clave) |
+| Mapas | Campo abierto + **Zona 05** (Fortaleza Lumen, ★), **Zona 18** (praderas nevadas, ★★), **Zona 14** (costa del sur, ★★★), horneadas del 3D original con colisiones y sus `SpawnMaps` |
+| Clima | 10 climas con iconos y efectos originales, ciclo de día y noche |
+| Logros | 33 de los 104 originales |
+| Interfaz | HUD original de LumenTale, **editor de HUD** (mover, escalar, girar, ocultar cada pieza, incluido el minimapa) con perfiles PC/móvil |
+| Textos | Español de la localización oficial |
 
 ## Estructura
-- `data/animon.json`: stats, tipos, debilidades, skills, evoluciones y textos.
-- `data/balance.json`: todos los parámetros de balance.
-- `assets/animon/`: hojas de sprites normalizadas (filas: abajo, arriba, izquierda, derecha).
-- `scripts/`: un sistema por carpeta (`core`, `player`, `animon`, `enemies`, `combat`, `progression`, `fx`, `ui`). Ver `CHANGELOG.md`.
-- `ROADMAP.md`: plan de versiones.
+- `data/`: `animon.json`, `objetos.json`, `mapas.json`, `logros.json`, `quirks.json`, `meta.json` y **`balance.json`** (todo el balance es configurable ahí).
+- `scripts/`: un sistema por carpeta (`core`, `player`, `animon`, `enemies`, `combat`, `progression`, `world`, `meta`, `fx`, `ui`).
+- `assets/`: sprites, iconos, interfaz, mapas horneados (`assets/mapas/<zona>/`).
+- `tools/`: `hacer_parche.py` (parches del actualizador) y `hornear/` (paso de zonas 3D a mapas 2D, ver su `LEEME.md`).
+- `_test/`: pruebas automáticas (`smoke.gd`, `mapas.gd`) y scripts de capturas.
 
 ## Actualizador
-Desde la pausa o el menú: **Buscar actualización**. Baja solo un parche pequeño con lo que cambió.
+Desde el menú o la pausa: **Buscar actualización**. Baja solo un parche `.pck` con lo que cambió desde la última APK/EXE completa; si cambia el motor avisa que hace falta la completa.
 
-Para publicar un parche (desde el repo):
+Para publicar un parche:
 ```
-GODOT=/ruta/a/godot python3 tools/hacer_parche.py <commit_base> 0.3.1 salida --notas "Qué cambió"
+GODOT=/ruta/a/godot python3 tools/hacer_parche.py <commit_base> 0.11.1 salida --notas "Qué cambió"
 ```
-`<commit_base>` es el de la APK/EXE instalada (está en `actualizador/base.json` de la rama `builds`). Luego se suben `salida/parche-0.3.1.pck` y `salida/manifiesto.json` a la carpeta `actualizador/` de la rama `builds`. Si cambia el motor, `project.godot` o el actualizador, hay que hacer APK/EXE nueva.
+`<commit_base>` está en `actualizador/base.json` de la rama `builds`. Se suben `parche-X.pck` y `manifiesto.json` a `actualizador/` de esa rama.
 
-## Builds de prueba
-APK y Windows en la rama [`builds`](../../tree/builds).
+## Builds
+APK (Android arm64) y Windows en la rama [`builds`](../../tree/builds), una carpeta por versión.
+
+## Exportar
+`export_presets.cfg` ya incluye el filtro `*.json, *.bin` y los presets de Android y Windows.

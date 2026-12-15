@@ -26,10 +26,31 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **0.9** | **Objetos activos, Holotabla y progresión del Holoken** (detalle abajo): **Holotabla** original (patinete que levita) como botón temporal de velocidad con sus animaciones `Holoboard*` en 8 direcciones; resto de objetos clave y de entrenamiento del original; **Holoken que se mejora con dinero del juego** (no empieza con todo su potencial); opción **auto-aprender skills** o elegir a mano con la Memopiedra | ✅ |
 | 0.10 | Enemigos: arquetipos (rápido, resistente, curandero, a distancia con sus skills, explosivo, invocador). **Comportamientos**: manadas, ladrones que roban gemas y huyen, los que huyen heridos, pasivos. Élites con habilidades, jefes con fases (`BossData`) y sus rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora). **Animon evanescentes** y **Animon perdidos** (variante rara con su paleta `LostPalette` y la Bilia perdida). **Segador**: enemigo imparable si pasas del tiempo del mapa | ✅ |
 | 0.11 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar. Desbloqueo de mapas por logros. Fuentes, interactuables con poderes del Holoken, mapa de Talea y Aniespacio | ✅ |
-| 0.12 | Motor de eventos: intérprete de los grafos originales (diálogos, mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos. **Lumen rivales** con sus equipos, misiones originales y tiendas en el mapa. Más zonas horneadas | ⏳ siguiente |
-| 1.0 | Capítulo 1 completo con historia y cinemáticas. Audio (música, gritos de Animon, sonidos de skills). Soporte de mando. HUD final. Versión estable | |
+| 0.11.1 | Arreglos: **Holotabla visible** (tabla holográfica bajo los pies, orientada a la marcha) y botones usables **mientras te mueves** (multitáctil). Enemigos y Animon **cruzan los bordes** de los mapas (pista de entrenador, escalones) para poder atacar; Trey sí choca. **Uso inteligente de objetos** por urgencia (Trey y Animon, emergencias). **Dificultad por mapa** (estrellas, nivel y vida de los enemigos) | ✅ |
+| **0.12** | **Audio original "tal cual"** (detalle abajo): música de cada zona de día y de noche, temas de combate, de jefes y de eventos, pantalla de título, gritos de los Animon, sonidos de skills, del Holoken, de la interfaz y ambientes, sacados de los bancos Wwise del juego con sus nombres reales. Opciones de volumen por canal | ⏳ siguiente |
+| **0.13** | **Animaciones de skills originales** (detalle abajo): las 259 animaciones `SkillAnimations/<Tipo>/<Skill>` del juego (sistemas de partículas, texturas, colores y tiempos) convertidas a efectos 2D, una por skill, más impactos y estados | |
+| 0.14 | **Recursos de mapa y clima originales**: vegetación instanciada (hierba `BillboardGrass` y árboles) en el horneado, **fuentes con su modelo original** (`SM_Fontana`, `Fountains_1`) y obstáculos (cristales, bombas frutales, ventiladores, candados ancestrales, plataformas de teletransporte) con sus modelos y efectos, partículas originales de lluvia/nieve/ceniza/arena, más zonas horneadas (Magnolia, Borgo Iride, Costa Linda…). **Progresión dentro de cada mapa**: récord por mapa, dificultad que sube por niveles (★ → ★★★★★) al superarlo y sectores del mapa que se abren conforme avanzas | |
+| 0.15 | **Motor de eventos y misiones originales**: intérprete de los grafos originales (diálogos con voces y mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos. **Lumen rivales** con sus equipos, misiones originales y tiendas en el mapa | |
+| 1.0 | Capítulo 1 completo con historia, diálogos, misiones y cinemáticas originales. Soporte de mando. HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
+
+## 0.12 en detalle: audio original
+
+Hay autorización del desarrollador y de Tiziano Bellu para usar todo el catálogo de recursos. Se usará **tal cual el original**, sin recomponer.
+
+- **Origen:** `StreamingAssets/Audio/GeneratedSoundBanks/Windows/` (Wwise): `BGM_SoundBank`, `SFX_SoundBank`, `ANIMON_CRY_SoundBank`, `ANIMON_MOVES_SoundBank`, `MASTER_SoundBank` y 328 pistas `.wem` en streaming (550 MB). `SoundbanksInfo.xml` y los `.txt` dan el nombre real de cada pista y evento (`Play_Music`, `Play_TitleScreen`, estados `Custom_BGM`, `Battle_Type`, interruptores `AmbTimeOfDay`).
+- **Conversión:** `.wem` (Vorbis de Wwise) → `.ogg` para Godot con un decodificador de Wwise, y con nombres legibles.
+- **Música por zona:** la música de zona del original es **por capas** (piano, guitarra, banjo, flauta y percusión que suenan a la vez y cambian de día a noche). Se reproduce igual: capas en paralelo y sincronizadas, con el cambio de día y noche (`Morning`, `Midday`, `Evening`, `Night`). Zona 05 → `Area 04_05`, Zona 14 → `Area 13_14`, Zona 18 → `Area 18-21-22`.
+- **Combate:** temas `BGM_BATTLE_*` en las oleadas fuertes, los encuentros de jefe (`BGM_EVENT_ENCOUNTER_Morsiver`…) y los combates especiales (`VS Capi Lumen`, `Tarots` por fases). Victoria y derrota con sus temas.
+- **Efectos:** grito original de cada Animon al aparecer o capturarlo, sonidos de cada skill (`ANIMON_MOVES`), Holoken, Holotabla, objetos, cofres, subida de nivel, evolución (`In_EVENT_AnimonEvolution`) e interfaz.
+- **Opciones:** volumen general, música, efectos, gritos y ambiente.
+
+## 0.13 en detalle: animaciones de skills originales
+
+- **Origen:** 259 prefabs `Assets/Animation/SkillAnimations/<Tipo>/<Skill>.prefab` (y sus `.playable`), enlazados desde cada skill (`SkillData.SkillAnimationAsset`). Usan sistemas de partículas de Unity (86 en una sola skill, con hojas de animación de 16×16 fotogramas), materiales y texturas propias.
+- **Conversión:** herramienta que lee cada `ParticleSystem` (vida, velocidad, tamaño y color en el tiempo, forma de emisión, hoja de animación, ráfagas, retardo) y lo pasa a partículas 2D de Godot con sus texturas originales. Se proyecta en vista cenital.
+- **En juego:** cada skill lanza su animación original al usarla y en el impacto; skills de área con su forma, estados (quemadura, veneno…) con sus efectos. Calidad configurable para móviles.
 
 ## 0.3 en detalle (hecha)
 
@@ -86,7 +107,7 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Memopiedras (y memopiedras vacías) | Enseñar skills que no se aprenden por nivel y recuperar olvidadas; con la opción auto-aprender | 0.9 |
 | Codificador de EXP | Botón temporal: más experiencia (hecho en 0.9); repartir EXP a los Animon de reserva llega con las cajas del Aniespacio | 0.9 / 0.11 |
 | Reliquia mística (ritual) | Revivir a todo el equipo en partida (hecho en 0.9); ritual de fusión (sacrificar hasta 3 Animon y heredar lo mejor) en el menú | 0.9 / 1.x |
-| Flauta mística | Su uso original es de historia; entra con los eventos | 0.12 |
+| Flauta mística | Su uso original es de historia; entra con los eventos | 0.15 |
 | Bilias especiales | +, EX, veloz y de experiencia en el modo bilia (hecho en 0.9); perdida y de atributo con los Animon perdidos y los atributos; escaneo con el escáner; fabricación con la fabricación | 0.9 → 1.x |
 | Piritas (una por tipo) | Potencian las skills de su tipo | 0.9 |
 | Objetos de entrenamiento (Pelaje grueso, Magiamuleto, Compi balancín) | Suben características del Animon | 0.9 |
@@ -110,20 +131,20 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Botín de cada Animon (`ItemDropInfos`) | Cada especie suelta sus materiales originales | 0.10 |
 | Aniespacio (cajas) | Reserva de Animon entre partidas: elegir equipo inicial y guardar capturas | 0.11 ✅ |
 | Animon que siguen a Trey (`CanFollow`) y emociones | Ya siguen; se añaden los emotes originales | 1.0 |
-| Gritos (`Cry`) | Audio de cada Animon | 1.0 |
+| Gritos (`Cry`) | Audio de cada Animon | 0.12 |
 
 ### Mundo y combate
 | Sistema original | Cómo entra en el survivor | Versión |
 |---|---|---|
 | Ciclo día/noche y Animon que solo salen a ciertas horas | Cambia los spawns de cada mapa | 0.11 ✅ |
 | **Clima original**: lluvia (Agua más fuerte, skills baratas cuestan más), ceniza (Fuego explota), niebla (menos precisión; Hielo, Digital y Virus más fuertes, Aura más débil), tormenta de arena (Aura daña a todos, Roca más fuerte) | Climas por mapa con esos mismos efectos | 0.11 ✅ |
-| Manipular Anivis y obstáculos del mapa (bombas frutales, ventiladores de aura, candados ancestrales, plataformas de teletransporte, cristales de anivita) | Interactuables en los mapas que se activan con los poderes del Holoken (cristales, bombas y ventiladores hechos; candados y teletransportes con los eventos) | 0.11 ✅ / 0.12 |
+| Manipular Anivis y obstáculos del mapa (bombas frutales, ventiladores de aura, candados ancestrales, plataformas de teletransporte, cristales de anivita) | Interactuables en los mapas que se activan con los poderes del Holoken (cristales, bombas y ventiladores hechos; candados y teletransportes con los eventos) | 0.11 ✅ / 0.14 (modelos originales) / 0.15 (candados y teletransportes con los eventos) |
 | Fuentes (descanso y creación) | Punto de descanso en el mapa: curar (hecho); cocinar llega con la Cocina | 0.11 ✅ / 1.x |
 | Mapa de Talea (`UIMap`, puntos de interés) | Selección de mapa con el mapa original | 0.11 ✅ |
-| **Lumen rivales** (`LumenData`, 298 Lumen con sus equipos) | Lumen enemigos que aparecen con sus Animon | 0.12 |
-| **Campamentos Lumen**, escuadrones, capitanes y vicecapitanes | Desafíos de conquista con beneficios temporales y tiendas | 0.12 |
-| Misiones y tareas (88 misiones originales) | Objetivos opcionales en las partidas y en el modo historia | 0.12 |
-| Clubs Lumen y tiendas (`ProductDatabase`), casa hortera | Tienda dentro del mapa y tienda especial | 0.12 |
+| **Lumen rivales** (`LumenData`, 298 Lumen con sus equipos) | Lumen enemigos que aparecen con sus Animon | 0.15 |
+| **Campamentos Lumen**, escuadrones, capitanes y vicecapitanes | Desafíos de conquista con beneficios temporales y tiendas | 0.15 |
+| Misiones y tareas (88 misiones originales) | Objetivos opcionales en las partidas y en el modo historia | 0.15 |
+| Clubs Lumen y tiendas (`ProductDatabase`), casa hortera | Tienda dentro del mapa y tienda especial | 0.15 |
 | Torneo (Ciudad Voltar) | Modo desafío por rondas | 1.x |
 | Minijuegos (entrenamiento Lumen de Voltar, minijuego de Costa Linda) | Minijuegos opcionales con recompensas | 1.x |
 
@@ -135,8 +156,14 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Reciclaje | Convertir sobras en recompensas | 1.x |
 | Cartas holográficas y sobres (163 cartas, cartas de poder) | Colección con bonos | 1.x |
 | Aniespacio (decoración con 872 muebles) | Base decorable | 2.0 |
+| **Animaciones de skills** (`SkillAnimations`, 259 prefabs de partículas) | Cada skill con su animación original al lanzarla y al impactar | 0.13 |
+| Sonidos de skills, Holoken, interfaz y ambientes (bancos Wwise `SFX`, `ANIMON_MOVES`) | Tal cual el original | 0.12 |
+| Vegetación del mapa (`BillboardGrass`, árboles instanciados) | En el horneado de las zonas | 0.14 |
+| Fuentes con su modelo original (`SM_Fontana`, `Fountains_1`, agua `M_VC_Water_Fontana`) | Sustituyen al icono actual | 0.14 |
+| Partículas originales del clima (lluvia, nieve, ceniza, arena, granizo) | Sustituyen a las partículas actuales | 0.14 |
+| **Dificultad de cada mapa y progresión dentro del mapa** | Estrellas y nivel de enemigos por mapa (hecho en 0.11.1); récord, dificultad que sube al superarlo y sectores que se abren con el avance | 0.11.1 ✅ / 0.14 |
 | Recuerdos de Trey (flashbacks) | Modo historia | 1.0 – 1.9 |
-| Música original | Banda sonora del cliente | 1.0 |
+| Música original | Banda sonora del cliente, tal cual (capas de zona día/noche, combate, jefes, eventos, título) | 0.12 |
 | Otros idiomas del cliente | Textos originales en más idiomas | 1.x |
 | Los 104 logros originales | Se van sumando según entra cada sistema | 0.9 → 2.0 |
 
@@ -173,7 +200,7 @@ Recursos encontrados en el cliente: `team17_battle_scene_textures`, `game_ui_ass
 | Minimapa y flecha guía | 0.11 ✅ |
 | Guardado con ranuras, respaldo y exportar/importar | 0.11 ✅ |
 | Guardar y salir a mitad de partida | 0.11 ✅ |
-| Tutorial inicial | 0.12 |
+| Tutorial inicial | 0.15 |
 | Simulador de balance con bot (`_test/bal.gd` → `tools/simular`) | ya existe; se formaliza en 0.4 |
 
 Monturas: en LumenTale la "montura" es la **Holotabla** original, que entra en la 0.9 como botón temporal de velocidad.

@@ -1,5 +1,16 @@
 # Changelog de Animon Survivor
 
+## 0.11.1 — Arreglos de Holotabla, bordes del mapa y objetos inteligentes (llega como parche)
+
+- **Holotabla visible:** ahora se ve la tabla holográfica bajo los pies de Trey (con el color del `HoloboardLineMaterial` original), orientada hacia donde vas, en perspectiva, con halo y estela; Trey va subido y flotando un poco.
+- **Botones en marcha:** en móvil, Godot solo convertía en pulsación el primer dedo, así que con el joystick agarrado no se podían usar la Holotabla, la bolsa ni el resto de botones. Ahora cualquier dedo los pulsa: se activan mientras te mueves.
+- **Bordes de los mapas:** los enemigos se quedaban atascados en la pista de entrenador de la Zona 05 (y en escalones y vallas de los demás mapas). Ahora **enemigos y Animon cruzan esos bordes** para poder atacar; Trey sigue chocando. Configurable en `balance.json > mapa > colision_enemigos / colision_animon`.
+- **Uso inteligente de objetos** (botón **INTEL** de la bolsa, por defecto): calcula la urgencia de cada problema y usa el objeto justo. Revivir si un Animon tarda o hay varios caídos; curar a quien más lo necesita (Trey pesa más porque su caída termina la partida); la urgencia sube con los enemigos cerca y el umbral baja cuantas más curas lleves; en emergencia (Trey < 30 %, Animon < 20 %) cura al instante aunque la cura esté en recarga; disolvente, repelente y comida según la amenaza. No gasta curas sin necesidad. Ajustes en `balance.json > objetos_ia`.
+- **Dificultad por mapa:** estrellas en el mapa de Talea (Zona 05 ★ Fácil, Zona 18 ★★ Normal, Zona 14 ★★★ Difícil) con más nivel y vida de los enemigos en las zonas difíciles (`mapas.json > dificultad, nivel_extra, pv_mult`).
+- Fuentes más pequeñas en el mapa.
+- **Roadmap reorganizado:** 0.12 audio original tal cual (música de zona por capas día/noche, combate, jefes, gritos, sonidos), 0.13 animaciones de skills originales, 0.14 recursos de mapa y clima originales (vegetación, fuentes y obstáculos con su modelo, partículas de clima, más zonas, progresión dentro del mapa), 0.15 eventos, misiones y diálogos originales. README actualizado con todo el contenido actual.
+- Pruebas: smoke 118/118, mapas 49/49.
+
 ## 0.11 — Mapas originales, clima, día/noche, minimapa, guardado y Aniespacio (llega como parche)
 
 ### Mapas originales horneados de 3D a 2D

@@ -19,7 +19,10 @@
    ],
    "dia_noche": true,
    "desbloqueo": {},
-   "region": ""
+   "region": "",
+   "dificultad": 1,
+   "nivel_extra": 0,
+   "pv_mult": 1.0
   },
   {
    "id": "ruta5",
@@ -53,7 +56,10 @@
    ],
    "dia_noche": true,
    "desbloqueo": {},
-   "region": "centro"
+   "region": "centro",
+   "dificultad": 1,
+   "nivel_extra": 0,
+   "pv_mult": 1.0
   },
   {
    "id": "ruta18",
@@ -87,7 +93,10 @@
     "mapa": "ruta5",
     "minutos": 10
    },
-   "region": "norte"
+   "region": "norte",
+   "dificultad": 2,
+   "nivel_extra": 4,
+   "pv_mult": 1.15
   },
   {
    "id": "ruta14",
@@ -121,7 +130,18 @@
     "mapa": "ruta18",
     "minutos": 10
    },
-   "region": "sur"
+   "region": "sur",
+   "dificultad": 3,
+   "nivel_extra": 8,
+   "pv_mult": 1.3
   }
+ ],
+ "dificultades": [
+  "",
+  "Fácil",
+  "Normal",
+  "Difícil",
+  "Muy difícil",
+  "Extremo"
  ]
 }

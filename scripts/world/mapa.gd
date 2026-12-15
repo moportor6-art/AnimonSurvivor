@@ -122,7 +122,7 @@ func _sprite(mundo: Node2D, ruta: String, p: Vector2, esc: float, col: Color) ->
 	var s := Sprite2D.new()
 	s.texture = Data.tex(ruta)
 	var t := s.texture.get_size()
-	s.scale = Vector2.ONE * (40.0 / max(t.x, t.y)) * esc
+	s.scale = Vector2.ONE * (26.0 / max(t.x, t.y)) * esc
 	s.position = p
 	s.offset = Vector2(0, -t.y * 0.4)
 	s.modulate = col

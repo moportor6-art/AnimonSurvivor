@@ -220,8 +220,9 @@ func herir(d: float, dir: Vector2) -> bool:
 		empuje += dir * Config.f("enemigos", "empuje_golpe") * 0.3
 	return pv <= 0.0
 
-## Colisión con el mapa horneado (0.11). Los intangibles (evanescentes) atraviesan paredes.
+## Colisión con el mapa horneado (0.11). Desde 0.11.1 los enemigos cruzan los bordes (escalones, vallas de la
+## pista, acantilados bajos) para poder alcanzar a Trey: balance.json > mapa > colision_enemigos.
 func _mov(nueva: Vector2) -> Vector2:
-	if mapa == null or not mapa.activo or intangible():
+	if mapa == null or not mapa.activo or intangible() or not Config.g("mapa", "colision_enemigos", false):
 		return nueva
 	return mapa.mover(global_position, nueva)

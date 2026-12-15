@@ -260,8 +260,20 @@ func actualizar_objetos() -> void:
 		var cd: float = objetos.cds[g]
 		b.text = ("%d" % ceil(cd)) if cd > 0.0 else "x%d" % n
 		b.modulate = Color(0.5, 0.5, 0.55, 0.85) if cd > 0.0 else Color.WHITE
-	_btn_auto.text = "AUTO" if Opciones.g("objetos_auto") else "MAN"
+	_btn_auto.text = "INTEL" if Opciones.g("objetos_auto") else "MAN"
 	_btn_auto.modulate = Color(1, 0.85, 0.4) if Opciones.g("objetos_auto") else Color(0.75, 0.75, 0.8)
+
+## Multitáctil: Godot solo convierte en clic el primer dedo. Si el joystick ya usa un dedo, los toques
+## de otros dedos sobre la bolsa o las habilidades (Holotabla, etc.) se pulsan aquí, para poder usarlos en marcha.
+func _input(event: InputEvent) -> void:
+	if modo_edicion or get_tree().paused:
+		return
+	if event is InputEventScreenTouch and event.pressed and event.index > 0:
+		for b in _slots.values() + [_btn_auto] + _slots_act.values():
+			if b != null and b.is_visible_in_tree() and not b.disabled and b.get_global_rect().has_point(event.position):
+				b.pressed.emit()
+				get_viewport().set_input_as_handled()
+				return
 
 ## Para que el joystick flotante no robe los toques de la bolsa
 func toca_boton(pos: Vector2) -> bool:

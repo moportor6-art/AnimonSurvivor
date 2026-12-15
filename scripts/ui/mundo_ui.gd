@@ -85,7 +85,7 @@ func _construir_mapa(panel: PanelContainer) -> void:
 		b.pressed.connect(_elegir.bind(m["id"]))
 		marco.add_child(b)
 		var l := Label.new()
-		l.text = m["nombre"]
+		l.text = "%s %s" % [m["nombre"], "★".repeat(int(m.get("dificultad", 1)))]
 		l.add_theme_font_size_override("font_size", 15)
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
 		l.add_theme_constant_override("outline_size", 5)
@@ -155,7 +155,10 @@ func _colocar_pins(marco: Control) -> void:
 func _elegir(id: String) -> void:
 	_sel = id
 	var m: Dictionary = Data.mapa_def(id)
-	var t := "[b]%s[/b]\n[i]%s[/i]\n\n" % [m["nombre"], m.get("sub", "")]
+	var dif: int = int(m.get("dificultad", 1))
+	var nd: Array = Data.mapas_extra.get("dificultades", [])
+	var t := "[b]%s[/b]\n[i]%s[/i]\n" % [m["nombre"], m.get("sub", "")]
+	t += "Dificultad: [color=#ffb347]%s[/color] %s\n\n" % ["★".repeat(dif) + "☆".repeat(max(0, 3 - dif)), nd[dif] if dif < nd.size() else ""]
 	var esp: Array = m.get("especies", [])
 	if not esp.is_empty():
 		var nombres := []

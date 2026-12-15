@@ -700,7 +700,9 @@
    "anivite_mas",
    "quarzo"
   ],
-  "teletransporte_dist": 420
+  "teletransporte_dist": 420,
+  "colision_enemigos": false,
+  "colision_animon": false
  },
  "ciclo": {
   "duracion_seg": 600,
@@ -788,5 +790,16 @@
   "extras_inicio": 1,
   "nivel_extra": 5,
   "guardar_al_terminar": true
+ },
+ "objetos_ia": {
+  "radio_amenaza": 160,
+  "enemigos_amenaza": 10,
+  "peso_amenaza": 0.8,
+  "peso_trey": 1.4,
+  "umbral_cura": 0.6,
+  "umbral_por_cura": 0.04,
+  "emergencia_trey": 0.3,
+  "emergencia_animon": 0.2,
+  "repelente_pv": 0.5
  }
 }

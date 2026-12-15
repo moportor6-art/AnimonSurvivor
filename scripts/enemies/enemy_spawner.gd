@@ -37,6 +37,9 @@ func crear(id: String, nv: int, pos: Vector2, clase := "normal", op := {}):
 	e.mapa = mapa
 	e.global_position = mapa.cercano_transitable(pos) if mapa != null else pos
 	e.setup(id, nv, clase, _opciones(id, clase, op))
+	if mapa != null and float(mapa.def.get("pv_mult", 1.0)) != 1.0:
+		e.pv_max *= float(mapa.def["pv_mult"])
+		e.pv = e.pv_max
 	activos.append(e)
 	return e
 

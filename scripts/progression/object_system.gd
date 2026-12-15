@@ -450,26 +450,76 @@ func actualizar(delta: float) -> void:
 		_auto_t = 0.2
 		_decidir_auto()
 
-## Prioridades del uso automático: revivir > cura de emergencia > disolvente > repelente > comida > cura normal
+## Uso inteligente por urgencia (0.11.1). Cada 0,2 s se calcula lo urgente que es cada problema y se usa
+## el objeto justo: revivir > curar a Trey > curar Animon > disolvente > repelente > comida.
+## La urgencia de curar sube con los PV perdidos y con los enemigos cerca; el umbral baja cuantas más curas
+## lleves (con la bolsa llena se cura antes) y Trey pesa más porque su caída termina la partida.
+## Una emergencia (Trey o un Animon casi caídos) salta la recarga del grupo. Todo en balance.json > objetos_ia.
 func _decidir_auto() -> void:
 	if _cd_global > 0.0:
 		return
+	var IA := Config.seccion("objetos_ia")
 	var S := Config.seccion("objetos")
+	var cerca: int = spawner.consultar(tamer.global_position, float(IA["radio_amenaza"])).size()
+	var amenaza: float = min(1.0, cerca / float(IA["enemigos_amenaza"]))
+	# 1) revivir: si el Animon tarda en levantarse o ya no puede, o hay muchos caídos
+	var caidos := 0
 	for m in companions.equipo:
-		if m.caido and (m.t_reanimar > float(S["revivir_si_faltan_seg"]) or not m.puede_reanimarse()):
+		if m.caido:
+			caidos += 1
+	for m in companions.equipo:
+		if m.caido and (m.t_reanimar > float(S["revivir_si_faltan_seg"]) or not m.puede_reanimarse() or caidos >= 2):
 			if usar("revivir"):
 				return
-	if tamer.pv / tamer.pv_max < float(S["emergencia_umbral"]) or companions._mas_herido(float(S["emergencia_umbral"]), false) != null:
-		if usar("cura"):
-			return
+	# 2) curas por urgencia
+	var stock := cantidad_grupo("cura")
+	if stock > 0:
+		var mejor = null
+		var mejor_u := 0.0
+		for a in companions.activos() + [tamer]:
+			var frac: float = (a.pv / a.pv_max) if a == tamer else a.frac_pv()
+			var u: float = (1.0 - frac) * (1.0 + amenaza * float(IA["peso_amenaza"])) * (float(IA["peso_trey"]) if a == tamer else 1.0)
+			if u > mejor_u:
+				mejor_u = u
+				mejor = a
+		var umbral: float = float(IA["umbral_cura"]) - float(IA["umbral_por_cura"]) * min(stock, 6)
+		var frac_m: float = 1.0
+		if mejor != null:
+			frac_m = (mejor.pv / mejor.pv_max) if mejor == tamer else mejor.frac_pv()
+		var emergencia: bool = mejor != null and frac_m < (float(IA["emergencia_trey"]) if mejor == tamer else float(IA["emergencia_animon"]))
+		if mejor != null and (mejor_u >= umbral or emergencia):
+			if emergencia:
+				cds["cura"] = 0.0
+			if _curar_objetivo(mejor):
+				cds["cura"] = cfg("cd_cura")
+				_cd_global = cfg("cd_global")
+				usos += 1
+				cambio.emit()
+				return
 	if usar("disolvente"):
 		return
-	if repel_t <= 0.0 and tamer.pv / tamer.pv_max < 0.6 and spawner.consultar(tamer.global_position, float(S["repelente_radio_aviso"])).size() >= int(S["repelente_min_enemigos"]):
+	if repel_t <= 0.0 and (tamer.pv / tamer.pv_max < float(IA["repelente_pv"]) or cerca >= int(S["repelente_min_enemigos"]) * 2) and cerca >= int(S["repelente_min_enemigos"]):
 		if usar("repelente"):
 			return
-	if _hay_amenaza() and usar("comida"):
+	if (_hay_amenaza() or amenaza >= 1.0) and usar("comida"):
 		return
-	usar("cura")
+
+## Cura a un objetivo concreto con el objeto más pequeño que cubre lo que le falta
+func _curar_objetivo(obj) -> bool:
+	if cantidad_grupo("cura") <= 0 or cds["cura"] > 0.0:
+		return false
+	var falta: float = obj.pv_max - obj.pv
+	var elegido := ""
+	for id in ids_grupo("cura"):
+		elegido = id
+		if _cura_de(id, obj) >= falta:
+			break
+	var v := _cura_de(elegido, obj)
+	obj.curar(v)
+	_consumir(elegido)
+	fx.texto(obj.global_position + Vector2(0, -60), "%s +%d" % [Data.objetos[elegido]["nombre"], int(v)], Color(0.45, 1, 0.55), 0.9)
+	usado.emit(elegido, obj)
+	return true
 
 func _hay_amenaza() -> bool:
 	if companions.en_emergencia:

@@ -29,6 +29,7 @@ var objetos_cat := {}
 var _tex := {}
 ## Mapas (0.11)
 var mapas: Array = []
+var mapas_extra := {}
 var mapa_id := "campo"
 
 func _ready() -> void:
@@ -40,7 +41,8 @@ func _ready() -> void:
 		lista.append(a)
 	_heredar_skills()
 	if FileAccess.file_exists("res://data/mapas.json"):
-		mapas = JSON.parse_string(FileAccess.get_file_as_string("res://data/mapas.json"))["mapas"]
+		mapas_extra = JSON.parse_string(FileAccess.get_file_as_string("res://data/mapas.json"))
+		mapas = mapas_extra["mapas"]
 	var fo := FileAccess.open("res://data/objetos.json", FileAccess.READ)
 	if fo:
 		for o in JSON.parse_string(fo.get_as_text())["objetos"]:
