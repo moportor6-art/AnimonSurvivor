@@ -41,8 +41,23 @@ func crear(id: String, nv: int, pos: Vector2, clase := "normal", op := {}):
 		var extra_e: int = max(0, Data.estrellas - int(mapa.def.get("dificultad", 1))) if Data.estrellas > 0 else 0
 		e.pv_max *= float(mapa.def.get("pv_mult", 1.0)) * (1.0 + Config.f("progreso_mapa", "pv_por_estrella") * extra_e)
 		e.pv = e.pv_max
+	if clase != "normal" and not e.segador:
+		_reforzar(e, clase)
 	activos.append(e)
 	return e
+
+## 0.18.1: élites y jefes aguantan según el equipo (nivel medio) y las estrellas del mapa, con defensa.
+## Un equipo flojo (nivel medio <= nivel_equipo_libre) no los nota.
+## balance.json > elite / jefe: pv_por_nivel_equipo, nivel_equipo_libre, pv_por_estrella, defensa, defensa_por_estrella, defensa_max
+func _reforzar(e, clase: String) -> void:
+	var C := Config.seccion(clase)
+	var est: int = max(0, Data.estrellas - int(mapa.def.get("dificultad", 1))) if mapa != null and Data.estrellas > 0 else 0
+	var nv_eq: float = companions.nivel_promedio() if companions != null else 1.0
+	e.pv_max *= 1.0 + float(C.get("pv_por_nivel_equipo", 0.0)) * maxf(0.0, nv_eq - float(C.get("nivel_equipo_libre", 0.0))) + float(C.get("pv_por_estrella", 0.0)) * est
+	e.pv = e.pv_max
+	if clase == "jefe":
+		e.fase_min = float(C.get("fase_min_seg", 0.0)) / float(max(1, e.fases))
+	e.defensa = clampf(float(C.get("defensa", 0.0)) + float(C.get("defensa_por_estrella", 0.0)) * est, 0.0, float(C.get("defensa_max", 0.6)))
 
 ## Arquetipo, comportamiento, forma, atributo y variante perdida según datos y tiempo de partida
 func _opciones(id: String, clase: String, op: Dictionary) -> Dictionary:

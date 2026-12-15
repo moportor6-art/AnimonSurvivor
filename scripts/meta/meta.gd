@@ -255,6 +255,10 @@ static func dinero_partida(s: Dictionary) -> int:
 	v += float(s.get("minutos", 0.0)) * float(D["por_minuto"])
 	if s.get("victoria", false):
 		v += float(D["victoria"])
+	# 0.18.1: tope suave por partida; lo que pase del tope cuenta solo en parte
+	var tope := float(D.get("tope_suave", 0.0))
+	if tope > 0.0 and v > tope:
+		v = tope + (v - tope) * float(D.get("tope_exceso", 1.0))
 	return int(round(v * bono("dinero")))
 
 static func icono(nombre: String) -> Texture2D:

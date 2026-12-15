@@ -85,7 +85,13 @@
   "niveles_extra": 3,
   "gemas": 5,
   "prob_bilia": 0.35,
-  "prob_cura": 0.5
+  "prob_cura": 0.5,
+  "pv_por_nivel_equipo": 0.03,
+  "pv_por_estrella": 0.15,
+  "defensa": 0.0,
+  "defensa_por_estrella": 0.04,
+  "defensa_max": 0.4,
+  "nivel_equipo_libre": 20
  },
  "jefe": {
   "pv_mult": 45.0,
@@ -94,7 +100,16 @@
   "escala": 2.2,
   "niveles_extra": 6,
   "gemas": 12,
-  "candidatos_fuertes": 10
+  "candidatos_fuertes": 10,
+  "pv_por_nivel_equipo": 0.045,
+  "pv_por_estrella": 0.2,
+  "defensa": 0.0,
+  "defensa_por_estrella": 0.05,
+  "defensa_max": 0.5,
+  "fase_min_seg": 20,
+  "final_pv_mult": 1.5,
+  "fase_min_seg_final": 50,
+  "nivel_equipo_libre": 20
  },
  "xp": {
   "base": 5,
@@ -321,7 +336,7 @@
   "peso_ingrediente": 12,
   "pirita_bono": 0.08,
   "entrenamiento_bono": 0.05,
-  "venta_factor": 0.03,
+  "venta_factor": 0.008,
   "prob_material_comun": 0.01,
   "prob_memo_elite": 0.15
  },
@@ -607,7 +622,10 @@
   "despawn_huidos": 700
  },
  "skills_enemigas": {
-  "normal_cada": [7.0, 14.0],
+  "normal_cada": [
+   7.0,
+   14.0
+  ],
   "normal_prob": 0.15,
   "normal_dano": 0.4,
   "alcance": 330,
@@ -859,7 +877,7 @@
   "niveles_max": 5,
   "nivel_extra_por_estrella": 3,
   "pv_por_estrella": 0.15,
-  "dinero_por_estrella": 0.25,
+  "dinero_por_estrella": 0.15,
   "sectores": 3,
   "sector_min": [
    0,
@@ -879,12 +897,12 @@
   ],
   "rival_retirada_seg": 90,
   "rival_niveles_extra": 2,
-  "rival_dinero_mult": 0.5,
+  "rival_dinero_mult": 0.15,
   "campamento": true,
   "campamento_dist_min": 900,
   "campamento_radio": 170,
   "campamento_niveles_extra": 4,
-  "campamento_dinero": 350,
+  "campamento_dinero": 120,
   "campamento_capitan_mult": 1.0
  }
 }

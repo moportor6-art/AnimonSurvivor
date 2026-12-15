@@ -171,6 +171,10 @@ func _jefes() -> void:
 	var final := _jefes_hechos == tiempos.size()
 	if final:
 		jefe_final = j
+		var J := Config.seccion("jefe")
+		j.pv_max *= float(J.get("final_pv_mult", 1.0))
+		j.pv = j.pv_max
+		j.fase_min = float(J.get("fase_min_seg_final", 0.0)) / float(max(1, j.fases))
 	jefe_actual = j
 	aviso.emit("¡Jefe%s: %s salvaje!" % [" final" if final else "", Data.animon[id]["nombre"]])
 	jefe_aparecio.emit(j, final)

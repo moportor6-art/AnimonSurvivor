@@ -1,0 +1,25 @@
+# Pruebas con bot
+
+## `bot_economia.gd` (0.18.1)
+Juega una partida sin pantalla: Trey se aleja de los enemigos y da vueltas, y el bot elige la primera opción de cada ventana (subida de nivel, cofres, capturas…). Mide el dinero ganado y cuánto dura cada jefe.
+
+```
+godot --headless --fixed-fps 30 --path . -s tools/pruebas/bot_economia.gd -- mapa=ruta1 seg=1800
+```
+
+Argumentos (todos opcionales):
+- `mapa=ruta1`: zona (`data/mapas.json`).
+- `estrellas=0`: dificultad del mapa.
+- `seg=1800`: duración de la partida.
+- `perfil=nuevo` borra `user://meta.json` antes de empezar; `perfil=seguir` lo conserva (varias partidas seguidas).
+- `comprar=1`: antes de jugar compra en la tienda lo más barato hasta quedarse sin dinero.
+- `dios=1` (por defecto): Trey no pierde vida, para medir partidas completas aunque el bot juegue peor que una persona. `dios=0` para jugar de verdad.
+
+Imprime una línea por minuto y al final `[bot] RESUMEN {...}` (también en `user://bot_economia.json`):
+- `dinero_ganado`: todo lo que entró en la partida (derrotados, tiempo, jefes, victoria, botín vendido, logros, misiones, Lumen rivales y campamentos).
+- `tienda_total`: lo que cuesta comprar toda la tienda.
+- `jefes[]`: `seg` desde que aparece hasta que cae y `combate` desde el primer golpe.
+
+Objetivos de la 0.18.1: llenar la tienda debe llevar decenas de partidas; un jefe normal 20–40 s de combate y el final 45–90 s.
+
+El bot es más flojo que una persona: a veces su equipo cae ante el primer jefe y la partida se estanca. Para medir la economía hace falta una partida en la que el equipo pase del primer jefe.

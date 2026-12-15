@@ -4,7 +4,7 @@ Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios
 
 Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego usa **dinero del juego**. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
 
-**Versión actual: 0.18** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 0.18.1** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve a **Trey** con WASD/flechas (PC) o con el joystick táctil. Elige la zona en el **mapa original de Talea**.
@@ -36,7 +36,8 @@ Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego
 - `scripts/`: un sistema por carpeta (`core`, `player`, `animon`, `enemies`, `combat`, `progression`, `world`, `meta`, `fx`, `ui`).
 - `assets/`: sprites, iconos, interfaz, mapas horneados (`assets/mapas/<zona>/`).
 - `tools/`: `hacer_parche.py` (parches del actualizador), `hornear/` (zonas 3D a mapas 2D) `audio/` (bancos Wwise a ogg) y `fx/` (animaciones de skills) y `vegetacion/` (hierba, árboles y props originales). Cada una con su `LEEME.md`.
-- `_test/`: pruebas automáticas (`smoke.gd`, `mapas.gd`) y scripts de capturas.
+- `_test/`: pruebas automáticas (`smoke.gd`, `mapas.gd`) y scripts de capturas (solo en local).
+- `tools/pruebas/`: bot de partida (`bot_economia.gd`) y prueba de jefes y dinero (`jefes_economia_unidad.gd`).
 
 ## Actualizador
 Desde el menú o la pausa: **Buscar actualización**. Baja solo un parche `.pck` con lo que cambió desde la última APK/EXE completa; si cambia el motor avisa que hace falta la completa.

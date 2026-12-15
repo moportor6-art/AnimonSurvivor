@@ -41,6 +41,9 @@ var fases := 1
 var rasgo_jefe := ""
 var cambio_fase := false
 var dano_mult := 1.0
+var defensa := 0.0      # 0.18.1: fracción de daño que ignora (élites y jefes)
+var fase_t := 0.0       # 0.18.1: segundos en la fase actual del jefe
+var fase_min := 0.0     # 0.18.1: duración mínima de cada fase
 var _wander := Vector2.ZERO
 var estados = Estados.new()
 var _spr: AnimatedSprite2D
@@ -77,6 +80,9 @@ func setup(especie: String, nv: int, p_clase := "normal", op := {}) -> void:
 	rasgo_jefe = op.get("rasgo_jefe", "")
 	cambio_fase = false
 	dano_mult = 1.0
+	defensa = 0.0
+	fase_t = 0.0
+	fase_min = 0.0
 	_wander = Vector2.RIGHT.rotated(randf() * TAU)
 	var st: Array = Data.animon[id]["stats"]
 	var E := Config.seccion("enemigos")
@@ -128,6 +134,8 @@ func es_jefe() -> bool:
 	return clase == "jefe"
 
 func _process(delta: float) -> void:
+	if clase == "jefe":
+		fase_t += delta
 	if clase == "elite" or perdido or segador or evanescente or arquetipo != "":
 		_t += delta
 		queue_redraw()
@@ -212,12 +220,19 @@ func herir(d: float, dir: Vector2) -> bool:
 	if segador or intangible():
 		return false
 	enojado = true
-	pv -= d
+	pv -= d * (1.0 - defensa)
+	# 0.18.1: cada barra del jefe dura un mínimo (balance.json > jefe > fase_min_seg / fase_min_seg_final); el daño de más se pierde
+	# y nunca se salta una barra entera de un golpe
+	if fase_min > 0.0:
+		var hasta := fase if fase_t < fase_min else fase + 1
+		if hasta <= fases:
+			pv = maxf(pv, pv_max * float(fases - hasta) / float(max(1, fases)) + 1.0)
 	# jefe con fases (BossData: ExtraHealthBars): al cruzar cada tramo cambia de fase
 	if fases > 1 and pv > 0.0:
 		var nueva := fases - int(ceil(pv / pv_max * fases)) + 1
 		if nueva > fase:
 			fase = nueva
+			fase_t = 0.0
 			cambio_fase = true
 	if comportamiento == "huye" and pv > 0.0 and pv < pv_max * Config.f("arquetipos_ia", "huir_umbral") and huir_t <= 0.0:
 		huir_t = Config.f("arquetipos_ia", "huir_seg")

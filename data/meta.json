@@ -1,19 +1,21 @@
 {
  "moneda": "Dinero",
  "recompensa_logro": [
-  50,
+  20,
+  60,
   150,
-  400,
-  1000
+  400
  ],
  "dinero": {
-  "por_derrotado": 0.35,
-  "por_elite": 10,
-  "por_jefe": 60,
-  "por_captura": 6,
-  "por_minuto": 8,
-  "victoria": 150,
-  "por_logro_partida": 0
+  "por_derrotado": 0.03,
+  "por_elite": 3,
+  "por_jefe": 80,
+  "por_captura": 3,
+  "por_minuto": 10,
+  "victoria": 250,
+  "por_logro_partida": 0,
+  "tope_suave": 1500,
+  "tope_exceso": 0.25
  },
  "tienda": [
   {
@@ -23,8 +25,8 @@
    "icono": "dano",
    "max": 10,
    "valor": 0.05,
-   "coste": 120,
-   "crece": 1.45,
+   "coste": 170,
+   "crece": 1.55,
    "cat": "general"
   },
   {
@@ -34,8 +36,8 @@
    "icono": "xp",
    "max": 8,
    "valor": 0.06,
-   "coste": 100,
-   "crece": 1.45,
+   "coste": 140,
+   "crece": 1.55,
    "cat": "general"
   },
   {
@@ -45,8 +47,8 @@
    "icono": "captura",
    "max": 5,
    "valor": 0.08,
-   "coste": 150,
-   "crece": 1.5,
+   "coste": 210,
+   "crece": 1.6,
    "cat": "general"
   },
   {
@@ -56,19 +58,19 @@
    "icono": "botin",
    "max": 5,
    "valor": 0.1,
-   "coste": 150,
-   "crece": 1.5,
+   "coste": 210,
+   "crece": 1.6,
    "cat": "general"
   },
   {
    "id": "dinero",
    "t": "Ahorro",
-   "d": "+10% de dinero al terminar la partida",
+   "d": "+6% de dinero al terminar la partida",
    "icono": "dinero",
    "max": 8,
-   "valor": 0.1,
-   "coste": 100,
-   "crece": 1.5,
+   "valor": 0.06,
+   "coste": 140,
+   "crece": 1.6,
    "cat": "general"
   },
   {
@@ -78,8 +80,8 @@
    "icono": "res://assets/trey/holoken.png",
    "max": 6,
    "valor": 0.1,
-   "coste": 110,
-   "crece": 1.45,
+   "coste": 155,
+   "crece": 1.55,
    "cat": "holoken"
   },
   {
@@ -89,8 +91,8 @@
    "icono": "medicina",
    "max": 6,
    "valor": 0.08,
-   "coste": 120,
-   "crece": 1.45,
+   "coste": 170,
+   "crece": 1.55,
    "cat": "general"
   },
   {
@@ -100,8 +102,8 @@
    "icono": "control",
    "max": 5,
    "valor": 0.04,
-   "coste": 120,
-   "crece": 1.5,
+   "coste": 170,
+   "crece": 1.6,
    "cat": "general"
   },
   {
@@ -111,8 +113,8 @@
    "icono": "lumen",
    "max": 5,
    "valor": 0.1,
-   "coste": 90,
-   "crece": 1.45,
+   "coste": 125,
+   "crece": 1.55,
    "cat": "general"
   },
   {
@@ -122,8 +124,8 @@
    "icono": "bolsa",
    "max": 3,
    "valor": 1,
-   "coste": 200,
-   "crece": 1.8,
+   "coste": 280,
+   "crece": 1.9,
    "cat": "general"
   },
   {
@@ -133,8 +135,8 @@
    "icono": "bolsa",
    "max": 2,
    "valor": 1,
-   "coste": 300,
-   "crece": 2.0,
+   "coste": 420,
+   "crece": 2.1,
    "cat": "general"
   },
   {
@@ -144,8 +146,8 @@
    "icono": "res://assets/items/obj/holoboard.png",
    "max": 5,
    "valor": 1,
-   "coste": 250,
-   "crece": 1.6,
+   "coste": 350,
+   "crece": 1.7,
    "cat": "general"
   },
   {
@@ -155,8 +157,8 @@
    "icono": "res://assets/items/obj/cifratore_esp.png",
    "max": 3,
    "valor": 1,
-   "coste": 300,
-   "crece": 1.7,
+   "coste": 420,
+   "crece": 1.8,
    "cat": "general"
   },
   {
@@ -166,8 +168,8 @@
    "icono": "res://assets/items/obj/cimelio_mistico.png",
    "max": 2,
    "valor": 1,
-   "coste": 450,
-   "crece": 2.0,
+   "coste": 630,
+   "crece": 2.1,
    "cat": "general"
   },
   {
@@ -177,8 +179,8 @@
    "icono": "dinero",
    "max": 4,
    "valor": 0.15,
-   "coste": 150,
-   "crece": 1.5,
+   "coste": 210,
+   "crece": 1.6,
    "cat": "general"
   },
   {
@@ -188,8 +190,8 @@
    "icono": "res://assets/trey/holoken.png",
    "max": 5,
    "valor": 0.08,
-   "coste": 120,
-   "crece": 1.45,
+   "coste": 170,
+   "crece": 1.55,
    "cat": "holoken"
   },
   {
@@ -199,8 +201,8 @@
    "icono": "res://assets/trey/holoken.png",
    "max": 4,
    "valor": 0.15,
-   "coste": 140,
-   "crece": 1.5,
+   "coste": 195,
+   "crece": 1.6,
    "cat": "holoken"
   },
   {
@@ -210,8 +212,8 @@
    "icono": "res://assets/trey/holoken.png",
    "max": 3,
    "valor": 1,
-   "coste": 200,
-   "crece": 1.7,
+   "coste": 280,
+   "crece": 1.8,
    "cat": "holoken"
   },
   {
@@ -221,8 +223,8 @@
    "icono": "res://assets/items/obj/bilia.png",
    "max": 1,
    "valor": 1,
-   "coste": 400,
-   "crece": 1.0,
+   "coste": 560,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -232,8 +234,8 @@
    "icono": "res://assets/trey/holoken.png",
    "max": 1,
    "valor": 1,
-   "coste": 300,
-   "crece": 1.0,
+   "coste": 420,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -243,8 +245,8 @@
    "icono": "res://assets/items/obj/holoboard.png",
    "max": 1,
    "valor": 1,
-   "coste": 500,
-   "crece": 1.0,
+   "coste": 700,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -254,8 +256,8 @@
    "icono": "res://assets/ui/tipos/1.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -265,8 +267,8 @@
    "icono": "res://assets/ui/tipos/2.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -276,8 +278,8 @@
    "icono": "res://assets/ui/tipos/3.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -287,8 +289,8 @@
    "icono": "res://assets/ui/tipos/4.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -298,8 +300,8 @@
    "icono": "res://assets/ui/tipos/5.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -309,8 +311,8 @@
    "icono": "res://assets/ui/tipos/6.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -320,8 +322,8 @@
    "icono": "res://assets/ui/tipos/7.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -331,8 +333,8 @@
    "icono": "res://assets/ui/tipos/8.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -342,8 +344,8 @@
    "icono": "res://assets/ui/tipos/9.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -353,8 +355,8 @@
    "icono": "res://assets/ui/tipos/10.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -364,8 +366,8 @@
    "icono": "res://assets/ui/tipos/11.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -375,8 +377,8 @@
    "icono": "res://assets/ui/tipos/12.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   },
   {
@@ -386,8 +388,8 @@
    "icono": "res://assets/ui/tipos/13.png",
    "max": 1,
    "valor": 1,
-   "coste": 150,
-   "crece": 1.0,
+   "coste": 210,
+   "crece": 1.1,
    "cat": "holoken"
   }
  ],

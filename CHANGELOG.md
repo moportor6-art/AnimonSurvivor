@@ -1,5 +1,38 @@
 # Changelog de Animon Survivor
 
+## 0.18.1 — Rebalanceo de economía y jefes (llega como parche)
+
+### Medido antes del cambio (bot, partida de 30 min, perfil nuevo)
+- Se ganaban **24.715** de dinero en una partida, y la tienda completa costaba **47.747**: con una partida de 30 min y otra de 10 se compraba todo.
+- Casi la mitad salía de los **34.000 derrotados** (0,35 cada uno); el resto, de los logros, las misiones y el botín vendido.
+- Jefes: el segundo caía en **10 s** y el final en **5,6 s**.
+
+### Dinero
+- **Por partida:** 0,03 por derrotado (antes 0,35), 3 por élite (10), 80 por jefe (60), 3 por captura (6), 10 por minuto (8) y 250 por victoria (150). El tiempo y los jefes pesan más que farmear.
+- **Tope suave por partida:** a partir de 1.500, solo cuenta el 25 % de lo que pase (`meta.json > dinero > tope_suave / tope_exceso`).
+- **Botín vendido:** factor 0,008 (antes 0,03).
+- **Premios únicos más bajos:** logros 20/60/150/400 según rareza (antes 50/150/400/1000), misiones y premios de desafíos al 40 %, Lumen rivales al 15 % de su premio original (antes 50 %) y campamentos 120 (antes 350).
+- **Multiplicadores:** Ahorro da +6 % por nivel (antes +10 %) y cada estrella extra del mapa +15 % (antes +25 %). Julia sigue con +25 %.
+- **Tienda:** precios ×1,4 y cada nivel sube un 10 % más que antes respecto al anterior. Toda la tienda cuesta ahora **87.700**.
+- **Resultado (bot):** la primera partida de 30 min da unos **4.500** (con los logros nuevos de esa partida) y una de 10 min unos **1.300**. Llenar la tienda lleva unas **20–30 partidas** de 30 min.
+
+### Jefes y élites
+- **Aguantan según tu equipo:** +4,5 % de vida del jefe por cada nivel medio del equipo por encima de 20 (élites +3 %). Un equipo flojo no lo nota.
+- **Estrellas:** +20 % de vida del jefe por cada estrella extra (élites +15 %) y **defensa** de 5 % por estrella (élites 4 %), con un máximo de 50 % (élites 40 %).
+- **Cada barra dura un mínimo:** un jefe normal dura al menos **20 s** repartidos entre sus fases y el final al menos **50 s**. El daño de más se pierde y **ninguna barra se salta de un golpe**, así que se ven todas las fases y sus ataques.
+- **Jefe final:** ×1,5 de vida.
+- **Resultado (bot con buen equipo):** segundo jefe unos 31 s (antes 10 s) y jefe final al menos 50 s (antes 5,6 s).
+- Todo en `balance.json > jefe` y `> elite`: `pv_por_nivel_equipo`, `nivel_equipo_libre`, `pv_por_estrella`, `defensa`, `defensa_por_estrella`, `defensa_max`, `fase_min_seg`, `fase_min_seg_final` y `final_pv_mult`.
+
+### Pruebas
+- Nuevo **bot de partida** `tools/pruebas/bot_economia.gd`: juega solo, mide el dinero y cuánto dura cada jefe, y deja un resumen en JSON. Instrucciones en `tools/pruebas/LEEME.md`.
+- Nueva prueba `tools/pruebas/jefes_economia_unidad.gd`: 8/8 (barras con duración mínima, sin saltar fases, defensa y tope de dinero).
+- Ninguna de las dos va en `_test/` (que no se sube a GitHub), para que estén siempre en el repo.
+
+### Pendiente
+- El bot juega peor que una persona: si su equipo es flojo (nivel medio < 20 en el minuto 10), el primer jefe puede tardar varios minutos. Esto pasaba igual antes del cambio, porque a un equipo flojo no se le sube la vida del jefe.
+- Falta probar a mano en el móvil cómo se sienten los jefes con un equipo real.
+
 ## 0.18 — Mapas en 3D, primera parte (llega como parche)
 
 ### Vista 3D (vista inclinada como LumenTale)
