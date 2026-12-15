@@ -102,7 +102,9 @@ static func fondo(paso_id: String, lugar := "") -> String:
 
 ## Mapa survivor donde se juega cada combate de la historia
 static func mapa_combate(paso_id: String) -> String:
-	if paso_id.contains("_bid") or paso_id.begins_with("mg_main"):
+	if paso_id.begins_with("mg_main"):
+		return "magnolia1"
+	if paso_id.contains("_bid"):
 		return "ruta5"
 	return "ruta1"
 

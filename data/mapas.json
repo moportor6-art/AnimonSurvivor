@@ -208,6 +208,65 @@
    },
    "tienda": "memorenia",
    "campamento": "P13"
+  },
+  {
+   "id": "magnolia1",
+   "nombre": "Magnolia",
+   "sub": "Plaza central",
+   "carpeta": "res://assets/mapas/magnolia1/",
+   "pin": [
+    0.5,
+    0.52
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear",
+    "rain",
+    "heavy_rain",
+    "fog",
+    "harsh_sun",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {
+    "mapa": "ruta5",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 2,
+   "nivel_extra": 3,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "magnolia",
+   "campamento": "P05"
   }
  ],
  "dificultades": [

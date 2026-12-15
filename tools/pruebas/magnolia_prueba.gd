@@ -81,6 +81,7 @@ func _process(_d):
 		fin = true
 		check("se juegan los %d combates de la historia como partidas" % combates.size(), combates.size() >= 18 and combates.all(func(x): return x["ok"]))
 		print(combates.map(func(x): return x["jefe"]))
+		check("los combates de Magnolia se juegan en el mapa de Magnolia", combates.all(func(x): return x["mapa"] == "magnolia1"))
 		check("jefes de Magnolia: Eterjian y Majetsune originales", combates.any(func(x): return x["jefe"] == "eterjian") and combates.any(func(x): return x["jefe"] == "majetsune"))
 		check("el capítulo 2 llega al final", H.capitulo_completo())
 		var fallas = ok.values().count(false)

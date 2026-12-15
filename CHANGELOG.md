@@ -1,5 +1,13 @@
 # Changelog de Animon Survivor
 
+## 1.1.1 — Plaza de Magnolia jugable (llega como parche)
+- **Primer mapa de Magnolia**: la plaza central (`Magnolia_Piazza_Map`) horneada del cliente original (fuente, jardín circular, calles, edificios y puentes, con sus colisiones). Mide 256×256 unidades; el suelo se ve completo y se puede jugar. **Los 19 combates del capítulo 2 se juegan aquí** (antes usaban la plaza de Pueblo Iris).
+- Mapa nuevo en la selección de zonas: **Magnolia** (se desbloquea tras 5 minutos en la Zona 05). Sus enemigos son los Animon de Magnolia (Venomera, Konbian, Inkrow, Luxecko, Nefandle, Anizord…). Nivel de enemigos +3.
+- Limitaciones de este mapa: sin vista 3D inclinada (se ve en 2D), sin vegetación instanciada ni agua; los parterres de flores salen blancos.
+- Tutorial AARI: el original no tiene texto en español, así que no se muestra. No hay más tutoriales pendientes en el capítulo 2.
+### Pendiente de Magnolia (1.1.2)
+- Vista 3D de la plaza y más zonas (comercial, periferia, rústico, AARI), Lumen regionales y campamentos, Club Lumen y tienda de la capital, misiones secundarias y logros.
+
 ## 1.1 — Capítulo 2: Magnolia (llega como parche)
 
 ### Historia
