@@ -1,5 +1,14 @@
 # Changelog de Animon Survivor
 
+## 1.1.5 — Club Lumen, Estadio Lumen y Mazmorra AARI (llega como parche)
+- **3 mapas nuevos de Magnolia**, horneados de los originales: **Club Lumen** (sala con alfombra central), **Estadio Lumen** (plataforma de arena con puentes en cruz sobre el vacío) y **Mazmorra AARI** (pasillos de laboratorio). Se desbloquean en cadena tras el distrito comercial (5 min en cada uno).
+- Todos con tienda y campamento de Magnolia, rivales Lumen de la región y dificultad creciente.
+- Interiores: sin clima ni ciclo día/noche, sin vegetación.
+- Nueva herramienta `tools/hornear/empaquetar.py` (salida de `zona.py` → teselas, minimapa y JSON).
+- Limitaciones: sin vista 3D en estos tres; en el estadio solo es transitable la plataforma central y los puentes; de la mazmorra solo el piso planta baja.
+### Pendiente de Magnolia
+- Misiones secundarias y logros (las originales dependen de hablar con personajes; hay que adaptarlas al estilo survivor).
+
 ## 1.1.4 — Vista 3D de los 4 mapas de Magnolia (llega como parche)
 - **Vista 3D inclinada** en la plaza, la periferia, el barrio rústico y el distrito comercial, como en el resto de mapas: se ven las fachadas de los edificios, tejados, farolas y los bordes del lago de lado. Se activa con la opción «Mapas en 3D» (por defecto sí); en 2D siguen igual.
 - Cada mapa lleva su malla de alturas y su mapa de oclusión (lo que está delante tapa a Trey).

@@ -452,6 +452,153 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia5",
+   "nombre": "Magnolia",
+   "sub": "Club Lumen",
+   "carpeta": "res://assets/mapas/magnolia5/",
+   "pin": [
+    0.5,
+    0.7
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "magnolia4",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 3,
+   "nivel_extra": 6,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia6",
+   "nombre": "Magnolia",
+   "sub": "Estadio Lumen",
+   "carpeta": "res://assets/mapas/magnolia6/",
+   "pin": [
+    0.62,
+    0.7
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "magnolia5",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 3,
+   "nivel_extra": 7,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia7",
+   "nombre": "Magnolia",
+   "sub": "Mazmorra AARI",
+   "carpeta": "res://assets/mapas/magnolia7/",
+   "pin": [
+    0.38,
+    0.7
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "magnolia6",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 4,
+   "nivel_extra": 8,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
   }
  ],
  "dificultades": [

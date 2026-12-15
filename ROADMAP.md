@@ -47,7 +47,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **1.1.2** ✅ | **Barrio periférico de Magnolia** y Lumen/campamento de la región. |  |
 | **1.1.3** ✅ | **Barrio rústico y distrito comercial de Magnolia** (4 mapas de Magnolia). |  |
 | **1.1.4** ✅ | **Vista 3D de los 4 mapas de Magnolia.** |  |
-| **1.1.5** | **Resto de Magnolia**: AARI y estadio, Club Lumen, misiones secundarias y logros (adaptados al estilo survivor). | |
+| **1.1.5** ✅ | **Club Lumen, Estadio Lumen y Mazmorra AARI.** | |
+| **1.1.6** | **Resto de Magnolia**: misiones secundarias y logros (adaptados al estilo survivor). | |
 | (1.1, nota) |  *(El menú rediseñado, el editor de menú y los botones de desarrollador ya salieron en la **1.0.1**.)* | |
 | **1.2** | **Capítulo Costa Linda**: 21 escenas (`CL_Main_*`). Cuatro combates, jefe y combate de escuadrón. | |
 | **1.3** | **Capítulo Mirasilva**: 24 escenas (`MS_Main_*`). Combates contra Rezza, Mango y Baza, y combate de escuadrón. | |
