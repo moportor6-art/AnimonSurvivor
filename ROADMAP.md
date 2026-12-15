@@ -23,9 +23,10 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **0.6** | **HUD e interfaz originales de LumenTale** (detalle abajo): barras, marcos, iconos de tipo y categoría, avisos de skill, eficacia, StatUp/StatDown, barra de jefe y escena de evolución originales | ✅ |
 | 0.7 | Objetos y consumibles de LumenTale (auto-heal, Dispel, Repel, comida/recetas), cofres, HUD de objetos con la bolsa original | ✅ |
 | **0.8** | **Holoken de Trey (el "yo-yo" de los Lumen)**: Trey lanza el Holoken como ataque propio, más débil que los Animon (daño bajo, empuje, aturdir breve), con las animaciones originales `Trey_Holoken_Launch_*`; mejorable por niveles y con los 13 poderes Holoken por tipo (`*PowerPages`) como mejoras; configurable en `balance.json > holoken`. Progresión y meta-progresión: mejoras por categoría, quirks originales, evolución de skills por datos. **Tienda permanente** con la moneda de las partidas. **Logros y desbloqueos** (iniciales, mapas). **Animonpedia** con bonos por capturar y derrotar especies | ✅ |
-| 0.9 | Enemigos: arquetipos (rápido, resistente, curandero, a distancia con sus skills, explosivo, invocador). **Comportamientos**: manadas, ladrones que roban gemas y huyen, los que huyen heridos, pasivos. Élites con habilidades, jefes con fases (`BossData`). **Segador**: enemigo imparable si pasas del tiempo del mapa | ⏳ siguiente |
-| 0.10 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar | |
-| 0.11 | Motor de eventos: intérprete de los grafos originales (diálogos, mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales | |
+| **0.9** | **Objetos activos, Holotabla y progresión del Holoken** (detalle abajo): **Holotabla** original (patinete que levita) como botón temporal de velocidad con sus animaciones `Holoboard*` en 8 direcciones; resto de objetos clave y de entrenamiento del original; **Holoken que se mejora con dinero del juego** (no empieza con todo su potencial); opción **auto-aprender skills** o elegir a mano con la Memopiedra | ⏳ siguiente |
+| 0.10 | Enemigos: arquetipos (rápido, resistente, curandero, a distancia con sus skills, explosivo, invocador). **Comportamientos**: manadas, ladrones que roban gemas y huyen, los que huyen heridos, pasivos. Élites con habilidades, jefes con fases (`BossData`) y sus rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora). **Animon evanescentes** y **Animon perdidos** (variante rara con su paleta `LostPalette` y la Bilia perdida). **Segador**: enemigo imparable si pasas del tiempo del mapa | |
+| 0.11 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar. Desbloqueo de mapas por logros | |
+| 0.12 | Motor de eventos: intérprete de los grafos originales (diálogos, mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos | |
 | 1.0 | Capítulo 1 completo con historia y cinemáticas. Audio (música, gritos de Animon, sonidos de skills). Soporte de mando. HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
@@ -49,6 +50,46 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 - Modo edición desde Opciones o la pausa: cada pieza (XP, PV, tiempo, derrotados, pausa, equipo, barra de jefe, avisos, joystick) se puede **mover, escalar, rotar, cambiar de opacidad y ocultar**.
 - Un perfil por dispositivo (táctil / PC), preajustes (**Zurdo, Compacto, Grande, Transparente**) y **3 diseños propios**.
 - Deshacer, restablecer y vista previa en vivo sobre una partida congelada.
+
+## 0.9 en detalle: objetos activos, Holotabla y progresión del Holoken
+Todo lo que se compra se paga con el **dinero del juego** (el que se gana en las partidas). No hay compras con dinero real: el fangame no tiene fines de lucro.
+
+### Holotabla y objetos activos (botón temporal)
+- **Holotabla** (objeto clave original: "una tabla supertecnológica capaz de aprovechar el poder del Anivis para levitar y moverse a gran velocidad"). Botón en el HUD: Trey sube a la tabla unos segundos, corre mucho más rápido y después tiene recarga. Animaciones originales `HoloboardDown/Up/Left/Right` y diagonales.
+- Se compra en la tienda y se mejora: duración, velocidad, recarga y extras (por ejemplo, empujar a los enemigos que atropella o dejar estela del poder actual del Holoken).
+- Pieza nueva del HUD (editable) para los botones activos, con icono, recarga y cargas.
+- **Más objetos activos del original** como botones temporales: Codificador de EXP (más experiencia un rato), Flauta mística (efecto especial a definir con su texto), Reliquia mística (revivir a todo el equipo con un ritual) y Bilias especiales.
+
+### Holoken que se gana poco a poco (tienda con dinero del juego)
+- El Holoken **ya no empieza con todo su potencial**: al principio solo lanza y aturde.
+- Cada **poder del Holoken** (Fuego, Hielo, Chispa…) se desbloquea en la tienda. Sin comprarlo, ese tipo no imbuye el Holoken aunque esté en el equipo.
+- Mejoras permanentes del Holoken: daño, alcance, recarga, golpes por lanzamiento y aturdimiento.
+- **Habilidades de Trey** (compradas): por ejemplo, elegir el poder activo a mano, doble lanzamiento o lanzar mientras va en la Holotabla.
+
+### Skills
+- Opción **auto-aprender skills** (Opciones › Juego): activada, los Animon aprenden y equipan solos sus mejores skills al subir de nivel (como ahora). Desactivada, al aprender una skill nueva aparece una ventana para elegir qué skill reemplazar (como la **Memopiedra** original), y se pueden recuperar skills olvidadas.
+
+### Resto de objetos del original
+- **Bilias especiales** (Bilia +, EX, veloz, de experiencia, de fabricación, perdida y las de atributo Felicis, Sereum, Horrens, Mestus y Furor): mejoran la captura según su texto.
+- **Piritas** (una por tipo): mejoran las skills de ese tipo, como equipables o mejoras de partida.
+- **Objetos de entrenamiento** (Pelaje grueso, Magiamuleto, Compi balancín): suben las estadísticas del Animon que los usa.
+- **Gemas y materiales** (Anivita, Rubí, Esmeralda, Cuarzo, Metal…) e **ingredientes**: botín para vender por dinero, y base para la cocina y la fabricación de la 1.x.
+
+## Pendiente del juego original (y dónde entra)
+| Sistema original | Versión |
+|---|---|
+| Holotabla, objetos clave activos, Memopiedra, Bilias especiales, Piritas, objetos de entrenamiento | 0.9 |
+| Atributos de Animon (Felicis, Sereum, Horrens, Mestus, Furor) y sus rasgos de atributo | 0.10 |
+| Animon evanescentes y Animon perdidos (variantes raras) | 0.10 |
+| Rasgos de jefe (Desenvaine, Cambio de fase, Encarnación, Espíritu flamígero, Legado, Mejora) | 0.10 |
+| Ciclo día/noche, clima y evoluciones por hora y clima | 0.11 |
+| Campamentos Lumen, capitanes y vicecapitanes | 0.12 |
+| Sincronía (golpe especial Trey + Animon con el icono `Icona_Syncro`) | 1.0 |
+| Cocina (ingredientes → recetas) y fabricación de objetos | 1.x |
+| Cartas holográficas y sobres (colección con las cartas originales) | 1.x |
+| Ritual con la Reliquia mística (fusión / revivir) | 1.x |
+| Aniespacio (decorar con muebles originales) | 2.0 |
+| Escáner (DGL) para ver datos del enemigo | 1.0 |
 
 ## 0.5 en detalle: IA táctica por rol
 Los Animon dejan de ir todos pegados a Trey. Cada rol tiene su comportamiento, y todas las distancias se configuran en `balance.json`:
@@ -77,16 +118,18 @@ Recursos encontrados en el cliente: `team17_battle_scene_textures`, `game_ui_ass
 | Opciones con pestañas y editor de HUD con perfiles y preajustes | 0.3 |
 | Logros, desbloqueos en cadena y bestiario con bonos (→ Animonpedia) | 0.8 |
 | Mejoras permanentes con moneda (Kafra → tienda de Lumen) | 0.8 |
-| Comportamientos de monstruos (manadas, ladrones, los que huyen, invocadores) | 0.9 |
-| Segador (enemigo imparable al pasarse del tiempo) | 0.9 |
-| Hora del día, clima y elemento por mapa | 0.10 |
-| Minimapa y flecha guía | 0.10 |
-| Guardado con ranuras, respaldo y exportar/importar | 0.10 |
-| Guardar y salir a mitad de partida | 0.10 |
-| Tutorial inicial | 0.11 |
+| Comportamientos de monstruos (manadas, ladrones, los que huyen, invocadores) | 0.10 |
+| Segador (enemigo imparable al pasarse del tiempo) | 0.10 |
+| Hora del día, clima y elemento por mapa | 0.11 |
+| Minimapa y flecha guía | 0.11 |
+| Guardado con ranuras, respaldo y exportar/importar | 0.11 |
+| Guardar y salir a mitad de partida | 0.11 |
+| Tutorial inicial | 0.12 |
 | Simulador de balance con bot (`_test/bal.gd` → `tools/simular`) | ya existe; se formaliza en 0.4 |
 
-No se toman: casino, temporadas, modo clásico MMO ni monturas, porque no encajan con LumenTale.
+Monturas: en LumenTale la "montura" es la **Holotabla** original, que entra en la 0.9 como botón temporal de velocidad.
+
+No se toman: casino, temporadas ni modo clásico MMO, porque no encajan con LumenTale.
 
 ## Estructura de una partida (configurable)
 - 0–5 min: supervivencia inicial.
