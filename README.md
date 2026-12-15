@@ -4,7 +4,7 @@ Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios
 
 Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego usa **dinero del juego**. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
 
-**Versión actual: 0.13.1** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 0.14** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve a **Trey** con WASD/flechas (PC) o con el joystick táctil. Elige la zona en el **mapa original de Talea**.
@@ -23,7 +23,7 @@ Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego
 | Especies | 48 especies / 37 líneas, sprites de overworld en 4 direcciones, 30 variantes perdidas, 6 formas alternativas |
 | Skills | Datos originales de `SkillData`, 351 skills de Memopiedra |
 | Objetos | 231 objetos originales (consumibles, comida/recetas, equipables, piritas, entrenamiento, bilias, materiales, ingredientes, clave) |
-| Mapas | Campo abierto + **Zona 05** (Fortaleza Lumen, ★), **Zona 18** (praderas nevadas, ★★), **Zona 14** (costa del sur, ★★★), horneadas del 3D original con colisiones y sus `SpawnMaps` |
+| Mapas | Campo abierto + **Zona 01** (río, ★), **Zona 05** (Fortaleza Lumen, ★), **Zona 18** (praderas del norte, ★★), **Zona 14** (costa del sur, ★★★), horneadas del 3D original con colisiones, vegetación original (hierba, flores, árboles), fuentes y props originales; niveles ★→★★★★★ y sectores que se abren con el avance |
 | Clima | 10 climas con iconos y efectos originales, ciclo de día y noche |
 | Logros | 33 de los 104 originales |
 | Interfaz | HUD original de LumenTale, **editor de HUD** (mover, escalar, girar, ocultar cada pieza, incluido el minimapa) con perfiles PC/móvil |
@@ -35,7 +35,7 @@ Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego
 - `data/`: `animon.json`, `objetos.json`, `mapas.json`, `logros.json`, `quirks.json`, `meta.json` y **`balance.json`** (todo el balance es configurable ahí).
 - `scripts/`: un sistema por carpeta (`core`, `player`, `animon`, `enemies`, `combat`, `progression`, `world`, `meta`, `fx`, `ui`).
 - `assets/`: sprites, iconos, interfaz, mapas horneados (`assets/mapas/<zona>/`).
-- `tools/`: `hacer_parche.py` (parches del actualizador), `hornear/` (zonas 3D a mapas 2D) `audio/` (bancos Wwise a ogg) y `fx/` (animaciones de skills). Cada una con su `LEEME.md`.
+- `tools/`: `hacer_parche.py` (parches del actualizador), `hornear/` (zonas 3D a mapas 2D) `audio/` (bancos Wwise a ogg) y `fx/` (animaciones de skills) y `vegetacion/` (hierba, árboles y props originales). Cada una con su `LEEME.md`.
 - `_test/`: pruebas automáticas (`smoke.gd`, `mapas.gd`) y scripts de capturas.
 
 ## Actualizador
@@ -43,7 +43,7 @@ Desde el menú o la pausa: **Buscar actualización**. Baja solo un parche `.pck`
 
 Para publicar un parche:
 ```
-GODOT=/ruta/a/godot python3 tools/hacer_parche.py <commit_base> 0.13.1 salida --notas "Qué cambió"
+GODOT=/ruta/a/godot python3 tools/hacer_parche.py <commit_base> 0.14.1 salida --notas "Qué cambió"
 ```
 `<commit_base>` está en `actualizador/base.json` de la rama `builds`. Se suben `parche-X.pck` y `manifiesto.json` a `actualizador/` de esa rama.
 

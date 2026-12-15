@@ -17,6 +17,13 @@ var tam := Vector2.ZERO
 var fuentes: Array = []      # {pos, recarga, t}
 var interactuables: Array = []  # {tipo, pos, nodo, vivo}
 var _mini: Texture2D
+## Sectores (0.14): distancia por pasos desde el inicio; se abren con el tiempo de partida
+var dist: PackedInt32Array
+var dist_max := 1
+var sector := 0
+var n_sectores := 1
+var limite := 1 << 30
+var _borde := PackedVector2Array()
 
 func cargar(id: String) -> void:
 	for m in Data.mapas:
@@ -57,7 +64,53 @@ func transitable(p: Vector2) -> bool:
 	var j := int(p.y / cel_px)
 	if i < 0 or j < 0 or i >= rw or j >= rh:
 		return false
-	return rejilla[j * rw + i] > 127
+	var k := j * rw + i
+	return rejilla[k] > 127 and (dist.is_empty() or dist[k] <= limite)
+
+# ---------------------------------------------------------------- sectores
+## Calcula la distancia a pie (BFS por celdas transitables) desde el inicio y abre el primer sector
+func preparar_sectores(n: int) -> void:
+	if not activo or n <= 1:
+		return
+	n_sectores = n
+	dist = PackedInt32Array()
+	dist.resize(rw * rh)
+	dist.fill(1 << 30)
+	var ini := inicio()
+	var s := Vector2i(int(ini.x / cel_px), int(ini.y / cel_px))
+	var cola := PackedInt32Array([s.y * rw + s.x])
+	dist[s.y * rw + s.x] = 0
+	var h := 0
+	while h < cola.size():
+		var k := cola[h]
+		h += 1
+		var d := dist[k] + 1
+		var x := k % rw
+		var y := k / rw
+		for v in [k - 1 if x > 0 else -1, k + 1 if x < rw - 1 else -1, k - rw if y > 0 else -1, k + rw if y < rh - 1 else -1]:
+			if v >= 0 and rejilla[v] > 127 and dist[v] > d:
+				dist[v] = d
+				cola.append(v)
+	dist_max = max(1, dist[cola[cola.size() - 1]])
+	abrir_sector(0)
+
+func abrir_sector(i: int) -> void:
+	sector = clampi(i, 0, n_sectores - 1)
+	limite = (1 << 30) if sector >= n_sectores - 1 else int(dist_max * float(sector + 1) / n_sectores)
+	_borde = PackedVector2Array()
+	if limite < (1 << 30):
+		for k in dist.size():
+			if dist[k] <= limite and dist[k] > limite - 2:
+				_borde.append(Vector2((k % rw + 0.5) * cel_px, (k / rw + 0.5) * cel_px))
+	queue_redraw()
+
+func _draw() -> void:
+	if _borde.is_empty():
+		return
+	var c := Color(Config.g("progreso_mapa", "color_barrera", "66e6ff"))
+	c.a = 0.55
+	for p in _borde:
+		draw_rect(Rect2(p - Vector2(cel_px, cel_px) * 0.5, Vector2(cel_px, cel_px)), c)
 
 ## Movimiento con deslizamiento por las paredes
 func mover(desde: Vector2, hasta: Vector2) -> Vector2:
@@ -77,10 +130,10 @@ func cercano_transitable(p: Vector2) -> Vector2:
 		return p
 	var i0 := int(p.x / cel_px)
 	var j0 := int(p.y / cel_px)
-	for r in range(1, 60):
+	for r in range(1, 200):
 		for k in range(-r, r + 1):
 			for q in [Vector2i(i0 + k, j0 - r), Vector2i(i0 + k, j0 + r), Vector2i(i0 - r, j0 + k), Vector2i(i0 + r, j0 + k)]:
-				if q.x >= 0 and q.y >= 0 and q.x < rw and q.y < rh and rejilla[q.y * rw + q.x] > 127:
+				if q.x >= 0 and q.y >= 0 and q.x < rw and q.y < rh and rejilla[q.y * rw + q.x] > 127 and (dist.is_empty() or dist[q.y * rw + q.x] <= limite):
 					return Vector2((q.x + 0.5) * cel_px, (q.y + 0.5) * cel_px)
 	return inicio()
 
@@ -99,32 +152,55 @@ func punto_aleatorio() -> Vector2:
 			return p
 	return inicio()
 
+## Bloquea un círculo de la rejilla (troncos de los árboles originales)
+func bloquear_circulo(c: Vector2, r: float) -> void:
+	if not activo:
+		return
+	var i0 := int((c.x - r) / cel_px)
+	var i1 := int((c.x + r) / cel_px)
+	var j0 := int((c.y - r) / cel_px)
+	var j1 := int((c.y + r) / cel_px)
+	for j in range(max(0, j0), min(rh, j1 + 1)):
+		for i in range(max(0, i0), min(rw, i1 + 1)):
+			if Vector2((i + 0.5) * cel_px, (j + 0.5) * cel_px).distance_to(c) <= r:
+				rejilla[j * rw + i] = 0
+
 func limites() -> Rect2:
 	return Rect2(Vector2.ZERO, tam)
 
 # ---------------------------------------------------------------- fuentes e interactuables
-func poblar(mundo: Node2D) -> void:
+## Fuentes de recuperación y props del Holoken con sus modelos originales pre-renderizados (0.14).
+## Si la zona original tiene esos objetos (p. ej. cristales Anivis de la Zona 14), se usan sus posiciones.
+func poblar(mundo: Node2D, originales: Array = []) -> void:
 	if not activo:
 		return
 	var M := Config.seccion("mapa")
 	var ini := inicio()
+	var region: String = def.get("region", "centro")
+	var fuente_tex := "res://assets/props/fuente_%s.png" % {"norte": "norte", "sur": "sur"}.get(region, "centro")
 	for i in int(M["fuentes"]):
 		var p := punto_en_anillo(ini, 250.0, 900.0) if i > 0 else cercano_transitable(ini + Vector2(140, 0))
 		fuentes.append({"pos": p, "t": 0.0, "recarga": 0.0})
-		_sprite(mundo, "res://assets/ui/mapa/fuente_b.png", p, 1.0, Color(0.55, 0.9, 1.0, 0.9))
-	for par in [["cristal", int(M["cristales"]), "res://assets/items/obj/anivite.png"], ["bomba", int(M["bombas"]), "res://assets/items/obj/pirite_ardente.png"], ["ventilador", int(M["ventiladores"]), "res://assets/ui/tipos/3.png"]]:
-		for i in par[1]:
-			var p := punto_aleatorio()
-			var n := _sprite(mundo, par[2], p, 0.5, Color.WHITE)
-			interactuables.append({"tipo": par[0], "pos": p, "nodo": n, "vivo": true})
+		_sprite(mundo, fuente_tex, p, float(M["tam_fuente"]), Color.WHITE)
+	var props := {"cristal": "res://assets/props/cristal.png", "bomba": "res://assets/props/bomba.png", "ventilador": "res://assets/props/ventilador.png"}
+	var tintes := {"cristal": Color(1, 1, 1), "bomba": Color.WHITE, "ventilador": Color.WHITE}
+	for tipo in ["cristal", "bomba", "ventilador"]:
+		var n_max := int(M[{"cristal": "cristales", "bomba": "bombas", "ventilador": "ventiladores"}[tipo]])
+		var pos_orig: Array = originales.filter(func(o): return o["tipo"] == tipo).map(func(o): return Vector2(float(o["pos"][0]), float(o["pos"][1])))
+		pos_orig.shuffle()
+		for i in n_max:
+			var p: Vector2 = cercano_transitable(pos_orig[i]) if i < pos_orig.size() else punto_aleatorio()
+			var n := _sprite(mundo, props[tipo], p, float(M["tam_prop"]), tintes[tipo])
+			interactuables.append({"tipo": tipo, "pos": p, "nodo": n, "vivo": true})
 
-func _sprite(mundo: Node2D, ruta: String, p: Vector2, esc: float, col: Color) -> Sprite2D:
+func _sprite(mundo: Node2D, ruta: String, p: Vector2, alto_px: float, col: Color) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = Data.tex(ruta)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var t := s.texture.get_size()
-	s.scale = Vector2.ONE * (26.0 / max(t.x, t.y)) * esc
+	s.scale = Vector2.ONE * (alto_px / t.y)
 	s.position = p
-	s.offset = Vector2(0, -t.y * 0.4)
+	s.offset = Vector2(0, -t.y * 0.45)
 	s.modulate = col
 	mundo.add_child(s)
 	return s

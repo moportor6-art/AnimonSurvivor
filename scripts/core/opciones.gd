@@ -11,6 +11,7 @@ const DEFECTO := {
 	"escena_evolucion": true,
 	"fx_skills": "alta",
 	"fx_camara": true,
+	"vegetacion": "alta",
 	"objetos_auto": true,
 	"auto_skills": true,
 	"cambio_inteligente": false,

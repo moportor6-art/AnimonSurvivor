@@ -702,7 +702,9 @@
   ],
   "teletransporte_dist": 420,
   "colision_enemigos": false,
-  "colision_animon": false
+  "colision_animon": false,
+  "tam_fuente": 64,
+  "tam_prop": 46
  },
  "ciclo": {
   "duracion_seg": 600,
@@ -815,5 +817,24 @@
   "intervalo_ms": 350,
   "camara_fuerza": 3.0,
   "destello_alfa": 0.12
+ },
+ "vegetacion": {
+  "densidad": 0.7,
+  "escala_hierba": 0.55,
+  "escala_arboles": 0.55,
+  "tronco_radio": 0.35
+ },
+ "progreso_mapa": {
+  "niveles_max": 5,
+  "nivel_extra_por_estrella": 3,
+  "pv_por_estrella": 0.15,
+  "dinero_por_estrella": 0.25,
+  "sectores": 3,
+  "sector_min": [
+   0,
+   4,
+   8
+  ],
+  "color_barrera": "66e6ff"
  }
 }

@@ -89,7 +89,7 @@ static func capturar(g) -> Dictionary:
 			"rechazadas": m.rechazadas, "pv_pct": (m.pv / m.pv_max) if m.pv_max > 0 else 1.0, "caido": m.caido})
 	var o = g.objetos
 	return {"version": VERSION, "juego": Actualizador.version_actual, "fecha": Time.get_datetime_string_from_system(),
-		"mapa": Data.mapa_id, "starter": Data.starter,
+		"mapa": Data.mapa_id, "starter": Data.starter, "estrellas": Data.estrellas, "sector": g.mapa.sector,
 		"tiempo": g.run.tiempo, "derrotados": g.run.derrotados, "capturas": g.run.capturas, "stats": g.stats,
 		"xp": {"nivel": g.xp_sys.nivel, "xp": g.xp_sys.xp, "xp_sig": g.xp_sys.xp_sig},
 		"trey": {"pos": [g.tamer.global_position.x, g.tamer.global_position.y], "pv": g.tamer.pv, "pv_max": g.tamer.pv_max, "vel": g.tamer.velocidad, "regen": g.tamer.regen},
@@ -101,6 +101,8 @@ static func capturar(g) -> Dictionary:
 
 static func restaurar(g, d: Dictionary) -> void:
 	g.run.tiempo = float(d["tiempo"])
+	if g.mapa.activo and g.mapa.n_sectores > 1:
+		g.mapa.abrir_sector(int(d.get("sector", 0)))
 	g.run.derrotados = int(d["derrotados"])
 	g.run.capturas = int(d["capturas"])
 	for k in d.get("stats", {}):

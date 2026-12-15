@@ -19,6 +19,8 @@ var _caja_box: GridContainer
 var _lb_estado: Label
 var _btn_jugar: Button
 var _import_txt: TextEdit
+var _estrellas := 0
+var _caja_estrellas: HBoxContainer
 
 func abrir(p_modo := "mapa") -> void:
 	layer = 25
@@ -108,6 +110,9 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	_info.add_theme_font_size_override("normal_font_size", 17)
 	_info.add_theme_font_size_override("bold_font_size", 24)
 	v.add_child(_info)
+	# nivel de dificultad del mapa (se desbloquea al ganar en el anterior)
+	_caja_estrellas = HBoxContainer.new()
+	v.add_child(_caja_estrellas)
 	# ranura
 	var hr := HBoxContainer.new()
 	v.add_child(hr)
@@ -180,10 +185,43 @@ func _elegir(id: String) -> void:
 	if not desbloqueado(m):
 		t += "\n[color=#ff8a5c]Bloqueado:[/color] " + requisito(m)
 	_info.text = t
+	_estrellas = estrellas_max(m)
+	_llenar_estrellas(m)
 	if _btn_jugar:
 		_btn_jugar.disabled = not desbloqueado(m)
 	if _mapa_rect:
 		_colocar_pins(_mapa_rect.get_parent())
+
+static func estrellas_max(m: Dictionary) -> int:
+	return max(int(m.get("dificultad", 1)), Meta.contador("estrellas_" + str(m["id"])))
+
+func _llenar_estrellas(m: Dictionary) -> void:
+	if _caja_estrellas == null:
+		return
+	for c in _caja_estrellas.get_children():
+		c.queue_free()
+	var base := int(m.get("dificultad", 1))
+	var mx := estrellas_max(m)
+	_estrellas = clampi(_estrellas if _estrellas >= base else mx, base, mx)
+	var l := Kit.label(16)
+	l.text = "Nivel:"
+	_caja_estrellas.add_child(l)
+	var nd: Array = Data.mapas_extra.get("dificultades", [])
+	for n in range(base, Config.i("progreso_mapa", "niveles_max") + 1):
+		var b := Button.new()
+		b.text = "★".repeat(n)
+		b.tooltip_text = nd[n] if n < nd.size() else ""
+		b.toggle_mode = true
+		b.button_pressed = n == _estrellas
+		b.disabled = n > mx
+		b.custom_minimum_size = Vector2(54 + 12 * n, 40)
+		Kit.estilo_boton(b)
+		b.add_theme_font_size_override("font_size", 15)
+		b.pressed.connect(func(): _estrellas = n; _llenar_estrellas(m))
+		_caja_estrellas.add_child(b)
+	var pista := Kit.label(13)
+	pista.text = "Gana para desbloquear el siguiente nivel" if mx < Config.i("progreso_mapa", "niveles_max") else ""
+	_caja_estrellas.add_child(pista)
 
 func _elegir_ranura(n: int) -> void:
 	_ranura = n
@@ -239,6 +277,7 @@ func _jugar() -> void:
 	if not desbloqueado(Data.mapa_def(_sel)):
 		return
 	Audio.sfx("titulo_jugar")
+	Data.estrellas = _estrellas
 	Data.mapa_id = _sel
 	Guardado.ranura_activa = _ranura
 	Guardado.extras_elegidos = _extras.duplicate()
@@ -298,6 +337,7 @@ func _continuar(n: int) -> void:
 		return
 	Data.mapa_id = d.get("mapa", "campo")
 	Data.starter = d.get("starter", Data.starter)
+	Data.estrellas = int(d.get("estrellas", 0))
 	Guardado.ranura_activa = n
 	Guardado.cargar_al_iniciar = d
 	get_tree().change_scene_to_file("res://scenes/game.tscn")

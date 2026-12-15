@@ -43,6 +43,7 @@ func punto_aparicion() -> Vector2:
 
 func nivel_enemigo() -> int:
 	var extra: int = int(mapa.def.get("nivel_extra", 0)) if mapa != null else 0
+	extra += Config.i("progreso_mapa", "nivel_extra_por_estrella") * estrellas_extra()
 	return 1 + extra + int(run.minuto() * Config.f("enemigos", "nivel_por_min")) + randi() % 2
 
 func especies_disponibles() -> int:
@@ -181,3 +182,9 @@ func jefes_para_guardar() -> int:
 
 func restaurar_jefes(n: int) -> void:
 	_jefes_hechos = max(0, n)
+
+## Estrellas por encima de la dificultad base del mapa (0.14)
+func estrellas_extra() -> int:
+	if mapa == null or mapa.def.is_empty() or Data.estrellas <= 0:
+		return 0
+	return max(0, Data.estrellas - int(mapa.def.get("dificultad", 1)))

@@ -59,20 +59,21 @@ func poner(c: String) -> void:
 	_velo.color = Color(1, 1, 1, 0)
 	match c:
 		"rain", "heavy_rain":
-			_lluvia(Color(0.7, 0.8, 1.0, 0.55), 900.0, 260 if c == "rain" else 520, Vector2(-0.25, 1))
+			_lluvia(Color(0.75, 0.85, 1.0, 0.6), 900.0, 260 if c == "rain" else 520, Vector2(-0.25, 1), 0.11, "lluvia", 2, 1)
 			_velo.color = Color(0.15, 0.2, 0.35, 0.12 if c == "rain" else 0.22)
 		"snow":
-			_lluvia(Color(1, 1, 1, 0.85), 110.0, 220, Vector2(0.15, 1), 2.5)
+			_lluvia(Color(1, 1, 1, 0.9), 110.0, 220, Vector2(0.15, 1), 0.07, "nieve", 2, 2)
 		"hail":
-			_lluvia(Color(0.85, 0.95, 1, 0.9), 600.0, 160, Vector2(-0.1, 1), 2.5)
+			_lluvia(Color(0.85, 0.95, 1, 0.95), 600.0, 160, Vector2(-0.1, 1), 0.06, "nieve", 2, 2)
 		"ashes_rain":
-			_lluvia(Color(0.35, 0.3, 0.3, 0.8), 120.0, 240, Vector2(0.3, 1), 2.0)
+			_lluvia(Color(0.3, 0.26, 0.26, 0.85), 120.0, 240, Vector2(0.3, 1), 0.05, "nieve", 2, 2)
 			_velo.color = Color(0.4, 0.2, 0.1, 0.15)
 		"sandstorm":
-			_lluvia(Color(0.9, 0.75, 0.45, 0.6), 700.0, 400, Vector2(1, 0.2), 1.8)
+			_lluvia(Color(0.92, 0.76, 0.45, 0.35), 700.0, 160, Vector2(1, 0.2), 0.5, "nube", 1, 1)
 			_velo.color = Color(0.85, 0.65, 0.3, 0.22)
 		"fog":
-			_velo.color = Color(0.85, 0.88, 0.92, 0.32)
+			_velo.color = Color(0.85, 0.88, 0.92, 0.2)
+			_lluvia(Color(1, 1, 1, 0.13), 35.0, 22, Vector2(1, 0.1), 2.6, "nube", 1, 1)
 		"harsh_sun":
 			_velo.color = Color(1.0, 0.85, 0.4, 0.1)
 		"rainbow":
@@ -92,10 +93,21 @@ func _tex_particula(gota: bool) -> Texture2D:
 			img.set_pixel(x, y, Color(1, 1, 1, a))
 	return ImageTexture.create_from_image(img)
 
-func _lluvia(col: Color, vel: float, n: int, dir: Vector2, tam := 1.2) -> void:
-	_part.texture = _tex_particula(tam < 2.0 or vel > 500.0)
-	_part.particle_flag_align_y = true
-	tam = 1.0 if tam < 2.0 else tam * 0.5
+## Partículas con las texturas originales del juego (VFX_Res: t_piercingRainDrop, Snow4; Fog: T_ParticleCloud)
+func _lluvia(col: Color, vel: float, n: int, dir: Vector2, tam: float, tex: String, hf: int, vf: int) -> void:
+	_part.texture = Data.tex("res://assets/fx/clima/%s.png" % tex)
+	_part.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_part.particle_flag_align_y = tex == "lluvia"
+	var mat := CanvasItemMaterial.new()
+	if hf * vf > 1:
+		mat.particles_animation = true
+		mat.particles_anim_h_frames = hf
+		mat.particles_anim_v_frames = vf
+	_part.material = mat
+	_part.anim_offset_min = 0.0
+	_part.anim_offset_max = 1.0
+	_part.angle_min = 0.0 if tex == "lluvia" else -180.0
+	_part.angle_max = 0.0 if tex == "lluvia" else 180.0
 	_part.amount = n
 	_part.color = col
 	_part.direction = dir.normalized()
@@ -105,7 +117,7 @@ func _lluvia(col: Color, vel: float, n: int, dir: Vector2, tam := 1.2) -> void:
 	_part.initial_velocity_max = vel * 1.1
 	_part.scale_amount_min = tam
 	_part.scale_amount_max = tam * 1.6
-	_part.lifetime = 900.0 / vel if vel > 200 else 6.0
+	_part.lifetime = 900.0 / vel if vel > 200 else (30.0 if vel < 50 else 6.0)
 	if dir.x > 0.6:
 		_part.position = Vector2(-20, 360)
 		_part.emission_rect_extents = Vector2(10, 500)

@@ -641,6 +641,11 @@
   "victoria": "victoria",
   "derrota": "derrota",
   "evolucion": "evolucion",
-  "oleada_fuerte": "batalla_salvaje"
+  "oleada_fuerte": "batalla_salvaje",
+  "ruta1": {
+   "dia": "zona01_dia",
+   "noche": "zona01_noche",
+   "amb": "amb_zona01"
+  }
  }
 }

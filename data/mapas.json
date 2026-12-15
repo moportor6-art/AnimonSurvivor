@@ -25,6 +25,39 @@
    "pv_mult": 1.0
   },
   {
+   "id": "ruta1",
+   "nombre": "Zona 01",
+   "sub": "Río y puentes del centro",
+   "carpeta": "res://assets/mapas/ruta1/",
+   "pin": [
+    0.47,
+    0.6
+   ],
+   "especies": [
+    "soblin",
+    "smellwing",
+    "mimiral",
+    "tamboad",
+    "strinpilla",
+    "crocobit",
+    "rushog",
+    "quidvil",
+    "cocopa"
+   ],
+   "climas": [
+    "clear",
+    "rain",
+    "fog",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {},
+   "region": "centro",
+   "dificultad": 1,
+   "nivel_extra": 0,
+   "pv_mult": 0.9
+  },
+  {
    "id": "ruta5",
    "nombre": "Zona 05",
    "sub": "Fortaleza Lumen",
@@ -55,7 +88,10 @@
     "rainbow"
    ],
    "dia_noche": true,
-   "desbloqueo": {},
+   "desbloqueo": {
+    "mapa": "ruta1",
+    "minutos": 5
+   },
    "region": "centro",
    "dificultad": 1,
    "nivel_extra": 0,
@@ -64,7 +100,7 @@
   {
    "id": "ruta18",
    "nombre": "Zona 18",
-   "sub": "Praderas nevadas del norte",
+   "sub": "Praderas del norte",
    "carpeta": "res://assets/mapas/ruta18/",
    "pin": [
     0.2,

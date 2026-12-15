@@ -26,6 +26,7 @@ const Clima := preload("res://scripts/world/clima.gd")
 const Guardado := preload("res://scripts/meta/guardado.gd")
 const EnemyScript := preload("res://scripts/enemies/enemy.gd")
 const SkillFX := preload("res://scripts/fx/skill_fx.gd")
+const Vegetacion := preload("res://scripts/world/vegetacion.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
 
 var mundo: Node2D
@@ -59,6 +60,7 @@ var _t_autoguardado := 0.0
 var _t_granizo := 0.0
 var cargada := false
 var skillfx
+var vegetacion
 var _destello: ColorRect
 var _sacudida := 0.0
 var _sacudida_f := 0.0
@@ -190,7 +192,15 @@ func _crear_sistemas() -> void:
 	waves.clima = clima
 	objetos.mapa = mapa
 	combat.clima = clima
-	mapa.poblar(mundo)
+	vegetacion = Vegetacion.new()
+	vegetacion.name = "Vegetacion"
+	mapa.add_child(vegetacion)
+	vegetacion.cargar(mapa, mundo, tamer)
+	var originales: Array = []
+	if mapa.activo and FileAccess.file_exists(mapa.def["carpeta"] + "vegetacion.json"):
+		originales = JSON.parse_string(FileAccess.get_file_as_string(mapa.def["carpeta"] + "vegetacion.json")).get("objetos", [])
+	mapa.poblar(mundo, originales)
+	mapa.preparar_sectores(Config.i("progreso_mapa", "sectores"))
 	skillfx = SkillFX.new()
 	skillfx.name = "SkillFX"
 	mundo.add_child(skillfx)
@@ -321,8 +331,23 @@ func _camara_fx(tipo: String, fuerza: float, dur: float) -> void:
 		_destello.color.a = Config.f("skill_fx", "destello_alfa")
 		tw.tween_property(_destello, "color:a", 0.0, max(0.12, dur))
 
+## Sectores del mapa: se abren al llegar a los minutos de balance.json > progreso_mapa > sector_min
+func _sectores() -> void:
+	if not mapa.activo or mapa.n_sectores <= 1:
+		return
+	var mins: Array = Config.seccion("progreso_mapa")["sector_min"]
+	var s := 0
+	for i in mins.size():
+		if run.tiempo >= float(mins[i]) * 60.0:
+			s = i
+	if s > mapa.sector:
+		mapa.abrir_sector(s)
+		Audio.sfx("mapa_pin")
+		hud.mostrar_banner("¡Se abre un nuevo sector de %s!" % mapa.def.get("nombre", "la zona") if s < mapa.n_sectores - 1 else "¡Toda la zona está abierta!")
+
 ## Fuentes, Holoken contra objetos del mapa, granizo y autoguardado
 func _mundo(delta: float) -> void:
+	_sectores()
 	if _sacudida > 0.0:
 		_sacudida -= delta
 		camara.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _sacudida_f
@@ -506,13 +531,18 @@ func _al_terminar(victoria: bool) -> void:
 				break
 	var s := {"derrotados": run.derrotados, "elites": stats["elites"], "jefes": stats["jefes"], "capturas": run.capturas,
 		"minutos": run.tiempo / 60.0, "victoria": victoria}
-	var ganado := Meta.dinero_partida(s)
+	var ganado := int(Meta.dinero_partida(s) * (1.0 + Config.f("progreso_mapa", "dinero_por_estrella") * waves.estrellas_extra()))
 	var venta: int = objetos.valor_botin()
 	ganado += venta
 	Meta.sumar_dinero(ganado)
 	Meta.maximo("minutos_" + Data.mapa_id, int(run.tiempo / 60.0))
 	if victoria:
 		Meta.sumar("victoria_" + Data.mapa_id)
+		# nivel de dificultad siguiente del mapa
+		var base_d := int(mapa.def.get("dificultad", 1)) if not mapa.def.is_empty() else 1
+		var nivel_d := Data.estrellas if Data.estrellas > 0 else base_d
+		if nivel_d < Config.i("progreso_mapa", "niveles_max"):
+			Meta.maximo("estrellas_" + Data.mapa_id, nivel_d + 1)
 	if Config.g("aniespacio", "guardar_al_terminar", true):
 		Guardado.guardar_en_caja(companions.equipo)
 	if Config.g("guardado", "borrar_al_terminar", true):

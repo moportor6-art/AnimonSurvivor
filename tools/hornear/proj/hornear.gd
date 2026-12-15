@@ -103,6 +103,16 @@ func _tex(dir: String, f: String) -> Texture2D:
 		im.generate_mipmaps()
 		_texs[f] = ImageTexture.create_from_image(im)
 	return _texs[f]
+## Textura en escala de grises (hierba que el shader original tiñe con _Grass_Color)
+func _gris(dir: String, f: String) -> bool:
+	if f == "":
+		return false
+	var im := Image.load_from_file(dir + "/" + f)
+	var sat := 0.0
+	for k in 64:
+		var c := im.get_pixel((k * 37) % im.get_width(), (k * 53) % im.get_height())
+		sat += max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b))
+	return sat / 64.0 < 0.06
 func _c(info: Dictionary, k: String, def := Color.WHITE) -> Color:
 	var v = info["colores"].get(k, null)
 	return Color(v[0], v[1], v[2], 1.0) if v != null else def
@@ -129,8 +139,14 @@ func _materiales_originales(n: Node) -> void:
 				sm.set_shader_parameter("tb", _tex(dir, T.get("_Tex_B", T.get("_Tex_A", ""))))
 				sm.set_shader_parameter("tc", _tex(dir, T.get("_Tex_C", T.get("_Tex_A", ""))))
 				sm.set_shader_parameter("tiene_c", 1.0 if T.has("_Tex_C") else 0.0)
-				sm.set_shader_parameter("ca", _c(info, "_Tex_A_Color"))
-				sm.set_shader_parameter("cb", _c(info, "_Tex_B_Color"))
+				var g := _c(info, "_Grass_Color", Color(0, 0, 0))
+				if g.r + g.g + g.b > 0.1 and _gris(dir, T.get("_Tex_A", "")):
+					# hierba en gris teñida con el color de hierba del material original
+					sm.set_shader_parameter("ca", g.lerp(Color(0.75, 0.85, 0.45), 0.45) * 1.15)
+					sm.set_shader_parameter("cb", g.lerp(Color(0.85, 0.85, 0.4), 0.5) * 1.15)
+				else:
+					sm.set_shader_parameter("ca", _c(info, "_Tex_A_Color"))
+					sm.set_shader_parameter("cb", _c(info, "_Tex_B_Color"))
 				sm.set_shader_parameter("cc", _c(info, "_Tex_C_Color"))
 				sm.set_shader_parameter("esc", float(F.get("_Tex_A_B_Scale", F.get("_Texture_Scale", 0.18))))
 			elif "Road" in sh and T.has("_Terrain"):
@@ -146,8 +162,14 @@ func _materiales_originales(n: Node) -> void:
 				sm.set_shader_parameter("ta", _tex(dir, T["_Tex_A"]))
 				sm.set_shader_parameter("tb", _tex(dir, T.get("_Tex_B", T["_Tex_A"])))
 				sm.set_shader_parameter("tm", _tex(dir, T.get("_Transition_Mask", "")))
-				sm.set_shader_parameter("ca", _c(info, "_Tex_A_Color"))
-				sm.set_shader_parameter("cb", _c(info, "_Tex_B_Color"))
+				var g := _c(info, "_Grass_Color", Color(0, 0, 0))
+				if g.r + g.g + g.b > 0.1 and _gris(dir, T.get("_Tex_A", "")):
+					# hierba en gris teñida con el color de hierba del material original
+					sm.set_shader_parameter("ca", g.lerp(Color(0.75, 0.85, 0.45), 0.45) * 1.15)
+					sm.set_shader_parameter("cb", g.lerp(Color(0.85, 0.85, 0.4), 0.5) * 1.15)
+				else:
+					sm.set_shader_parameter("ca", _c(info, "_Tex_A_Color"))
+					sm.set_shader_parameter("cb", _c(info, "_Tex_B_Color"))
 				sm.set_shader_parameter("esc", float(F.get("_Tex_A_B_Scale", F.get("_Texture_Scale", 0.18))))
 			else:
 				var f := ""

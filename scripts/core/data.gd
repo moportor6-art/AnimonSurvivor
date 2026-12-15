@@ -31,6 +31,8 @@ var _tex := {}
 var mapas: Array = []
 var mapas_extra := {}
 var mapa_id := "campo"
+## nivel de dificultad elegido en el mapa de Talea (0 = el del mapa)
+var estrellas := 0
 
 func _ready() -> void:
 	var f := FileAccess.open("res://data/animon.json", FileAccess.READ)

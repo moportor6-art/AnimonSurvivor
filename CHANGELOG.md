@@ -1,5 +1,34 @@
 # Changelog de Animon Survivor
 
+## 0.14 — Recursos de mapa y clima originales, Zona 01 y progreso por mapa (llega como parche)
+
+### Suelo corregido
+- Las praderas salían **blancas**: el shader original tiñe la hierba (texturas en gris) con su `_Grass_Color`. Se reconstruyó ese teñido y se volvieron a hornear las zonas: ahora son verdes como en el juego (lo que parecía "nieve" en la Zona 18 era esto).
+
+### Vegetación original
+- **Hierba, flores y trigo** sacados de los detalles de cada `Terrain` original (texturas `T_Bush_Grass_*`, `T_Flowers_*`, `T_Grano_*`, cobertura real por parche), teñidos con el color del suelo como en el original y dibujados con MultiMesh (miles de matas sin coste): Zona 18 ~26 000, Zona 14 ~15 000.
+- **Árboles** del `TreeVertexSpawner` original en sus posiciones reales: pinos (Zonas 01, 05, 14, 18) y palmeras (Zona 14), pre-renderizados desde su malla 3D. Se ordenan en profundidad con Trey, se vuelven **transparentes** cuando lo tapan y sus **troncos bloquean** el paso.
+- Opciones › Gráficos › **Vegetación de los mapas**: Alta, Media, Baja (móviles) o Sin vegetación.
+
+### Fuentes y obstáculos con sus modelos originales
+- **Fontanelle di Recupero** originales (centro, norte y sur según la región de la zona) en lugar del icono.
+- **Bomba frutal** (`SM_Potere_Holoken_Fuoco_FruitBomb`) y **ventilador de Aura** (`SM_Potere_Holoken_Aura_Ventola`) con sus modelos; **cristales de anivita** con su arte original. En la Zona 14 los cristales salen en las **posiciones de los 26 cristales Anivis** del mapa original.
+
+### Clima con partículas originales
+- Lluvia con `t_piercingRainDrop`, nieve, granizo y ceniza con `Snow4`, tormenta de arena y **niebla con nubes** (`T_ParticleCloud`) del juego.
+
+### Nueva zona: Zona 01
+- **Zona 01** (río y puentes del centro, la primera ruta) horneada del original con colisiones y su vegetación (68 pinos, ~4 500 matas), música del Área 01. Disponible desde el principio; la Zona 05 se desbloquea tras 5 minutos en la 01.
+- Sus Animon son los primeros del pool (Soblin, Smellwing, Mimiral, Tamboad…): **no se encontró su `SpawnMap` original** en los datos extraídos.
+
+### Progreso dentro de cada mapa
+- **Niveles de dificultad ★ → ★★★★★** por mapa: al **ganar** en un nivel se desbloquea el siguiente. Cada estrella extra sube +3 niveles y +15 % de vida a los enemigos y +25 % de dinero. Se elige en el mapa de Talea.
+- **Sectores:** cada zona se divide en 3 sectores por distancia a pie desde el inicio; el segundo se abre a los **4 min** y el resto a los **8 min**, con una barrera holográfica en el borde y aviso. Las apariciones salen en la parte abierta.
+- Todo en `balance.json > progreso_mapa`. El nivel elegido y el sector se guardan en la partida.
+
+### Pruebas
+- Smoke 118/118, mapas 57/57 (sectores, vegetación, troncos, niveles), audio 11/11, animaciones 12/12. Bot de 7 minutos estable (~1,5 ms).
+
 ## 0.13.1 — Animaciones de skills completas (llega como parche)
 
 - **Lanzamiento e impacto como en el original:** se leyó la línea de tiempo de cada animación (`.playable`): qué parte se enciende y cuándo, en qué momento golpea al objetivo y dónde están las sacudidas y destellos. Cada skill tiene ahora su **fase de lanzamiento** sobre el Animon (carga, aura, brillo) y su **fase de impacto** sobre el enemigo cuando llega el golpe, con sus tiempos reales comprimidos al ritmo survivor. 98 skills tienen lanzamiento propio.

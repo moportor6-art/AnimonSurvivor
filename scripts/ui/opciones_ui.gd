@@ -110,6 +110,7 @@ func _graficos() -> void:
 	_casilla(v, "Números de daño", "numeros_dano")
 	_opcion(v, "Animaciones de skills originales", "fx_skills", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (móviles)", "Sin animaciones"])
 	_casilla(v, "Sacudidas y destellos de las skills", "fx_camara")
+	_opcion(v, "Vegetación de los mapas", "vegetacion", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (móviles)", "Sin vegetación"])
 	_casilla(v, "Mostrar FPS", "mostrar_fps")
 	_casilla(v, "Escena de evolución", "escena_evolucion")
 	_casilla(v, "Aprender skills automáticamente (si no, eliges qué skill reemplazar)", "auto_skills")
