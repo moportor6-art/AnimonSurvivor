@@ -108,6 +108,7 @@ func _graficos() -> void:
 	var v := _pagina("Gráficos")
 	_opcion(v, "Límite de FPS", "fps_max", [30, 60, 120, 0], ["30", "60", "120", "Sin límite"])
 	_casilla(v, "Números de daño", "numeros_dano")
+	_opcion(v, "Animaciones de skills originales", "fx_skills", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (móviles)", "Sin animaciones"])
 	_casilla(v, "Mostrar FPS", "mostrar_fps")
 	_casilla(v, "Escena de evolución", "escena_evolucion")
 	_casilla(v, "Aprender skills automáticamente (si no, eliges qué skill reemplazar)", "auto_skills")

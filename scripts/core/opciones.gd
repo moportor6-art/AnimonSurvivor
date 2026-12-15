@@ -9,6 +9,7 @@ const DEFECTO := {
 	"numeros_dano": true,
 	"mostrar_fps": false,
 	"escena_evolucion": true,
+	"fx_skills": "alta",
 	"objetos_auto": true,
 	"auto_skills": true,
 	"cambio_inteligente": false,

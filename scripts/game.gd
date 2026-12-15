@@ -25,6 +25,7 @@ const Mapa := preload("res://scripts/world/mapa.gd")
 const Clima := preload("res://scripts/world/clima.gd")
 const Guardado := preload("res://scripts/meta/guardado.gd")
 const EnemyScript := preload("res://scripts/enemies/enemy.gd")
+const SkillFX := preload("res://scripts/fx/skill_fx.gd")
 const UIManager := preload("res://scripts/ui/ui_manager.gd")
 
 var mundo: Node2D
@@ -57,6 +58,7 @@ var clima
 var _t_autoguardado := 0.0
 var _t_granizo := 0.0
 var cargada := false
+var skillfx
 var _t_musica := 0.0
 var _musica_fin := ""
 
@@ -186,6 +188,10 @@ func _crear_sistemas() -> void:
 	objetos.mapa = mapa
 	combat.clima = clima
 	mapa.poblar(mundo)
+	skillfx = SkillFX.new()
+	skillfx.name = "SkillFX"
+	mundo.add_child(skillfx)
+	projectiles.skillfx = skillfx
 	hud.minimapa.mapa = mapa
 	hud.minimapa.clima = clima
 	hud.minimapa.tamer = tamer
@@ -215,6 +221,7 @@ func _conectar() -> void:
 	companions.reanimado.connect(func(m): hud.mostrar_banner("¡%s volvió al combate!" % Data.animon[m.id]["nombre"]))
 	companions.emergencia.connect(_al_emergencia)
 	companions.uso_apoyo.connect(func(m, s, _o): hud.aviso_skill(m.id, s))
+	companions.uso_apoyo.connect(func(m, s, o): skillfx.jugar(s, (o.global_position if o != null and is_instance_valid(o) else m.global_position) + Vector2(0, -14), m); Audio.skill(str(s.get("id", ""))))
 	companions.aprendio.connect(func(m, s): hud.aviso_skill(m.id, s))
 	waves.aviso.connect(hud.mostrar_banner)
 	waves.jefe_aparecio.connect(hud.mostrar_jefe)

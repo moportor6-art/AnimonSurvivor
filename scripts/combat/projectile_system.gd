@@ -4,6 +4,7 @@ extends Node
 const Projectile := preload("res://scripts/combat/projectile.gd")
 const Pool := preload("res://scripts/core/pool.gd")
 
+var skillfx = null
 var activos: Array = []
 var combat
 var spawner
@@ -53,6 +54,8 @@ func actualizar() -> void:
 		for e in spawner.consultar(p.global_position + Vector2(0, 10), p.radio):
 			if not e.activo or p.golpeados.has(e):
 				continue
+			if skillfx != null and p.golpeados.is_empty():
+				skillfx.jugar(p.skill, e.global_position + Vector2(0, -14), p.autor)
 			if p.area > 0.0:
 				_explosion(p)
 				muerto = true
@@ -81,6 +84,8 @@ func _autor_valido(p):
 
 ## Golpe cuerpo a cuerpo (skills de contacto originales): sin proyectil
 func contacto(m, s: Dictionary, obj, dano: float) -> void:
+	if skillfx != null:
+		skillfx.jugar(s, obj.global_position + Vector2(0, -14), m)
 	var dir: Vector2 = (obj.global_position - m.global_position).normalized()
 	var col: Color = Data.TIPO_COLOR[int(s["tipo"])]
 	if int(s.get("aoe", 0)) > 0:

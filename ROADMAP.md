@@ -28,8 +28,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | 0.11 | Mapas originales: horneado de zonas 3D a 2D con colisiones, 3 mapas con sus `SpawnMaps`. **Ciclo día/noche y clima** del original (afectan spawns y evoluciones `EvolveByNight/Day/Weather`). Minimapa con flecha guía al jefe. **Guardado** con varias ranuras, respaldo automático y exportar/importar. Desbloqueo de mapas por logros. Fuentes, interactuables con poderes del Holoken, mapa de Talea y Aniespacio | ✅ |
 | 0.11.1 | Arreglos: **Holotabla visible** (tabla holográfica bajo los pies, orientada a la marcha) y botones usables **mientras te mueves** (multitáctil). Enemigos y Animon **cruzan los bordes** de los mapas (pista de entrenador, escalones) para poder atacar; Trey sí choca. **Uso inteligente de objetos** por urgencia (Trey y Animon, emergencias). **Dificultad por mapa** (estrellas, nivel y vida de los enemigos) | ✅ |
 | **0.12** | **Audio original "tal cual"** (detalle abajo): música de cada zona de día y de noche, temas de combate, de jefes y de eventos, pantalla de título, gritos de los Animon, sonidos de skills, del Holoken, de la interfaz y ambientes, sacados de los bancos Wwise del juego con sus nombres reales. Opciones de volumen por canal | ✅ |
-| **0.13** | **Animaciones de skills originales** (detalle abajo): las 259 animaciones `SkillAnimations/<Tipo>/<Skill>` del juego (sistemas de partículas, texturas, colores y tiempos) convertidas a efectos 2D, una por skill, más impactos y estados | ⏳ siguiente |
-| 0.14 | **Recursos de mapa y clima originales**: vegetación instanciada (hierba `BillboardGrass` y árboles) en el horneado, **fuentes con su modelo original** (`SM_Fontana`, `Fountains_1`) y obstáculos (cristales, bombas frutales, ventiladores, candados ancestrales, plataformas de teletransporte) con sus modelos y efectos, partículas originales de lluvia/nieve/ceniza/arena, más zonas horneadas (Magnolia, Borgo Iride, Costa Linda…). **Progresión dentro de cada mapa**: récord por mapa, dificultad que sube por niveles (★ → ★★★★★) al superarlo y sectores del mapa que se abren conforme avanzas | |
+| **0.13** | **Animaciones de skills originales** (detalle abajo): las animaciones `SkillAnimations/<Tipo>/<Skill>` del juego (sistemas de partículas, texturas, colores y tiempos) convertidas a efectos 2D: 169 efectos, 498 de 543 skills con la suya y el resto con una de su tipo | ✅ |
+| **0.14** | **Recursos de mapa y clima originales**: vegetación instanciada (hierba `BillboardGrass` y árboles) en el horneado, **fuentes con su modelo original** (`SM_Fontana`, `Fountains_1`) y obstáculos (cristales, bombas frutales, ventiladores, candados ancestrales, plataformas de teletransporte) con sus modelos y efectos, partículas originales de lluvia/nieve/ceniza/arena, más zonas horneadas (Magnolia, Borgo Iride, Costa Linda…). **Progresión dentro de cada mapa**: récord por mapa, dificultad que sube por niveles (★ → ★★★★★) al superarlo y sectores del mapa que se abren conforme avanzas | ⏳ siguiente |
 | 0.15 | **Motor de eventos y misiones originales**: intérprete de los grafos originales (diálogos con voces y mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos. **Lumen rivales** con sus equipos, misiones originales y tiendas en el mapa | |
 | 1.0 | Capítulo 1 completo con historia, diálogos, misiones y cinemáticas originales. Soporte de mando. HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
@@ -46,7 +46,7 @@ Hay autorización del desarrollador y de Tiziano Bellu para usar todo el catálo
 - **Efectos:** grito original de cada Animon al aparecer o capturarlo, sonidos de cada skill (`ANIMON_MOVES`), Holoken, Holotabla, objetos, cofres, subida de nivel, evolución (`In_EVENT_AnimonEvolution`) e interfaz.
 - **Opciones:** volumen general, música, efectos, gritos y ambiente.
 
-## 0.13 en detalle: animaciones de skills originales
+## 0.13 en detalle: animaciones de skills originales (hecha)
 
 - **Origen:** 259 prefabs `Assets/Animation/SkillAnimations/<Tipo>/<Skill>.prefab` (y sus `.playable`), enlazados desde cada skill (`SkillData.SkillAnimationAsset`). Usan sistemas de partículas de Unity (86 en una sola skill, con hojas de animación de 16×16 fotogramas), materiales y texturas propias.
 - **Conversión:** herramienta que lee cada `ParticleSystem` (vida, velocidad, tamaño y color en el tiempo, forma de emisión, hoja de animación, ráfagas, retardo) y lo pasa a partículas 2D de Godot con sus texturas originales. Se proyecta en vista cenital.
@@ -156,7 +156,7 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Reciclaje | Convertir sobras en recompensas | 1.x |
 | Cartas holográficas y sobres (163 cartas, cartas de poder) | Colección con bonos | 1.x |
 | Aniespacio (decoración con 872 muebles) | Base decorable | 2.0 |
-| **Animaciones de skills** (`SkillAnimations`, 259 prefabs de partículas) | Cada skill con su animación original al lanzarla y al impactar | 0.13 |
+| **Animaciones de skills** (`SkillAnimations`, prefabs de partículas) | Cada skill con su animación original al impactar (169 efectos, 498/543 skills) | 0.13 ✅ |
 | Sonidos de skills, Holoken, interfaz y ambientes (bancos Wwise `SFX`, `ANIMON_MOVES`) | Tal cual el original | 0.12 ✅ |
 | Vegetación del mapa (`BillboardGrass`, árboles instanciados) | En el horneado de las zonas | 0.14 |
 | Fuentes con su modelo original (`SM_Fontana`, `Fountains_1`, agua `M_VC_Water_Fontana`) | Sustituyen al icono actual | 0.14 |

@@ -1,5 +1,16 @@
 # Changelog de Animon Survivor
 
+## 0.13 — Animaciones originales de las skills (llega como parche)
+
+- **169 animaciones originales** de LumenTale (`Assets/Animation/SkillAnimations/<Tipo>/<Skill>.prefab`, enlazadas desde `SkillData.SkillAnimationAsset`) convertidas de los sistemas de partículas de Unity a partículas 2D de Godot, con **sus 66 texturas originales** (chispas, rayos, ondas, grietas, burbujas, hojas, datos, el atlas HCFX…), sus hojas de animación, colores y degradados, tamaños y su curva, velocidades, ráfagas, retardos, giro, gravedad y mezcla aditiva.
+- **498 de las 543 skills** usan su propia animación; el resto (skills internas o sin prefab) usa una animación original de su mismo tipo.
+- Se juegan **en el impacto**: al alcanzar el proyectil al enemigo, en los golpes cuerpo a cuerpo y sobre el objetivo de las skills de apoyo (curas, mejoras, escudos), junto con el sonido original de la skill.
+- Tiempo comprimido a ~1,4 s por efecto para el ritmo survivor; límite de efectos simultáneos y de frecuencia por Animon para que no tapen la pantalla.
+- **Opciones › Gráficos › Animaciones de skills originales:** Alta, Media, Baja (móviles) o Sin animaciones. Ajustes en `balance.json > skill_fx` (escala, tamaño mín./máx., dispersión, velocidad, máximo simultáneo).
+- Herramientas en `tools/fx/` (ver su `LEEME.md`).
+- **Limitaciones:** las mallas 3D, rastros, efectos de VFX Graph y los movimientos de cámara de las animaciones originales no se convierten; todo se aplana a vista cenital.
+- Pruebas: smoke 118/118, mapas 49/49, audio 11/11, animaciones 9/9. Bot de 7 minutos estable.
+
 ## 0.12 — Audio original de LumenTale (APK/EXE completas nuevas)
 
 Música, ambientes, gritos y sonidos **tal cual el juego original**, sacados de sus bancos Wwise con sus nombres reales (con autorización del desarrollador y de Tiziano Bellu). Las mezclas por capas, los aleatorios y los bucles salen del propio proyecto Wwise (wwiser + vgmstream, ver `tools/audio/LEEME.md`).

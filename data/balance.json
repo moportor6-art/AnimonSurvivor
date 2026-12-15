@@ -801,5 +801,17 @@
   "emergencia_trey": 0.3,
   "emergencia_animon": 0.2,
   "repelente_pv": 0.5
+ },
+ "skill_fx": {
+  "px_unidad": 16,
+  "escala": 1.0,
+  "dispersion": 0.5,
+  "vel_mult": 0.6,
+  "tam_min": 6,
+  "tam_max": 150,
+  "radio_max": 60,
+  "alfa": 1.0,
+  "max_simultaneos": 14,
+  "intervalo_ms": 350
  }
 }
