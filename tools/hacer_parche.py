@@ -12,7 +12,7 @@ de los autoloads o de scripts/core/actualizador.gd necesitan APK/EXE nueva (sube
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, datetime
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO_RAW = "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/"
+REPO_RAW = "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/"  # .pck/.apk van por LFS: raw solo da el puntero
 CARPETAS = ("scripts/", "scenes/", "data/", "assets/")
 # export_presets.cfg solo afecta a las APK/EXE completas, no al contenido del parche
 NO_PARCHEABLES = ("project.godot", "scripts/core/actualizador.gd")
