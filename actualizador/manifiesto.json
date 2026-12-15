@@ -1,13 +1,13 @@
 {
- "version": "0.14",
+ "version": "0.14.1",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "0.14: praderas verdes como el original, hierba, flores y árboles originales, fuentes y props con sus modelos, clima con partículas originales, Zona 01, niveles de dificultad y sectores por mapa",
+ "notas": "Sin muros invisibles en puentes, escaleras y plazas; el clima dura un rato y se despeja; niebla más tenue y opción de intensidad del clima",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.14.pck",
-  "tam": 34437984,
-  "sha256": "ab65c1d6775922bbefd1e391b1e31a50c455848ffdb24cbf178a238226b172ac"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.14.1.pck",
+  "tam": 34443472,
+  "sha256": "c93a32cab4d06a74ab990cdaecb593c5ac13aa7200d47b4faee6cf259eed0b5c"
  },
  "apk": {
   "version": "0.12",
