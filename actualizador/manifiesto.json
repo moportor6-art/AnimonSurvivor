@@ -1,13 +1,13 @@
 {
- "version": "0.13",
+ "version": "0.13.1",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-14",
- "notas": "0.13: animaciones originales de las skills (169 efectos de partículas con sus texturas, 498 de 543 skills con la suya), calidad configurable en Opciones",
+ "fecha": "2026-12-15",
+ "notas": "0.13.1: animaciones de skills completas: lanzamiento e impacto con los tiempos originales, piezas 3D, estelas, sacudidas y destellos, y animaciones en las skills enemigas",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.13.pck",
-  "tam": 3729248,
-  "sha256": "3fe67e4445182e3062483977db6653cc6dd4e8a06dbe8163379bc7f30369608b"
+  "url": "https://raw.githubusercontent.com/moportor6-art/animonsurvivor/builds/actualizador/parche-0.13.1.pck",
+  "tam": 3851808,
+  "sha256": "ab745aa760ab922dbe02ba2052f21ca4e44d4bc8a682c40a650811ef49de61b9"
  },
  "apk": {
   "version": "0.12",
