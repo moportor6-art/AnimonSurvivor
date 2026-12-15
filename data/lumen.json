@@ -1,0 +1,2545 @@
+{
+ "rivales": [
+  {
+   "id": "VT_Ranks_E_2",
+   "nombre": "",
+   "region": "voltar",
+   "sprite": "voltarlumen_3",
+   "equipo": [
+    {
+     "id": "lampecko",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_ML_2",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_3",
+   "equipo": [
+    {
+     "id": "chompuff",
+     "nv": 18
+    },
+    {
+     "id": "chompuff",
+     "nv": 19
+    },
+    {
+     "id": "chompuff",
+     "nv": 19
+    },
+    {
+     "id": "chompuff",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_ML_3",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_2",
+   "equipo": [
+    {
+     "id": "canabble",
+     "nv": 21
+    },
+    {
+     "id": "cocopa",
+     "nv": 20
+    },
+    {
+     "id": "",
+     "nv": 22
+    },
+    {
+     "id": "mimiral",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_ML_4",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_2",
+   "equipo": [
+    {
+     "id": "puffella",
+     "nv": 22
+    },
+    {
+     "id": "sapsy",
+     "nv": 20
+    },
+    {
+     "id": "smellwing",
+     "nv": 21
+    },
+    {
+     "id": "",
+     "nv": 19
+    },
+    {
+     "id": "",
+     "nv": 22
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Mirasilva Castle Enigmi 3",
+   "nombre": "Gabriel",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_3",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 17
+    },
+    {
+     "id": "canabble",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 16
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_E_1",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_2",
+   "equipo": [
+    {
+     "id": "chompuff",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "VT_Ranks_E_1",
+   "nombre": "",
+   "region": "voltar",
+   "sprite": "voltarlumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "PD_Ranks_ML_1",
+   "nombre": "",
+   "region": "paradine",
+   "sprite": "paradinelumen_1",
+   "equipo": [
+    {
+     "id": "lopyuna",
+     "nv": 27
+    },
+    {
+     "id": "lobstrike",
+     "nv": 27
+    },
+    {
+     "id": "toypette",
+     "nv": 26
+    },
+    {
+     "id": "canabble",
+     "nv": 27
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Arsilia Prison Guard 2",
+   "nombre": "Ernesto",
+   "region": "arsilia",
+   "sprite": "arsilialumen_2",
+   "equipo": [
+    {
+     "id": "chompuff",
+     "nv": 15
+    },
+    {
+     "id": "toxigall",
+     "nv": 14
+    },
+    {
+     "id": "",
+     "nv": 15
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "SP_Ranks_ML_1",
+   "nombre": "",
+   "region": "speranova",
+   "sprite": "speranovalumen_1",
+   "equipo": [
+    {
+     "id": "lopyuna",
+     "nv": 1
+    },
+    {
+     "id": "patround",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_ML_3",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_4",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "chompuff",
+     "nv": 20
+    },
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 19
+    },
+    {
+     "id": "",
+     "nv": 19
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Arsilia Prison Guard 5",
+   "nombre": "Fil",
+   "region": "arsilia",
+   "sprite": "arsilialumen_2",
+   "equipo": [
+    {
+     "id": "chompuff",
+     "nv": 17
+    },
+    {
+     "id": "rainxy",
+     "nv": 16
+    },
+    {
+     "id": "lampecko",
+     "nv": 18
+    },
+    {
+     "id": "chompuff",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MR_Ranks_E_1",
+   "nombre": "",
+   "region": "memorenia",
+   "sprite": "memorenialumen_2",
+   "equipo": [
+    {
+     "id": "rainxy",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "strinpilla",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MS_Ranks_ML_3",
+   "nombre": "",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_4",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 16
+    },
+    {
+     "id": "cocopa",
+     "nv": 17
+    },
+    {
+     "id": "cadedro",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "smellwing",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MG_Ranks_E_2",
+   "nombre": "",
+   "region": "magnolia",
+   "sprite": "magnolialumen_2",
+   "equipo": [
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "PD_Ranks_E_3",
+   "nombre": "",
+   "region": "paradine",
+   "sprite": "paradinelumen_3",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MR_Ranks_E_2",
+   "nombre": "",
+   "region": "memorenia",
+   "sprite": "memorenialumen_3",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MG_Ranks_E_8",
+   "nombre": "",
+   "region": "magnolia",
+   "sprite": "magnolialumen_3",
+   "equipo": [
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "VT_Ranks_ML_2",
+   "nombre": "",
+   "region": "voltar",
+   "sprite": "voltarlumen_2",
+   "equipo": [
+    {
+     "id": "toypette",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 19
+    },
+    {
+     "id": "rushog",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 20
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Mirasilva Castle Enigmi 1",
+   "nombre": "Aldo",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_1",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 16
+    },
+    {
+     "id": "cadedro",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 15
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MS_Ranks_E_3",
+   "nombre": "",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_3",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "meloquinia",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "PD_Ranks_E_1",
+   "nombre": "",
+   "region": "paradine",
+   "sprite": "paradinelumen_1",
+   "equipo": [
+    {
+     "id": "crocobit",
+     "nv": 1
+    },
+    {
+     "id": "cimitrick",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_E_3",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_4",
+   "equipo": [
+    {
+     "id": "canabble",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "chompuff",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_E_4",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MS_Ranks_ML_1",
+   "nombre": "",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_1",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "",
+     "nv": 16
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "VT_Ranks_E_5",
+   "nombre": "",
+   "region": "voltar",
+   "sprite": "voltarlumen_2",
+   "equipo": [
+    {
+     "id": "lampecko",
+     "nv": 1
+    },
+    {
+     "id": "ferroll",
+     "nv": 1
+    },
+    {
+     "id": "lobstrike",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Mirasilva Castle Enigmi 2",
+   "nombre": "Carlo",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_2",
+   "equipo": [
+    {
+     "id": "cadedro",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "",
+     "nv": 16
+    },
+    {
+     "id": "canabble",
+     "nv": 16
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Arsilia Prison Guard 3",
+   "nombre": "Andrea",
+   "region": "arsilia",
+   "sprite": "arsilialumen_3",
+   "equipo": [
+    {
+     "id": "canabble",
+     "nv": 14
+    },
+    {
+     "id": "chompuff",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AP_Ranks_E_2",
+   "nombre": "",
+   "region": "altipetra",
+   "sprite": "altipetralumen_1",
+   "equipo": [
+    {
+     "id": "impetoad",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "SP_Ranks_E_5",
+   "nombre": "",
+   "region": "speranova",
+   "sprite": "speranovalumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "cimitrick",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MR_Ranks_E_4",
+   "nombre": "",
+   "region": "memorenia",
+   "sprite": "memorenialumen_1",
+   "equipo": [
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_E_2",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "rainxy",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MR_Ranks_E_8",
+   "nombre": "",
+   "region": "memorenia",
+   "sprite": "memorenialumen_3",
+   "equipo": [
+    {
+     "id": "strinpilla",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MS_Ranks_E_5",
+   "nombre": "",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_4",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "cadedro",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MG_Ranks_E_5",
+   "nombre": "",
+   "region": "magnolia",
+   "sprite": "magnolialumen_4",
+   "equipo": [
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "VT_Ranks_ML_1",
+   "nombre": "",
+   "region": "voltar",
+   "sprite": "voltarlumen_1",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 20
+    },
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 20
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_E_1",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_1",
+   "equipo": [
+    {
+     "id": "puffella",
+     "nv": 1
+    },
+    {
+     "id": "mimiral",
+     "nv": 1
+    },
+    {
+     "id": "cocopa",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_E_4",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_1",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MS_Ranks_E_1",
+   "nombre": "",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "cocopa",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_E_3",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_3",
+   "equipo": [
+    {
+     "id": "cadedro",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "lobstrike",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "PD_Ranks_ML_4",
+   "nombre": "",
+   "region": "paradine",
+   "sprite": "paradinelumen_3",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 28
+    },
+    {
+     "id": "toypette",
+     "nv": 25
+    },
+    {
+     "id": "",
+     "nv": 26
+    },
+    {
+     "id": "obsidedge",
+     "nv": 28
+    },
+    {
+     "id": "impetoad",
+     "nv": 25
+    },
+    {
+     "id": "lampecko",
+     "nv": 27
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AP_Ranks_ML_2",
+   "nombre": "",
+   "region": "altipetra",
+   "sprite": "altipetralumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "meloquinia",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "SP_Ranks_E_1",
+   "nombre": "",
+   "region": "speranova",
+   "sprite": "speranovalumen_2",
+   "equipo": [
+    {
+     "id": "crocobit",
+     "nv": 1
+    },
+    {
+     "id": "cimitrick",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "SP_Ranks_E_2",
+   "nombre": "",
+   "region": "speranova",
+   "sprite": "speranovalumen_3",
+   "equipo": [
+    {
+     "id": "patround",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_ML_2",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_3",
+   "equipo": [
+    {
+     "id": "mimiral",
+     "nv": 20
+    },
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 21
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "SP_Ranks_E_3",
+   "nombre": "",
+   "region": "speranova",
+   "sprite": "speranovalumen_1",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AP_Ranks_E_5",
+   "nombre": "",
+   "region": "altipetra",
+   "sprite": "altipetralumen_3",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "tamboad",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "VT_Ranks_E_4",
+   "nombre": "",
+   "region": "voltar",
+   "sprite": "voltarlumen_1",
+   "equipo": [
+    {
+     "id": "sphytter",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "PD_Ranks_ML_3",
+   "nombre": "",
+   "region": "paradine",
+   "sprite": "paradinelumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 28
+    },
+    {
+     "id": "impetoad",
+     "nv": 28
+    },
+    {
+     "id": "quidvil",
+     "nv": 26
+    },
+    {
+     "id": "toxigall",
+     "nv": 27
+    },
+    {
+     "id": "",
+     "nv": 26
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_ML_1",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_1",
+   "equipo": [
+    {
+     "id": "chompuff",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 19
+    },
+    {
+     "id": "lampecko",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AP_Ranks_E_3",
+   "nombre": "",
+   "region": "altipetra",
+   "sprite": "altipetralumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "tamboad",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "VT_Ranks_ML_3",
+   "nombre": "",
+   "region": "voltar",
+   "sprite": "voltarlumen_3",
+   "equipo": [
+    {
+     "id": "lampecko",
+     "nv": 20
+    },
+    {
+     "id": "sapsy",
+     "nv": 20
+    },
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 17
+    },
+    {
+     "id": "kerocrack",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "SP_Ranks_ML_3",
+   "nombre": "",
+   "region": "speranova",
+   "sprite": "speranovalumen_3",
+   "equipo": [
+    {
+     "id": "alpaguet",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "blizzbull",
+     "nv": 1
+    },
+    {
+     "id": "canabble",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Arsilia Prison Guard 1",
+   "nombre": "Melia",
+   "region": "arsilia",
+   "sprite": "arsilialumen_1",
+   "equipo": [
+    {
+     "id": "chompuff",
+     "nv": 14
+    },
+    {
+     "id": "",
+     "nv": 14
+    },
+    {
+     "id": "",
+     "nv": 14
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "SP_Ranks_ML_2",
+   "nombre": "",
+   "region": "speranova",
+   "sprite": "speranovalumen_1",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MS_Ranks_E_2",
+   "nombre": "",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_1",
+   "equipo": [
+    {
+     "id": "sapsy",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "cadedro",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_E_2",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_3",
+   "equipo": [
+    {
+     "id": "quidvil",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AL_Ranks_E_5",
+   "nombre": "",
+   "region": "arsilia",
+   "sprite": "arsilialumen_2",
+   "equipo": [
+    {
+     "id": "toxigall",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "sapsy",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MS_Ranks_ML_2",
+   "nombre": "",
+   "region": "mirasilva",
+   "sprite": "mirasilvalumen_3",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "sapsy",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 17
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MG_Ranks_E_3",
+   "nombre": "",
+   "region": "magnolia",
+   "sprite": "magnolialumen_3",
+   "equipo": [
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    },
+    {
+     "id": "mewaii",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "Arsilia Prison Guard 4",
+   "nombre": "Josh",
+   "region": "arsilia",
+   "sprite": "arsilialumen_3",
+   "equipo": [
+    {
+     "id": "chompuff",
+     "nv": 15
+    },
+    {
+     "id": "canabble",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 16
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "MR_Ranks_E_6",
+   "nombre": "",
+   "region": "memorenia",
+   "sprite": "memorenialumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "unidra",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AP_Ranks_ML_1",
+   "nombre": "",
+   "region": "altipetra",
+   "sprite": "altipetralumen_1",
+   "equipo": [
+    {
+     "id": "fulgaze",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "CL_Ranks_ML_1",
+   "nombre": "",
+   "region": "costalinda",
+   "sprite": "costalindalumen_1",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 19
+    },
+    {
+     "id": "puffella",
+     "nv": 21
+    },
+    {
+     "id": "canabble",
+     "nv": 18
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "PD_Ranks_E_4",
+   "nombre": "",
+   "region": "paradine",
+   "sprite": "paradinelumen_2",
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "chompuff",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "dinero": 386
+  },
+  {
+   "id": "AP_Ranks_ML_3",
+   "nombre": "",
+   "region": "altipetra",
+   "sprite": "altipetralumen_3",
+   "equipo": [
+    {
+     "id": "bibrickle",
+     "nv": 27
+    },
+    {
+     "id": "kerocrack",
+     "nv": 26
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 26
+    },
+    {
+     "id": "",
+     "nv": 26
+    }
+   ],
+   "dinero": 386
+  }
+ ],
+ "dialogos": [
+  [
+   "¿Qué? ¿Ahora eres capitán? ¿Y tu insignia Diamante?",
+   "Vale, vale, ¡te creo! Pero deberías llevar la insignia con orgullo. Ay, lo que daría yo por una insignia Diamante..."
+  ],
+  [
+   "¡Acabo de recibir mi insignia Bronce! Si te venzo, me darán la Plata y subiré de nivel.",
+   "El rango Plata es para los iniciados que participan en los combates oficiales. A los Lumen Bronce solo nos dejan patrullar."
+  ],
+  [
+   "¡Unos pocos puntos más y mi equipo se clasificará para las finales!",
+   "¿Sabes qué es lo más bonito de viajar por toda Talea? ¡Descubrir recetas de otros lugares!"
+  ],
+  [
+   "El año pasado acababa de iniciarme, pero me degradaron y acabé aquí. No veas cómo me repatea... ¡Tengo que liberar tensiones con una pelea!",
+   "La cosa va de mal en peor... ¡Deberías haberme dicho que eras capitán!"
+  ],
+  [
+   "Afú... Afú... ¡Peleemos!",
+   "¡Llevo días... patrullando esta zona! Dame cinco minutos... para recuperar el aliento... ¡y ya verás!"
+  ],
+  [
+   "Me enviaron aquí para cumplir con mi deber, pero ya han pasado un montón de horas... ¡Necesito estirarme un poco!",
+   "Los Animon siempre encuentran la manera de sobrevivir y prosperar."
+  ],
+  [
+   "Mi escuadrón reconquistó esta zona hace poco. ¡No dejaré que nos la arrebates!",
+   "¿Crees que tu escuadrón es mejor que el nuestro? ¡Pues adelante!"
+  ],
+  [
+   "A ver si lo adivino... ¿Otro de rango Bronce? ¡Ya he acabado con otros cuatro como tú esta mañana!",
+   "¡¿Eres rango Diamante?! ¡Pues no tienes pinta de capitán!"
+  ],
+  [
+   "Antes no era más que un fan, pero ahora soy parte del escuadrón. ¡Por fin tengo algo por lo que luchar!",
+   "¡Mis camaradas vengarán mi derrota!"
+  ],
+  [
+   "Eres el nuevo capitán de Pueblo Iris, ¿no? Te admiro mogollón..., pero somos de escuadrones distintos. <i>En garde</i>!",
+   "¡Eres superfuerte! Pero no dejo de ser rango Bronce. ¡A mis superiores nos los vencerás tan fácilmente!"
+  ],
+  [
+   "Mi escuadrón conquistó esta zona con sangre, sudor y lágrimas. ¡No nos la arrebatarás!",
+   "Los campamentos Lumen no están solo para hacer bonito. Nos sirven de base de operaciones para las patrullas, para reunir y enviar recursos..."
+  ],
+  [
+   "¿Eh? ¿Eres Lumen? Entonces..., ¿tenemos que pelear?",
+   "Me da igual quién controle la zona, siempre y cuando cumpla con su deber. Los Lumen somos el enlace entre humanos y Animon: ¡tenemos que proteger a todo el mundo!"
+  ],
+  [
+   "A-ah, ¡espera! ¿Dónde he metido mi Holoken...?",
+   "No se me da muy bien esto de ser Lumen, pero lo que <i>sí</i> se me da bien es recoger recursos. Por eso mis superiores me enviaron aquí."
+  ],
+  [
+   "¿Tenemos que pelear? ¿Ahora?",
+   "Mi equipo está un poco derrengado. Nos hemos pasado la noche patrullando la zona para defender un convoy de civiles."
+  ],
+  [
+   "Hace poco atacaron un convoy del IIAA por estos lares. Tú no sabrás nada al respecto, ¿no?",
+   "Si acabas conquistado esta zona, ¡no olvides protegerla! Uno no se hace Lumen solo para andar de fiesta."
+  ],
+  [
+   "¿Tú también lo oyes...? Algo pasa.",
+   "Los Animon andan inquietos últimamente. Pero, siempre que haya Lumen patrullando la zona, ¡nada malo puede pasar!"
+  ],
+  [
+   "¡Eh, oye! ¿Quieres pelear?",
+   "Solo soy de rango Bronce, pero me conformo. ¡Me gusta estar al aire libre! Los de rango Planto se pasan la mayor parte del tiempo entrenando para los combates."
+  ],
+  [
+   "La gente solo habla de los rango Plata y sus combates, pero los de rango Bronce también damos el callo: patrullamos la zona, recogemos materiales, escoltamos civiles, mantenemos alejados a los Animon violentos...",
+   "No paramos quietos, y somos muy pocos. Ojalá los Lumen que están de paso nos echaran una mano... Así se harían más fuertes."
+  ]
+ ],
+ "campamentos": [
+  {
+   "id": "Memorenia",
+   "nombre": "Memorenia",
+   "capitan": "Timo",
+   "logo": "res://assets/lumen/logo_memorenia.png",
+   "sprites": [
+    "memorenialumen_1",
+    "memorenialumen_2",
+    "memorenialumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 33
+    },
+    {
+     "id": "bibrickle",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "impetoad",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 38
+    },
+    {
+     "id": "impetoad",
+     "nv": 38
+    },
+    {
+     "id": "canabble",
+     "nv": 33
+    },
+    {
+     "id": "",
+     "nv": 32
+    },
+    {
+     "id": "rainxy",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "color": [
+    0.1921568661928177,
+    0.8274509906768799,
+    0.572549045085907
+   ]
+  },
+  {
+   "id": "Geodron",
+   "nombre": "Geodron",
+   "capitan": "Dena",
+   "logo": "res://assets/lumen/logo_geodron.png",
+   "sprites": [
+    "altipetralumen_1",
+    "altipetralumen_2",
+    "altipetralumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "meloquinia",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "obsidedge",
+     "nv": 19
+    },
+    {
+     "id": "garbasilisk",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "blizzbull",
+     "nv": 16
+    },
+    {
+     "id": "dionybble",
+     "nv": 16
+    },
+    {
+     "id": "queccha",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "color": [
+    0.36245638132095337,
+    0.6392953395843506,
+    0.8037735223770142
+   ]
+  },
+  {
+   "id": "Chakram",
+   "nombre": "Chakram",
+   "capitan": "Myss",
+   "logo": "res://assets/lumen/logo_chakram.png",
+   "sprites": [
+    "mirasilvalumen_1",
+    "mirasilvalumen_2",
+    "mirasilvalumen_3",
+    "mirasilvalumen_4"
+   ],
+   "equipo": [
+    {
+     "id": "lobstrike",
+     "nv": 1
+    },
+    {
+     "id": "lobstrike",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "dionybble",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "lobstrike",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "chagma",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "color": [
+    0.9176470637321472,
+    0.6941176652908325,
+    0.5921568870544434
+   ]
+  },
+  {
+   "id": "Speranova",
+   "nombre": "Speranova",
+   "capitan": "Capitán",
+   "logo": "res://assets/lumen/logo_speranova.png",
+   "sprites": [
+    "speranovalumen_1",
+    "speranovalumen_2",
+    "speranovalumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "patround",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "lobstrike",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 31
+    },
+    {
+     "id": "",
+     "nv": 30
+    },
+    {
+     "id": "lopyuna",
+     "nv": 33
+    },
+    {
+     "id": "patround",
+     "nv": 34
+    },
+    {
+     "id": "",
+     "nv": 34
+    },
+    {
+     "id": "",
+     "nv": 33
+    }
+   ],
+   "color": [
+    0.8172262907028198,
+    0.640861451625824,
+    0.8264150619506836
+   ]
+  },
+  {
+   "id": "Mirasilva",
+   "nombre": "Mirasilva",
+   "capitan": "Rezza",
+   "logo": "res://assets/lumen/logo_mirasilva.png",
+   "sprites": [
+    "mirasilvalumen_1",
+    "mirasilvalumen_2",
+    "mirasilvalumen_3",
+    "mirasilvalumen_4"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 17
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "fulgaze",
+     "nv": 15
+    },
+    {
+     "id": "meloquinia",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "",
+     "nv": 16
+    },
+    {
+     "id": "",
+     "nv": 14
+    },
+    {
+     "id": "cadedro",
+     "nv": 14
+    },
+    {
+     "id": "cadedro",
+     "nv": 15
+    },
+    {
+     "id": "smellwing",
+     "nv": 14
+    }
+   ],
+   "color": [
+    0.32549020648002625,
+    0.6745098233222961,
+    0.32156863808631897
+   ]
+  },
+  {
+   "id": "Costa Linda",
+   "nombre": "Costa Linda",
+   "capitan": "Iena",
+   "logo": "res://assets/lumen/logo_costalinda.png",
+   "sprites": [
+    "costalindalumen_1",
+    "costalindalumen_2",
+    "costalindalumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "obsidedge",
+     "nv": 1
+    },
+    {
+     "id": "impetoad",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "puffella",
+     "nv": 21
+    },
+    {
+     "id": "canabble",
+     "nv": 18
+    },
+    {
+     "id": "mimiral",
+     "nv": 20
+    },
+    {
+     "id": "",
+     "nv": 21
+    },
+    {
+     "id": "canabble",
+     "nv": 21
+    },
+    {
+     "id": "cocopa",
+     "nv": 20
+    }
+   ],
+   "color": [
+    0.23137255012989044,
+    0.42352941632270813,
+    0.6666666865348816
+   ]
+  },
+  {
+   "id": "Hellflamers",
+   "nombre": "Hellflamers",
+   "capitan": "Liber",
+   "logo": "res://assets/lumen/logo_hellflamers.png",
+   "sprites": [
+    "voltarlumen_1",
+    "voltarlumen_2",
+    "voltarlumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "garbasilisk",
+     "nv": 1
+    },
+    {
+     "id": "fulgaze",
+     "nv": 1
+    },
+    {
+     "id": "impetoad",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "griblin",
+     "nv": 1
+    },
+    {
+     "id": "garbasilisk",
+     "nv": 1
+    },
+    {
+     "id": "smellwing",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "color": [
+    0.6452829837799072,
+    0.2228052318096161,
+    0.47927072644233704
+   ]
+  },
+  {
+   "id": "Paradine",
+   "nombre": "Paradine",
+   "capitan": "Cinque",
+   "logo": "res://assets/lumen/logo_paradine.png",
+   "sprites": [
+    "paradinelumen_1",
+    "paradinelumen_2",
+    "paradinelumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "alpaguet",
+     "nv": 1
+    },
+    {
+     "id": "trepagator",
+     "nv": 1
+    },
+    {
+     "id": "toxigall",
+     "nv": 1
+    },
+    {
+     "id": "cimitrick",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "lopyuna",
+     "nv": 27
+    },
+    {
+     "id": "lobstrike",
+     "nv": 27
+    },
+    {
+     "id": "blizzbull",
+     "nv": 27
+    },
+    {
+     "id": "patround",
+     "nv": 27
+    },
+    {
+     "id": "",
+     "nv": 28
+    },
+    {
+     "id": "impetoad",
+     "nv": 28
+    }
+   ],
+   "color": [
+    0.7686274647712708,
+    0.8509804010391235,
+    0.24705882370471954
+   ]
+  },
+  {
+   "id": "Anomali",
+   "nombre": "Anomali",
+   "capitan": "Zukkero",
+   "logo": "res://assets/lumen/logo_anomali.png",
+   "sprites": [
+    "paradinelumen_1",
+    "paradinelumen_2",
+    "paradinelumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 3
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "ghorious",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "dionybble",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    }
+   ],
+   "color": [
+    0.7056604027748108,
+    0.2170238047838211,
+    0.5109137892723083
+   ]
+  },
+  {
+   "id": "Magnolia",
+   "nombre": "Magnolia",
+   "capitan": "Capitán",
+   "logo": "res://assets/lumen/logo_magnolia.png",
+   "sprites": [
+    "magnolialumen_2",
+    "magnolialumen_3",
+    "magnolialumen_4"
+   ],
+   "equipo": [
+    {
+     "id": "unidra",
+     "nv": 57
+    },
+    {
+     "id": "fulgaze",
+     "nv": 55
+    },
+    {
+     "id": "",
+     "nv": 61
+    },
+    {
+     "id": "",
+     "nv": 59
+    },
+    {
+     "id": "ghorious",
+     "nv": 59
+    },
+    {
+     "id": "",
+     "nv": 56
+    }
+   ],
+   "color": [
+    1.0,
+    0.9789339900016785,
+    0.7603773474693298
+   ]
+  },
+  {
+   "id": "Altipetra",
+   "nombre": "Altipetra",
+   "capitan": "Vela",
+   "logo": "res://assets/lumen/logo_altipetra.png",
+   "sprites": [
+    "altipetralumen_1",
+    "altipetralumen_2",
+    "altipetralumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "kerocrack",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 26
+    },
+    {
+     "id": "",
+     "nv": 23
+    },
+    {
+     "id": "rushog",
+     "nv": 23
+    },
+    {
+     "id": "",
+     "nv": 24
+    },
+    {
+     "id": "fulgaze",
+     "nv": 25
+    },
+    {
+     "id": "",
+     "nv": 24
+    }
+   ],
+   "color": [
+    0.7056604027748108,
+    0.3192114531993866,
+    0.19039513170719147
+   ]
+  },
+  {
+   "id": "Volteria",
+   "nombre": "Volteria",
+   "capitan": "Liza",
+   "logo": "res://assets/lumen/logo_volteria.png",
+   "sprites": [
+    "voltarlumen_1",
+    "voltarlumen_2",
+    "voltarlumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "sphytter",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "lobstrike",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "ferroll",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 22
+    },
+    {
+     "id": "sapsy",
+     "nv": 21
+    },
+    {
+     "id": "",
+     "nv": 20
+    },
+    {
+     "id": "",
+     "nv": 18
+    },
+    {
+     "id": "toypette",
+     "nv": 18
+    },
+    {
+     "id": "",
+     "nv": 19
+    }
+   ],
+   "color": [
+    0.3534862697124481,
+    0.22801706194877625,
+    0.6603773832321167
+   ]
+  },
+  {
+   "id": "Glacial",
+   "nombre": "Glacial",
+   "capitan": "Ariete",
+   "logo": "res://assets/lumen/logo_glacial.png",
+   "sprites": [
+    "memorenialumen_1",
+    "memorenialumen_2",
+    "memorenialumen_3"
+   ],
+   "equipo": [
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "lopyuna",
+     "nv": 1
+    },
+    {
+     "id": "blizzbull",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 15
+    },
+    {
+     "id": "soblin",
+     "nv": 1
+    },
+    {
+     "id": "griblin",
+     "nv": 1
+    },
+    {
+     "id": "lopyuna",
+     "nv": 1
+    },
+    {
+     "id": "toypette",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "rushog",
+     "nv": 1
+    }
+   ],
+   "color": [
+    0.7130010724067688,
+    0.858647882938385,
+    0.9018867611885071
+   ]
+  },
+  {
+   "id": "Arsilia",
+   "nombre": "Arsilia",
+   "capitan": "Berta",
+   "logo": "res://assets/lumen/logo_arsilia.png",
+   "sprites": [
+    "arsilialumen_1",
+    "arsilialumen_2",
+    "arsilialumen_3",
+    "arsilialumen_4"
+   ],
+   "equipo": [
+    {
+     "id": "patround",
+     "nv": 1
+    },
+    {
+     "id": "patround",
+     "nv": 1
+    },
+    {
+     "id": "chompuff",
+     "nv": 1
+    },
+    {
+     "id": "",
+     "nv": 1
+    },
+    {
+     "id": "lopyuna",
+     "nv": 1
+    },
+    {
+     "id": "alpaguet",
+     "nv": 1
+    },
+    {
+     "id": "chompuff",
+     "nv": 14
+    },
+    {
+     "id": "",
+     "nv": 14
+    },
+    {
+     "id": "chompuff",
+     "nv": 15
+    },
+    {
+     "id": "toxigall",
+     "nv": 14
+    },
+    {
+     "id": "canabble",
+     "nv": 14
+    },
+    {
+     "id": "chompuff",
+     "nv": 17
+    }
+   ],
+   "color": [
+    0.7094694972038269,
+    0.7885797619819641,
+    0.8264150619506836
+   ]
+  }
+ ]
+}

@@ -843,5 +843,24 @@
    8
   ],
   "color_barrera": "66e6ff"
+ },
+ "lumen": {
+  "activo": true,
+  "rival_min": [
+   3,
+   7,
+   12,
+   18,
+   24
+  ],
+  "rival_retirada_seg": 90,
+  "rival_niveles_extra": 2,
+  "rival_dinero_mult": 0.5,
+  "campamento": true,
+  "campamento_dist_min": 900,
+  "campamento_radio": 170,
+  "campamento_niveles_extra": 4,
+  "campamento_dinero": 350,
+  "campamento_capitan_mult": 1.0
  }
 }

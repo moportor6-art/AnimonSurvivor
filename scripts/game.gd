@@ -18,6 +18,8 @@ const ObjectSystem := preload("res://scripts/progression/object_system.gd")
 const Holoken := preload("res://scripts/combat/holoken.gd")
 const Contratos := preload("res://scripts/meta/contratos.gd")
 const MisionesRun := preload("res://scripts/progression/misiones.gd")
+const Historia := preload("res://scripts/historia/historia.gd")
+const LumenEncuentros := preload("res://scripts/progression/lumen_encuentros.gd")
 const Meta := preload("res://scripts/meta/meta.gd")
 const Quirks := preload("res://scripts/animon/quirks.gd")
 const Activos := preload("res://scripts/progression/activos.gd")
@@ -49,6 +51,7 @@ var capture
 var objetos
 var holoken
 var misiones
+var lumen
 var activos
 var habilidades
 ## estadísticas de la partida (dinero y logros)
@@ -90,7 +93,9 @@ func _ready() -> void:
 			_extras_aniespacio()
 		Meta.sumar("partidas")
 		var dz := Contratos.dz(Contratos.desafio)
-		if not dz.is_empty():
+		if not Historia.combate.is_empty():
+			_iniciar_combate_historia()
+		elif not dz.is_empty():
 			hud.mostrar_banner("Desafío «%s»: %s" % [dz["nombre"], dz["objetivo"]])
 		else:
 			hud.mostrar_banner("¡Sobrevive %d minutos en %s con %s!" % [int(run.duracion / 60.0), mapa.def.get("nombre", "el campo"), Data.animon[Data.starter]["nombre"]])
@@ -156,6 +161,7 @@ func _crear_sistemas() -> void:
 	add_child(hud)
 	ui = _sistema(UIManager, "UIManager")
 	misiones = _sistema(MisionesRun, "Misiones")
+	lumen = _sistema(LumenEncuentros, "Lumen")
 
 	fx.setup(mundo)
 	spawner.setup(mundo, tamer)
@@ -212,6 +218,9 @@ func _crear_sistemas() -> void:
 		originales = JSON.parse_string(FileAccess.get_file_as_string(mapa.def["carpeta"] + "vegetacion.json")).get("objetos", [])
 	mapa.poblar(mundo, originales)
 	mapa.preparar_sectores(Config.i("progreso_mapa", "sectores"))
+	if Historia.combate.is_empty():
+		lumen.setup(self)
+	lumen.aviso.connect(func(t): hud.mostrar_banner(t))
 	skillfx = SkillFX.new()
 	skillfx.name = "SkillFX"
 	mundo.add_child(skillfx)
@@ -301,6 +310,7 @@ func _process(delta: float) -> void:
 	if not Contratos.activo("sin_holoken"):
 		holoken.actualizar(delta)
 	misiones.actualizar(delta)
+	lumen.actualizar(delta)
 	activos.actualizar(delta)
 	habilidades.actualizar(delta)
 	_t_logros -= delta
@@ -314,6 +324,12 @@ func _process(delta: float) -> void:
 ## Música original según lo que pasa: segador > jefe (y su fase) > zona de día o de noche (con su ambiente)
 func _musica_partida(forzar := false) -> void:
 	if run.terminada:
+		return
+	if _hist_musica != "" and (waves.jefe_actual == null or _hist_jefe != null):
+		Audio.musica(_hist_musica)
+		return
+	if lumen != null and lumen.musica != "" and waves.jefe_actual == null:
+		Audio.musica(lumen.musica)
 		return
 	var MJ: Dictionary = Audio.datos.get("musica_juego", {})
 	var zona: Dictionary = MJ.get(Data.mapa_id, MJ.get("campo", {}))
@@ -460,7 +476,10 @@ func _leer_input() -> Vector2:
 # ---------------------------------------------------------------- eventos
 func _al_derrotar(info: Dictionary) -> void:
 	run.derrotados += 1
+	if not Historia.combate.is_empty():
+		_progreso_historia(info)
 	misiones.al_derrotar(info)
+	lumen.al_derrotar(info)
 	Meta.registrar_derrota(info["id"])
 	var en = info.get("enemigo")
 	if en != null:
@@ -682,3 +701,47 @@ func _notification(what: int) -> void:
 ## Monotipo: mismo tipo elemental que el inicial
 func _comparte_tipo(a: String, b: String) -> bool:
 	return int(Data.animon[a]["tipos"][1]) == int(Data.animon[b]["tipos"][1])
+
+# ---------------------------------------------------------------- 0.15: combates de la historia
+var _hist_musica := ""
+var _hist_jefe = null
+var _hist_cuenta := 0
+
+func _iniciar_combate_historia() -> void:
+	var c: Dictionary = Historia.combate
+	run.duracion = 1.0e9
+	waves.sin_jefes = true
+	var esp: Array = c.get("especies", [])
+	if not esp.is_empty():
+		waves._pool_especies = esp.duplicate()
+	_hist_musica = str(c.get("musica", ""))
+	if str(c.get("tipo", "")) == "jefe":
+		hud.mostrar_banner("Historia: ¡derrota a %s!" % c.get("nombre", "el jefe"))
+	else:
+		var nombres := []
+		for e in esp:
+			nombres.append(Data.animon[e]["nombre"])
+		hud.mostrar_banner("Historia: derrota %d %s" % [int(c.get("cantidad", 20)), ", ".join(nombres) if not nombres.is_empty() else "Animon"])
+
+func _progreso_historia(info: Dictionary) -> void:
+	var c: Dictionary = Historia.combate
+	var esp: Array = c.get("especies", [])
+	if str(c.get("tipo", "")) == "jefe":
+		_hist_cuenta += 1
+		if _hist_jefe == null and _hist_cuenta >= 25:
+			_aparecer_jefe_historia()
+		return
+	if esp.is_empty() or esp.has(info["id"]):
+		_hist_cuenta += 1
+		if _hist_cuenta >= int(c.get("cantidad", 20)):
+			run.terminar(true)
+
+func _aparecer_jefe_historia() -> void:
+	var c: Dictionary = Historia.combate
+	var j = spawner.crear(str(c["jefe"]), waves.nivel_enemigo() + int(c.get("nivel", 8)), waves.punto_aparicion(), "jefe")
+	_hist_jefe = j
+	waves.jefe_final = j
+	waves.jefe_actual = j
+	waves.jefe_aparecio.emit(j, true)
+	var nom := str(c.get("nombre", ""))
+	hud.mostrar_banner("¡%s aparece!%s" % [nom, (" (lo representa %s)" % Data.animon[c["jefe"]]["nombre"]) if bool(c.get("sustituto", false)) else ""])

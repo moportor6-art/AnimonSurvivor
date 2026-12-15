@@ -15,6 +15,7 @@ var _jefes_hechos := 0
 var _horda_t := 0.0
 var _elite_t := 0.0
 var jefe_final = null
+var sin_jefes := false  # 0.15: combates de la historia (el jefe lo pone la historia)
 var jefe_actual = null
 var _spawn_acc := 0.0
 var _manada_t := 0.0
@@ -157,6 +158,8 @@ func _elites(delta: float) -> void:
 	aviso.emit("¡Un %s élite apareció!" % Data.animon[id]["nombre"])
 
 func _jefes() -> void:
+	if sin_jefes:
+		return
 	var tiempos: Array = Config.g("partida", "jefes_seg", [])
 	if _jefes_hechos >= tiempos.size() or run.tiempo < float(tiempos[_jefes_hechos]):
 		return

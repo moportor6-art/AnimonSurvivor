@@ -138,6 +138,27 @@ func _ready() -> void:
 	_start.pressed.connect(_jugar)
 	Kit.estilo_boton(_start)
 	pv.add_child(_start)
+	# 0.15: modo Historia con los eventos y cinemáticas originales
+	var H = load("res://scripts/historia/historia.gd")
+	var fh := HBoxContainer.new()
+	pv.add_child(fh)
+	var bh := Button.new()
+	bh.text = "Historia: Capítulo 1 (%s)" % H.progreso_texto() if bool(H.estado().get("visto", false)) else "Historia: Capítulo 1"
+	bh.name = "BotonHistoria"
+	bh.custom_minimum_size = Vector2(0, 50)
+	bh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Kit.estilo_boton(bh)
+	bh.add_theme_font_size_override("font_size", 19)
+	bh.pressed.connect(_historia.bind(false))
+	fh.add_child(bh)
+	if bool(H.estado().get("visto", false)):
+		var br := Button.new()
+		br.text = "Desde el inicio"
+		br.custom_minimum_size = Vector2(0, 50)
+		Kit.estilo_boton(br)
+		br.add_theme_font_size_override("font_size", 15)
+		br.pressed.connect(_historia.bind(true))
+		fh.add_child(br)
 	var hay_guardada := false
 	for n in range(1, Config.i("guardado", "ranuras") + 1):
 		hay_guardada = hay_guardada or Guardado.existe(n)
@@ -235,6 +256,16 @@ func _abrir_meta(pestana: int) -> void:
 	var m = MetaUI.new()
 	add_child(m)
 	m.abrir(pestana)
+
+func _historia(desde_inicio: bool) -> void:
+	var H = load("res://scripts/historia/historia.gd")
+	if Meta.inicial_desbloqueado(_sel):
+		Data.starter = _sel
+	if desde_inicio or H.capitulo_completo():
+		H.reiniciar()
+	H.combate = {}
+	H.resultado = ""
+	get_tree().change_scene_to_file("res://scenes/historia.tscn")
 
 func _jugar() -> void:
 	if not Meta.inicial_desbloqueado(_sel):

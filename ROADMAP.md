@@ -32,12 +32,20 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **0.13.1** | **Animaciones de skills completas** (detalle abajo): piezas 3D pre-renderizadas a hojas de sprites, estelas, movimiento y tiempos de la línea de tiempo original (lanzamiento → viaje → impacto), efectos de VFX Graph rehechos, cámara adaptada (sacudida y destellos) y animaciones en las skills enemigas | ✅ |
 | **0.14** | **Recursos de mapa y clima originales**: vegetación instanciada (hierba `BillboardGrass` y árboles) en el horneado, **fuentes con su modelo original** (`SM_Fontana`, `Fountains_1`) y obstáculos (cristales, bombas frutales, ventiladores) con sus modelos, partículas originales de lluvia/nieve/ceniza/arena/niebla, Zona 01 horneada. **Progresión dentro de cada mapa**: récord por mapa, dificultad que sube por niveles (★ → ★★★★★) al superarlo y sectores del mapa que se abren conforme avanzas | ✅ |
 | 0.14.1 | Arreglos de mapa: **sin muros invisibles** (puentes, escaleras, plazas elevadas y orillas transitables; las colisiones se rehacen por continuidad de altura y se ignoran los colliders invisibles), **clima que dura un rato** (50–90 s) y vuelve a despejarse, niebla más tenue y opción de **intensidad del clima** | ✅ |
-| **0.15** | **Motor de eventos y misiones originales**: intérprete de los grafos originales (diálogos con voces y mugshots, fundidos, movimientos, ramas, variables, quests). **Tutorial** con escenas originales. **Campamentos Lumen** con capitanes y vicecapitanes (`SquadronData`) como desafíos. **Lumen rivales** con sus equipos, misiones originales y tiendas en el mapa. **Cinemáticas originales**: documental de la intro (paneles `Intro_Scene_*`), flashbacks, periódico, arranque de Trey y finales, con su música de evento | ⏸ en pausa: grafos, diálogos, arte y música ya extraídos; se retoma después de la 0.16 |
 | **0.16** | **Mapas a fondo** (detalle abajo): **auditoría automática de colisiones** de todos los mapas horneados (todo lo transitable se alcanza a pie, sin barreras al final). **8 personajes jugables** con sus sprites y retratos originales (Trey, Ales, Max, Julia, Kapan, Niki, Bash, Blanco) y pasivas propias. **20 misiones por mapa** que dan dinero y **desbloquean personajes**. **Zona 01 ampliada ×4** (islas y puentes del norte). **6 desafíos** (Sin objetos, Monotipo, Contrarreloj, Horda infinita, Trey frágil, Sin Holoken) con multiplicador de dinero y premio la primera vez. **8 logros** nuevos | ✅ |
-| **0.17** | **Mapas en 3D** (pedido): los mapas originales renderizados en 3D en vivo con cámara inclinada como LumenTale, y Trey, los Animon y los enemigos como sprites dentro del mundo (como el original). La lógica del juego sigue en 2D. Shaders rehechos (agua, hierba, toon de acantilados), luz, sombras y vegetación en 3D. Opción **Vista 3D / 2D**. Meta: parecerse lo más posible al original usando capturas del juego como referencia. En dos partes: vista 3D base y luego el acabado | |
+| **0.17** | **Historia y eventos originales** (era la 0.15; se publica como 0.17 porque el actualizador solo sube de versión; detalle abajo): **motor de eventos** que interpreta los grafos originales (diálogos con mugshots, fundidos, esperas, música y sonidos, sacudidas, ramas, variables, quests, tutoriales, flashbacks, combates). **Modo Historia: capítulo 1** con sus 32 escenas y 780 líneas. **Cinemáticas**: documental de la intro con sus paneles, flashbacks, arranque de Trey. **5 combates de historia**. **Tutoriales** originales. **Lumen rivales** con sus equipos y frases y **campamentos de escuadrón** con capitán. Música y sonidos de evento | ✅ |
+| **0.18** | **Mapas en 3D** (pedido): los mapas originales renderizados en 3D en vivo con cámara inclinada como LumenTale, y Trey, los Animon y los enemigos como sprites dentro del mundo (como el original). La lógica del juego sigue en 2D. Shaders rehechos (agua, hierba, toon de acantilados), luz, sombras y vegetación en 3D. Opción **Vista 3D / 2D**. Meta: parecerse lo más posible al original usando capturas del juego como referencia. En dos partes: vista 3D base y luego el acabado | |
+| 0.19 | **Eventos en el mapa**: tiendas y clubs Lumen (`ProductDatabase`) dentro de las partidas, beneficios temporales de los campamentos, candados ancestrales y teletransportes, Flauta mística, periódico e imágenes de historia (`ShowPicture`) | |
 | 1.0 | Capítulo 1 completo con historia, diálogos, misiones y cinemáticas originales. Soporte de mando. HUD final. Versión estable | |
 | 1.1 – 1.9 | Un capítulo por región: Magnolia, Borgo Iride, Costa Linda, Mirasilva, Arsilia, Altipetra, Memorenia, Paradine, Speranova, Volteria | |
 | 2.0 | Historia completa, modo libre con todos los mapas, Animonpedia completa y todos los logros | |
+
+## 0.17 en detalle: historia y eventos originales (hecha)
+- **Extracción:** `tools/eventos/compilar_eventos.py` convierte los grafos `MAIN_0 … NEW_Main_24` (y el documental de la tele) a `data/eventos/*.json`, con el texto en español (por GUID de localización y, si falta, por la línea italiana), los mugshots, la música y los sonidos Wwise. `data/historia_datos.json` guarda el orden de escenas, las 6 misiones originales del capítulo, los tutoriales y los paneles de la intro.
+- **Motor** (`scripts/historia/cinematica.gd`): diálogo con la caja original (placa de nombre y mugshot), máquina de escribir, opciones, fundidos, esperas, música, sonidos, sacudida, variables globales/locales, ramas, tutoriales con sus imágenes, flashbacks, arranque, misiones y combates. Botones **Auto** y **Saltar escena**.
+- **Combates de historia:** salvajes y jefes del original sobre los mapas horneados; los jefes sin sprite 2D (Iotamor, Pymant) los representa un Animon del mismo tipo. Al ganar sigue la historia; al perder se puede reintentar.
+- **Lumen** (`data/lumen.json`, `scripts/progression/lumen_encuentros.gd`): 66 rivales con sus sprites, equipos y frases, y 14 campamentos de escuadrón (`SquadronData`) con logo, capitán y miembros. Rivales a los 3, 7, 12, 18 y 24 min; un campamento por mapa marcado en el minimapa.
+- **Pendiente:** tiendas en el mapa, periódico e imágenes sueltas (`ShowPicture`), tutoriales de combate por turnos (no aplican), sprites propios de Iotamor y Pymant.
 
 ## 0.16 en detalle: mapas a fondo (hecha)
 - **Auditoría de colisiones:** `_test/colisiones.gd` recorre todos los mapas con carpeta: superficie transitable mínima, todo lo transitable alcanzable a pie desde el inicio y ninguna barrera al abrir el último sector. Las rejillas se generan con `tools/hornear/colision2.py` (continuidad de altura, colliders invisibles ignorados).
@@ -131,7 +139,7 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 | Memopiedras (y memopiedras vacías) | Enseñar skills que no se aprenden por nivel y recuperar olvidadas; con la opción auto-aprender | 0.9 |
 | Codificador de EXP | Botón temporal: más experiencia (hecho en 0.9); repartir EXP a los Animon de reserva llega con las cajas del Aniespacio | 0.9 / 0.11 |
 | Reliquia mística (ritual) | Revivir a todo el equipo en partida (hecho en 0.9); ritual de fusión (sacrificar hasta 3 Animon y heredar lo mejor) en el menú | 0.9 / 1.x |
-| Flauta mística | Su uso original es de historia; entra con los eventos | 0.15 |
+| Flauta mística | Su uso original es de historia; entra con los eventos | 0.19 |
 | Bilias especiales | +, EX, veloz y de experiencia en el modo bilia (hecho en 0.9); perdida y de atributo con los Animon perdidos y los atributos; escaneo con el escáner; fabricación con la fabricación | 0.9 → 1.x |
 | Piritas (una por tipo) | Potencian las skills de su tipo | 0.9 |
 | Objetos de entrenamiento (Pelaje grueso, Magiamuleto, Compi balancín) | Suben características del Animon | 0.9 |
@@ -162,13 +170,13 @@ Inventario de lo que trae el cliente de LumenTale y todavía no está en el surv
 |---|---|---|
 | Ciclo día/noche y Animon que solo salen a ciertas horas | Cambia los spawns de cada mapa | 0.11 ✅ |
 | **Clima original**: lluvia (Agua más fuerte, skills baratas cuestan más), ceniza (Fuego explota), niebla (menos precisión; Hielo, Digital y Virus más fuertes, Aura más débil), tormenta de arena (Aura daña a todos, Roca más fuerte) | Climas por mapa con esos mismos efectos | 0.11 ✅ |
-| Manipular Anivis y obstáculos del mapa (bombas frutales, ventiladores de aura, candados ancestrales, plataformas de teletransporte, cristales de anivita) | Interactuables en los mapas que se activan con los poderes del Holoken (cristales, bombas y ventiladores hechos; candados y teletransportes con los eventos) | 0.11 ✅ / 0.14 (modelos originales) / 0.15 (candados y teletransportes con los eventos) |
+| Manipular Anivis y obstáculos del mapa (bombas frutales, ventiladores de aura, candados ancestrales, plataformas de teletransporte, cristales de anivita) | Interactuables en los mapas que se activan con los poderes del Holoken (cristales, bombas y ventiladores hechos; candados y teletransportes con los eventos) | 0.11 ✅ / 0.14 (modelos originales) / 0.19 (candados y teletransportes con los eventos) |
 | Fuentes (descanso y creación) | Punto de descanso en el mapa: curar (hecho); cocinar llega con la Cocina | 0.11 ✅ / 1.x |
 | Mapa de Talea (`UIMap`, puntos de interés) | Selección de mapa con el mapa original | 0.11 ✅ |
-| **Lumen rivales** (`LumenData`, 298 Lumen con sus equipos) | Lumen enemigos que aparecen con sus Animon | 0.15 |
-| **Campamentos Lumen**, escuadrones, capitanes y vicecapitanes | Desafíos de conquista con beneficios temporales y tiendas | 0.15 |
-| Misiones y tareas (88 misiones originales) | Objetivos opcionales en las partidas y en el modo historia | 0.15 |
-| Clubs Lumen y tiendas (`ProductDatabase`), casa hortera | Tienda dentro del mapa y tienda especial | 0.15 |
+| **Lumen rivales** (`LumenData`, 298 Lumen con sus equipos) | Lumen enemigos que aparecen con sus Animon | 0.17 ✅ |
+| **Campamentos Lumen**, escuadrones, capitanes y vicecapitanes | Desafíos de conquista con beneficios temporales y tiendas | 0.17 ✅ (beneficios temporales y tiendas: 0.19) |
+| Misiones y tareas (88 misiones originales) | Objetivos opcionales en las partidas y en el modo historia | 0.17 ✅ (6 del capítulo 1; resto con cada capítulo) |
+| Clubs Lumen y tiendas (`ProductDatabase`), casa hortera | Tienda dentro del mapa y tienda especial | 0.19 |
 | Torneo (Ciudad Voltar) | Modo desafío por rondas | 1.x |
 | Minijuegos (entrenamiento Lumen de Voltar, minijuego de Costa Linda) | Minijuegos opcionales con recompensas | 1.x |
 
@@ -224,7 +232,7 @@ Recursos encontrados en el cliente: `team17_battle_scene_textures`, `game_ui_ass
 | Minimapa y flecha guía | 0.11 ✅ |
 | Guardado con ranuras, respaldo y exportar/importar | 0.11 ✅ |
 | Guardar y salir a mitad de partida | 0.11 ✅ |
-| Tutorial inicial | 0.15 |
+| Tutorial inicial | 0.17 ✅ |
 | Simulador de balance con bot (`_test/bal.gd` → `tools/simular`) | ya existe; se formaliza en 0.4 |
 
 Monturas: en LumenTale la "montura" es la **Holotabla** original, que entra en la 0.9 como botón temporal de velocidad.

@@ -404,12 +404,25 @@ func abrir_fin(victoria: bool) -> void:
 			t += "\n[img=22]res://assets/ui/meta/logro_%d.png[/img] Logro: [b]%s[/b] (+%d)" % [clampi(int(lg["rareza"]), 0, 3), lg["nombre"], Meta.recompensa(lg)]
 		r.text = t
 		v.add_child(r)
+	var H = load("res://scripts/historia/historia.gd")
+	if not H.combate.is_empty():
+		H.resultado = "victoria" if victoria else "derrota"
+		if victoria:
+			Kit.boton(v, "Continuar la historia", _a_historia, 56)
+		else:
+			Kit.boton(v, "Reintentar el combate", _reintentar, 56)
+			Kit.boton(v, "Volver a la historia", _a_historia, 48)
+		return
 	Kit.boton(v, "Reintentar", _reintentar, 56)
 	Kit.boton(v, "Menú", _al_menu, 48)
 
 func _guardar_y_salir() -> void:
 	juego.guardar_y_salir()
 	_al_menu()
+
+func _a_historia() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/historia.tscn")
 
 func _al_menu() -> void:
 	get_tree().paused = false

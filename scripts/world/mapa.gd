@@ -24,6 +24,7 @@ var sector := 0
 var n_sectores := 1
 var limite := 1 << 30
 var _borde := PackedVector2Array()
+var campamento := Vector2.INF  # 0.15: campamento de escuadrón Lumen (minimapa)
 
 func cargar(id: String) -> void:
 	for m in Data.mapas:

@@ -1,5 +1,34 @@
 # Changelog de Animon Survivor
 
+## 0.17 — Historia y eventos originales (llega como parche)
+Es la antigua 0.15: se publica como 0.17 porque el actualizador solo instala versiones mayores que la 0.16. Los mapas en 3D pasan a la 0.18.
+
+### Modo Historia: capítulo 1
+- Menú › **Historia: Capítulo 1** (con progreso) y **Desde el inicio**. Se guarda por dónde vas.
+- **32 escenas originales** (`MAIN_0` … `NEW_Main_24`, con las ramas de la 12.5) y **780 líneas** de diálogo en español con **119 mugshots** originales.
+- **Motor de eventos** que lee los grafos del juego: diálogos y opciones, fundidos, esperas, música, sonidos, sacudidas, variables, ramas, misiones, tutoriales, flashbacks y combates.
+- **Cinemáticas**: el **documental de la intro** con sus paneles, **flashbacks**, el arranque de Trey y los fondos de Borgo Iride (normal y destruido), el bosque y el laboratorio.
+- **5 combates de historia**: tutorial contra Lampecko, Smellwing de los barriles, Toxigall, **Iotamor** y **Pymant** (los dos últimos sin sprite 2D: los representa un Animon del mismo tipo y se avisa). Al ganar sigue la historia; al perder, reintentar o volver.
+- **Tutoriales originales** (10) con sus imágenes y **misiones originales** del capítulo (6) con su recompensa.
+- Caja de diálogo original con placa de nombre, texto claro con contorno, botones **Auto** y **Saltar escena**.
+
+### Lumen
+- **Lumen rivales** en las partidas normales (min 3, 7, 12, 18 y 24): aparecen con su sprite, te saludan con sus frases originales y sacan su **equipo** como élites. Al vencerlos dan dinero; si no, se retiran a los 90 s.
+- **Campamentos de escuadrón** (`SquadronData`): uno por mapa, con logo, capitán y miembros, marcado con un **rombo naranja** en el minimapa. Al entrar, el capitán y su escuadrón te desafían con su as como jefe; premio de 350.
+- Todo configurable en `balance.json > lumen`.
+
+### Audio
+- 31 temas de evento y batalla (Borgo Iride, Borgo Iride destruido, laboratorio de Kapan, batallas de tutorial, Iotamor, Pymant, Lumen, Niki…) y 28 sonidos de evento (explosión, puertas, glitch, Moka triste…).
+
+### Logros nuevos
+- Primer Lumen vencido, 10 Lumen, primer campamento, 5 campamentos y capítulo 1 completado.
+
+### Arreglos
+- Prueba de la niebla determinista (fallaba a veces por azar).
+
+### Pruebas
+- Nuevas `_test/historia.gd` 9/9 (32 escenas, tipos de nodo, recursos, documental, tutoriales, los 5 combates jugados, capítulo hasta el final, misiones) y `_test/lumen.gd` 10/10. Smoke 118/118, mapas 57/57, colisiones 17/17, contratos 19/19, audio 11/11, animaciones 12/12. Bot 7 min estable (~1,3 ms).
+
 ## 0.16 — Mapas a fondo: personajes, misiones y desafíos (llega como parche)
 
 ### Personajes jugables
@@ -31,7 +60,7 @@
 ### Pendiente
 - Recompensas de piezas del Holoken, objetos y aspectos.
 - Los personajes no-Trey no tienen animación propia de lanzar el Holoken (el original no la tiene).
-- Motor de eventos y cinemáticas (0.15) en pausa; después, mapas en 3D (0.17).
+- Motor de eventos y cinemáticas (0.15) en pausa; después, mapas en 3D.
 
 ## 0.14.1 — Sin muros invisibles y clima que se va (llega como parche)
 

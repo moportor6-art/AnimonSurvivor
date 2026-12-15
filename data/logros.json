@@ -368,6 +368,51 @@
    "contador": "horda_max",
    "objetivo": 20,
    "rareza": 2
+  },
+  {
+   "id": "LUMEN_1",
+   "nombre": "Reto aceptado",
+   "desc": "Vence a un Lumen rival.",
+   "nota": "0.15",
+   "contador": "lumen_vencidos",
+   "objetivo": 1,
+   "rareza": 0
+  },
+  {
+   "id": "LUMEN_10",
+   "nombre": "Fama de Lumen",
+   "desc": "Vence a 10 Lumen rivales.",
+   "nota": "0.15",
+   "contador": "lumen_vencidos",
+   "objetivo": 10,
+   "rareza": 1
+  },
+  {
+   "id": "CAMPAMENTO_1",
+   "nombre": "Bandera ganada",
+   "desc": "Conquista un campamento de escuadrón.",
+   "nota": "0.15",
+   "contador": "campamentos",
+   "objetivo": 1,
+   "rareza": 1
+  },
+  {
+   "id": "CAMPAMENTO_5",
+   "nombre": "Terror de los escuadrones",
+   "desc": "Conquista 5 campamentos.",
+   "nota": "0.15",
+   "contador": "campamentos",
+   "objetivo": 5,
+   "rareza": 2
+  },
+  {
+   "id": "HISTORIA_1",
+   "nombre": "Pueblo Iris",
+   "desc": "Completa el capítulo 1 de la historia.",
+   "nota": "0.15",
+   "contador": "historia_capitulo",
+   "objetivo": 1,
+   "rareza": 2
   }
  ]
 }

@@ -119,6 +119,151 @@
    "loop_inicio": 0.0,
    "ganancia_db": 3.6,
    "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_AnimonEvolution) {m}"
+  },
+  "ev_game_intro": {
+   "archivo": "res://assets/audio/musica/ev_game_intro.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Game_Intro) {m}"
+  },
+  "ev_intro": {
+   "archivo": "res://assets/audio/musica/ev_intro.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Intro) {m}"
+  },
+  "ev_tensione": {
+   "archivo": "res://assets/audio/musica/ev_tensione.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Tensione) {m}"
+  },
+  "ev_danger_soft": {
+   "archivo": "res://assets/audio/musica/ev_danger_soft.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Danger_Soft) {m}"
+  },
+  "ev_danger_normal": {
+   "archivo": "res://assets/audio/musica/ev_danger_normal.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Danger_Normal) {m}"
+  },
+  "ev_ending_happy": {
+   "archivo": "res://assets/audio/musica/ev_ending_happy.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Ending_Happy) {m}"
+  },
+  "ev_ending_sad": {
+   "archivo": "res://assets/audio/musica/ev_ending_sad.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Ending_Sad) {m}"
+  },
+  "ev_kapandeath": {
+   "archivo": "res://assets/audio/musica/ev_kapandeath.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_KapanDeath) {m}"
+  },
+  "ev_memoryreset": {
+   "archivo": "res://assets/audio/musica/ev_memoryreset.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_MemoryReset) {m}"
+  },
+  "ev_match": {
+   "archivo": "res://assets/audio/musica/ev_match.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Match) {m}"
+  },
+  "ev_encounter_julia": {
+   "archivo": "res://assets/audio/musica/ev_encounter_julia.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Julia) {m}"
+  },
+  "ev_encounter_bash": {
+   "archivo": "res://assets/audio/musica/ev_encounter_bash.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Bash) {m}"
+  },
+  "ev_encounter_baza": {
+   "archivo": "res://assets/audio/musica/ev_encounter_baza.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Baza) {m}"
+  },
+  "ev_encounter_blanco": {
+   "archivo": "res://assets/audio/musica/ev_encounter_blanco.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Blanco) {m}"
+  },
+  "ev_encounter_bucky": {
+   "archivo": "res://assets/audio/musica/ev_encounter_bucky.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Bucky) {m}"
+  },
+  "ev_encounter_cornelius": {
+   "archivo": "res://assets/audio/musica/ev_encounter_cornelius.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Cornelius) {m}"
+  },
+  "ev_encounter_emankines": {
+   "archivo": "res://assets/audio/musica/ev_encounter_emankines.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_EmanKines) {m}"
+  },
+  "ev_encounter_eterjian": {
+   "archivo": "res://assets/audio/musica/ev_encounter_eterjian.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Eterjian) {m}"
+  },
+  "ev_encounter_mango": {
+   "archivo": "res://assets/audio/musica/ev_encounter_mango.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Mango) {m}"
+  },
+  "ev_encounter_niki": {
+   "archivo": "res://assets/audio/musica/ev_encounter_niki.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Encounter_Niki) {m}"
+  },
+  "ev_danger_common": {
+   "archivo": "res://assets/audio/musica/ev_danger_common.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=Custom_BGM) (Custom_BGM=In_EVENT_Danger_Common) {m}"
+  },
+  "borgo_iride": {
+   "archivo": "res://assets/audio/musica/borgo_iride.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (BGM=In_IrisHamlet) (Map_State=Interno) {r} {m}"
+  },
+  "borgo_iride_destruido": {
+   "archivo": "res://assets/audio/musica/borgo_iride_destruido.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=In_IrisHamletPostDestroyed) (Map_State=Interno) {m}"
+  },
+  "lab_kapan": {
+   "archivo": "res://assets/audio/musica/lab_kapan.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Game) (Game_Status=In_Game)(BGM=In_LabKapan) {r} {m}"
+  },
+  "batalla_tutorial": {
+   "archivo": "res://assets/audio/musica/batalla_tutorial.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Battle) (BGM=CUSTOM_BattleBGM) (Battle_State=Battle_Normal) (CUSTOM_BattleBGM=In_Battle_Tutorial)[Battle_Action=Normal] {m}"
+  },
+  "batalla_iotamor": {
+   "archivo": "res://assets/audio/musica/batalla_iotamor.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Battle) (BGM=CUSTOM_BattleBGM) (Battle_State=Battle_Normal) (CUSTOM_BattleBGM=In_Battle_Iotamor)[Battle_Action=Normal] {m}"
+  },
+  "batalla_pymant": {
+   "archivo": "res://assets/audio/musica/batalla_pymant.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Battle) (BGM=CUSTOM_BattleBGM) (Battle_State=Battle_Normal) (CUSTOM_BattleBGM=In_Battle_Pymant)[Battle_Action=Normal] {m}"
+  },
+  "batalla_lumen": {
+   "archivo": "res://assets/audio/musica/batalla_lumen.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Battle) (BGM=CUSTOM_BattleBGM) (Battle_State=Battle_Normal) (CUSTOM_BattleBGM=In_Battle_Lumen)[Battle_Action=Normal] {m}"
+  },
+  "batalla_niki": {
+   "archivo": "res://assets/audio/musica/batalla_niki.ogg",
+   "loop_inicio": 0.0,
+   "evento": "Play_Music (Game_Status=In_Battle) (BGM=CUSTOM_BattleBGM) (Battle_State=Battle_Normal) (CUSTOM_BattleBGM=In_Battle_Niki)[Battle_Action=Normal] {m}"
   }
  },
  "ambiente": {
@@ -549,7 +694,34 @@
   "ui_overworld_switch_holokenmode": "res://assets/audio/sfx/sfx_ui_overworld_switch_holokenmode.ogg",
   "ui_system_navigation": "res://assets/audio/sfx/sfx_ui_system_navigation.ogg",
   "ui_system_select": "res://assets/audio/sfx/sfx_ui_system_select.ogg",
-  "ui_system_slider": "res://assets/audio/sfx/sfx_ui_system_slider.ogg"
+  "ui_system_slider": "res://assets/audio/sfx/sfx_ui_system_slider.ogg",
+  "moka_sad": "res://assets/audio/sfx/sfx_moka_sad.ogg",
+  "door_changeroom": "res://assets/audio/sfx/sfx_door_changeroom.ogg",
+  "moka_happy": "res://assets/audio/sfx/sfx_moka_happy.ogg",
+  "generic_glitch_01": "res://assets/audio/sfx/sfx_generic_glitch_01.ogg",
+  "generic_shake": "res://assets/audio/sfx/sfx_generic_shake.ogg",
+  "generic_longglitch": "res://assets/audio/sfx/sfx_generic_longglitch.ogg",
+  "generic_lmd_ringing": "res://assets/audio/sfx/sfx_generic_lmd_ringing.ogg",
+  "generic_fall": "res://assets/audio/sfx/sfx_generic_fall.ogg",
+  "generic_glitch_02": "res://assets/audio/sfx/sfx_generic_glitch_02.ogg",
+  "generic_earthquake_02": "res://assets/audio/sfx/sfx_generic_earthquake_02.ogg",
+  "generic_wind_trey": "res://assets/audio/sfx/sfx_generic_wind_trey.ogg",
+  "door_irishamlet_enter": "res://assets/audio/sfx/sfx_door_irishamlet_enter.ogg",
+  "door_irishamlet_exit_01": "res://assets/audio/sfx/sfx_door_irishamlet_exit_01.ogg",
+  "generic_metaldebris": "res://assets/audio/sfx/sfx_generic_metaldebris.ogg",
+  "generic_glitch_03": "res://assets/audio/sfx/sfx_generic_glitch_03.ogg",
+  "generic_earthquake_03": "res://assets/audio/sfx/sfx_generic_earthquake_03.ogg",
+  "generic_stomaco_che_brontola": "res://assets/audio/sfx/sfx_generic_stomaco_che_brontola.ogg",
+  "generic_trey_discovery": "res://assets/audio/sfx/sfx_generic_trey_discovery.ogg",
+  "generic_mind_control": "res://assets/audio/sfx/sfx_generic_mind_control.ogg",
+  "generic_jump_high": "res://assets/audio/sfx/sfx_generic_jump_high.ogg",
+  "generic_logoappear": "res://assets/audio/sfx/sfx_generic_logoappear.ogg",
+  "generic_alesgift": "res://assets/audio/sfx/sfx_generic_alesgift.ogg",
+  "door_closing_door_03": "res://assets/audio/sfx/sfx_door_closing_door_03.ogg",
+  "door_closing_door_02": "res://assets/audio/sfx/sfx_door_closing_door_02.ogg",
+  "generic_cannable_eating": "res://assets/audio/sfx/sfx_generic_cannable_eating.ogg",
+  "generic_pymant_throws_nada": "res://assets/audio/sfx/sfx_generic_pymant_throws_nada.ogg",
+  "generic_debris": "res://assets/audio/sfx/sfx_generic_debris.ogg"
  },
  "eventos": {
   "boton": "ui_menu_confirm",

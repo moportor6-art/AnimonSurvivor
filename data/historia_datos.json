@@ -1,0 +1,266 @@
+{
+ "pasos": [
+  "interactibles_tv",
+  "main_0_bi_game_start_shorter",
+  "main_2_br_alesfindstrey",
+  "main_3_bi_introboottrey",
+  "main_4_bi_alesrunsaway",
+  "main_5_bi_treyjustleftlab_cutscene",
+  "main_5.1_bi_seenales",
+  "main_6_bi_foundales",
+  "main_7_bi_treydefeatedsmellwings",
+  "main_8_bi_treygotosleep",
+  "main_8.5_br_nightinterlude",
+  "main_9_bi_maxencounter",
+  "main_10_bi_firsttimeanispace",
+  "main_11_bi_backtokapanafterstarter",
+  "main_12_bi_sendtreyexploration",
+  "br_main_12.5_4_barrels_withtutorial",
+  "br_main_12.5_5_holokentutorial",
+  "br_main_12.5_6_defeatedsmellwings",
+  "br_main_12.5_7_toxigallfight_new",
+  "main_13_bi_backtokapanlab",
+  "main_14_bi_gotoiotamor",
+  "main_15_br_iotamorbossbattle",
+  "main_16_bid_founddestroyed",
+  "main_16.1_bid_kapanstorynode",
+  "main_17_bid_bosspymant",
+  "main_18_bidp_wakeafterboss",
+  "main_19_bidp_finalalestalk",
+  "main_20_bidp_treydecision",
+  "main_21_bidp_treymeetsjulia",
+  "main_22_bidp_treysetsout",
+  "main_23_pc_juliasquadrontutorial",
+  "new_main_24_afterwinvssquadron"
+ ],
+ "misiones": {
+  "FatefulEncounter": {
+   "nombre": "Encuentro letal",
+   "desc": "Tras derrotar a Iotamor, un sonoro estruendo retumbó desde Pueblo Iris al bosque. Al darse cuenta de que algo no iba bien, Trey, Ales y Max salen corriendo a averiguar qué ocurre.",
+   "dinero": 3000,
+   "objetivos": {
+    "CHECK_OUT_BORGOIRIDE_DESTROYED": "Vuelve corriendo a Pueblo Iris",
+    "DEFEATED_PYMANT_BOSS": "Persigue a Ales y llévale a un lugar seguro",
+    "TALKED_WITH_ALES": "Parla con Ales"
+   }
+  },
+  "LookForAles": {
+   "nombre": "En busca de Ales",
+   "desc": "Ales salió corriendo tras recibir un regalo de su tío, Kapan. Preocupado por la suerte del muchacho, Kapan nos ha pedido que vayamos a buscarlo.",
+   "dinero": 400,
+   "objetivos": {
+    "FIND_ALES_BORGOIRIDE_EVENT": "Encuentra a Ales"
+   }
+  },
+  "OutOfIdeas": {
+   "nombre": "Sin ideas",
+   "desc": "Tras debatir qué hacer ahora con Ales, Trey se da cuenta de que se ha quedado sin ideas y decide darse un paseo por Pueblo Iris en busca de inspiración.",
+   "dinero": 1000,
+   "objetivos": {
+    "FOUND_JULIA_CRYING": "Ve al lugar donde te enfrentaste a Pymant"
+   }
+  },
+  "The Rising Star": {
+   "nombre": "Estrella en ciernes",
+   "desc": "Julia quiere volver a montar el escuadrón de Pueblo Iris. Si Trey derrota a los escuadrones más fuertes de Talea, obtendrá los puntos suficientes para clasificarse en las finales.",
+   "dinero": 500,
+   "objetivos": {
+    "REACH_CENTRAL_PLAINS": "Ve a la zona 1 del Bosque Escarlata",
+    "WIN_ARSILIA_MATCH": "Desafía al escuadrón de Ciudad Arsilia",
+    "WIN_MIRASILVA_MATCH": "Desafía al escuadrón de Mirasilva",
+    "WIN_COSTALINDA_MATCH": "Desafía al escuadrón de Costa Linda",
+    "WIN_VOLTAR_MATCH": "Desafía al escuadrón de Ciudad Voltar",
+    "WIN_PARADINE_MATCH": "Desafía al escuadrón de Ciudad Paradine",
+    "WIN_ALTIPETRA_MATCH": "Desafía al escuadrón de Altipetra",
+    "WIN_MEMORENIA_MATCH": "Desafía al escuadrón de Memorenia",
+    "WIN_SPERANOVA_MATCH": "Desafía al escuadrón de Ciudad Speranova",
+    "WIN_BORGOIRIDE_MATCH": "Torna a Borgo iride",
+    "CONQUERED_CAMP": "Conquista el campamento Lumen de la zona 1",
+    "REACH_MAGNOLIA": "Ve a Magnolia"
+   }
+  },
+  "Tourist": {
+   "nombre": "Turista",
+   "desc": "Tras darle su primer Animon, Kapan decide que ya va siendo hora de que Trey conozca Pueblo Iris un poquito mejor. Kapan le pide a Ales que le haga de guía; ambos no tardarán en emprender la marcha.",
+   "dinero": 500,
+   "objetivos": {
+    "BEGIN_TRASHY_ROGUES": "Ayuda a los habitantes de Pueblo Iris que lo necesiten",
+    "GO_KILL_FIRST_BOSS": "Vuelve a casa de Kapan",
+    "0560287f-5e7b-4587-a29e-892c3141fbe6": "Encuentra y derrota al Animon peligroso",
+    "TRASHY_ROGUES_COMPLETE": "Completa la misión «Bribones de la basura»"
+   }
+  },
+  "TrashyRogues": {
+   "nombre": "Bribones de la basura",
+   "desc": "Los Smellwing están robando la basura de los cubos y esparciéndola por todo Pueblo Iris. Ve a su escondite en el Bosque Escarlata y derrótalos.",
+   "dinero": 500,
+   "objetivos": {
+    "0b0659eb-e4c7-4e99-8619-591b8ce341c3": "Derrota o captura a los Smellwing en el Bosque Escarlata",
+    "TRASHY_ROGUES_MISC": "Habla con Ales"
+   }
+  }
+ },
+ "tutoriales": {
+  "TreyTutorial": {
+   "titulo": "Trey: juego",
+   "paginas": [
+    {
+     "txt": "El [color=#ec691d]Holoken[/color] es una herramienta misteriosa que te permite interactuar con el mundo, en concreto, con los [color=#ec691d]Animon[/color], esos pequeños monstruos que habitan el mundo de LumenTale. Si lo lanzas, podrás capturar Animon. Vamos a ver cómo funciona.",
+     "img": "res://assets/historia/tutorial/TutorialTrey_2.png"
+    },
+    {
+     "txt": "Para lanzar el Holoken, [color=#ec691d]mantén [/color] y apunta al Animon. Cuando esté todo listo, [color=#ec691d]suelta [/color] para lanzar el Holoken al objetivo.",
+     "img": "res://assets/historia/tutorial/TutorialTrey_2.png"
+    },
+    {
+     "txt": "Tras golpear a un Animon, comenzará un corto [color=#ec691d]minijuego cronometrado[/color]. Usa la acción que se indique en [color=#ec691d]el momento justo[/color]. Si lo consigues varias veces, ¡[color=#ec691d]tendrás más posibilidades de capturar al Animon[/color]!",
+     "img": "res://assets/historia/tutorial/TutorialTrey_3.png"
+    }
+   ]
+  },
+  "TreyPart2": {
+   "titulo": "Trey: modos del Holoken",
+   "paginas": [
+    {
+     "txt": "El Holoken tiene [color=#ec691d]dos modos distintos[/color] que puedes seleccionar: el [color=#ec691d]modo bilia[/color] y el [color=#ec691d]modo Animon[/color]. Usa  para cambiar de moda y aprovechar el Holoken al máximo.",
+     "img": "res://assets/historia/tutorial/TutorialTrey_Part2_3.png"
+    },
+    {
+     "txt": "Con el [color=#ec691d]modo bilia[/color], puedes capturar Animon golpeándolos con el Holoken. ¡Y puedes elegir qué bilia quieres usar!\nPor otro lado, cuando golpeas a un Animon en [color=#ec691d]modo Animon[/color], entrarás automáticamente en combate con una ventaja importante.",
+     "img": "res://assets/historia/tutorial/TutorialTrey_Part2_3.png"
+    },
+    {
+     "txt": "En algunos casos, [color=#ec691d]si fallas al tratar de capturar[/color] al Animon, este se enfurecerá. Para capturarlo, tendrás que aturdirlo con el modo Animon. Por suerte, ¡tratar de capturar un Animon aturdido [color=#ec691d]aumenta las probabilidades de éxito[/color]!",
+     "img": "res://assets/historia/tutorial/TutorialTrey_Part2_3.png"
+    }
+   ]
+  },
+  "AnimonTutorial": {
+   "titulo": "Animon",
+   "paginas": [
+    {
+     "txt": "Los Animon son criaturas misteriosas que habitan en el mundo de LumenTale. Hoy en día, casi todos viven en armonía con los humanos como leales compañeros o sujetos de pruebas, por ejemplo.",
+     "img": "res://assets/historia/tutorial/Animon-1.png"
+    }
+   ]
+  },
+  "LumenTutorial": {
+   "titulo": "Lumen",
+   "paginas": [
+    {
+     "txt": "Los [color=#ffd36b]Lumen son gente dedicaba a [/color]proteger a la gente, a los Animon y la naturaleza. Los Lumen se organizan en escuadrones para controlar mejor las zonas que se les asignan.",
+     "img": "res://assets/historia/tutorial/Lumen-TutorialImage.png"
+    }
+   ]
+  },
+  "Quests": {
+   "titulo": "Misiones",
+   "paginas": [
+    {
+     "txt": "En LumenTale, a veces los personajes piden ayuda. Sus peticiones suelen activar [color=#ec691d]misiones, que, a menudo, ofrecen recompensas o información valiosa a cambio[/color].",
+     "img": "res://assets/historia/tutorial/Quests-Intro.png"
+    },
+    {
+     "txt": "Si tienes una misión [color=#ec691d]en progreso[/color], es posible que recibas información de ubicaciones relacionadas con esa misión. Si abres el mapa, [color=#ec691d]aparecerán círculos con iconos de misión[/color] para indicar las zonas de interés. Ayudar a la gente puedes resultar muy [color=#ec691d]útil y provechoso[/color], ¡así que no lo dudes!",
+     "img": "res://assets/historia/tutorial/Quest-Map.png"
+    }
+   ]
+  },
+  "ItemTutorial": {
+   "titulo": "Objetos",
+   "paginas": [
+    {
+     "txt": "Puedes echar un vistazo a los objetos de tu mochila desde el menú principal. Puedes utilizarlos con Usar.\nCon ciertos objetos, también tendrás que elegir dónde o con qué quieres usarlos.",
+     "img": "res://assets/historia/tutorial/ItemTutorial-1.png"
+    },
+    {
+     "txt": "Si se los das a un Animon, algunos objetos pueden activar efectos adicionales en batalla.",
+     "img": "res://assets/historia/tutorial/ItemTutorial-2.png"
+    }
+   ]
+  },
+  "GeoTutorial": {
+   "titulo": "Poderes del Holoken: Roca",
+   "paginas": [
+    {
+     "txt": "Ahora Trey puede imbuir el Holoken con el poder de cualquier Animon de [color=#ffd36b]Roca de tu equipo. ¡Usa el poder de Roca para [/color]destruir obstáculos y abrir caminos que antes eran inaccesibles!",
+     "img": "res://assets/historia/tutorial/GeoTutorial-1.png"
+    },
+    {
+     "txt": "Durante tu aventura, es muy posible que te cruces con cristales de anivita. Si los rompes usando poder de Roca, ¡recibirás materiales raros!",
+     "img": "res://assets/historia/tutorial/GeoTutorial-2.png"
+    }
+   ]
+  },
+  "Interactibles": {
+   "titulo": "Interacción",
+   "paginas": [
+    {
+     "txt": "El mundo de LumenTale está repleto de [color=#ec691d]pequeños detalles con sus propias interacciones[/color]. Con muchos podrás interactuar con tan solo [color=#ec691d]lanzar el Holoken[/color], ¡así que tú prueba!",
+     "img": "res://assets/historia/tutorial/Interactibles-1.png"
+    }
+   ]
+  },
+  "LMD_Tutorial": {
+   "titulo": "El Dispositivo de Gestión Lumen (DGL)",
+   "paginas": [
+    {
+     "txt": "El [color=#ffd36b]Dispositivo de Gestión Lumen, o DGL, es de vital importancia para cualquier Lumen, ya sea de Logos o de Mythos. De hecho, el Dispositivo de Gestión Lumen [/color]permite la comunicación entre varios Lumen y escuadrones, y, además, comparte información sobre los Animon gracias a la AniWiki. Puedes usar  para abrir el menú del DGL.",
+     "img": "res://assets/historia/tutorial/LMD-1.png"
+    },
+    {
+     "txt": "La AniWiki es la base de datos que recoge información sobre los Animon. Cada escuadrón intenta añadir todos los detalles que sepa.\n\nEl DGL también permite a los Lumen realizar distintas funciones, como [color=#ffd36b]gestionar su escuadrón, revisar su [/color]álbum de cartas y usar las funciones en línea.",
+     "img": "res://assets/historia/tutorial/LMD-2.png"
+    },
+    {
+     "txt": "El DGL también permite a los Lumen realizar distintas funciones, como [color=#ffd36b]gestionar su escuadrón, revisar su [/color]álbum de cartas y usar las funciones en línea.",
+     "img": "res://assets/historia/tutorial/LMD-4.png"
+    }
+   ]
+  },
+  "CampsTutorial": {
+   "titulo": "Campamentos Lumen",
+   "paginas": [
+    {
+     "txt": "En Talea existen varios campamentos Lumen, con varios Lumen asignados para controlar y proteger la zona que los rodea.",
+     "img": "res://assets/historia/tutorial/Camps-1.png"
+    },
+    {
+     "txt": "El escuadrón que haya conquistado el campamento despliega a sus Lumen para controlar la zona de manera más eficiente.",
+     "img": "res://assets/historia/tutorial/Camps-2.png"
+    },
+    {
+     "txt": "Si conquistan un campamento Lumen, recibirás [color=#ffd36b]beneficios temporales, así como acceso a las tiendas exclusivas que hay cerca. Además, es posible que la gente de los pueblos y ciudades cercanas te dé [/color]tareas que completar.",
+     "img": "res://assets/historia/tutorial/Camps-3.png"
+    },
+    {
+     "txt": "Sin embargo, si te alejas de la zona, otros escuadrones Lumen podrán conquistar el campamento.",
+     "img": "res://assets/historia/tutorial/Camps-4.png"
+    }
+   ]
+  }
+ },
+ "intro": {
+  "Intro_Paper_BG": "res://assets/historia/intro/Intro_Paper_BG.png",
+  "Intro_Env_Back": "res://assets/historia/intro/Intro_Env_Back.png",
+  "Intro_Env_Fountain": "res://assets/historia/intro/Intro_Env_Fountain.png",
+  "Intro_Clouds": "res://assets/historia/intro/Intro_Clouds.png",
+  "Intro_Scene_1": "res://assets/historia/intro/Intro_Scene_1.png",
+  "Intro_Scene_2": "res://assets/historia/intro/Intro_Scene_2.png",
+  "Intro_Scene_3": "res://assets/historia/intro/Intro_Scene_3.png",
+  "Intro_Scene_4": "res://assets/historia/intro/Intro_Scene_4.png",
+  "Intro_Scene_6": "res://assets/historia/intro/Intro_Scene_6.png"
+ },
+ "finales": {
+  "Game_Ending_Good": "res://assets/historia/final/Game_Ending_Good.png",
+  "Game_Ending_Neutral": "res://assets/historia/final/Game_Ending_Neutral.png",
+  "Game_Ending_Neutral_wKapan": "res://assets/historia/final/Game_Ending_Neutral_wKapan.png"
+ },
+ "ui": {
+  "caja": "res://assets/historia/ui/BG.png",
+  "nombre": "res://assets/historia/ui/NameField.png",
+  "mug_fondo": "res://assets/historia/ui/Dialogue_mugshot_Background.png",
+  "mug_interior": "res://assets/historia/ui/Dialogue_mugshot_interior.png",
+  "mision": "res://assets/historia/ui/Main_quest_Icon.png"
+ }
+}

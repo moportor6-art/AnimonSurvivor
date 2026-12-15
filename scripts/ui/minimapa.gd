@@ -82,6 +82,14 @@ func _draw() -> void:
 			var q := c + _a_mini(f["pos"], centro)
 			if q.distance_to(c) < r - 8:
 				draw_texture_rect(_t_fuente, Rect2(q - Vector2(8, 8), Vector2(16, 16)), false, Color(0.5, 0.9, 1.0))
+	# 0.15: campamento de escuadrón (rombo naranja; en el borde si está lejos)
+	if mapa != null and mapa.campamento != Vector2.INF:
+		var qc := _a_mini(mapa.campamento, centro)
+		if qc.length() > r - 10:
+			qc = qc.normalized() * (r - 10)
+		qc += c
+		draw_colored_polygon(PackedVector2Array([qc + Vector2(0, -7), qc + Vector2(7, 0), qc + Vector2(0, 7), qc + Vector2(-7, 0)]), Color(1, 0.55, 0.1))
+		draw_polyline(PackedVector2Array([qc + Vector2(0, -7), qc + Vector2(7, 0), qc + Vector2(0, 7), qc + Vector2(-7, 0), qc + Vector2(0, -7)]), Color.WHITE, 1.5)
 	# cofres y élites
 	if loot != null:
 		for p in loot.activos:
