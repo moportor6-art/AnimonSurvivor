@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 1.1.3 — Barrio rústico y distrito comercial de Magnolia (llega como parche)
+- **Dos mapas más de Magnolia**: **barrio rústico** (calles de ladrillo y patios) y **distrito comercial** (calle pentagonal alrededor del lago, con puentes y la plaza central). Se desbloquean en cadena: periferia → rústico → comercial (5 min en cada uno). Nivel de enemigos +5. Con ellos Magnolia tiene **4 mapas jugables**.
+- Arreglo del horneado: `zona.py` acepta `ALTO_MIN` para ignorar muros que quedan bajo el suelo (cuencas del lago y cimientos). Antes bloqueaban casi todo el distrito comercial (1 % transitable); ahora es el 28 %.
+- Limitaciones: igual que los demás mapas de Magnolia (2D, sin vegetación instanciada ni agua; parterres blancos). El distrito comercial es sobre todo calle y puentes (el lago no se pisa); en el rústico los interiores de los edificios grandes quedan cerrados.
+### Pendiente de Magnolia
+- Vista 3D, zona AARI y estadio (interiores y pisos), Club Lumen, misiones secundarias y logros de la región.
+
 ## 1.1.2 — Barrio periférico de Magnolia y Lumen de la región (llega como parche)
 - **Segundo mapa de Magnolia: barrio periférico** (`Magnolia_Periferia_Map`): calles, plaza de la fuente, pista de arena, casas y estanques, horneado del cliente con sus colisiones. Se desbloquea tras 5 minutos en la plaza de Magnolia. Nivel de enemigos +4.
 - **Lumen de la región**: en los mapas de Magnolia aparecen los **Lumen rivales de Magnolia** (equipos originales, ahora con más Animon propios: 155 puestos cubiertos, antes 121) y el **campamento del escuadrón Magnolia**. La tienda de la capital y el beneficio del campamento ya funcionaban en estos mapas.

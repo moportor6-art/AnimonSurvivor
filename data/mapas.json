@@ -330,6 +330,128 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia3",
+   "nombre": "Magnolia",
+   "sub": "Barrio rústico",
+   "carpeta": "res://assets/mapas/magnolia3/",
+   "pin": [
+    0.42,
+    0.56
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear",
+    "rain",
+    "heavy_rain",
+    "fog",
+    "harsh_sun",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {
+    "mapa": "magnolia2",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 2,
+   "nivel_extra": 5,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia4",
+   "nombre": "Magnolia",
+   "sub": "Distrito comercial",
+   "carpeta": "res://assets/mapas/magnolia4/",
+   "pin": [
+    0.55,
+    0.62
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear",
+    "rain",
+    "heavy_rain",
+    "fog",
+    "harsh_sun",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {
+    "mapa": "magnolia3",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 2,
+   "nivel_extra": 5,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
   }
  ],
  "dificultades": [

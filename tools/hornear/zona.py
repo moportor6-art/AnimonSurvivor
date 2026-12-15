@@ -24,7 +24,7 @@ if len(ct):
     a3 = ct[:, 0:3]; b3 = ct[:, 3:6]; c3 = ct[:, 6:9]
     nrm = np.cross(b3 - a3, c3 - a3); nrm /= (np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-9)
     ymin = np.minimum(np.minimum(a3[:, 1], b3[:, 1]), c3[:, 1]); ymax = np.maximum(np.maximum(a3[:, 1], b3[:, 1]), c3[:, 1])
-    v = ct[(np.abs(nrm[:, 1]) < 0.6) & (ymax - ymin > 0.3)]
+    v = ct[(np.abs(nrm[:, 1]) < 0.6) & (ymax - ymin > 0.3) & (ymax > nivel + float(os.environ.get("ALTO_MIN", "-1e9")))]   # 1.1.3: ALTO_MIN ignora muros bajo el suelo (cuencas, cimientos)
     img = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(img)
     for t in v:
         pts = [((t[0] - x0) / CEL, (t[2] - z0) / CEL), ((t[3] - x0) / CEL, (t[5] - z0) / CEL), ((t[6] - x0) / CEL, (t[8] - z0) / CEL)]
