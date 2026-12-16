@@ -422,6 +422,15 @@
    "contador": "historia_capitulo",
    "objetivo": 2,
    "rareza": 2
+  },
+  {
+   "id": "HISTORIA_3",
+   "nombre": "Brisa de Costa Linda",
+   "desc": "Completa el capítulo 3 de la historia.",
+   "nota": "1.2",
+   "contador": "historia_capitulo",
+   "objetivo": 3,
+   "rareza": 2
   }
  ]
 }

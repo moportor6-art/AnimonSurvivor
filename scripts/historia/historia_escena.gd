@@ -54,7 +54,8 @@ func _correr() -> void:
 	Meta.maximo("historia_capitulo", cap)
 	Meta.guardar()
 	if Historia.hay_siguiente():
-		var opc: int = await _preguntar("Fin del capítulo 1: Pueblo Iris.\nTrey parte con Julia hacia Magnolia.", ["Seguir con el capítulo 2: Magnolia", "Volver al menú"])
+		var sig: int = cap + 1
+		var opc: int = await _preguntar("Fin del capítulo %d: %s." % [cap, Historia.nombre_capitulo()], ["Seguir con el capítulo %d: %s" % [sig, Historia.nombre_capitulo(sig)], "Volver al menú"])
 		Historia.avanzar_capitulo()
 		if opc == 0:
 			get_tree().reload_current_scene()

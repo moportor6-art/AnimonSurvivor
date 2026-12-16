@@ -1,5 +1,14 @@
 # Changelog de Animon Survivor
 
+## 1.2 — Capítulo 3: Costa Linda (llega como parche)
+- **Capítulo 3 completo**: 21 escenas originales (`CL_Main_*`) con diálogos, cinemáticas, música y retratos: llegada a la ciudad, Nipo, el atardecer, el caos en la ciudad, el barco, el jefe Blumester, la mañana, el partido y el después.
+- Al terminar Magnolia, el juego ofrece seguir con el capítulo 3 (antes decía «continuará»). El menú muestra «Cap. 3 Costa Linda».
+- **Mapa nuevo «Costa Linda · Paseo marítimo»**, horneado del original: plazas, paseos y casas del casco urbano. Se desbloquea tras el distrito comercial de Magnolia. Tienda, campamento y rivales Lumen de Costa Linda (Iena).
+- Los combates del capítulo (4 salvajes, Blumester, rivales del torneo y Nipo) se juegan como partidas survivor en ese mapa.
+- Logro «Brisa de Costa Linda» (completar el capítulo 3).
+- Prueba nueva: `tools/pruebas/costalinda_prueba.gd`.
+- Limitaciones: el minijuego del escondite y el combate de Lumen de la escena 3.3 se saltan en el recorrido automático; interiores y puerto sin mapa propio (usan el fondo genérico); sin vista 3D en Costa Linda.
+
 ## 1.1.6 — Misiones y logro de Magnolia (llega como parche)
 - **28 misiones nuevas**: 4 por cada uno de los 7 mapas de Magnolia (capturas, derrotados, nivel de Lumen y jefes), con recompensa creciente.
 - **Logro «Bienvenido a Magnolia»**: completa el capítulo 2 de la historia.

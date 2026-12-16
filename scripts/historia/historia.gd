@@ -20,7 +20,7 @@ static func estado() -> Dictionary:
 	return Meta.datos["historia"]
 
 ## 1.1: la historia tiene capítulos. 1 = Pueblo Iris (datos["pasos"]), 2 = Magnolia (datos["cap2"]["pasos"]).
-const CAPITULOS := {1: "Pueblo Iris", 2: "Magnolia"}
+const CAPITULOS := {1: "Pueblo Iris", 2: "Magnolia", 3: "Costa Linda"}
 
 static func capitulo() -> int:
 	return int(estado().get("capitulo", 1))
@@ -30,8 +30,8 @@ static func nombre_capitulo(n := 0) -> String:
 
 static func pasos_de(n: int) -> Array:
 	_asegurar()
-	if n == 2 and datos.has("cap2"):
-		return datos["cap2"]["pasos"]
+	if n >= 2 and datos.has("cap%d" % n):
+		return datos["cap%d" % n]["pasos"]
 	return datos["pasos"]
 
 static func pasos() -> Array:
@@ -39,7 +39,7 @@ static func pasos() -> Array:
 
 static func hay_siguiente() -> bool:
 	_asegurar()
-	return capitulo() == 1 and datos.has("cap2")
+	return datos.has("cap%d" % (capitulo() + 1))
 
 ## Pasa al capítulo siguiente (las variables de la historia se conservan, como en el original)
 static func avanzar_capitulo() -> void:
@@ -90,6 +90,11 @@ static func fondo(paso_id: String, lugar := "") -> String:
 			if paso_id.contains(k) or l.contains(k):
 				return "res://assets/historia/fondo/interior.jpg"
 		return "res://assets/historia/fondo/pueblo.jpg"
+	if paso_id.begins_with("cl_main"):   # Costa Linda: puerto y ciudad costera; interiores por nombre
+		for k in ["club", "casa", "ristorante", "grotta", "caserma", "ship", "nave"]:
+			if paso_id.contains(k) or l.contains(k):
+				return "res://assets/historia/fondo/interior.jpg"
+		return "res://assets/historia/fondo/pueblo.jpg"
 	if l.contains("kapan") or l.contains("lab"):
 		return "res://assets/historia/fondo/interior.jpg"
 	if l.contains("borgo") or l.contains("iride"):
@@ -104,6 +109,8 @@ static func fondo(paso_id: String, lugar := "") -> String:
 static func mapa_combate(paso_id: String) -> String:
 	if paso_id.begins_with("mg_main"):
 		return "magnolia1"
+	if paso_id.begins_with("cl_main"):
+		return "costalinda1"
 	if paso_id.contains("_bid"):
 		return "ruta5"
 	return "ruta1"

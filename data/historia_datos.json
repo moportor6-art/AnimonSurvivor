@@ -73,7 +73,44 @@
    "mg_main_27_vsblanco2"
   ]
  },
+ "cap3": {
+  "nombre": "Costa Linda",
+  "pasos": [
+   "cl_main_1_enteringcity",
+   "cl_main_2_meetnipo",
+   "cl_main_3_auto",
+   "cl_main_3_1_minigame",
+   "cl_main_3_2_hideandseek",
+   "cl_main_3_3_lumenbattle",
+   "cl_main_4_sunset",
+   "cl_main_5_chaosincity",
+   "cl_main_5_fight1",
+   "cl_main_5_fight2",
+   "cl_main_5_fight3",
+   "cl_main_5_fight4",
+   "cl_main_5_iena",
+   "cl_main_6a_nipoatpier",
+   "cl_main_6b_onship",
+   "cl_main_7_afterbossbattle",
+   "cl_main_8_morning",
+   "cl_main_9a_nipo",
+   "cl_main_9b_match",
+   "cl_main_9c_postmatch1",
+   "cl_main_10_postmatch"
+  ]
+ },
  "misiones": {
+  "CL_MAIN": {
+   "nombre": "Ciudad del Sol",
+   "desc": "Costa Linda, la región bendecido por el sol y con las playas más bellas de Talea, antaño fue el hogar del escuadrón más fuerte de Mythos. Aunque ya no conserva ese título, ¡no deberías subestimar al escuadrón actual!",
+   "dinero": 5000,
+   "objetivos": {
+    "CL_MAIN_MISC": "Duerme en el Club Lumen",
+    "TORNEO": "¡Atrapa al ladrón!",
+    "NASCONDINO": "¡Atrapa al ladrón!",
+    "COCCOBELLO": "¡Atrapa al ladrón!"
+   }
+  },
   "FatefulEncounter": {
    "nombre": "Encuentro letal",
    "desc": "Tras derrotar a Iotamor, un sonoro estruendo retumbó desde Pueblo Iris al bosque. Al darse cuenta de que algo no iba bien, Trey, Ales y Max salen corriendo a averiguar qué ocurre.",
