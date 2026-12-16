@@ -1,13 +1,13 @@
 {
- "version": "1.1.5",
+ "version": "1.1.6",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "1.1.5: Club Lumen, Estadio y AARI",
+ "notas": "1.1.6: misiones de Magnolia",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.5.pck",
-  "tam": 339632928,
-  "sha256": "576c3aadfe8530e54f759e0a2cce19d5293f0b0480812e569641f3ae89688156"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.6.pck",
+  "tam": 339640192,
+  "sha256": "d53e6aa57819a0995973bc98801f5cd3cdfe62a32c9fcb0152e2d1a1c61d09a2"
  },
  "apk": {
   "version": "0.12",
