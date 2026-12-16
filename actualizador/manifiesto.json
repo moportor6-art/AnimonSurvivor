@@ -1,13 +1,13 @@
 {
- "version": "1.6.1",
+ "version": "1.7",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Zonas exteriores de Paradine",
+ "notas": "Capítulo 6 Speranova + mapa exterior",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.6.1.pck",
-  "tam": 588683168,
-  "sha256": "f83c3581b4a700282af9c78335d14925df39cbd9e54165a16d59fe957f32f8bf"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.7.pck",
+  "tam": 664897520,
+  "sha256": "1196b24cc6e34f5322b1ff64e710248a59494668b57a834b1292dad830e8364f"
  },
  "apk": {
   "version": "0.12",
