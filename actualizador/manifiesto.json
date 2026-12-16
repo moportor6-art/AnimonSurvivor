@@ -1,13 +1,13 @@
 {
- "version": "1.12",
+ "version": "1.13",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Historia integrada en el Survivor + rocas 3D",
+ "notas": "Cinemáticas al entrar a cada nivel",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.12.pck",
-  "tam": 872323552,
-  "sha256": "eecbd37e8347dba8f5909846ce962ae749d3abda1257703743f4c4f629be29bf"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.13.pck",
+  "tam": 872325888,
+  "sha256": "f4872a0aabad25c3a56e70f04d0fbb5af9a15dedc3b6df9bf6f21509cb722cce"
  },
  "apk": {
   "version": "0.12",
