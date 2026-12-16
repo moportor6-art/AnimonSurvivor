@@ -1,13 +1,13 @@
 {
- "version": "1.4.1",
+ "version": "1.5",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Agua original en Mirasilva",
+ "notas": "Fondos de cinemáticas desde los mapas reales",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.4.1.pck",
-  "tam": 485216640,
-  "sha256": "08820c694e7c3245ba97e588879fcb69a218cca9f8aaf025ed66463921ff3caf"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.5.pck",
+  "tam": 494188000,
+  "sha256": "dc871f1aec2ac10b634c5b5bd1c80352f8511782757101f1a5e4cde250bb56f4"
  },
  "apk": {
   "version": "0.12",
