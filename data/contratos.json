@@ -544,6 +544,144 @@
     "cantidad": 3,
     "dinero": 320
    }
+  ],
+  "costalinda1": [
+   {
+    "id": "cl1_capturas",
+    "nombre": "Reclutamiento costero",
+    "desc": "Captura 9 Animon en una partida en Paseo marítimo.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 180
+   },
+   {
+    "id": "cl1_derrotados",
+    "nombre": "Marea de enemigos",
+    "desc": "Derrota 1000 Animon en una partida en Paseo marítimo.",
+    "tipo": "derrotados",
+    "cantidad": 1000,
+    "dinero": 180
+   },
+   {
+    "id": "cl1_nivel",
+    "nombre": "Lumen de la costa",
+    "desc": "Llega al nivel 23 de Lumen en una partida en Paseo marítimo.",
+    "tipo": "nivel",
+    "cantidad": 23,
+    "dinero": 180
+   },
+   {
+    "id": "cl1_sobrevivir",
+    "nombre": "Resistir la marea",
+    "desc": "Sobrevive 10 minutos en Paseo marítimo.",
+    "tipo": "sobrevivir",
+    "cantidad": 10,
+    "estrellas": 0,
+    "dinero": 200
+   }
+  ],
+  "costalinda2": [
+   {
+    "id": "cl2_capturas",
+    "nombre": "Reclutamiento costero",
+    "desc": "Captura 9 Animon en una partida en Barco de Blumester.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 200
+   },
+   {
+    "id": "cl2_derrotados",
+    "nombre": "Marea de enemigos",
+    "desc": "Derrota 1100 Animon en una partida en Barco de Blumester.",
+    "tipo": "derrotados",
+    "cantidad": 1100,
+    "dinero": 200
+   },
+   {
+    "id": "cl2_nivel",
+    "nombre": "Lumen de la costa",
+    "desc": "Llega al nivel 24 de Lumen en una partida en Barco de Blumester.",
+    "tipo": "nivel",
+    "cantidad": 24,
+    "dinero": 200
+   },
+   {
+    "id": "cl2_jefe",
+    "nombre": "Capitán de la costa",
+    "desc": "Derrota a 1 jefe en una partida en Barco de Blumester.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 240
+   }
+  ],
+  "costalinda3": [
+   {
+    "id": "cl3_capturas",
+    "nombre": "Reclutamiento costero",
+    "desc": "Captura 10 Animon en una partida en Club Lumen.",
+    "tipo": "capturas",
+    "cantidad": 10,
+    "dinero": 220
+   },
+   {
+    "id": "cl3_derrotados",
+    "nombre": "Marea de enemigos",
+    "desc": "Derrota 1200 Animon en una partida en Club Lumen.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "cl3_nivel",
+    "nombre": "Lumen de la costa",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Club Lumen.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 220
+   },
+   {
+    "id": "cl3_sobrevivir",
+    "nombre": "Resistir la marea",
+    "desc": "Sobrevive 10 minutos en Club Lumen.",
+    "tipo": "sobrevivir",
+    "cantidad": 10,
+    "estrellas": 0,
+    "dinero": 200
+   }
+  ],
+  "costalinda4": [
+   {
+    "id": "cl4_capturas",
+    "nombre": "Reclutamiento costero",
+    "desc": "Captura 10 Animon en una partida en Gruta Carmesí.",
+    "tipo": "capturas",
+    "cantidad": 10,
+    "dinero": 240
+   },
+   {
+    "id": "cl4_derrotados",
+    "nombre": "Marea de enemigos",
+    "desc": "Derrota 1300 Animon en una partida en Gruta Carmesí.",
+    "tipo": "derrotados",
+    "cantidad": 1300,
+    "dinero": 240
+   },
+   {
+    "id": "cl4_nivel",
+    "nombre": "Lumen de la costa",
+    "desc": "Llega al nivel 26 de Lumen en una partida en Gruta Carmesí.",
+    "tipo": "nivel",
+    "cantidad": 26,
+    "dinero": 240
+   },
+   {
+    "id": "cl4_jefe",
+    "nombre": "Capitán de la costa",
+    "desc": "Derrota a 1 jefe en una partida en Gruta Carmesí.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 240
+   }
   ]
  },
  "desafios": [

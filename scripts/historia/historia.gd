@@ -109,6 +109,8 @@ static func fondo(paso_id: String, lugar := "") -> String:
 static func mapa_combate(paso_id: String) -> String:
 	if paso_id.begins_with("mg_main"):
 		return "magnolia1"
+	if paso_id.begins_with("cl_main_6b"):   # a bordo del barco de Blumester
+		return "costalinda2"
 	if paso_id.begins_with("cl_main"):
 		return "costalinda1"
 	if paso_id.contains("_bid"):

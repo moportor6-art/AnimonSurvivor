@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 1.2.1 — Costa Linda ampliada (llega como parche)
+- **Vista 3D** del Paseo marítimo (fachadas, tejados y palmeras de lado).
+- **3 mapas nuevos**, horneados de los originales: **Barco de Blumester** (cubierta del barco; ahí se juega el combate del jefe en la escena 6b), **Club Lumen de Costa Linda** y **Gruta Carmesí** (cueva con lago central y anillo de roca). Se desbloquean en cadena tras el Paseo marítimo.
+- **13 misiones nuevas** de Costa Linda (capturas, derrotados, nivel, jefe o supervivencia según el mapa) y logro «Campeón de la costa» (25 Lumen rivales).
+- Los interiores no tienen clima ni día/noche.
+- Limitaciones: el cuartel Lumen no se pudo hornear (la malla original es solo un tejado) y el mapa del combate de Nipo es un acantilado sin interés, así que ese combate se juega en el Paseo marítimo; sin vista 3D en los tres mapas nuevos.
+
 ## 1.2 — Capítulo 3: Costa Linda (llega como parche)
 - **Capítulo 3 completo**: 21 escenas originales (`CL_Main_*`) con diálogos, cinemáticas, música y retratos: llegada a la ciudad, Nipo, el atardecer, el caos en la ciudad, el barco, el jefe Blumester, la mañana, el partido y el después.
 - Al terminar Magnolia, el juego ofrece seguir con el capítulo 3 (antes decía «continuará»). El menú muestra «Cap. 3 Costa Linda».

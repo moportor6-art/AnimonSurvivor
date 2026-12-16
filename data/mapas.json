@@ -663,6 +663,162 @@
    "campamento": "P09",
    "lumen_region": "costalinda",
    "lumen_camp": "Costa Linda"
+  },
+  {
+   "id": "costalinda2",
+   "nombre": "Costa Linda",
+   "sub": "Barco de Blumester",
+   "carpeta": "res://assets/mapas/costalinda2/",
+   "pin": [
+    0.4,
+    0.8
+   ],
+   "especies": [
+    "puffella",
+    "cocopa",
+    "mimiral",
+    "canabble",
+    "lobstrike",
+    "tamboad",
+    "nanafin",
+    "obsidedge",
+    "impetoad",
+    "klawller",
+    "foiequack",
+    "papaco",
+    "smellwing",
+    "konbian",
+    "luxecko",
+    "rainagon",
+    "toypette",
+    "patround",
+    "silverus",
+    "lopyuna",
+    "therapix",
+    "birchette",
+    "dionybble",
+    "skeletape"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "costalinda1",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 4,
+   "nivel_extra": 8,
+   "pv_mult": 1.0,
+   "tienda": "costalinda",
+   "campamento": "P09",
+   "lumen_region": "costalinda",
+   "lumen_camp": "Costa Linda"
+  },
+  {
+   "id": "costalinda3",
+   "nombre": "Costa Linda",
+   "sub": "Club Lumen",
+   "carpeta": "res://assets/mapas/costalinda3/",
+   "pin": [
+    0.58,
+    0.78
+   ],
+   "especies": [
+    "puffella",
+    "cocopa",
+    "mimiral",
+    "canabble",
+    "lobstrike",
+    "tamboad",
+    "nanafin",
+    "obsidedge",
+    "impetoad",
+    "klawller",
+    "foiequack",
+    "papaco",
+    "smellwing",
+    "konbian",
+    "luxecko",
+    "rainagon",
+    "toypette",
+    "patround",
+    "silverus",
+    "lopyuna",
+    "therapix",
+    "birchette",
+    "dionybble",
+    "skeletape"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "costalinda2",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 3,
+   "nivel_extra": 8,
+   "pv_mult": 1.0,
+   "tienda": "costalinda",
+   "campamento": "P09",
+   "lumen_region": "costalinda",
+   "lumen_camp": "Costa Linda"
+  },
+  {
+   "id": "costalinda4",
+   "nombre": "Costa Linda",
+   "sub": "Gruta Carmesí",
+   "carpeta": "res://assets/mapas/costalinda4/",
+   "pin": [
+    0.3,
+    0.74
+   ],
+   "especies": [
+    "puffella",
+    "cocopa",
+    "mimiral",
+    "canabble",
+    "lobstrike",
+    "tamboad",
+    "nanafin",
+    "obsidedge",
+    "impetoad",
+    "klawller",
+    "foiequack",
+    "papaco",
+    "smellwing",
+    "konbian",
+    "luxecko",
+    "rainagon",
+    "toypette",
+    "patround",
+    "silverus",
+    "lopyuna",
+    "therapix",
+    "birchette",
+    "dionybble",
+    "skeletape"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "costalinda3",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 4,
+   "nivel_extra": 9,
+   "pv_mult": 1.0,
+   "tienda": "costalinda",
+   "campamento": "P09",
+   "lumen_region": "costalinda",
+   "lumen_camp": "Costa Linda"
   }
  ],
  "dificultades": [

@@ -431,6 +431,15 @@
    "contador": "historia_capitulo",
    "objetivo": 3,
    "rareza": 2
+  },
+  {
+   "id": "LUMEN_25",
+   "nombre": "Campeón de la costa",
+   "desc": "Vence a 25 Lumen rivales.",
+   "nota": "1.2.1",
+   "contador": "lumen_vencidos",
+   "objetivo": 25,
+   "rareza": 2
   }
  ]
 }

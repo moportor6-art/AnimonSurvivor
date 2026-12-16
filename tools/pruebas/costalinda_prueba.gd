@@ -81,7 +81,7 @@ func _process(_d):
 		fin = true
 		check("se juegan los %d combates de la historia como partidas" % combates.size(), combates.size() >= 9 and combates.all(func(x): return x["ok"]))
 		print(combates.map(func(x): return x["jefe"]))
-		check("los combates de Costa Linda se juegan en su mapa", combates.all(func(x): return x["mapa"] == "costalinda1"))
+		check("los combates de Costa Linda se juegan en su mapa", combates.all(func(x): return str(x["mapa"]).begins_with("costalinda")))
 		check("jefe Blumester original", combates.any(func(x): return x["jefe"] == "blumester"))
 		check("el capítulo 3 llega al final", H.capitulo_completo())
 		var fallas = ok.values().count(false)
