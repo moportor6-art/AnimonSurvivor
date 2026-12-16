@@ -1,5 +1,9 @@
 # Changelog de Animon Survivor
 
+## 1.4.1 — Agua original de Mirasilva (llega como parche)
+- Agua animada (ondas, destellos, espuma) en los **canales y cascadas del Jardín del árbol**, marcada con la geometría de agua original y no por color.
+- Herramienta nueva `tools/hornear/agua_original.py`. Magnolia y Costa Linda no la usan: sus fuentes ya son objetos animados y el mar queda fuera del mapa.
+
 ## 1.4 — Fidelidad de los exteriores (llega como parche)
 - **Suelo original en las ciudades**: las zonas que salían blancas eran el `Terrain` original, que el exportador omitía. Ahora se hornea con su pasto verde y su roca. Re-horneados: Magnolia (4 mapas), Costa Linda Paseo marítimo y Jardín del árbol de Mirasilva.
 - Zona transitable recalculada desde el punto de inicio (antes podía elegir un parque suelto): calles y plazas conectadas.
