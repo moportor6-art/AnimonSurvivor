@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 1.5 — Cinemáticas en sus lugares reales (llega como parche)
+- Los fondos de las escenas de historia ya no son imágenes genéricas: son **capturas de los mapas horneados** del lugar donde ocurre cada escena (ciudad de Magnolia, Club, Estadio, AARI, Paseo marítimo y barco de Costa Linda, Club, Gruta Carmesí, Jardín del árbol, Castillo de Baza, Club de Mirasilva).
+- Herramienta nueva `tools/historia/fondo_mapa.gd` para regenerarlas (sin HUD, sin jugador ni enemigos).
+- Exportador: sustituye el cubo integrado de Unity que faltaba en los archivos; lista los materiales omitidos.
+- Cuartel de Magnolia: investigado, sigue sin hornear (franjas de suelo sin identificar).
+- Siguen con fondo genérico: casas, laboratorio, grutas de Mirasilva y cuarteles.
+
 ## 1.4.1 — Agua original de Mirasilva (llega como parche)
 - Agua animada (ondas, destellos, espuma) en los **canales y cascadas del Jardín del árbol**, marcada con la geometría de agua original y no por color.
 - Herramienta nueva `tools/hornear/agua_original.py`. Magnolia y Costa Linda no la usan: sus fuentes ya son objetos animados y el mar queda fuera del mapa.

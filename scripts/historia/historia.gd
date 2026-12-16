@@ -84,22 +84,40 @@ static func fondo(paso_id: String, lugar := "") -> String:
 		return "res://assets/historia/fondo/cielo.jpg"
 	if l.contains("bosco") or l.contains("percorso"):
 		return "res://assets/historia/fondo/bosque.jpg"
-	if paso_id.begins_with("mg_main"):   # Magnolia: ciudad (el edificio AARI, el club y el estadio son interiores)
-		var interior := ["aari", "club", "stadium", "ander", "memories", "trey1", "blanco", "lab"]
-		for k in interior:
-			if paso_id.contains(k) or l.contains(k):
+	# 1.5: el fondo es una captura del mapa horneado del lugar real (tools/historia/fondo_mapa.gd)
+	var dir := "res://assets/historia/fondo/mapa_%s.jpg"
+	var clave := paso_id + " " + l
+	if paso_id.begins_with("mg_main"):   # Magnolia
+		if clave.contains("aari"):
+			return dir % "magnolia7"
+		if clave.contains("stadium"):
+			return dir % "magnolia6"
+		if clave.contains("club"):
+			return dir % "magnolia5"
+		for k in ["ander", "memories", "trey1", "blanco", "lab"]:
+			if clave.contains(k):
 				return "res://assets/historia/fondo/interior.jpg"
-		return "res://assets/historia/fondo/pueblo.jpg"
-	if paso_id.begins_with("ms_main"):   # Mirasilva: ciudad; gruta, castillo y club son interiores
-		for k in ["grotto", "grotta", "fightbaza", "club", "castle", "casa", "gym"]:
-			if paso_id.contains(k) or l.contains(k):
+		return dir % "magnolia1"
+	if paso_id.begins_with("ms_main"):   # Mirasilva
+		if clave.contains("fightbaza") or clave.contains("castle"):
+			return dir % "mirasilva3"
+		if clave.contains("club"):
+			return dir % "mirasilva4"
+		for k in ["grotto", "grotta", "casa", "gym"]:
+			if clave.contains(k):
 				return "res://assets/historia/fondo/interior.jpg"
-		return "res://assets/historia/fondo/pueblo.jpg"
-	if paso_id.begins_with("cl_main"):   # Costa Linda: puerto y ciudad costera; interiores por nombre
-		for k in ["club", "casa", "ristorante", "grotta", "caserma", "ship", "nave"]:
-			if paso_id.contains(k) or l.contains(k):
+		return dir % "mirasilva1"
+	if paso_id.begins_with("cl_main"):   # Costa Linda
+		if clave.contains("ship") or clave.contains("nave"):
+			return dir % "costalinda2"
+		if clave.contains("club"):
+			return dir % "costalinda3"
+		if clave.contains("grotta"):
+			return dir % "costalinda4"
+		for k in ["casa", "ristorante", "caserma"]:
+			if clave.contains(k):
 				return "res://assets/historia/fondo/interior.jpg"
-		return "res://assets/historia/fondo/pueblo.jpg"
+		return dir % "costalinda1"
 	if l.contains("kapan") or l.contains("lab"):
 		return "res://assets/historia/fondo/interior.jpg"
 	if l.contains("borgo") or l.contains("iride"):

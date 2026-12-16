@@ -53,6 +53,7 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **1.2** ✅ | **Capítulo Costa Linda**: 21 escenas (`CL_Main_*`) y mapa Paseo marítimo. | |
 | **1.2.1** ✅ | **Costa Linda ampliada**: vista 3D, barco de Blumester, club Lumen, Gruta Carmesí, misiones y logro. (Cuartel y mapa de Nipo descartados: sin geometría útil.) | |
 | **1.3** ✅ | **Capítulo Mirasilva**: 14 escenas principales (`MS_Main_*`), 4 mapas, 14 Animon nuevos, misiones y logro. | |
+| **1.5** ✅ | **Cinemáticas en sus lugares**: fondos de escena tomados de los mapas reales. | |
 | **1.4** ✅ | **Fidelidad de exteriores**: suelo original (Terrain) en Magnolia, Costa Linda y Mirasilva. | |
 | **1.3.2** ✅ | **Afinado de mapas existentes**: 3D en todos los interiores, AARI por pisos y exterior. | |
 | **1.3.1** ✅ | **Mirasilva ampliada**: vista 3D, pisos 1 y 2 del castillo de Baza y misiones. | |
