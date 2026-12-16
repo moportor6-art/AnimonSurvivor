@@ -1,13 +1,13 @@
 {
- "version": "1.5",
+ "version": "1.6",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Fondos de cinemáticas desde los mapas reales",
+ "notas": "Capítulo 5 Paradine; mapa de Talea ordenado",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.5.pck",
-  "tam": 494188000,
-  "sha256": "dc871f1aec2ac10b634c5b5bd1c80352f8511782757101f1a5e4cde250bb56f4"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.6.pck",
+  "tam": 534425696,
+  "sha256": "1b15ebb316c89fdab9c2fbaf497d3e85e7d01e6892b139f1d0dc8e687295b8a3"
  },
  "apk": {
   "version": "0.12",
