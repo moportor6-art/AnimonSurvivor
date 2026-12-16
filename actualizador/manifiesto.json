@@ -1,13 +1,13 @@
 {
- "version": "1.3",
+ "version": "1.3.1",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "1.3: capítulo 4 Mirasilva",
+ "notas": "1.3.1: Mirasilva ampliada",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.3.pck",
-  "tam": 407802160,
-  "sha256": "9a5a3da162525b094d20e4cd5bd903e53383c156ccee847a76722e65c54f73fa"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.3.1.pck",
+  "tam": 418338080,
+  "sha256": "fbdcc281429ea2d8fd9f69215d0c0871faa22894be649e4efe5f7ecefcec7d19"
  },
  "apk": {
   "version": "0.12",
