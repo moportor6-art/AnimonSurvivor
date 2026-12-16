@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 1.6 — Capítulo 5: Paradine y mapa de Talea ordenado (llega como parche)
+- **Capítulo 5 (Paradine)**: 17 escenas originales en orden (llegada, recorridos, club, partido 1, cuartel, rescates, Corazón del Edén, partido 2), con sus 7 combates como partidas survivor. Sin Animon nuevos que crear.
+- **Mapa nuevo: Paradine · Zona central** (ciudad circular subterránea, 3D, vegetación y suelo original) con 4 misiones. El mundo se juega en él y sus escenas usan su captura como fondo.
+- **Mapa de Talea ordenado**: un solo pin por lugar y en su sitio real del mapa (Magnolia, Costa Linda, Mirasilva, Paradine). Al elegir un lugar salen botones con sus mapas. Se acabaron los pines y etiquetas amontonados.
+- Exportador: ignora los rayos de luz (`GodRays`), que salían como rombos blancos.
+- Sigue pendiente: otras zonas de Paradine (agrícola, residencial, industrial, comercial), capítulos 6 en adelante, interiores (solo con cinemática).
+
 ## 1.5 — Cinemáticas en sus lugares reales (llega como parche)
 - Los fondos de las escenas de historia ya no son imágenes genéricas: son **capturas de los mapas horneados** del lugar donde ocurre cada escena (ciudad de Magnolia, Club, Estadio, AARI, Paseo marítimo y barco de Costa Linda, Club, Gruta Carmesí, Jardín del árbol, Castillo de Baza, Club de Mirasilva).
 - Herramienta nueva `tools/historia/fondo_mapa.gd` para regenerarlas (sin HUD, sin jugador ni enemigos).

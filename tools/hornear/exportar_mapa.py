@@ -35,7 +35,7 @@ def comp(g, tn):
             return c.component.read()
     return None
 
-SKIP_MAT = ("FakePointLight", "FakeSpotLight", "BillboardGrass", "Fire", "Particle", "Smoke", "Lit")
+SKIP_MAT = ("GodRays", "FakePointLight", "FakeSpotLight", "BillboardGrass", "Fire", "Particle", "Smoke", "Lit")
 TEXPROP = ["_MainTex", "_BaseMap", "_Texture2D", "_Tex_A", "_Terrain", "_FoliageTex", "_TextureSample", "_Tex_B"]
 texcache = {}
 matinfo = {}

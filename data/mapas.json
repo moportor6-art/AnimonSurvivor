@@ -6,8 +6,8 @@
    "sub": "Pradera sin límites (modo clásico)",
    "carpeta": "",
    "pin": [
-    0.62,
-    0.3
+    0.68,
+    0.22
    ],
    "especies": [],
    "climas": [
@@ -32,8 +32,8 @@
    "sub": "Río y puentes del centro",
    "carpeta": "res://assets/mapas/ruta1/",
    "pin": [
-    0.47,
-    0.6
+    0.44,
+    0.44
    ],
    "especies": [
     "soblin",
@@ -74,8 +74,8 @@
    "sub": "Fortaleza Lumen",
    "carpeta": "res://assets/mapas/ruta5/",
    "pin": [
-    0.42,
-    0.47
+    0.3,
+    0.4
    ],
    "especies": [
     "chagma",
@@ -215,8 +215,8 @@
    "sub": "Plaza central",
    "carpeta": "res://assets/mapas/magnolia1/",
    "pin": [
-    0.5,
-    0.52
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -268,7 +268,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia2",
@@ -276,8 +277,8 @@
    "sub": "Barrio periférico",
    "carpeta": "res://assets/mapas/magnolia2/",
    "pin": [
-    0.46,
-    0.6
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -329,7 +330,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia3",
@@ -337,8 +339,8 @@
    "sub": "Barrio rústico",
    "carpeta": "res://assets/mapas/magnolia3/",
    "pin": [
-    0.42,
-    0.56
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -390,7 +392,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia4",
@@ -398,8 +401,8 @@
    "sub": "Distrito comercial",
    "carpeta": "res://assets/mapas/magnolia4/",
    "pin": [
-    0.55,
-    0.62
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -451,7 +454,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia5",
@@ -459,8 +463,8 @@
    "sub": "Club Lumen",
    "carpeta": "res://assets/mapas/magnolia5/",
    "pin": [
-    0.5,
-    0.7
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -500,7 +504,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia6",
@@ -508,8 +513,8 @@
    "sub": "Estadio Lumen",
    "carpeta": "res://assets/mapas/magnolia6/",
    "pin": [
-    0.62,
-    0.7
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -549,7 +554,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia7",
@@ -557,8 +563,8 @@
    "sub": "AARI · Planta baja",
    "carpeta": "res://assets/mapas/magnolia7/",
    "pin": [
-    0.38,
-    0.7
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -598,7 +604,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "costalinda1",
@@ -606,8 +613,8 @@
    "sub": "Paseo marítimo",
    "carpeta": "res://assets/mapas/costalinda1/",
    "pin": [
-    0.5,
-    0.72
+    0.52,
+    0.68
    ],
    "especies": [
     "puffella",
@@ -662,7 +669,8 @@
    "tienda": "costalinda",
    "campamento": "P09",
    "lumen_region": "costalinda",
-   "lumen_camp": "Costa Linda"
+   "lumen_camp": "Costa Linda",
+   "lugar": "Costa Linda"
   },
   {
    "id": "costalinda2",
@@ -670,8 +678,8 @@
    "sub": "Barco de Blumester",
    "carpeta": "res://assets/mapas/costalinda2/",
    "pin": [
-    0.4,
-    0.8
+    0.52,
+    0.68
    ],
    "especies": [
     "puffella",
@@ -714,7 +722,8 @@
    "tienda": "costalinda",
    "campamento": "P09",
    "lumen_region": "costalinda",
-   "lumen_camp": "Costa Linda"
+   "lumen_camp": "Costa Linda",
+   "lugar": "Costa Linda"
   },
   {
    "id": "costalinda3",
@@ -722,8 +731,8 @@
    "sub": "Club Lumen",
    "carpeta": "res://assets/mapas/costalinda3/",
    "pin": [
-    0.58,
-    0.78
+    0.52,
+    0.68
    ],
    "especies": [
     "puffella",
@@ -766,7 +775,8 @@
    "tienda": "costalinda",
    "campamento": "P09",
    "lumen_region": "costalinda",
-   "lumen_camp": "Costa Linda"
+   "lumen_camp": "Costa Linda",
+   "lugar": "Costa Linda"
   },
   {
    "id": "costalinda4",
@@ -774,8 +784,8 @@
    "sub": "Gruta Carmesí",
    "carpeta": "res://assets/mapas/costalinda4/",
    "pin": [
-    0.3,
-    0.74
+    0.52,
+    0.68
    ],
    "especies": [
     "puffella",
@@ -818,7 +828,8 @@
    "tienda": "costalinda",
    "campamento": "P09",
    "lumen_region": "costalinda",
-   "lumen_camp": "Costa Linda"
+   "lumen_camp": "Costa Linda",
+   "lugar": "Costa Linda"
   },
   {
    "id": "mirasilva1",
@@ -826,8 +837,8 @@
    "sub": "Jardín del árbol",
    "carpeta": "res://assets/mapas/mirasilva1/",
    "pin": [
-    0.5,
-    0.88
+    0.57,
+    0.39
    ],
    "especies": [
     "konbian",
@@ -881,7 +892,8 @@
    "tienda": "mirasilva",
    "campamento": "P11",
    "lumen_region": "mirasilva",
-   "lumen_camp": "Mirasilva"
+   "lumen_camp": "Mirasilva",
+   "lugar": "Mirasilva"
   },
   {
    "id": "mirasilva2",
@@ -889,8 +901,8 @@
    "sub": "Gruta del Milagro",
    "carpeta": "res://assets/mapas/mirasilva2/",
    "pin": [
-    0.42,
-    0.9
+    0.57,
+    0.39
    ],
    "especies": [
     "konbian",
@@ -932,7 +944,8 @@
    "tienda": "mirasilva",
    "campamento": "P11",
    "lumen_region": "mirasilva",
-   "lumen_camp": "Mirasilva"
+   "lumen_camp": "Mirasilva",
+   "lugar": "Mirasilva"
   },
   {
    "id": "mirasilva3",
@@ -940,8 +953,8 @@
    "sub": "Castillo de Baza",
    "carpeta": "res://assets/mapas/mirasilva3/",
    "pin": [
-    0.58,
-    0.9
+    0.57,
+    0.39
    ],
    "especies": [
     "konbian",
@@ -983,7 +996,8 @@
    "tienda": "mirasilva",
    "campamento": "P11",
    "lumen_region": "mirasilva",
-   "lumen_camp": "Mirasilva"
+   "lumen_camp": "Mirasilva",
+   "lugar": "Mirasilva"
   },
   {
    "id": "mirasilva4",
@@ -991,8 +1005,8 @@
    "sub": "Club Lumen",
    "carpeta": "res://assets/mapas/mirasilva4/",
    "pin": [
-    0.5,
-    0.82
+    0.57,
+    0.39
    ],
    "especies": [
     "konbian",
@@ -1034,7 +1048,8 @@
    "tienda": "mirasilva",
    "campamento": "P11",
    "lumen_region": "mirasilva",
-   "lumen_camp": "Mirasilva"
+   "lumen_camp": "Mirasilva",
+   "lugar": "Mirasilva"
   },
   {
    "id": "mirasilva5",
@@ -1042,8 +1057,8 @@
    "sub": "Castillo de Baza · Piso 1",
    "carpeta": "res://assets/mapas/mirasilva5/",
    "pin": [
-    0.64,
-    0.86
+    0.57,
+    0.39
    ],
    "especies": [
     "konbian",
@@ -1085,7 +1100,8 @@
    "tienda": "mirasilva",
    "campamento": "P11",
    "lumen_region": "mirasilva",
-   "lumen_camp": "Mirasilva"
+   "lumen_camp": "Mirasilva",
+   "lugar": "Mirasilva"
   },
   {
    "id": "mirasilva6",
@@ -1093,8 +1109,8 @@
    "sub": "Castillo de Baza · Piso 2",
    "carpeta": "res://assets/mapas/mirasilva6/",
    "pin": [
-    0.7,
-    0.82
+    0.57,
+    0.39
    ],
    "especies": [
     "konbian",
@@ -1136,7 +1152,8 @@
    "tienda": "mirasilva",
    "campamento": "P11",
    "lumen_region": "mirasilva",
-   "lumen_camp": "Mirasilva"
+   "lumen_camp": "Mirasilva",
+   "lugar": "Mirasilva"
   },
   {
    "id": "magnolia8",
@@ -1144,8 +1161,8 @@
    "sub": "AARI · Piso 1",
    "carpeta": "res://assets/mapas/magnolia8/",
    "pin": [
-    0.34,
-    0.66
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -1185,7 +1202,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia9",
@@ -1193,8 +1211,8 @@
    "sub": "AARI · Piso 3",
    "carpeta": "res://assets/mapas/magnolia9/",
    "pin": [
-    0.3,
-    0.62
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -1234,7 +1252,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia10",
@@ -1242,8 +1261,8 @@
    "sub": "AARI · Piso 4",
    "carpeta": "res://assets/mapas/magnolia10/",
    "pin": [
-    0.34,
-    0.58
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -1283,7 +1302,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia11",
@@ -1291,8 +1311,8 @@
    "sub": "AARI · Piso 5",
    "carpeta": "res://assets/mapas/magnolia11/",
    "pin": [
-    0.4,
-    0.54
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -1332,7 +1352,8 @@
    "tienda": "magnolia",
    "campamento": "P05",
    "lumen_region": "magnolia",
-   "lumen_camp": "Magnolia"
+   "lumen_camp": "Magnolia",
+   "lugar": "Magnolia"
   },
   {
    "id": "magnolia12",
@@ -1340,8 +1361,8 @@
    "sub": "Exterior del AARI",
    "carpeta": "res://assets/mapas/magnolia12/",
    "pin": [
-    0.6,
-    0.56
+    0.47,
+    0.57
    ],
    "especies": [
     "venomera",
@@ -1393,7 +1414,69 @@
      0.551,
      0.157
     ]
-   }
+   },
+   "lugar": "Magnolia"
+  },
+  {
+   "id": "paradine1",
+   "nombre": "Paradine",
+   "sub": "Ciudad subterránea · Zona central",
+   "carpeta": "res://assets/mapas/paradine1/",
+   "pin": [
+    0.39,
+    0.65
+   ],
+   "especies": [
+    "blizzbull",
+    "patround",
+    "phumowl",
+    "impetoad",
+    "quidvil",
+    "rainagon",
+    "toxigall",
+    "lampecko",
+    "obsidedge",
+    "toypette",
+    "trepagator",
+    "papaco",
+    "canabble",
+    "lobstrike",
+    "lopyuna",
+    "crocobit",
+    "konbian",
+    "babalure",
+    "fulgaze",
+    "cadedro",
+    "smellwing",
+    "pinchop",
+    "sapsy",
+    "cocopa"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "mirasilva1",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 4,
+   "nivel_extra": 10,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "paradine",
+   "campamento": "P11",
+   "lumen_region": "paradine",
+   "lumen_camp": "Paradine",
+   "lugar": "Paradine"
   }
  ],
  "dificultades": [

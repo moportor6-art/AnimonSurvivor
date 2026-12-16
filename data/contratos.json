@@ -1056,6 +1056,40 @@
     "cantidad": 1,
     "dinero": 380
    }
+  ],
+  "paradine1": [
+   {
+    "id": "pd1_capturas",
+    "nombre": "Reclutamiento subterráneo",
+    "desc": "Captura 9 Animon en una partida en Paradine · Zona central.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 220
+   },
+   {
+    "id": "pd1_derrotados",
+    "nombre": "Limpieza de la ciudad",
+    "desc": "Derrota 1200 Animon en una partida en Paradine · Zona central.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "pd1_nivel",
+    "nombre": "Lumen del subsuelo",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Paradine · Zona central.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 220
+   },
+   {
+    "id": "pd1_jefe",
+    "nombre": "Cazajefes de Paradine",
+    "desc": "Derrota a 1 jefe en una partida en Paradine · Zona central.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 280
+   }
   ]
  },
  "desafios": [

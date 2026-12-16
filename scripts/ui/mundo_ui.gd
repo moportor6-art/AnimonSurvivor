@@ -15,6 +15,7 @@ var _sel := "ruta5"
 var _ranura := 1
 var _info: RichTextLabel
 var _mapa_rect: TextureRect
+var _caja_sub: HFlowContainer = null
 var _pins := {}
 var _extras: Array = []
 var _caja_box: HFlowContainer
@@ -83,22 +84,25 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	_mapa_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	marco.add_child(_mapa_rect)
 	for m in Data.mapas:
+		var lug := _lugar(m)
+		if _pins.has(lug):
+			continue   # 1.5.2: un solo pin por lugar (las ciudades agrupan sus mapas)
 		var b := TextureButton.new()
 		b.texture_normal = Data.tex("res://assets/ui/mapa/pin_b.png")
 		b.ignore_texture_size = true
 		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		b.custom_minimum_size = Vector2(40, 42)
 		b.size = Vector2(40, 42)
-		b.pressed.connect(_elegir.bind(m["id"]))
+		b.pressed.connect(_elegir_lugar.bind(lug))
 		marco.add_child(b)
 		var l := Label.new()
-		l.text = "%s %s" % [m["nombre"], "★".repeat(int(m.get("dificultad", 1)))]
+		l.text = lug
 		l.add_theme_font_size_override("font_size", 15)
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
 		l.add_theme_constant_override("outline_size", 5)
 		l.position = Vector2(-10, 40)
 		b.add_child(l)
-		_pins[m["id"]] = b
+		_pins[lug] = b
 	marco.resized.connect(_colocar_pins.bind(marco))
 	# columna derecha (0.18: desplazable, con ¡A JUGAR! siempre visible abajo)
 	var col := VBoxContainer.new()
@@ -116,6 +120,8 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	t.text = "Mapa de Talea"
 	t.add_theme_color_override("font_color", Kit.NARANJA)
 	v.add_child(t)
+	_caja_sub = HFlowContainer.new()
+	v.add_child(_caja_sub)
 	_info = RichTextLabel.new()
 	_info.bbcode_enabled = true
 	_info.fit_content = true
@@ -169,10 +175,51 @@ func _colocar_pins(marco: Control) -> void:
 	var esc: float = min(marco.size.x / ts.x, marco.size.y / ts.y)
 	var dib := ts * esc
 	var org := (marco.size - dib) * 0.5
+	var sel_lug := _lugar(Data.mapa_def(_sel)) if Data.mapa_def(_sel).size() > 0 else ""
+	for lug in _pins:
+		var primero := {}
+		var hay := false
+		for m in Data.mapas:
+			if _lugar(m) == lug:
+				if primero.is_empty():
+					primero = m
+				if desbloqueado(m):
+					hay = true
+		var b: TextureButton = _pins[lug]
+		b.position = org + Vector2(float(primero["pin"][0]), float(primero["pin"][1])) * dib - Vector2(20, 40)
+		b.modulate = Color(1, 0.55, 0.15) if lug == sel_lug else (Color.WHITE if hay else Color(0.4, 0.4, 0.45))
+
+## Lugar al que pertenece un mapa (las ciudades agrupan varios mapas; el resto es su propio lugar)
+func _lugar(m: Dictionary) -> String:
+	return str(m.get("lugar", m.get("nombre", m.get("id", ""))))
+
+func _elegir_lugar(lug: String) -> void:
 	for m in Data.mapas:
-		var b: TextureButton = _pins[m["id"]]
-		b.position = org + Vector2(float(m["pin"][0]), float(m["pin"][1])) * dib - Vector2(20, 40)
-		b.modulate = Color(1, 0.55, 0.15) if m["id"] == _sel else (Color.WHITE if desbloqueado(m) else Color(0.4, 0.4, 0.45))
+		if _lugar(m) == lug:
+			if _lugar(Data.mapa_def(_sel)) == lug:
+				return   # ya estás en ese lugar
+			_elegir(m["id"])
+			return
+
+## Botones con los mapas del lugar elegido (Magnolia: plaza, barrios, estadio...)
+func _llenar_sub() -> void:
+	if _caja_sub == null:
+		return
+	for c in _caja_sub.get_children():
+		c.queue_free()
+	var lug := _lugar(Data.mapa_def(_sel))
+	var hijos := []
+	for m in Data.mapas:
+		if _lugar(m) == lug:
+			hijos.append(m)
+	_caja_sub.visible = hijos.size() > 1
+	for m in hijos:
+		var b := Kit.boton(_caja_sub, str(m.get("sub", m["nombre"])), _elegir.bind(m["id"]), 36)
+		b.autowrap_mode = TextServer.AUTOWRAP_OFF
+		b.add_theme_font_size_override("font_size", 14)
+		b.toggle_mode = true
+		b.button_pressed = m["id"] == _sel
+		b.disabled = not desbloqueado(m) and m["id"] != _sel
 
 func _elegir(id: String) -> void:
 	if _sel != id:
@@ -203,6 +250,7 @@ func _elegir(id: String) -> void:
 		t += "\n[color=#ff8a5c]Bloqueado:[/color] " + requisito(m)
 	_info.text = t
 	_estrellas = estrellas_max(m)
+	_llenar_sub()
 	_llenar_estrellas(m)
 	_textos_contratos()
 	if _btn_jugar:

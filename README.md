@@ -4,7 +4,7 @@ Fangame **sin fines de lucro** de *LumenTale: Memories of Trey* (Beehive Studios
 
 Sin anuncios, sin donaciones, sin ventas. Todo lo que se compra dentro del juego usa **dinero del juego**. Todos los derechos de LumenTale, Trey, los Animon y su arte pertenecen a sus autores.
 
-**Versión actual: 1.5** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: 1.6** · Plan completo en [`ROADMAP.md`](ROADMAP.md) · Cambios de cada versión en [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Cómo se juega
 - Mueve a **Trey** con WASD/flechas (PC), con el joystick táctil o con un **mando** (A acepta, B vuelve, Start pausa; A/X/Y habilidades, LB cura, RB revive). Elige la zona en el **mapa original de Talea**.

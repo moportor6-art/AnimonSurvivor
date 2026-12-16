@@ -118,6 +118,28 @@
    "ms_main_9b_postmatch"
   ]
  },
+ "cap5": {
+  "nombre": "Paradine",
+  "pasos": [
+   "pd_main_1_enteringcity",
+   "pd_main_2_tour1",
+   "pd_main_3_tour2",
+   "pd_main_4_tour3",
+   "pd_main_5_tour4",
+   "pd_main_6_outsidelumenclub",
+   "pd_main_7_match1",
+   "new_pd_main_7.5_barracks",
+   "new_pd_main_7.5_shakes",
+   "pd_main_8_rescuingresidential",
+   "pd_main_8_rescuingagriculture",
+   "pd_main_8_rescuingindustrial",
+   "pd_main_9.1_rescuedall",
+   "pd_main_9.2.1_enteredenheart",
+   "pd_main_9.2_insideedenheart",
+   "pd_main_9.2b",
+   "pd_main_10_match2"
+  ]
+ },
  "misiones": {
   "CL_MAIN": {
    "nombre": "Ciudad del Sol",
@@ -182,6 +204,17 @@
    "dinero": 1000,
    "objetivos": {
     "FOUND_JULIA_CRYING": "Ve al lugar donde te enfrentaste a Pymant"
+   }
+  },
+  "PD_Main": {
+   "nombre": "La ciudad de la laguna",
+   "desc": "Ciudad Paradine: el corazón de la producción industrial de Logos. ¡Y tampoco se les dan mal los Animon! Si vences a su escuadrón, Pueblo Iris ganará un montón de puntos de cara a las finales.",
+   "dinero": 5000,
+   "objetivos": {
+    "PD_MAIN_MISC": "Parla con il Lumen",
+    "PD_MAIN_INDUSTRIAL": "¡Rescata a los civiles!",
+    "PD_MAIN_RESIDENTIAL": "¡Rescata a los civiles!",
+    "PD_MAIN_AGRICULTURE": "¡Rescata a los civiles!"
    }
   },
   "The Rising Star": {
