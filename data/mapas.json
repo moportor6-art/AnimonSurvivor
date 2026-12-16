@@ -1721,6 +1721,66 @@
    "lumen_region": "speranova",
    "lumen_camp": "Speranova",
    "lugar": "Speranova"
+  },
+  {
+   "id": "voltar1",
+   "nombre": "Voltar",
+   "sub": "Parque de atracciones",
+   "carpeta": "res://assets/mapas/voltar1/",
+   "pin": [
+    0.72,
+    0.6
+   ],
+   "especies": [
+    "lampecko",
+    "owaxle",
+    "quidvil",
+    "sapsy",
+    "flowende",
+    "rushog",
+    "toypette",
+    "kerocrack",
+    "ogiemask",
+    "cocopa",
+    "sphytter",
+    "rainxy",
+    "lopyuna",
+    "patround",
+    "impetoad",
+    "phumowl",
+    "fulgaze",
+    "konbian",
+    "babalure",
+    "luxecko",
+    "ferroll",
+    "canabble",
+    "therapix",
+    "lobstrike"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "speranova1",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 5,
+   "nivel_extra": 14,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "voltar",
+   "campamento": "P13",
+   "lumen_region": "voltar",
+   "lumen_camp": "Hellflamers",
+   "lugar": "Voltar"
   }
  ],
  "dificultades": [

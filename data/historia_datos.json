@@ -167,6 +167,31 @@
    "sp_main_20_zerorebuilding"
   ]
  },
+ "cap7": {
+  "nombre": "Voltar",
+  "pasos": [
+   "vl_main_1_enteringcity",
+   "vl_main_3_ferriswheel",
+   "vl_main_3_timeskip",
+   "vl_main_4_autorun",
+   "vl_main_4_popularitycontest1",
+   "vl_main_4_popularitycontest2",
+   "vl_main_4_popularitycontest3",
+   "vl_main_4_popularitycontest4",
+   "vl_main_4_popularitycontest5",
+   "vl_main_4_popularitycontest6",
+   "vl_main_4_popularitycontest7",
+   "vl_main_5_secsys",
+   "vl_main_6_reachedgroundlevel",
+   "vl_main_7.0_rumble1",
+   "vl_main_7.0_rumble2",
+   "vl_main_7.1_reachgenerator",
+   "vl_main_7.2_vsblumester",
+   "vl_main_8.2_timeskip2",
+   "vl_main_9_match",
+   "vl_main_10_postmatch"
+  ]
+ },
  "misiones": {
   "CL_MAIN": {
    "nombre": "Ciudad del Sol",
@@ -295,6 +320,14 @@
    "objetivos": {
     "0b0659eb-e4c7-4e99-8619-591b8ce341c3": "Derrota o captura a los Smellwing en el Bosque Escarlata",
     "TRASHY_ROGUES_MISC": "Habla con Ales"
+   }
+  },
+  "VL_Main": {
+   "nombre": "La ciudad del entretenimiento",
+   "desc": "Ciudad Voltar: la ciudad más vistosa de Talea. ¡Aquí uno nunca se aburre! Sus Lumen suelen celebrar torneos en casa para ganarse los puestos titulares en el escuadrón. ¡Tal vez por eso sean tan fuertes!",
+   "dinero": 5000,
+   "objetivos": {
+    "VL_MAIN_MISC": "Gioca la Partita"
    }
   }
  },

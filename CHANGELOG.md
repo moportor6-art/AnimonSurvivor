@@ -1,5 +1,10 @@
 # Changelog de Animon Survivor
 
+## 1.8 — Capítulo 7: Voltar (llega como parche)
+- **Capítulo 7 (Voltar)**: 20 escenas originales en orden (noria, concurso de popularidad, sistema de seguridad, Blumester, generador, partido Lumen, final), con 6 combates como partidas survivor.
+- **Mapa nuevo: Voltar · Parque de atracciones** (plaza de la estrella, atracciones, 3D y vegetación originales) con 4 misiones. Sus escenas usan su captura como fondo.
+- Los interiores (generador, sistema de seguridad) se saltan con la cinemática.
+
 ## 1.7 — Capítulo 6: Speranova (llega como parche)
 - **Capítulo 6 (Speranova)**: 22 escenas originales en orden (llegada, Pepper, laboratorio secreto, sala de servidores, catedral, Kines, partido Lumen, Zero), con 9 combates como partidas survivor (incl. Arct-Rex, Kines y Kentaress como jefes, sustitutos por especie).
 - **Mapa nuevo: Speranova · Exterior** (ciudad blanca semicircular con sus hipervías, 3D y vegetación holográfica originales) con 4 misiones. Sus escenas usan su captura como fondo.

@@ -20,7 +20,7 @@ static func estado() -> Dictionary:
 	return Meta.datos["historia"]
 
 ## 1.1: la historia tiene capítulos. 1 = Pueblo Iris (datos["pasos"]), 2 = Magnolia (datos["cap2"]["pasos"]).
-const CAPITULOS := {1: "Pueblo Iris", 2: "Magnolia", 3: "Costa Linda", 4: "Mirasilva", 5: "Paradine", 6: "Speranova"}
+const CAPITULOS := {1: "Pueblo Iris", 2: "Magnolia", 3: "Costa Linda", 4: "Mirasilva", 5: "Paradine", 6: "Speranova", 7: "Voltar"}
 
 static func capitulo() -> int:
 	return int(estado().get("capitulo", 1))
@@ -123,6 +123,11 @@ static func fondo(paso_id: String, lugar := "") -> String:
 			if clave.contains(k):
 				return "res://assets/historia/fondo/interior.jpg"
 		return dir % "speranova1"
+	if paso_id.begins_with("vl_main"):   # Voltar: parque de atracciones
+		for k in ["generator", "secsys", "blumester"]:
+			if clave.contains(k):
+				return "res://assets/historia/fondo/interior.jpg"
+		return dir % "voltar1"
 	if paso_id.begins_with("cl_main"):   # Costa Linda
 		if clave.contains("ship") or clave.contains("nave"):
 			return dir % "costalinda2"
@@ -152,6 +157,8 @@ static func mapa_combate(paso_id: String) -> String:
 		return "paradine1"
 	if paso_id.contains("sp_main"):   # Speranova
 		return "speranova1"
+	if paso_id.contains("vl_main"):   # Voltar
+		return "voltar1"
 	if paso_id.begins_with("ms_main_7.5"):   # castillo de Baza
 		return "mirasilva3"
 	if paso_id.begins_with("ms_main"):

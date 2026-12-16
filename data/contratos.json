@@ -1226,6 +1226,40 @@
     "cantidad": 1,
     "dinero": 240
    }
+  ],
+  "voltar1": [
+   {
+    "id": "vl1_capturas",
+    "nombre": "Reclutamiento en el parque",
+    "desc": "Captura 9 Animon en una partida en Voltar.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 260
+   },
+   {
+    "id": "vl1_derrotados",
+    "nombre": "Limpieza de Voltar",
+    "desc": "Derrota 1200 Animon en una partida en Voltar.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 260
+   },
+   {
+    "id": "vl1_nivel",
+    "nombre": "Lumen de la feria",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Voltar.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 260
+   },
+   {
+    "id": "vl1_jefe",
+    "nombre": "Cazajefes de Voltar",
+    "desc": "Derrota a 1 jefe en una partida en Voltar.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 260
+   }
   ]
  },
  "desafios": [
