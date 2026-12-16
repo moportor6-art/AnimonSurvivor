@@ -1,13 +1,13 @@
 {
- "version": "1.9",
+ "version": "1.10",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-15",
- "notas": "Capítulo 8 Altipetra + 2 mapas",
+ "fecha": "2026-12-16",
+ "notas": "Capítulo 9 Arsilia + mapa",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.9.pck",
-  "tam": 736240912,
-  "sha256": "9d296b055b7a7b0467c13d3abd5d72fc070a8832b79e9a68f96d18278b7a95af"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.10.pck",
+  "tam": 787194352,
+  "sha256": "a5df746e0b430ff3197c0341288f18b27d32d89505656f95ccdf5acfe4bda745"
  },
  "apk": {
   "version": "0.12",
