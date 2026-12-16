@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 1.3.1 — Mirasilva ampliada (llega como parche)
+- **Vista 3D** del Jardín del árbol (la ciudad de Mirasilva): cubierta de madera, tejados y árboles de lado.
+- **2 mapas nuevos**: Castillo de Baza · Piso 1 y Piso 2 (rotondas del castillo), en cadena tras la planta baja.
+- 8 misiones nuevas (4 por mapa).
+- Las misiones propias de cada mapa de Mirasilva (6 mapas, 24 misiones) sustituyen a las secundarias originales, que dependen de hablar con personajes.
+- Limitaciones: sin vista 3D en los interiores; los pisos del castillo son muy parecidos a la planta baja.
+
 ## 1.3 — Capítulo 4: Mirasilva (llega como parche)
 - **Capítulo 4 completo**: 14 escenas originales (`MS_Main_*`): llegada a la ciudad del árbol, Baza, las dos grutas, Mango, Arbor, rescate de Nada, combates contra Rezza, Mango y Baza (Dualine), el partido y el después.
 - Al terminar Costa Linda, el juego ofrece seguir con el capítulo 4.

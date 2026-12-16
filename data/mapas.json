@@ -1035,6 +1035,108 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva"
+  },
+  {
+   "id": "mirasilva5",
+   "nombre": "Mirasilva",
+   "sub": "Castillo de Baza · Piso 1",
+   "carpeta": "res://assets/mapas/mirasilva5/",
+   "pin": [
+    0.64,
+    0.86
+   ],
+   "especies": [
+    "konbian",
+    "babalure",
+    "papaco",
+    "fulgaze",
+    "meloquinia",
+    "cadedro",
+    "smellwing",
+    "pinchop",
+    "sapsy",
+    "cocopa",
+    "nelumbier",
+    "kerocrack",
+    "boobat",
+    "ogiemask",
+    "mollupom",
+    "flowende",
+    "mushwick",
+    "yakora",
+    "melotica",
+    "firtrich",
+    "pinouflage",
+    "tamboad",
+    "nanafin"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "mirasilva3",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 5,
+   "nivel_extra": 12,
+   "pv_mult": 1.0,
+   "tienda": "mirasilva",
+   "campamento": "P11",
+   "lumen_region": "mirasilva",
+   "lumen_camp": "Mirasilva"
+  },
+  {
+   "id": "mirasilva6",
+   "nombre": "Mirasilva",
+   "sub": "Castillo de Baza · Piso 2",
+   "carpeta": "res://assets/mapas/mirasilva6/",
+   "pin": [
+    0.7,
+    0.82
+   ],
+   "especies": [
+    "konbian",
+    "babalure",
+    "papaco",
+    "fulgaze",
+    "meloquinia",
+    "cadedro",
+    "smellwing",
+    "pinchop",
+    "sapsy",
+    "cocopa",
+    "nelumbier",
+    "kerocrack",
+    "boobat",
+    "ogiemask",
+    "mollupom",
+    "flowende",
+    "mushwick",
+    "yakora",
+    "melotica",
+    "firtrich",
+    "pinouflage",
+    "tamboad",
+    "nanafin"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "mirasilva5",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 5,
+   "nivel_extra": 13,
+   "pv_mult": 1.0,
+   "tienda": "mirasilva",
+   "campamento": "P11",
+   "lumen_region": "mirasilva",
+   "lumen_camp": "Mirasilva"
   }
  ],
  "dificultades": [

@@ -818,6 +818,74 @@
     "cantidad": 2,
     "dinero": 260
    }
+  ],
+  "mirasilva5": [
+   {
+    "id": "ms5_capturas",
+    "nombre": "Reclutamiento en el castillo",
+    "desc": "Captura 15 Animon en una partida en Castillo de Baza · Piso 1.",
+    "tipo": "capturas",
+    "cantidad": 15,
+    "dinero": 280
+   },
+   {
+    "id": "ms5_derrotados",
+    "nombre": "Guardia de Baza",
+    "desc": "Derrota 1500 Animon en una partida en Castillo de Baza · Piso 1.",
+    "tipo": "derrotados",
+    "cantidad": 1500,
+    "dinero": 280
+   },
+   {
+    "id": "ms5_nivel",
+    "nombre": "Lumen del castillo",
+    "desc": "Llega al nivel 29 de Lumen en una partida en Castillo de Baza · Piso 1.",
+    "tipo": "nivel",
+    "cantidad": 29,
+    "dinero": 280
+   },
+   {
+    "id": "ms5_jefe",
+    "nombre": "Cazajefes del castillo",
+    "desc": "Derrota a 2 jefes en una partida en Castillo de Baza · Piso 1.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 280
+   }
+  ],
+  "mirasilva6": [
+   {
+    "id": "ms6_capturas",
+    "nombre": "Reclutamiento en el castillo",
+    "desc": "Captura 16 Animon en una partida en Castillo de Baza · Piso 2.",
+    "tipo": "capturas",
+    "cantidad": 16,
+    "dinero": 300
+   },
+   {
+    "id": "ms6_derrotados",
+    "nombre": "Guardia de Baza",
+    "desc": "Derrota 1600 Animon en una partida en Castillo de Baza · Piso 2.",
+    "tipo": "derrotados",
+    "cantidad": 1600,
+    "dinero": 300
+   },
+   {
+    "id": "ms6_nivel",
+    "nombre": "Lumen del castillo",
+    "desc": "Llega al nivel 30 de Lumen en una partida en Castillo de Baza · Piso 2.",
+    "tipo": "nivel",
+    "cantidad": 30,
+    "dinero": 300
+   },
+   {
+    "id": "ms6_jefe",
+    "nombre": "Cazajefes del castillo",
+    "desc": "Derrota a 2 jefes en una partida en Castillo de Baza · Piso 2.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 280
+   }
   ]
  },
  "desafios": [
