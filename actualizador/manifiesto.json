@@ -1,13 +1,13 @@
 {
- "version": "1.4",
+ "version": "1.4.1",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Suelo original en ciudades (Magnolia, Costa Linda, Mirasilva)",
+ "notas": "Agua original en Mirasilva",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.4.pck",
-  "tam": 485206912,
-  "sha256": "3cf767b707bfcd5197bef2963291fbd2ba6ef2330af97f07b5c3e653351cb278"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.4.1.pck",
+  "tam": 485216640,
+  "sha256": "08820c694e7c3245ba97e588879fcb69a218cca9f8aaf025ed66463921ff3caf"
  },
  "apk": {
   "version": "0.12",
