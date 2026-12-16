@@ -36,6 +36,10 @@ func cargar(id: String) -> void:
 	if def.is_empty() or def.get("carpeta", "") == "":
 		activo = false
 		return
+	# 1.14: calidad de mapas "alta" usa el horneado a 16 px/unidad si existe (assets/mapas_hd/<id>/)
+	if Opciones.g("calidad_mapas") == "alta" and FileAccess.file_exists("res://assets/mapas_hd/%s/mapa.json" % id):
+		def = def.duplicate()
+		def["carpeta"] = "res://assets/mapas_hd/%s/" % id
 	var dir: String = def["carpeta"]
 	datos = JSON.parse_string(FileAccess.get_file_as_string(dir + "mapa.json"))
 	cel_px = float(datos["cel"]) * float(datos["ppu"])

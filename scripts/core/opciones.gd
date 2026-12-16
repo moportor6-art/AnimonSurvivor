@@ -12,6 +12,7 @@ const DEFECTO := {
 	"fx_skills": "alta",
 	"fx_camara": true,
 	"vegetacion": "alta",
+	"calidad_mapas": "normal",
 	"clima_intensidad": 0.7,
 	"sacudida_intensidad": 0.4,
 	"vista3d": true,

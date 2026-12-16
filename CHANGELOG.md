@@ -1,5 +1,11 @@
 # Changelog de Animon Survivor
 
+## 1.14
+- Opción nueva en Opciones > Gráficos: **Calidad de los mapas de ciudad** (Normal / Alta). Alta usa un horneado a 16 px/unidad de Speranova, Voltar, Arsilia y Memorenia (Normal: 12). El mapa queda 1,33x más grande y más nítido; se aplica al empezar partida.
+- Versiones HD en `assets/mapas_hd/<id>/` (suelo 3D, colisión, vegetación, inicio recalculados). Mapas sin versión HD no cambian.
+- Herramienta `tools/hornear/rebake_res.sh <id> <ppu>`.
+- Prueba `tools/pruebas/calidad_mapas_prueba.gd` (18 comprobaciones).
+
 ## 1.13 — Cinemáticas al entrar a cada nivel (llega como parche)
 - **La historia se reproduce al entrar a su nivel**: si eliges en el mapa de Talea un mapa cuya escena de la historia está pendiente, se ofrece «Ver la historia de este nivel», «Saltar a la partida» (juego libre sin tocar la historia) o «Cancelar». Las escenas se reproducen en el orden original; dentro de ellas sigue «Saltar escena», y los combates se juegan como partida survivor en el mapa.
 - Cada escena pertenece a un mapa (el de su fondo; las de interiores van al mapa principal de la ciudad). Al acabar las escenas de ese mapa la historia avisa en qué mapa continúa («La historia continúa en …») y vuelve al mapa de Talea.

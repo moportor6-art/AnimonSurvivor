@@ -115,6 +115,7 @@ func _graficos() -> void:
 	_deslizador(v, "Intensidad de las sacudidas de pantalla", "sacudida_intensidad", 0.0, 1.0, 0.1)
 	_deslizador(v, "Intensidad visual del clima (niebla, lluvia...)", "clima_intensidad", 0.0, 1.0, 0.1)
 	_casilla(v, "Mapas en 3D (vista inclinada como el original; se aplica al empezar partida)", "vista3d")
+	_opcion(v, "Calidad de los mapas de ciudad (Alta: más píxeles por unidad, mapa más grande; se aplica al empezar partida)", "calidad_mapas", ["normal", "alta"], ["Normal", "Alta"])
 	_opcion(v, "Vegetación de los mapas", "vegetacion", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (móviles)", "Sin vegetación"])
 	_casilla(v, "Mostrar FPS", "mostrar_fps")
 	_casilla(v, "Nada: lanzar Manipular Anivis automáticamente", "anivis_auto")
