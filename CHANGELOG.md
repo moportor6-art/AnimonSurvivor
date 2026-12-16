@@ -1,5 +1,10 @@
 # Changelog de Animon Survivor
 
+## 1.9 — Capítulo 8: Altipetra (llega como parche)
+- **Capítulo 8 (Altipetra)**: 16 escenas originales en orden (Lacuna, ciudad interior, rito, Morsiver, partido Lumen, final), con 7 combates como partidas survivor (Morsiver como jefe).
+- **2 mapas nuevos**: Altipetra · Ciudad exterior (montaña con nieve, 3D y vegetación) y Altipetra · Ciudad interior (pasarelas de la cueva). 8 misiones. El mar se bloquea (no se camina sobre agua).
+- Las escenas usan la captura del mapa correspondiente como fondo. Puntos de inicio de Speranova y Altipetra ajustados a zona caminable.
+
 ## 1.8 — Capítulo 7: Voltar (llega como parche)
 - **Capítulo 7 (Voltar)**: 20 escenas originales en orden (noria, concurso de popularidad, sistema de seguridad, Blumester, generador, partido Lumen, final), con 6 combates como partidas survivor.
 - **Mapa nuevo: Voltar · Parque de atracciones** (plaza de la estrella, atracciones, 3D y vegetación originales) con 4 misiones. Sus escenas usan su captura como fondo.

@@ -1260,6 +1260,74 @@
     "cantidad": 1,
     "dinero": 260
    }
+  ],
+  "altipetra1": [
+   {
+    "id": "ap1_capturas",
+    "nombre": "Reclutamiento en las rocas",
+    "desc": "Captura 9 Animon en una partida en Altipetra · Ciudad exterior.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 280
+   },
+   {
+    "id": "ap1_derrotados",
+    "nombre": "Limpieza de Altipetra",
+    "desc": "Derrota 1200 Animon en una partida en Altipetra · Ciudad exterior.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 280
+   },
+   {
+    "id": "ap1_nivel",
+    "nombre": "Lumen de la montaña",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Altipetra · Ciudad exterior.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 280
+   },
+   {
+    "id": "ap1_jefe",
+    "nombre": "Cazajefes de Altipetra",
+    "desc": "Derrota a 1 jefe en una partida en Altipetra · Ciudad exterior.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 280
+   }
+  ],
+  "altipetra2": [
+   {
+    "id": "ap2_capturas",
+    "nombre": "Reclutamiento en las rocas",
+    "desc": "Captura 9 Animon en una partida en Altipetra · Ciudad interior.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 280
+   },
+   {
+    "id": "ap2_derrotados",
+    "nombre": "Limpieza de Altipetra",
+    "desc": "Derrota 1200 Animon en una partida en Altipetra · Ciudad interior.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 280
+   },
+   {
+    "id": "ap2_nivel",
+    "nombre": "Lumen de la montaña",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Altipetra · Ciudad interior.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 280
+   },
+   {
+    "id": "ap2_jefe",
+    "nombre": "Cazajefes de Altipetra",
+    "desc": "Derrota a 1 jefe en una partida en Altipetra · Ciudad interior.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 280
+   }
   ]
  },
  "desafios": [

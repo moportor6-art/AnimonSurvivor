@@ -192,7 +192,36 @@
    "vl_main_10_postmatch"
   ]
  },
+ "cap8": {
+  "nombre": "Altipetra",
+  "pasos": [
+   "ap_main_1_enteringcity",
+   "ap_main_2_meetlacuna",
+   "ap_main_3_enterinnercity",
+   "ap_main_4_insideinnercity1",
+   "ap_main_5_insideinnercity2",
+   "ap_main_6_insideinnercity3",
+   "ap_main_7_insideinnercity4",
+   "ap_main_8.1_cameraonlacuna",
+   "ap_main_8.2_talkwithlacuna",
+   "ap_main_9_talkwithelodie",
+   "ap_main_10_rite",
+   "ap_main_10.1_gotomorsiver",
+   "ap_main_12_vsmorsiver",
+   "ap_main_13_backtocity",
+   "ap_main_14_match",
+   "ap_main_15_postmatch"
+  ]
+ },
  "misiones": {
+  "AP_Main": {
+   "nombre": "Ciudad en llamas",
+   "desc": "Altipetra, que está construida en el Pico Suvio, es una de las ciudades más antiguas de Mythos. ¡Vencer a su escuadrón sería un gran paso para el nuevo escuadrón de Pueblo Iris!",
+   "dinero": 5000,
+   "objetivos": {
+    "AP_MAIN_MISC": "Riposa al Club Lumen di Altipetra"
+   }
+  },
   "CL_MAIN": {
    "nombre": "Ciudad del Sol",
    "desc": "Costa Linda, la región bendecido por el sol y con las playas más bellas de Talea, antaño fue el hogar del escuadrón más fuerte de Mythos. Aunque ya no conserva ese título, ¡no deberías subestimar al escuadrón actual!",

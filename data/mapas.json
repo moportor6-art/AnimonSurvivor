@@ -1781,6 +1781,128 @@
    "lumen_region": "voltar",
    "lumen_camp": "Hellflamers",
    "lugar": "Voltar"
+  },
+  {
+   "id": "altipetra1",
+   "nombre": "Altipetra",
+   "sub": "Ciudad exterior",
+   "carpeta": "res://assets/mapas/altipetra1/",
+   "pin": [
+    0.24,
+    0.26
+   ],
+   "especies": [
+    "babalure",
+    "foiequack",
+    "melotica",
+    "puffella",
+    "rushog",
+    "ogiemask",
+    "boobat",
+    "fulgaze",
+    "skeletape",
+    "meloquinia",
+    "bibrickle",
+    "firtrich",
+    "kerocrack",
+    "yakora",
+    "impetoad",
+    "papaco",
+    "pinouflage",
+    "volcabeko",
+    "armansient",
+    "garbasilisk",
+    "blizzbull",
+    "dionybble",
+    "queccha",
+    "obsidedge"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "voltar1",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 5,
+   "nivel_extra": 16,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "altipetra",
+   "campamento": "P14",
+   "lumen_region": "altipetra",
+   "lumen_camp": "Geodron",
+   "lugar": "Altipetra"
+  },
+  {
+   "id": "altipetra2",
+   "nombre": "Altipetra",
+   "sub": "Ciudad interior",
+   "carpeta": "res://assets/mapas/altipetra2/",
+   "pin": [
+    0.24,
+    0.26
+   ],
+   "especies": [
+    "babalure",
+    "foiequack",
+    "melotica",
+    "puffella",
+    "rushog",
+    "ogiemask",
+    "boobat",
+    "fulgaze",
+    "skeletape",
+    "meloquinia",
+    "bibrickle",
+    "firtrich",
+    "kerocrack",
+    "yakora",
+    "impetoad",
+    "papaco",
+    "pinouflage",
+    "volcabeko",
+    "armansient",
+    "garbasilisk",
+    "blizzbull",
+    "dionybble",
+    "queccha",
+    "obsidedge"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "altipetra1",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 6,
+   "nivel_extra": 16,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "altipetra",
+   "campamento": "P14",
+   "lumen_region": "altipetra",
+   "lumen_camp": "Geodron",
+   "lugar": "Altipetra"
   }
  ],
  "dificultades": [
