@@ -1,13 +1,13 @@
 {
- "version": "1.13",
+ "version": "1.14",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Cinemáticas al entrar a cada nivel",
+ "notas": "Calidad de mapas de ciudad opcional (Normal/Alta)",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.13.pck",
-  "tam": 872325888,
-  "sha256": "f4872a0aabad25c3a56e70f04d0fbb5af9a15dedc3b6df9bf6f21509cb722cce"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.14.pck",
+  "tam": 1239698160,
+  "sha256": "18fd68dd95fba43f1387981bb13a725f221f2af10df1487b6607184dc6cbd28b"
  },
  "apk": {
   "version": "0.12",
