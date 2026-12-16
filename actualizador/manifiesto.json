@@ -1,13 +1,13 @@
 {
- "version": "1.11",
+ "version": "1.12",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Capítulo 10 Memorenia + mapa",
+ "notas": "Historia integrada en el Survivor + rocas 3D",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.11.pck",
-  "tam": 859075264,
-  "sha256": "eb6428b02f2f5eb6dd824008c3410fc2ef03c8d58dc6c5736c8b0c65e519f460"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.12.pck",
+  "tam": 872323552,
+  "sha256": "eecbd37e8347dba8f5909846ce962ae749d3abda1257703743f4c4f629be29bf"
  },
  "apk": {
   "version": "0.12",
