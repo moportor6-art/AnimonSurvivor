@@ -53,6 +53,7 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | **1.2** ✅ | **Capítulo Costa Linda**: 21 escenas (`CL_Main_*`) y mapa Paseo marítimo. | |
 | **1.2.1** ✅ | **Costa Linda ampliada**: vista 3D, barco de Blumester, club Lumen, Gruta Carmesí, misiones y logro. (Cuartel y mapa de Nipo descartados: sin geometría útil.) | |
 | **1.3** ✅ | **Capítulo Mirasilva**: 14 escenas principales (`MS_Main_*`), 4 mapas, 14 Animon nuevos, misiones y logro. | |
+| **1.14** ✅ | **Calidad de mapas de ciudad opcional** (Normal/Alta, 16 px/unidad). | |
 | **1.13** ✅ | **Cinemáticas al entrar al nivel** con opción de saltarlas. | |
 | **1.12** ✅ | **Historia integrada en el Survivor** (botón en el mapa de Talea, ★, desbloqueo por capítulo) + rocas 3D. | |
 | **1.11** ✅ | **Capítulo 10: Memorenia**: 16 escenas, 5 combates, mapa exterior. Historia principal completa (10 capítulos). | |
