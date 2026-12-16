@@ -208,7 +208,7 @@ def walk(t, M_parent, activo):
             except Exception as ex:
                 pass
         ter = comp(g, "Terrain")
-        if ter is not None and ter.m_Enabled and len(ter.m_TerrainData.read().m_SplatDatabase.m_TerrainLayers) > 0:
+        if ter is not None and ter.m_Enabled:   # 1.4: también los terrenos sin capas (Magnolia, Costa Linda, Mirasilva): suelo de hierba plano
             terrenos.append((g.m_Name, ter, M.copy()))
     for ch in t.m_Children:
         walk(ch.read(), M, act)
@@ -251,6 +251,10 @@ for nombre, ter, M in terrenos:
                     w = a[:, :, ch:ch + 1]
                     alb += tile * w; wsum += w
                 li += 1
+        if not len(sd.m_TerrainLayers):   # 1.4: terreno sin capas: el shader original pinta hierba; se usa el verde del suelo con un poco de ruido
+            rng = np.random.default_rng(5)
+            alb = np.ones((TEXRES, TEXRES, 3), np.float32) * np.array([0.457, 0.551, 0.157], np.float32) * 255.0
+            alb *= (1.0 + (rng.random((TEXRES // 16, TEXRES // 16, 1)).repeat(16, 0).repeat(16, 1) - 0.5) * 0.12); wsum = np.ones((TEXRES, TEXRES, 1), np.float32)
         alb = alb / np.maximum(wsum, 1e-3)
         fn = "tex/terreno_%s_%d.png" % (nombre.replace(" ", "_"), len(alturas))
         Image.fromarray(np.clip(alb, 0, 255).astype(np.uint8)).save(OUT + "/" + fn)

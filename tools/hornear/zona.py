@@ -58,7 +58,9 @@ if not os.environ.get("RECORTADO"):
     nz0, nz1 = z0 + yy.min() * CEL - m_, z0 + (yy.max() + 1) * CEL + m_
     env = dict(os.environ, RECORTADO="1")
     if not os.environ.get("PUNTO"):
-        cy_, cx_ = ndimage.center_of_mass(camin); env["PUNTO"] = "%f,%f" % (x0 + cx_ * CEL, z0 + cy_ * CEL)
+        cy_, cx_ = ndimage.center_of_mass(camin)
+        ys_, xs_ = np.nonzero(camin); k_ = int(np.argmin((ys_ - cy_) ** 2 + (xs_ - cx_) ** 2))   # 1.4: la celda transitable más cercana al centro (el centro puede caer en un hueco)
+        env["PUNTO"] = "%f,%f" % (x0 + xs_[k_] * CEL, z0 + ys_[k_] * CEL)
     subprocess.run(["python3", sys.argv[0], sys.argv[1], ID, str(nx0), str(nz0), str(nx1), str(nz1)] + sys.argv[7:], check=True, env=env)
     sys.exit(0)
 import os

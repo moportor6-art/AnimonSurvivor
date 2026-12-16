@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 1.4 — Fidelidad de los exteriores (llega como parche)
+- **Suelo original en las ciudades**: las zonas que salían blancas eran el `Terrain` original, que el exportador omitía. Ahora se hornea con su pasto verde y su roca. Re-horneados: Magnolia (4 mapas), Costa Linda Paseo marítimo y Jardín del árbol de Mirasilva.
+- Zona transitable recalculada desde el punto de inicio (antes podía elegir un parque suelto): calles y plazas conectadas.
+- Vista 3D, oclusión y vegetación (hierba, flores, árboles) regeneradas sobre el suelo nuevo; el pasto se tiñe del color real.
+- Punto de inicio de cada mapa conservado.
+- Sigue pendiente: agua animada, cuartel de Magnolia y Costa Linda, casas por dentro, grutas de Mirasilva como combate propio.
+
 ## 1.3.2 — Afinado de los mapas existentes (llega como parche)
 - **Vista 3D en todos los interiores** de Magnolia (club, estadio, AARI), Costa Linda (barco, club, Gruta Carmesí) y Mirasilva (gruta, castillo, club, pisos 1 y 2): muebles, columnas y barandillas con relieve. Ya no queda ningún mapa sin 3D.
 - **5 mapas nuevos de Magnolia**: AARI Piso 1, Piso 3, Piso 4 y Piso 5, y el **Exterior del AARI** (plaza con jardines). El AARI se recorre por pisos, en cadena. La planta baja pasa a llamarse «AARI · Planta baja».
