@@ -6,6 +6,7 @@ const Meta := preload("res://scripts/meta/meta.gd")
 
 static var datos := {}
 static var combate := {}        # combate pendiente de la historia (se juega como partida survivor)
+static var modo_nivel := ""     # 1.13: mapa desde el que se entró a la historia ("" = historia seguida desde el menú)
 static var resultado := ""      # "victoria" / "derrota" al volver de la partida
 
 static func _asegurar() -> void:
@@ -191,6 +192,29 @@ static func mapa_combate(paso_id: String) -> String:
 	if paso_id.contains("_bid"):
 		return "ruta5"
 	return "ruta1"
+
+## 1.13: mapa (nivel del Survivor) al que pertenece una escena: el de su fondo/combate; las de interiores van al mapa principal de la ciudad
+static func mapa_principal(cap: int) -> String:
+	for m in Data.mapas:
+		if int(m.get("historia_cap", 0)) == cap:
+			return str(m["id"])
+	return "ruta1"
+
+static func mapa_de_paso(paso_id: String) -> String:
+	var f := fondo(paso_id)
+	var i := f.find("mapa_")
+	if i >= 0:
+		var id := f.substr(i + 5).get_basename()
+		if not Data.mapa_def(id).is_empty():
+			return id
+	return mapa_principal(capitulo())
+
+## ¿La escena pendiente de la historia ocurre en este mapa? (entonces al entrar se ofrece verla)
+static func pendiente_en(mapa_id: String) -> bool:
+	var m: Dictionary = Data.mapa_def(mapa_id)
+	if int(m.get("historia_cap", 0)) != capitulo() or capitulo_completo():
+		return false
+	return mapa_de_paso(String(pasos()[int(estado()["paso"])])) == mapa_id
 
 static func capitulo_completo() -> bool:
 	return int(estado()["paso"]) >= pasos().size()

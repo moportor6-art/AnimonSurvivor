@@ -26,6 +26,7 @@ func _correr() -> void:
 			_ir_al_combate()
 		else:
 			Historia.combate = {}
+			Historia.modo_nivel = ""
 			get_tree().change_scene_to_file("res://scenes/menu.tscn")
 		return
 	if Historia.resultado == "victoria":
@@ -34,6 +35,14 @@ func _correr() -> void:
 	var pasos := Historia.pasos()
 	while int(est["paso"]) < pasos.size():
 		var pid: String = pasos[int(est["paso"])]
+		if Historia.modo_nivel != "" and Historia.mapa_de_paso(pid) != Historia.modo_nivel:
+			# 1.13: entraste por un nivel; la siguiente escena ocurre en otro mapa
+			var sig: String = Historia.mapa_de_paso(pid)
+			Historia.modo_nivel = ""
+			Historia.guardar()
+			await _preguntar("La historia continúa en %s." % Data.mapa_def(sig).get("nombre", sig), ["Volver al mapa de Talea"])
+			get_tree().change_scene_to_file("res://scenes/menu.tscn")
+			return
 		cin.paso_id = pid
 		cin.saltando = false
 		cin.poner_fondo(Historia.fondo(pid))
@@ -50,6 +59,7 @@ func _correr() -> void:
 		est["paso"] = int(est["paso"]) + 1
 		est["nodo"] = ""
 		Historia.guardar()
+	Historia.modo_nivel = ""
 	var cap: int = Historia.capitulo()
 	Meta.maximo("historia_capitulo", cap)
 	Meta.guardar()

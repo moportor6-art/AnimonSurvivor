@@ -216,6 +216,45 @@ func _historia() -> void:
 		Historia.reiniciar()
 	Historia.combate = {}
 	Historia.resultado = ""
+	Historia.modo_nivel = ""
+	get_tree().change_scene_to_file("res://scenes/historia.tscn")
+
+## 1.13: al entrar a un nivel cuya escena de la historia está pendiente, se ofrece verla (o saltarla y jugar la partida)
+func _ofrecer_historia() -> void:
+	var velo := ColorRect.new()
+	velo.name = "OfertaHistoria"
+	velo.color = Color(0, 0, 0, 0.75)
+	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(velo)
+	var cen := CenterContainer.new()
+	cen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	velo.add_child(cen)
+	var pn := PanelContainer.new()
+	pn.add_theme_stylebox_override("panel", Kit.estilo_panel())
+	cen.add_child(pn)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	v.custom_minimum_size = Vector2(520, 0)
+	pn.add_child(v)
+	var t := Kit.label(24)
+	t.text = "Historia · Cap. %d %s" % [Historia.capitulo(), Historia.nombre_capitulo()]
+	t.add_theme_color_override("font_color", Kit.NARANJA)
+	v.add_child(t)
+	var d := Kit.label(17)
+	d.text = "Aquí continúa la historia (%s). Puedes verla, saltarla escena a escena, o ir directo a la partida." % Historia.progreso_texto()
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(d)
+	var b1 := Kit.boton(v, "Ver la historia de este nivel", _jugar_historia_nivel, 52)
+	b1.name = "VerHistoria"
+	var b2 := Kit.boton(v, "Saltar a la partida", _jugar_libre, 46)
+	b2.name = "SaltarHistoria"
+	Kit.boton(v, "Cancelar", func(): velo.queue_free(), 40)
+
+func _jugar_historia_nivel() -> void:
+	Audio.sfx("titulo_jugar")
+	Historia.combate = {}
+	Historia.resultado = ""
+	Historia.modo_nivel = _sel
 	get_tree().change_scene_to_file("res://scenes/historia.tscn")
 
 func _lugar(m: Dictionary) -> String:
@@ -386,6 +425,12 @@ func _extra(on: bool, i: int) -> void:
 func _jugar() -> void:
 	if not desbloqueado(Data.mapa_def(_sel)):
 		return
+	if Historia.pendiente_en(_sel) and get_node_or_null("OfertaHistoria") == null:
+		_ofrecer_historia()
+		return
+	_jugar_libre()
+
+func _jugar_libre() -> void:
 	Audio.sfx("titulo_jugar")
 	Data.estrellas = _estrellas
 	Data.mapa_id = _sel

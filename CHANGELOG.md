@@ -1,5 +1,11 @@
 # Changelog de Animon Survivor
 
+## 1.13 — Cinemáticas al entrar a cada nivel (llega como parche)
+- **La historia se reproduce al entrar a su nivel**: si eliges en el mapa de Talea un mapa cuya escena de la historia está pendiente, se ofrece «Ver la historia de este nivel», «Saltar a la partida» (juego libre sin tocar la historia) o «Cancelar». Las escenas se reproducen en el orden original; dentro de ellas sigue «Saltar escena», y los combates se juegan como partida survivor en el mapa.
+- Cada escena pertenece a un mapa (el de su fondo; las de interiores van al mapa principal de la ciudad). Al acabar las escenas de ese mapa la historia avisa en qué mapa continúa («La historia continúa en …») y vuelve al mapa de Talea.
+- El botón «Historia» del menú y del mapa de Talea sigue la historia seguida de siempre.
+- Prueba nueva `nivel_historia_prueba.gd` (9 comprobaciones).
+
 ## 1.12 — Historia integrada en el Survivor + rocas del 3D (llega como parche)
 - **Historia dentro del Survivor**: el mapa de Talea trae el botón «Historia: Cap. N Ciudad (progreso)», marca con ★ la ciudad del capítulo actual y cada ficha de mapa dice a qué capítulo pertenece. La historia abre los mapas de cada ciudad al llegar a su capítulo (en orden: Pueblo Iris → Magnolia → … → Memorenia); el requisito de desbloqueo también acepta la vía clásica de sobrevivir minutos. Los combates ya se jugaban como partidas survivor en el mapa de su ciudad y las cinemáticas usan ese mapa como fondo.
 - **Rocas y montañas del 3D**: el shader original SG_EnviTriplanar (montañas de Memorenia, rocas de Altipetra) salía blanco; ahora se reconstruye con sus texturas y colores. Mapas re-horneados en 3D: Memorenia, Altipetra exterior e interior.

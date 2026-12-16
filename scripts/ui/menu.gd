@@ -519,6 +519,7 @@ func _historia(desde_inicio: bool) -> void:
 		H.reiniciar()
 	H.combate = {}
 	H.resultado = ""
+	H.modo_nivel = ""
 	get_tree().change_scene_to_file("res://scenes/historia.tscn")
 
 func _jugar() -> void:
