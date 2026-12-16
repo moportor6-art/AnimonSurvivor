@@ -1,5 +1,10 @@
 # Changelog de Animon Survivor
 
+## 1.6.1 — Zonas exteriores de Paradine (llega como parche)
+- **3 mapas nuevos**: Zona agrícola, Zona industrial y Zona residencial de Paradine (plataformas flotantes con 3D y vegetación original), en cadena tras la Zona central. 12 misiones nuevas.
+- Las escenas de rescate del capítulo 5 usan el fondo de su zona.
+- Se deja fuera la Zona comercial (es un interior).
+
 ## 1.6 — Capítulo 5: Paradine y mapa de Talea ordenado (llega como parche)
 - **Capítulo 5 (Paradine)**: 17 escenas originales en orden (llegada, recorridos, club, partido 1, cuartel, rescates, Corazón del Edén, partido 2), con sus 7 combates como partidas survivor. Sin Animon nuevos que crear.
 - **Mapa nuevo: Paradine · Zona central** (ciudad circular subterránea, 3D, vegetación y suelo original) con 4 misiones. El mundo se juega en él y sus escenas usan su captura como fondo.

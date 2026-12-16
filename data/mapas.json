@@ -1477,6 +1477,189 @@
    "lumen_region": "paradine",
    "lumen_camp": "Paradine",
    "lugar": "Paradine"
+  },
+  {
+   "id": "paradine2",
+   "nombre": "Paradine",
+   "sub": "Plataformas de cultivo en el cielo",
+   "carpeta": "res://assets/mapas/paradine2/",
+   "pin": [
+    0.39,
+    0.65
+   ],
+   "especies": [
+    "blizzbull",
+    "patround",
+    "phumowl",
+    "impetoad",
+    "quidvil",
+    "rainagon",
+    "toxigall",
+    "lampecko",
+    "obsidedge",
+    "toypette",
+    "trepagator",
+    "papaco",
+    "canabble",
+    "lobstrike",
+    "lopyuna",
+    "crocobit",
+    "konbian",
+    "babalure",
+    "fulgaze",
+    "cadedro",
+    "smellwing",
+    "pinchop",
+    "sapsy",
+    "cocopa"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "paradine1",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 4,
+   "nivel_extra": 10,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "paradine",
+   "campamento": "P11",
+   "lumen_region": "paradine",
+   "lumen_camp": "Paradine",
+   "lugar": "Paradine"
+  },
+  {
+   "id": "paradine3",
+   "nombre": "Paradine",
+   "sub": "Fábricas flotantes",
+   "carpeta": "res://assets/mapas/paradine3/",
+   "pin": [
+    0.39,
+    0.65
+   ],
+   "especies": [
+    "blizzbull",
+    "patround",
+    "phumowl",
+    "impetoad",
+    "quidvil",
+    "rainagon",
+    "toxigall",
+    "lampecko",
+    "obsidedge",
+    "toypette",
+    "trepagator",
+    "papaco",
+    "canabble",
+    "lobstrike",
+    "lopyuna",
+    "crocobit",
+    "konbian",
+    "babalure",
+    "fulgaze",
+    "cadedro",
+    "smellwing",
+    "pinchop",
+    "sapsy",
+    "cocopa"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "paradine2",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 4,
+   "nivel_extra": 10,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "paradine",
+   "campamento": "P11",
+   "lumen_region": "paradine",
+   "lumen_camp": "Paradine",
+   "lugar": "Paradine"
+  },
+  {
+   "id": "paradine4",
+   "nombre": "Paradine",
+   "sub": "Barrio flotante",
+   "carpeta": "res://assets/mapas/paradine4/",
+   "pin": [
+    0.39,
+    0.65
+   ],
+   "especies": [
+    "blizzbull",
+    "patround",
+    "phumowl",
+    "impetoad",
+    "quidvil",
+    "rainagon",
+    "toxigall",
+    "lampecko",
+    "obsidedge",
+    "toypette",
+    "trepagator",
+    "papaco",
+    "canabble",
+    "lobstrike",
+    "lopyuna",
+    "crocobit",
+    "konbian",
+    "babalure",
+    "fulgaze",
+    "cadedro",
+    "smellwing",
+    "pinchop",
+    "sapsy",
+    "cocopa"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "paradine3",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 4,
+   "nivel_extra": 10,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "paradine",
+   "campamento": "P11",
+   "lumen_region": "paradine",
+   "lumen_camp": "Paradine",
+   "lugar": "Paradine"
   }
  ],
  "dificultades": [

@@ -111,6 +111,12 @@ static func fondo(paso_id: String, lugar := "") -> String:
 		for k in ["club", "barracks", "caserma", "edenheart", "house", "casa"]:
 			if clave.contains(k):
 				return "res://assets/historia/fondo/interior.jpg"
+		if clave.contains("agriculture"):
+			return dir % "paradine2"
+		if clave.contains("industrial"):
+			return dir % "paradine3"
+		if clave.contains("residential"):
+			return dir % "paradine4"
 		return dir % "paradine1"
 	if paso_id.begins_with("cl_main"):   # Costa Linda
 		if clave.contains("ship") or clave.contains("nave"):

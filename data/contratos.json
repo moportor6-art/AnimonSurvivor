@@ -1090,6 +1090,108 @@
     "cantidad": 1,
     "dinero": 280
    }
+  ],
+  "paradine2": [
+   {
+    "id": "pa2_capturas",
+    "nombre": "Reclutamiento: zona agrícola",
+    "desc": "Captura 9 Animon en una partida en Paradine · Zona agrícola.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 220
+   },
+   {
+    "id": "pa2_derrotados",
+    "nombre": "Limpieza: zona agrícola",
+    "desc": "Derrota 1200 Animon en una partida en Paradine · Zona agrícola.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "pa2_nivel",
+    "nombre": "Lumen: zona agrícola",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Paradine · Zona agrícola.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 220
+   },
+   {
+    "id": "pa2_jefe",
+    "nombre": "Cazajefes: zona agrícola",
+    "desc": "Derrota a 1 jefe en una partida en Paradine · Zona agrícola.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 280
+   }
+  ],
+  "paradine3": [
+   {
+    "id": "pa3_capturas",
+    "nombre": "Reclutamiento: zona industrial",
+    "desc": "Captura 9 Animon en una partida en Paradine · Zona industrial.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 220
+   },
+   {
+    "id": "pa3_derrotados",
+    "nombre": "Limpieza: zona industrial",
+    "desc": "Derrota 1200 Animon en una partida en Paradine · Zona industrial.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "pa3_nivel",
+    "nombre": "Lumen: zona industrial",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Paradine · Zona industrial.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 220
+   },
+   {
+    "id": "pa3_jefe",
+    "nombre": "Cazajefes: zona industrial",
+    "desc": "Derrota a 1 jefe en una partida en Paradine · Zona industrial.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 280
+   }
+  ],
+  "paradine4": [
+   {
+    "id": "pa4_capturas",
+    "nombre": "Reclutamiento: zona residencial",
+    "desc": "Captura 9 Animon en una partida en Paradine · Zona residencial.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 220
+   },
+   {
+    "id": "pa4_derrotados",
+    "nombre": "Limpieza: zona residencial",
+    "desc": "Derrota 1200 Animon en una partida en Paradine · Zona residencial.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "pa4_nivel",
+    "nombre": "Lumen: zona residencial",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Paradine · Zona residencial.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 220
+   },
+   {
+    "id": "pa4_jefe",
+    "nombre": "Cazajefes: zona residencial",
+    "desc": "Derrota a 1 jefe en una partida en Paradine · Zona residencial.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 280
+   }
   ]
  },
  "desafios": [
