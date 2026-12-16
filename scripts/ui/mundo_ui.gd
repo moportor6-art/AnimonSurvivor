@@ -9,6 +9,7 @@ const Meta := preload("res://scripts/meta/meta.gd")
 const Guardado := preload("res://scripts/meta/guardado.gd")
 const Contratos := preload("res://scripts/meta/contratos.gd")
 const ContratosUI := preload("res://scripts/ui/contratos_ui.gd")
+const Historia := preload("res://scripts/historia/historia.gd")
 
 var modo := "mapa"
 var _sel := "ruta5"
@@ -37,13 +38,20 @@ static func desbloqueado(m: Dictionary) -> bool:
 	var d: Dictionary = m.get("desbloqueo", {})
 	if d.is_empty():
 		return true
+	# 1.12: la historia también abre los mapas de su ciudad al llegar a su capítulo (orden de la historia original)
+	var hc := int(m.get("historia_cap", 0))
+	if hc > 0 and Historia.capitulo() >= hc:
+		return true
 	return Meta.contador("minutos_" + str(d["mapa"])) >= int(d["minutos"]) or Meta.contador("victoria_" + str(d["mapa"])) > 0
 
 static func requisito(m: Dictionary) -> String:
 	var d: Dictionary = m.get("desbloqueo", {})
 	if d.is_empty():
 		return ""
-	return "Sobrevive %d minutos en %s" % [int(d["minutos"]), Data.mapa_def(d["mapa"]).get("nombre", "?")]
+	var r := "Sobrevive %d minutos en %s" % [int(d["minutos"]), Data.mapa_def(d["mapa"]).get("nombre", "?")]
+	if int(m.get("historia_cap", 0)) > 0:
+		r += " o llega al capítulo %d de la historia" % int(m["historia_cap"])
+	return r
 
 func _construir() -> void:
 	for c in get_children():
@@ -96,7 +104,7 @@ func _construir_mapa(panel: PanelContainer) -> void:
 		b.pressed.connect(_elegir_lugar.bind(lug))
 		marco.add_child(b)
 		var l := Label.new()
-		l.text = lug
+		l.text = lug + (" ★" if _lugar_de_la_historia(lug) else "")
 		l.add_theme_font_size_override("font_size", 15)
 		l.add_theme_color_override("font_outline_color", Color.BLACK)
 		l.add_theme_constant_override("outline_size", 5)
@@ -166,6 +174,10 @@ func _construir_mapa(panel: PanelContainer) -> void:
 	var hb := HBoxContainer.new()
 	col.add_child(hb)
 	_btn_jugar = Kit.boton(hb, "¡A JUGAR!", _jugar, 58)
+	Historia.ajustar_capitulo()
+	var bh := Kit.boton(hb, "Historia: Cap. %d %s (%s)" % [Historia.capitulo(), Historia.nombre_capitulo(), Historia.progreso_texto()], _historia, 58)
+	bh.name = "BotonHistoriaMapa"
+	bh.add_theme_font_size_override("font_size", 15)
 	Kit.boton(hb, "Volver", cerrar, 58)
 	_elegir(_sel if Data.mapa_def(_sel).size() > 0 else "campo")
 	_elegir_ranura(_ranura)
@@ -190,6 +202,22 @@ func _colocar_pins(marco: Control) -> void:
 		b.modulate = Color(1, 0.55, 0.15) if lug == sel_lug else (Color.WHITE if hay else Color(0.4, 0.4, 0.45))
 
 ## Lugar al que pertenece un mapa (las ciudades agrupan varios mapas; el resto es su propio lugar)
+## 1.12: el lugar donde transcurre el capítulo actual de la historia (se marca con ★ en el mapa)
+func _lugar_de_la_historia(lug: String) -> bool:
+	for m in Data.mapas:
+		if _lugar(m) == lug and int(m.get("historia_cap", 0)) == Historia.capitulo():
+			return true
+	return false
+
+## 1.12: entrar al modo historia desde el mapa de Talea (continúa donde se quedó; si el capítulo está completo, lo reinicia)
+func _historia() -> void:
+	Audio.sfx("titulo_jugar")
+	if Historia.capitulo_completo():
+		Historia.reiniciar()
+	Historia.combate = {}
+	Historia.resultado = ""
+	get_tree().change_scene_to_file("res://scenes/historia.tscn")
+
 func _lugar(m: Dictionary) -> String:
 	return str(m.get("lugar", m.get("nombre", m.get("id", ""))))
 
@@ -246,6 +274,8 @@ func _elegir(id: String) -> void:
 	var mins := Meta.contador("minutos_" + id)
 	if mins > 0:
 		t += "Récord: %d min%s\n" % [mins, " · [color=#9fe39f]superado[/color]" if Meta.contador("victoria_" + id) > 0 else ""]
+	if int(m.get("historia_cap", 0)) > 0:
+		t += "Historia: capítulo %d (%s)%s\n" % [int(m["historia_cap"]), Historia.nombre_capitulo(int(m["historia_cap"])), " · [color=#9fe39f]capítulo actual[/color]" if int(m["historia_cap"]) == Historia.capitulo() else ""]
 	if not desbloqueado(m):
 		t += "\n[color=#ff8a5c]Bloqueado:[/color] " + requisito(m)
 	_info.text = t

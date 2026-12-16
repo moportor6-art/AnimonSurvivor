@@ -135,6 +135,25 @@ func _materiales_originales(n: Node) -> void:
 				_basico_desde(mi, i, mt)
 				continue
 			var info: Dictionary = M[nombre]
+			var dbg := OS.get_environment("DBGMAT")
+			if OS.get_environment("DBGALL") != "":
+				var hh := float(abs(nombre.hash()) % 360) / 360.0
+				var dm2 := StandardMaterial3D.new()
+				dm2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				dm2.albedo_color = Color.from_hsv(hh, 1.0, 1.0)
+				mi.set_surface_override_material(i, dm2)
+				print("MATHUE ", nombre, " ", int(hh * 360))
+				continue
+			if dbg != "":
+				for par in dbg.split(";"):
+					var kv := par.split(":")
+					if kv[0] == nombre:
+						var dm := StandardMaterial3D.new()
+						dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+						dm.albedo_color = Color(kv[1])
+						mi.set_surface_override_material(i, dm)
+				if mi.get_surface_override_material(i) != null:
+					continue
 			var sh: String = info["shader"]
 			var T: Dictionary = info["tex"]
 			var F: Dictionary = info["floats"]
@@ -169,6 +188,18 @@ func _materiales_originales(n: Node) -> void:
 				sm.set_shader_parameter("tm", _tex(dir, T.get("_Transition_Mask", "")))
 				var tt = info["colores"].get("_Terrain_Tile", [1, 1, 0, 0])
 				sm.set_shader_parameter("tt_tile", Vector2(abs(tt[0]) * 2.0, abs(tt[1]) * 2.0))
+			elif "EnviTriplanar" in sh and T.has("_Main_Tex"):
+				# 1.12: montañas/rocas originales (SG_EnviTriplanar): lados con _Main_Tex, parte alta con _Top_Tex_A/B y sus colores
+				sm.shader = _sh(TRIPLANAR)
+				sm.set_shader_parameter("ta", _tex(dir, T.get("_Top_Tex_A", T["_Main_Tex"])))
+				sm.set_shader_parameter("tb", _tex(dir, T.get("_Top_Tex_B", T["_Main_Tex"])))
+				sm.set_shader_parameter("tc", _tex(dir, T["_Main_Tex"]))
+				sm.set_shader_parameter("tiene_c", 1.0)
+				sm.set_shader_parameter("ca", _c(info, "_Color_Top_Tex_A") * 0.8)
+				sm.set_shader_parameter("cb", _c(info, "_Color_Top_Tex_B") * 0.8)
+				sm.set_shader_parameter("cc", _c(info, "_Color_Main_Tex") * 1.1)
+				sm.set_shader_parameter("esc", 0.06)
+				sm.set_shader_parameter("esc_c", 0.05)
 			elif "Bordino" in sh and T.has("_Tex_A"):
 				sm.shader = _sh(BORDE)
 				sm.set_shader_parameter("ta", _tex(dir, T["_Tex_A"]))

@@ -66,7 +66,8 @@
     ]
    },
    "tienda": "borgoiride",
-   "campamento": "P01"
+   "campamento": "P01",
+   "historia_cap": 1
   },
   {
    "id": "ruta5",
@@ -269,7 +270,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia2",
@@ -331,7 +333,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia3",
@@ -393,7 +396,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia4",
@@ -455,7 +459,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia5",
@@ -505,7 +510,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia6",
@@ -555,7 +561,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia7",
@@ -605,7 +612,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "costalinda1",
@@ -670,7 +678,8 @@
    "campamento": "P09",
    "lumen_region": "costalinda",
    "lumen_camp": "Costa Linda",
-   "lugar": "Costa Linda"
+   "lugar": "Costa Linda",
+   "historia_cap": 3
   },
   {
    "id": "costalinda2",
@@ -723,7 +732,8 @@
    "campamento": "P09",
    "lumen_region": "costalinda",
    "lumen_camp": "Costa Linda",
-   "lugar": "Costa Linda"
+   "lugar": "Costa Linda",
+   "historia_cap": 3
   },
   {
    "id": "costalinda3",
@@ -776,7 +786,8 @@
    "campamento": "P09",
    "lumen_region": "costalinda",
    "lumen_camp": "Costa Linda",
-   "lugar": "Costa Linda"
+   "lugar": "Costa Linda",
+   "historia_cap": 3
   },
   {
    "id": "costalinda4",
@@ -829,7 +840,8 @@
    "campamento": "P09",
    "lumen_region": "costalinda",
    "lumen_camp": "Costa Linda",
-   "lugar": "Costa Linda"
+   "lugar": "Costa Linda",
+   "historia_cap": 3
   },
   {
    "id": "mirasilva1",
@@ -893,7 +905,8 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva",
-   "lugar": "Mirasilva"
+   "lugar": "Mirasilva",
+   "historia_cap": 4
   },
   {
    "id": "mirasilva2",
@@ -945,7 +958,8 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva",
-   "lugar": "Mirasilva"
+   "lugar": "Mirasilva",
+   "historia_cap": 4
   },
   {
    "id": "mirasilva3",
@@ -997,7 +1011,8 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva",
-   "lugar": "Mirasilva"
+   "lugar": "Mirasilva",
+   "historia_cap": 4
   },
   {
    "id": "mirasilva4",
@@ -1049,7 +1064,8 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva",
-   "lugar": "Mirasilva"
+   "lugar": "Mirasilva",
+   "historia_cap": 4
   },
   {
    "id": "mirasilva5",
@@ -1101,7 +1117,8 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva",
-   "lugar": "Mirasilva"
+   "lugar": "Mirasilva",
+   "historia_cap": 4
   },
   {
    "id": "mirasilva6",
@@ -1153,7 +1170,8 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva",
-   "lugar": "Mirasilva"
+   "lugar": "Mirasilva",
+   "historia_cap": 4
   },
   {
    "id": "magnolia8",
@@ -1203,7 +1221,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia9",
@@ -1253,7 +1272,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia10",
@@ -1303,7 +1323,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia11",
@@ -1353,7 +1374,8 @@
    "campamento": "P05",
    "lumen_region": "magnolia",
    "lumen_camp": "Magnolia",
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "magnolia12",
@@ -1415,7 +1437,8 @@
      0.157
     ]
    },
-   "lugar": "Magnolia"
+   "lugar": "Magnolia",
+   "historia_cap": 2
   },
   {
    "id": "paradine1",
@@ -1476,7 +1499,8 @@
    "campamento": "P11",
    "lumen_region": "paradine",
    "lumen_camp": "Paradine",
-   "lugar": "Paradine"
+   "lugar": "Paradine",
+   "historia_cap": 5
   },
   {
    "id": "paradine2",
@@ -1537,7 +1561,8 @@
    "campamento": "P11",
    "lumen_region": "paradine",
    "lumen_camp": "Paradine",
-   "lugar": "Paradine"
+   "lugar": "Paradine",
+   "historia_cap": 5
   },
   {
    "id": "paradine3",
@@ -1598,7 +1623,8 @@
    "campamento": "P11",
    "lumen_region": "paradine",
    "lumen_camp": "Paradine",
-   "lugar": "Paradine"
+   "lugar": "Paradine",
+   "historia_cap": 5
   },
   {
    "id": "paradine4",
@@ -1659,7 +1685,8 @@
    "campamento": "P11",
    "lumen_region": "paradine",
    "lumen_camp": "Paradine",
-   "lugar": "Paradine"
+   "lugar": "Paradine",
+   "historia_cap": 5
   },
   {
    "id": "speranova1",
@@ -1720,7 +1747,8 @@
    "campamento": "P12",
    "lumen_region": "speranova",
    "lumen_camp": "Speranova",
-   "lugar": "Speranova"
+   "lugar": "Speranova",
+   "historia_cap": 6
   },
   {
    "id": "voltar1",
@@ -1780,7 +1808,8 @@
    "campamento": "P13",
    "lumen_region": "voltar",
    "lumen_camp": "Hellflamers",
-   "lugar": "Voltar"
+   "lugar": "Voltar",
+   "historia_cap": 7
   },
   {
    "id": "altipetra1",
@@ -1841,7 +1870,8 @@
    "campamento": "P14",
    "lumen_region": "altipetra",
    "lumen_camp": "Geodron",
-   "lugar": "Altipetra"
+   "lugar": "Altipetra",
+   "historia_cap": 8
   },
   {
    "id": "altipetra2",
@@ -1902,7 +1932,8 @@
    "campamento": "P14",
    "lumen_region": "altipetra",
    "lumen_camp": "Geodron",
-   "lugar": "Altipetra"
+   "lugar": "Altipetra",
+   "historia_cap": 8
   },
   {
    "id": "arsilia1",
@@ -1963,7 +1994,8 @@
    "campamento": "P15",
    "lumen_region": "arsilia",
    "lumen_camp": "Arsilia",
-   "lugar": "Arsilia"
+   "lugar": "Arsilia",
+   "historia_cap": 9
   },
   {
    "id": "memorenia1",
@@ -2024,7 +2056,8 @@
    "campamento": "P16",
    "lumen_region": "memorenia",
    "lumen_camp": "Memorenia",
-   "lugar": "Memorenia"
+   "lugar": "Memorenia",
+   "historia_cap": 10
   }
  ],
  "dificultades": [

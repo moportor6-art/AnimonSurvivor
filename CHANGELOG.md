@@ -1,5 +1,10 @@
 # Changelog de Animon Survivor
 
+## 1.12 — Historia integrada en el Survivor + rocas del 3D (llega como parche)
+- **Historia dentro del Survivor**: el mapa de Talea trae el botón «Historia: Cap. N Ciudad (progreso)», marca con ★ la ciudad del capítulo actual y cada ficha de mapa dice a qué capítulo pertenece. La historia abre los mapas de cada ciudad al llegar a su capítulo (en orden: Pueblo Iris → Magnolia → … → Memorenia); el requisito de desbloqueo también acepta la vía clásica de sobrevivir minutos. Los combates ya se jugaban como partidas survivor en el mapa de su ciudad y las cinemáticas usan ese mapa como fondo.
+- **Rocas y montañas del 3D**: el shader original SG_EnviTriplanar (montañas de Memorenia, rocas de Altipetra) salía blanco; ahora se reconstruye con sus texturas y colores. Mapas re-horneados en 3D: Memorenia, Altipetra exterior e interior.
+- Prueba nueva `historia_mapas_prueba.gd` (11 comprobaciones).
+
 ## 1.11 — Capítulo 10: Memorenia (llega como parche)
 - **Capítulo 10 (Memorenia)**: 16 escenas originales en orden (templo, teatro, puerto, isla, Katamos, fuente de Anivis, Eman, partido Lumen, Mars), con 5 combates como partidas survivor (Katamos y Primalong como jefes, sustituto Majetsune).
 - **Mapa nuevo: Memorenia · Exterior** (isla con la ciudad, trigales, jardines y el templo; 3D y vegetación originales) con 4 misiones. El mar se bloquea.
