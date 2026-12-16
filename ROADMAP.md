@@ -52,7 +52,8 @@ Fangame sin fines de lucro de *LumenTale: Memories of Trey*. Es un survivor (Vam
 | (1.1, nota) |  *(El menú rediseñado, el editor de menú y los botones de desarrollador ya salieron en la **1.0.1**.)* | |
 | **1.2** ✅ | **Capítulo Costa Linda**: 21 escenas (`CL_Main_*`) y mapa Paseo marítimo. | |
 | **1.2.1** ✅ | **Costa Linda ampliada**: vista 3D, barco de Blumester, club Lumen, Gruta Carmesí, misiones y logro. (Cuartel y mapa de Nipo descartados: sin geometría útil.) | |
-| **1.3** | **Capítulo Mirasilva**: 24 escenas (`MS_Main_*`). Combates contra Rezza, Mango y Baza, y combate de escuadrón. | |
+| **1.3** ✅ | **Capítulo Mirasilva**: 14 escenas principales (`MS_Main_*`), 4 mapas, 14 Animon nuevos, misiones y logro. | |
+| **1.3.1** | **Mirasilva ampliada**: vista 3D, interiores y misiones secundarias. | |
 | **1.4** | **Capítulo Arsilia**: 37 escenas (`AL_Main_*`). El juicio y combate de escuadrón. | |
 | **1.5** | **Capítulo Altipetra**: 16 escenas (`AP_Main_*`). El rito, Morsiver y combate de escuadrón. | |
 | **1.6** | **Capítulo Memorenia**: 16 escenas (`MR_Main_*`). El Animon gigante, la fuente de Anivis, Eman y combate de escuadrón. | |

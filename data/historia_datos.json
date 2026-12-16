@@ -99,6 +99,25 @@
    "cl_main_10_postmatch"
   ]
  },
+ "cap4": {
+  "nombre": "Mirasilva",
+  "pasos": [
+   "ms_main_1_entercity",
+   "ms_main_2_meetbaza",
+   "ms_main_3.1_grotto1",
+   "ms_main_3.2_grotto2",
+   "ms_main_4_aftergrotto",
+   "ms_main_5_meetmango",
+   "ms_main_7.1_talktoarbor",
+   "ms_main_7.2_savenada",
+   "ms_main_7.3_fightrezza",
+   "ms_main_7.4_fightmango",
+   "ms_main_7.5b_fightbaza",
+   "ms_main_8_postbaza",
+   "ms_main_9a_match",
+   "ms_main_9b_postmatch"
+  ]
+ },
  "misiones": {
   "CL_MAIN": {
    "nombre": "Ciudad del Sol",
@@ -146,6 +165,15 @@
     "Terminal_P1_4": "...",
     "REACHED_OUTSIDE": "...",
     "DEFEATED_ANIMON_ALES": "¡Defiende el estadio!"
+   }
+  },
+  "MS_MAIN": {
+   "nombre": "La ciudad del Gran árbol",
+   "desc": "Desde que una joven capitán volvió a formar el escuadrón de Mirasilva, este se ha establecido como uno de los más fuertes de Talea. ¡Derrotarlo será el primer paso en tu viaje por Mythos!",
+   "dinero": 5000,
+   "objetivos": {
+    "MS_MAIN_START": "Explora Mirasilva",
+    "MS_MAIN_MISC": "Encuentra a Ales"
    }
   },
   "OutOfIdeas": {

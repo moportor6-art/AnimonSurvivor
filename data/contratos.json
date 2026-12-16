@@ -682,6 +682,142 @@
     "cantidad": 1,
     "dinero": 240
    }
+  ],
+  "mirasilva1": [
+   {
+    "id": "ms1_capturas",
+    "nombre": "Reclutamiento en el árbol",
+    "desc": "Captura 9 Animon en una partida en Jardín del árbol.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 200
+   },
+   {
+    "id": "ms1_derrotados",
+    "nombre": "Poda del árbol",
+    "desc": "Derrota 1100 Animon en una partida en Jardín del árbol.",
+    "tipo": "derrotados",
+    "cantidad": 1100,
+    "dinero": 200
+   },
+   {
+    "id": "ms1_nivel",
+    "nombre": "Lumen de la copa",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Jardín del árbol.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 200
+   },
+   {
+    "id": "ms1_jefe",
+    "nombre": "Cazajefes de Mirasilva",
+    "desc": "Derrota a 1 jefe en una partida en Jardín del árbol.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 260
+   }
+  ],
+  "mirasilva2": [
+   {
+    "id": "ms2_capturas",
+    "nombre": "Reclutamiento en el árbol",
+    "desc": "Captura 10 Animon en una partida en Gruta del Milagro.",
+    "tipo": "capturas",
+    "cantidad": 10,
+    "dinero": 220
+   },
+   {
+    "id": "ms2_derrotados",
+    "nombre": "Poda del árbol",
+    "desc": "Derrota 1200 Animon en una partida en Gruta del Milagro.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "ms2_nivel",
+    "nombre": "Lumen de la copa",
+    "desc": "Llega al nivel 26 de Lumen en una partida en Gruta del Milagro.",
+    "tipo": "nivel",
+    "cantidad": 26,
+    "dinero": 220
+   },
+   {
+    "id": "ms2_jefe",
+    "nombre": "Cazajefes de Mirasilva",
+    "desc": "Derrota a 1 jefe en una partida en Gruta del Milagro.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 260
+   }
+  ],
+  "mirasilva3": [
+   {
+    "id": "ms3_capturas",
+    "nombre": "Reclutamiento en el árbol",
+    "desc": "Captura 11 Animon en una partida en Castillo de Baza.",
+    "tipo": "capturas",
+    "cantidad": 11,
+    "dinero": 240
+   },
+   {
+    "id": "ms3_derrotados",
+    "nombre": "Poda del árbol",
+    "desc": "Derrota 1300 Animon en una partida en Castillo de Baza.",
+    "tipo": "derrotados",
+    "cantidad": 1300,
+    "dinero": 240
+   },
+   {
+    "id": "ms3_nivel",
+    "nombre": "Lumen de la copa",
+    "desc": "Llega al nivel 27 de Lumen en una partida en Castillo de Baza.",
+    "tipo": "nivel",
+    "cantidad": 27,
+    "dinero": 240
+   },
+   {
+    "id": "ms3_jefe",
+    "nombre": "Cazajefes de Mirasilva",
+    "desc": "Derrota a 2 jefes en una partida en Castillo de Baza.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 260
+   }
+  ],
+  "mirasilva4": [
+   {
+    "id": "ms4_capturas",
+    "nombre": "Reclutamiento en el árbol",
+    "desc": "Captura 12 Animon en una partida en Club Lumen.",
+    "tipo": "capturas",
+    "cantidad": 12,
+    "dinero": 260
+   },
+   {
+    "id": "ms4_derrotados",
+    "nombre": "Poda del árbol",
+    "desc": "Derrota 1400 Animon en una partida en Club Lumen.",
+    "tipo": "derrotados",
+    "cantidad": 1400,
+    "dinero": 260
+   },
+   {
+    "id": "ms4_nivel",
+    "nombre": "Lumen de la copa",
+    "desc": "Llega al nivel 28 de Lumen en una partida en Club Lumen.",
+    "tipo": "nivel",
+    "cantidad": 28,
+    "dinero": 260
+   },
+   {
+    "id": "ms4_jefe",
+    "nombre": "Cazajefes de Mirasilva",
+    "desc": "Derrota a 2 jefes en una partida en Club Lumen.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 260
+   }
   ]
  },
  "desafios": [

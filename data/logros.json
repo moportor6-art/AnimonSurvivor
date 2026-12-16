@@ -440,6 +440,15 @@
    "contador": "lumen_vencidos",
    "objetivo": 25,
    "rareza": 2
+  },
+  {
+   "id": "HISTORIA_4",
+   "nombre": "Bajo la copa de Mirasilva",
+   "desc": "Completa el capítulo 4 de la historia.",
+   "nota": "1.3",
+   "contador": "historia_capitulo",
+   "objetivo": 4,
+   "rareza": 2
   }
  ]
 }

@@ -1,5 +1,14 @@
 # Changelog de Animon Survivor
 
+## 1.3 — Capítulo 4: Mirasilva (llega como parche)
+- **Capítulo 4 completo**: 14 escenas originales (`MS_Main_*`): llegada a la ciudad del árbol, Baza, las dos grutas, Mango, Arbor, rescate de Nada, combates contra Rezza, Mango y Baza (Dualine), el partido y el después.
+- Al terminar Costa Linda, el juego ofrece seguir con el capítulo 4.
+- **4 mapas nuevos** de Mirasilva, horneados de los originales: **Jardín del árbol** (la ciudad construida en un árbol gigante: cubierta, jardín y terrenos al pie), **Gruta del Milagro**, **Castillo de Baza** (rotonda; ahí se juega el combate de Baza) y **Club Lumen**. Se desbloquean en cadena tras el Paseo marítimo de Costa Linda.
+- 14 **Animon nuevos** para los combates de Costa Linda y Mirasilva (Boobat, Ogiemask, Mollupom, Flowende, Mushwick, Yakora, Melotica, Firtrich, Pinouflage, Brickle, Veveso, Trinkoral, Encantyss…). Deniuli no se pudo generar (sin hoja de sprites).
+- 16 misiones nuevas (4 por mapa), tienda y rivales Lumen de Mirasilva, logro «Bajo la copa de Mirasilva».
+- Prueba nueva: `tools/pruebas/mirasilva_prueba.gd`.
+- Limitaciones: sin vista 3D en Mirasilva; el árbol tiene muchos niveles y solo se juega el piso principal; las grutas se recorren solo en la historia (sin combate propio).
+
 ## 1.2.1 — Costa Linda ampliada (llega como parche)
 - **Vista 3D** del Paseo marítimo (fachadas, tejados y palmeras de lado).
 - **3 mapas nuevos**, horneados de los originales: **Barco de Blumester** (cubierta del barco; ahí se juega el combate del jefe en la escena 6b), **Club Lumen de Costa Linda** y **Gruta Carmesí** (cueva con lago central y anillo de roca). Se desbloquean en cadena tras el Paseo marítimo.

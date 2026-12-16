@@ -61,7 +61,7 @@
      "nv": 20
     },
     {
-     "id": "",
+     "id": "mollupom",
      "nv": 22
     },
     {
@@ -90,11 +90,11 @@
      "nv": 21
     },
     {
-     "id": "",
+     "id": "brickle",
      "nv": 19
     },
     {
-     "id": "",
+     "id": "veveso",
      "nv": 22
     }
    ],
@@ -107,7 +107,7 @@
    "sprite": "mirasilvalumen_3",
    "equipo": [
     {
-     "id": "",
+     "id": "melotica",
      "nv": 17
     },
     {
@@ -115,7 +115,7 @@
      "nv": 16
     },
     {
-     "id": "",
+     "id": "firtrich",
      "nv": 16
     },
     {
@@ -207,7 +207,7 @@
      "nv": 14
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 15
     }
    ],
@@ -257,7 +257,7 @@
      "nv": 19
     },
     {
-     "id": "",
+     "id": "mollupom",
      "nv": 19
     }
    ],
@@ -395,11 +395,11 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "brickle",
      "nv": 1
     },
     {
-     "id": "",
+     "id": "encantyss",
      "nv": 1
     },
     {
@@ -474,7 +474,7 @@
      "nv": 17
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 15
     }
    ],
@@ -487,7 +487,7 @@
    "sprite": "mirasilvalumen_3",
    "equipo": [
     {
-     "id": "",
+     "id": "flowende",
      "nv": 1
     },
     {
@@ -495,7 +495,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "veveso",
      "nv": 1
     }
    ],
@@ -541,7 +541,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "mollupom",
      "nv": 1
     },
     {
@@ -579,11 +579,11 @@
    "sprite": "mirasilvalumen_1",
    "equipo": [
     {
-     "id": "",
+     "id": "flowende",
      "nv": 17
     },
     {
-     "id": "",
+     "id": "mushwick",
      "nv": 15
     },
     {
@@ -629,7 +629,7 @@
      "nv": 15
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 16
     },
     {
@@ -654,7 +654,7 @@
      "nv": 17
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 18
     }
    ],
@@ -713,7 +713,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "pinouflage",
      "nv": 1
     },
     {
@@ -730,11 +730,11 @@
    "sprite": "costalindalumen_2",
    "equipo": [
     {
-     "id": "",
+     "id": "brickle",
      "nv": 1
     },
     {
-     "id": "",
+     "id": "mollupom",
      "nv": 1
     },
     {
@@ -759,7 +759,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "encantyss",
      "nv": 1
     },
     {
@@ -780,11 +780,11 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 1
     },
     {
-     "id": "",
+     "id": "pinouflage",
      "nv": 1
     },
     {
@@ -830,7 +830,7 @@
      "nv": 20
     },
     {
-     "id": "",
+     "id": "flowende",
      "nv": 18
     },
     {
@@ -872,7 +872,7 @@
    "sprite": "arsilialumen_1",
    "equipo": [
     {
-     "id": "",
+     "id": "mollupom",
      "nv": 17
     },
     {
@@ -893,7 +893,7 @@
    "sprite": "mirasilvalumen_2",
    "equipo": [
     {
-     "id": "",
+     "id": "melotica",
      "nv": 1
     },
     {
@@ -901,7 +901,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "firtrich",
      "nv": 1
     }
    ],
@@ -918,7 +918,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "trinkoral",
      "nv": 1
     },
     {
@@ -1051,11 +1051,11 @@
      "nv": 20
     },
     {
-     "id": "",
+     "id": "veveso",
      "nv": 18
     },
     {
-     "id": "",
+     "id": "brickle",
      "nv": 21
     }
    ],
@@ -1218,7 +1218,7 @@
      "nv": 20
     },
     {
-     "id": "",
+     "id": "ogiemask",
      "nv": 18
     },
     {
@@ -1243,7 +1243,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 1
     },
     {
@@ -1272,7 +1272,7 @@
      "nv": 14
     },
     {
-     "id": "",
+     "id": "mushwick",
      "nv": 14
     },
     {
@@ -1318,7 +1318,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "yakora",
      "nv": 1
     },
     {
@@ -1381,7 +1381,7 @@
    "sprite": "mirasilvalumen_3",
    "equipo": [
     {
-     "id": "",
+     "id": "yakora",
      "nv": 18
     },
     {
@@ -1389,11 +1389,11 @@
      "nv": 17
     },
     {
-     "id": "",
+     "id": "ogiemask",
      "nv": 18
     },
     {
-     "id": "",
+     "id": "mollupom",
      "nv": 17
     }
    ],
@@ -1439,7 +1439,7 @@
      "nv": 16
     },
     {
-     "id": "",
+     "id": "flowende",
      "nv": 17
     },
     {
@@ -1481,11 +1481,11 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "boobat",
      "nv": 1
     },
     {
-     "id": "",
+     "id": "ogiemask",
      "nv": 1
     }
    ],
@@ -1498,7 +1498,7 @@
    "sprite": "costalindalumen_1",
    "equipo": [
     {
-     "id": "",
+     "id": "boobat",
      "nv": 19
     },
     {
@@ -1548,15 +1548,15 @@
      "nv": 26
     },
     {
-     "id": "",
+     "id": "yakora",
      "nv": 1
     },
     {
-     "id": "",
+     "id": "firtrich",
      "nv": 26
     },
     {
-     "id": "",
+     "id": "ogiemask",
      "nv": 26
     }
    ],
@@ -1799,7 +1799,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "yakora",
      "nv": 1
     },
     {
@@ -1920,7 +1920,7 @@
      "nv": 17
     },
     {
-     "id": "",
+     "id": "yakora",
      "nv": 1
     },
     {
@@ -1944,7 +1944,7 @@
      "nv": 15
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 16
     },
     {
@@ -1982,7 +1982,7 @@
    ],
    "equipo": [
     {
-     "id": "",
+     "id": "trinkoral",
      "nv": 1
     },
     {
@@ -2018,7 +2018,7 @@
      "nv": 20
     },
     {
-     "id": "",
+     "id": "brickle",
      "nv": 21
     },
     {
@@ -2188,7 +2188,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "veveso",
      "nv": 1
     },
     {
@@ -2224,7 +2224,7 @@
      "nv": 1
     },
     {
-     "id": "",
+     "id": "ogiemask",
      "nv": 1
     }
    ],
@@ -2316,7 +2316,7 @@
      "nv": 26
     },
     {
-     "id": "",
+     "id": "melotica",
      "nv": 23
     },
     {
@@ -2332,7 +2332,7 @@
      "nv": 25
     },
     {
-     "id": "",
+     "id": "boobat",
      "nv": 24
     }
    ],
@@ -2390,7 +2390,7 @@
      "nv": 20
     },
     {
-     "id": "",
+     "id": "flowende",
      "nv": 18
     },
     {
@@ -2515,7 +2515,7 @@
      "nv": 14
     },
     {
-     "id": "",
+     "id": "mushwick",
      "nv": 14
     },
     {
