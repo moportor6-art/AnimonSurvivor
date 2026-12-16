@@ -1,5 +1,10 @@
 # Changelog de Animon Survivor
 
+## 1.11 — Capítulo 10: Memorenia (llega como parche)
+- **Capítulo 10 (Memorenia)**: 16 escenas originales en orden (templo, teatro, puerto, isla, Katamos, fuente de Anivis, Eman, partido Lumen, Mars), con 5 combates como partidas survivor (Katamos y Primalong como jefes, sustituto Majetsune).
+- **Mapa nuevo: Memorenia · Exterior** (isla con la ciudad, trigales, jardines y el templo; 3D y vegetación originales) con 4 misiones. El mar se bloquea.
+- Con este capítulo ya están las 10 ciudades de la historia principal en modo historia.
+
 ## 1.10 — Capítulo 9: Arsilia (llega como parche)
 - **Capítulo 9 (Arsilia)**: 37 escenas originales en orden (persecución de Ban, museo, Perpetuum, archivo, prisión, tribunal, partido Lumen), con 8 combates como partidas survivor (Knequital como jefe).
 - **Mapa nuevo: Arsilia · Exterior** (ciudad a ambos lados del río con su puente, 3D y vegetación originales) con 4 misiones. El río es agua con shader y se bloquea.

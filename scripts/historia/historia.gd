@@ -20,7 +20,7 @@ static func estado() -> Dictionary:
 	return Meta.datos["historia"]
 
 ## 1.1: la historia tiene capítulos. 1 = Pueblo Iris (datos["pasos"]), 2 = Magnolia (datos["cap2"]["pasos"]).
-const CAPITULOS := {1: "Pueblo Iris", 2: "Magnolia", 3: "Costa Linda", 4: "Mirasilva", 5: "Paradine", 6: "Speranova", 7: "Voltar", 8: "Altipetra", 9: "Arsilia"}
+const CAPITULOS := {1: "Pueblo Iris", 2: "Magnolia", 3: "Costa Linda", 4: "Mirasilva", 5: "Paradine", 6: "Speranova", 7: "Voltar", 8: "Altipetra", 9: "Arsilia", 10: "Memorenia"}
 
 static func capitulo() -> int:
 	return int(estado().get("capitulo", 1))
@@ -138,6 +138,11 @@ static func fondo(paso_id: String, lugar := "") -> String:
 			if clave.contains(k):
 				return "res://assets/historia/fondo/interior.jpg"
 		return dir % "arsilia1"
+	if paso_id.begins_with("mr_main"):   # Memorenia: isla exterior; templo, fuente y subsuelo son interiores
+		for k in ["temple", "theatre", "anivis", "underground", "findtech"]:
+			if clave.contains(k):
+				return "res://assets/historia/fondo/interior.jpg"
+		return dir % "memorenia1"
 	if paso_id.begins_with("cl_main"):   # Costa Linda
 		if clave.contains("ship") or clave.contains("nave"):
 			return dir % "costalinda2"
@@ -169,6 +174,8 @@ static func mapa_combate(paso_id: String) -> String:
 		return "speranova1"
 	if paso_id.contains("vl_main"):   # Voltar
 		return "voltar1"
+	if paso_id.contains("mr_main"):   # Memorenia
+		return "memorenia1"
 	if paso_id.contains("al_main"):   # Arsilia
 		return "arsilia1"
 	if paso_id.contains("ap_main"):   # Altipetra

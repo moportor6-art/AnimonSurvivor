@@ -1964,6 +1964,67 @@
    "lumen_region": "arsilia",
    "lumen_camp": "Arsilia",
    "lugar": "Arsilia"
+  },
+  {
+   "id": "memorenia1",
+   "nombre": "Memorenia",
+   "sub": "Isla del templo · Exterior",
+   "carpeta": "res://assets/mapas/memorenia1/",
+   "pin": [
+    0.42,
+    0.88
+   ],
+   "especies": [
+    "canabble",
+    "kerocrack",
+    "konbian",
+    "armansient",
+    "impetoad",
+    "lobstrike",
+    "venomera",
+    "fulgaze",
+    "papaco",
+    "obsidedge",
+    "lopyuna",
+    "patround",
+    "toypette",
+    "sapsy",
+    "quidvil",
+    "rushog",
+    "babalure",
+    "ogiemask",
+    "therapix",
+    "ferroll",
+    "chompuff",
+    "cocopa",
+    "smellwing",
+    "mollupom"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "arsilia1",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 6,
+   "nivel_extra": 20,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "memorenia",
+   "campamento": "P16",
+   "lumen_region": "memorenia",
+   "lumen_camp": "Memorenia",
+   "lugar": "Memorenia"
   }
  ],
  "dificultades": [

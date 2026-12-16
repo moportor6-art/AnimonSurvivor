@@ -255,6 +255,27 @@
    "al_main_10.2_postmatch"
   ]
  },
+ "cap10": {
+  "nombre": "Memorenia",
+  "pasos": [
+   "mr_main_1_enteringcity",
+   "mr_main_2_temple",
+   "mr_main_3_theatre",
+   "mr_main_4_citygate",
+   "mr_main_6_harbour2",
+   "mr_main_6_harbour3",
+   "mr_main_7_nextday",
+   "mr_main_7.5_obtainaura",
+   "mr_main_8_isleentrance",
+   "mr_main_9_findtech",
+   "mr_main_10_fightgiantanimon",
+   "mr_main_11_anivissource",
+   "mr_main_11.5_openunderground",
+   "mr_main_12_vseman",
+   "mr_main_14_match",
+   "mr_main_16_mars"
+  ]
+ },
  "misiones": {
   "AL_MAIN": {
    "nombre": "Ciudad de inventores",
@@ -331,6 +352,14 @@
     "Terminal_P1_4": "...",
     "REACHED_OUTSIDE": "...",
     "DEFEATED_ANIMON_ALES": "¡Defiende el estadio!"
+   }
+  },
+  "MR_MAIN": {
+   "nombre": "Ciudad de tradiciones",
+   "desc": "Memorenia es una de las ciudades más antiguas de Talea, y la capital actual del reino de Mythos. Los rumores afirman que su capitana, Damame, no ha sido nunca derrotada en combate 1 contra 1. ¡Aún!",
+   "dinero": 5000,
+   "objetivos": {
+    "MR_MAIN": "Trova Damame, il Capitano di Memorenia"
    }
   },
   "MS_MAIN": {

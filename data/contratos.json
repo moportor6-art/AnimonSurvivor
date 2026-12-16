@@ -1362,6 +1362,40 @@
     "cantidad": 1,
     "dinero": 300
    }
+  ],
+  "memorenia1": [
+   {
+    "id": "mr1_capturas",
+    "nombre": "Reclutamiento en la isla",
+    "desc": "Captura 9 Animon en una partida en Memorenia.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 320
+   },
+   {
+    "id": "mr1_derrotados",
+    "nombre": "Limpieza de Memorenia",
+    "desc": "Derrota 1200 Animon en una partida en Memorenia.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 320
+   },
+   {
+    "id": "mr1_nivel",
+    "nombre": "Lumen del templo",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Memorenia.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 320
+   },
+   {
+    "id": "mr1_jefe",
+    "nombre": "Cazajefes de Memorenia",
+    "desc": "Derrota a 1 jefe en una partida en Memorenia.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 320
+   }
   ]
  },
  "desafios": [
