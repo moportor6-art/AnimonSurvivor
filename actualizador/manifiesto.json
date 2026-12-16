@@ -1,13 +1,13 @@
 {
- "version": "1.1.6",
+ "version": "1.2",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "1.1.6: misiones de Magnolia",
+ "notas": "1.2: capítulo 3 Costa Linda",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.1.6.pck",
-  "tam": 339640192,
-  "sha256": "d53e6aa57819a0995973bc98801f5cd3cdfe62a32c9fcb0152e2d1a1c61d09a2"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.2.pck",
+  "tam": 355000160,
+  "sha256": "c1e70e4af80b05f4c2f6fdf282aa65bc2df29724b65c161c1a2d1630548fc00b"
  },
  "apk": {
   "version": "0.12",
