@@ -554,7 +554,7 @@
   {
    "id": "magnolia7",
    "nombre": "Magnolia",
-   "sub": "Mazmorra AARI",
+   "sub": "AARI · Planta baja",
    "carpeta": "res://assets/mapas/magnolia7/",
    "pin": [
     0.38,
@@ -1137,6 +1137,263 @@
    "campamento": "P11",
    "lumen_region": "mirasilva",
    "lumen_camp": "Mirasilva"
+  },
+  {
+   "id": "magnolia8",
+   "nombre": "Magnolia",
+   "sub": "AARI · Piso 1",
+   "carpeta": "res://assets/mapas/magnolia8/",
+   "pin": [
+    0.34,
+    0.66
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "magnolia7",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 4,
+   "nivel_extra": 8,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia9",
+   "nombre": "Magnolia",
+   "sub": "AARI · Piso 3",
+   "carpeta": "res://assets/mapas/magnolia9/",
+   "pin": [
+    0.3,
+    0.62
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "magnolia8",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 4,
+   "nivel_extra": 9,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia10",
+   "nombre": "Magnolia",
+   "sub": "AARI · Piso 4",
+   "carpeta": "res://assets/mapas/magnolia10/",
+   "pin": [
+    0.34,
+    0.58
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "magnolia9",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 5,
+   "nivel_extra": 9,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia11",
+   "nombre": "Magnolia",
+   "sub": "AARI · Piso 5",
+   "carpeta": "res://assets/mapas/magnolia11/",
+   "pin": [
+    0.4,
+    0.54
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "magnolia10",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 5,
+   "nivel_extra": 10,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia"
+  },
+  {
+   "id": "magnolia12",
+   "nombre": "Magnolia",
+   "sub": "Exterior del AARI",
+   "carpeta": "res://assets/mapas/magnolia12/",
+   "pin": [
+    0.6,
+    0.56
+   ],
+   "especies": [
+    "venomera",
+    "volcabeko",
+    "konbian",
+    "inkrow",
+    "natmiss",
+    "zenicore",
+    "luxecko",
+    "nefandle",
+    "silverus",
+    "phumowl",
+    "foiequack",
+    "klawller",
+    "therapix",
+    "anizord",
+    "papaco",
+    "birchette",
+    "twinkler",
+    "pinchop",
+    "impetoad",
+    "garbasilisk",
+    "quidvil"
+   ],
+   "climas": [
+    "clear",
+    "rain",
+    "heavy_rain",
+    "fog",
+    "harsh_sun",
+    "rainbow"
+   ],
+   "dia_noche": true,
+   "desbloqueo": {
+    "mapa": "magnolia4",
+    "minutos": 5
+   },
+   "region": "centro",
+   "dificultad": 3,
+   "nivel_extra": 6,
+   "pv_mult": 1.0,
+   "tienda": "magnolia",
+   "campamento": "P05",
+   "lumen_region": "magnolia",
+   "lumen_camp": "Magnolia",
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   }
   }
  ],
  "dificultades": [

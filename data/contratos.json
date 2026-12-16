@@ -886,6 +886,176 @@
     "cantidad": 2,
     "dinero": 280
    }
+  ],
+  "magnolia8": [
+   {
+    "id": "mg8_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 10 Animon en una partida en Magnolia · AARI · Piso 1.",
+    "tipo": "capturas",
+    "cantidad": 10,
+    "dinero": 220
+   },
+   {
+    "id": "mg8_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1200 Animon en una partida en Magnolia · AARI · Piso 1.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "mg8_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 24 de Lumen en una partida en Magnolia · AARI · Piso 1.",
+    "tipo": "nivel",
+    "cantidad": 24,
+    "dinero": 220
+   },
+   {
+    "id": "mg8_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · AARI · Piso 1.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 300
+   }
+  ],
+  "magnolia9": [
+   {
+    "id": "mg9_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 11 Animon en una partida en Magnolia · AARI · Piso 3.",
+    "tipo": "capturas",
+    "cantidad": 11,
+    "dinero": 240
+   },
+   {
+    "id": "mg9_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1300 Animon en una partida en Magnolia · AARI · Piso 3.",
+    "tipo": "derrotados",
+    "cantidad": 1300,
+    "dinero": 240
+   },
+   {
+    "id": "mg9_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Magnolia · AARI · Piso 3.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 240
+   },
+   {
+    "id": "mg9_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · AARI · Piso 3.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 320
+   }
+  ],
+  "magnolia10": [
+   {
+    "id": "mg10_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 12 Animon en una partida en Magnolia · AARI · Piso 4.",
+    "tipo": "capturas",
+    "cantidad": 12,
+    "dinero": 260
+   },
+   {
+    "id": "mg10_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1400 Animon en una partida en Magnolia · AARI · Piso 4.",
+    "tipo": "derrotados",
+    "cantidad": 1400,
+    "dinero": 260
+   },
+   {
+    "id": "mg10_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 26 de Lumen en una partida en Magnolia · AARI · Piso 4.",
+    "tipo": "nivel",
+    "cantidad": 26,
+    "dinero": 260
+   },
+   {
+    "id": "mg10_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · AARI · Piso 4.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 340
+   }
+  ],
+  "magnolia11": [
+   {
+    "id": "mg11_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 13 Animon en una partida en Magnolia · AARI · Piso 5.",
+    "tipo": "capturas",
+    "cantidad": 13,
+    "dinero": 280
+   },
+   {
+    "id": "mg11_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1500 Animon en una partida en Magnolia · AARI · Piso 5.",
+    "tipo": "derrotados",
+    "cantidad": 1500,
+    "dinero": 280
+   },
+   {
+    "id": "mg11_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 27 de Lumen en una partida en Magnolia · AARI · Piso 5.",
+    "tipo": "nivel",
+    "cantidad": 27,
+    "dinero": 280
+   },
+   {
+    "id": "mg11_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · AARI · Piso 5.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 360
+   }
+  ],
+  "magnolia12": [
+   {
+    "id": "mg12_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 14 Animon en una partida en Magnolia · Exterior del AARI.",
+    "tipo": "capturas",
+    "cantidad": 14,
+    "dinero": 300
+   },
+   {
+    "id": "mg12_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1600 Animon en una partida en Magnolia · Exterior del AARI.",
+    "tipo": "derrotados",
+    "cantidad": 1600,
+    "dinero": 300
+   },
+   {
+    "id": "mg12_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 28 de Lumen en una partida en Magnolia · Exterior del AARI.",
+    "tipo": "nivel",
+    "cantidad": 28,
+    "dinero": 300
+   },
+   {
+    "id": "mg12_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · Exterior del AARI.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 380
+   }
   ]
  },
  "desafios": [

@@ -1,5 +1,12 @@
 # Changelog de Animon Survivor
 
+## 1.3.2 — Afinado de los mapas existentes (llega como parche)
+- **Vista 3D en todos los interiores** de Magnolia (club, estadio, AARI), Costa Linda (barco, club, Gruta Carmesí) y Mirasilva (gruta, castillo, club, pisos 1 y 2): muebles, columnas y barandillas con relieve. Ya no queda ningún mapa sin 3D.
+- **5 mapas nuevos de Magnolia**: AARI Piso 1, Piso 3, Piso 4 y Piso 5, y el **Exterior del AARI** (plaza con jardines). El AARI se recorre por pisos, en cadena. La planta baja pasa a llamarse «AARI · Planta baja».
+- 20 misiones nuevas (4 por mapa nuevo).
+- Probado y descartado: el relleno automático de las zonas blancas de Magnolia (deja manchas verde oscuro que no pegan); se dejan como estaban.
+- Sigue pendiente: vegetación y agua animadas en las ciudades, cuartel de Magnolia y de Costa Linda, casas por dentro y las grutas de Mirasilva como combate propio.
+
 ## 1.3.1 — Mirasilva ampliada (llega como parche)
 - **Vista 3D** del Jardín del árbol (la ciudad de Mirasilva): cubierta de madera, tejados y árboles de lado.
 - **2 mapas nuevos**: Castillo de Baza · Piso 1 y Piso 2 (rotondas del castillo), en cadena tras la planta baja.
