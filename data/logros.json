@@ -413,6 +413,15 @@
    "contador": "historia_capitulo",
    "objetivo": 1,
    "rareza": 2
+  },
+  {
+   "id": "HISTORIA_2",
+   "nombre": "Bienvenido a Magnolia",
+   "desc": "Completa el capítulo 2 de la historia.",
+   "nota": "1.1.6",
+   "contador": "historia_capitulo",
+   "objetivo": 2,
+   "rareza": 2
   }
  ]
 }

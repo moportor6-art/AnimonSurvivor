@@ -1,53 +1,603 @@
 {
  "personajes": [
-  {"id": "trey", "nombre": "Trey", "titulo": "Lumen novato", "desc": "Equilibrado. El único con el lanzamiento original del Holoken y la Holotabla.", "pasiva": {}, "desbloqueo": {}},
-  {"id": "ales", "nombre": "Ales", "titulo": "Explorador de Borgo Iride", "desc": "Ágil: +12 % de velocidad y +30 % de radio para recoger.", "pasiva": {"vel": 1.12, "iman": 1.3}, "desbloqueo": {"mision": "r1_smellwing"}, "escala": 1.0, "habilidad": "moka", "habilidad_desc": "Moka: lanza a su robot, que distrae a los Animon de alrededor mientras Ales pasa desapercibido."},
-  {"id": "max", "nombre": "Max", "titulo": "Instructor Lumen", "desc": "Robusto: +35 % de PV y +25 % de daño del Holoken, pero −8 % de velocidad.", "pasiva": {"pv": 1.35, "holoken_dano": 0.25, "vel": 0.92}, "desbloqueo": {"mision": "r5_capturas"}, "escala": 0.8},
-  {"id": "julia", "nombre": "Julia", "titulo": "Capitana de escuadrón", "desc": "Líder: +25 % de dinero y +10 % de experiencia.", "pasiva": {"dinero": 1.25, "xp": 1.1}, "desbloqueo": {"mision": "r18_ganar"}, "escala": 1.0},
-  {"id": "kapan", "nombre": "Kapan", "titulo": "Científico de Borgo Iride", "desc": "Sabio: +25 % de experiencia y +15 % de probabilidad de Bilia.", "pasiva": {"xp": 1.25, "captura": 1.15}, "desbloqueo": {"misiones": 8}, "escala": 1.0},
-  {"id": "niki", "nombre": "Niki", "titulo": "Lumen rival", "desc": "Implacable: +15 % de daño del equipo, pero −15 % de PV.", "pasiva": {"dano": 0.15, "pv": 0.85}, "desbloqueo": {"mision": "r14_sobrevivir"}, "escala": 1.0},
-  {"id": "bash", "nombre": "Bash", "titulo": "Lumen de Voltar", "desc": "Cazador: +5 % de velocidad y +50 % de radio para recoger.", "pasiva": {"vel": 1.05, "iman": 1.5}, "desbloqueo": {"mision": "r14_horda"}, "escala": 1.0},
-  {"id": "blanco", "nombre": "Blanco", "titulo": "Líder enigmático", "desc": "Dominante: +20 % de daño del equipo y +10 % de PV.", "pasiva": {"dano": 0.2, "pv": 1.1}, "desbloqueo": {"desafios": 3}, "escala": 1.0},
-  {"id": "nada", "nombre": "Nada", "titulo": "Manipula el Anivis", "desc": "Afín al Anivis: +10 % de daño del equipo y +10 % de experiencia.", "pasiva": {"dano": 0.1, "xp": 1.1}, "desbloqueo": {"misiones": 12}, "escala": 1.0, "habilidad": "anivis", "habilidad_desc": "Manipular Anivis: da forma al Anivis con cualquier poder elemental; activa los objetos del mapa cercanos sin el poder de su tipo y lanza una onda que daña y empuja."}
+  {
+   "id": "trey",
+   "nombre": "Trey",
+   "titulo": "Lumen novato",
+   "desc": "Equilibrado. El único con el lanzamiento original del Holoken y la Holotabla.",
+   "pasiva": {},
+   "desbloqueo": {}
+  },
+  {
+   "id": "ales",
+   "nombre": "Ales",
+   "titulo": "Explorador de Borgo Iride",
+   "desc": "Ágil: +12 % de velocidad y +30 % de radio para recoger.",
+   "pasiva": {
+    "vel": 1.12,
+    "iman": 1.3
+   },
+   "desbloqueo": {
+    "mision": "r1_smellwing"
+   },
+   "escala": 1.0,
+   "habilidad": "moka",
+   "habilidad_desc": "Moka: lanza a su robot, que distrae a los Animon de alrededor mientras Ales pasa desapercibido."
+  },
+  {
+   "id": "max",
+   "nombre": "Max",
+   "titulo": "Instructor Lumen",
+   "desc": "Robusto: +35 % de PV y +25 % de daño del Holoken, pero −8 % de velocidad.",
+   "pasiva": {
+    "pv": 1.35,
+    "holoken_dano": 0.25,
+    "vel": 0.92
+   },
+   "desbloqueo": {
+    "mision": "r5_capturas"
+   },
+   "escala": 0.8
+  },
+  {
+   "id": "julia",
+   "nombre": "Julia",
+   "titulo": "Capitana de escuadrón",
+   "desc": "Líder: +25 % de dinero y +10 % de experiencia.",
+   "pasiva": {
+    "dinero": 1.25,
+    "xp": 1.1
+   },
+   "desbloqueo": {
+    "mision": "r18_ganar"
+   },
+   "escala": 1.0
+  },
+  {
+   "id": "kapan",
+   "nombre": "Kapan",
+   "titulo": "Científico de Borgo Iride",
+   "desc": "Sabio: +25 % de experiencia y +15 % de probabilidad de Bilia.",
+   "pasiva": {
+    "xp": 1.25,
+    "captura": 1.15
+   },
+   "desbloqueo": {
+    "misiones": 8
+   },
+   "escala": 1.0
+  },
+  {
+   "id": "niki",
+   "nombre": "Niki",
+   "titulo": "Lumen rival",
+   "desc": "Implacable: +15 % de daño del equipo, pero −15 % de PV.",
+   "pasiva": {
+    "dano": 0.15,
+    "pv": 0.85
+   },
+   "desbloqueo": {
+    "mision": "r14_sobrevivir"
+   },
+   "escala": 1.0
+  },
+  {
+   "id": "bash",
+   "nombre": "Bash",
+   "titulo": "Lumen de Voltar",
+   "desc": "Cazador: +5 % de velocidad y +50 % de radio para recoger.",
+   "pasiva": {
+    "vel": 1.05,
+    "iman": 1.5
+   },
+   "desbloqueo": {
+    "mision": "r14_horda"
+   },
+   "escala": 1.0
+  },
+  {
+   "id": "blanco",
+   "nombre": "Blanco",
+   "titulo": "Líder enigmático",
+   "desc": "Dominante: +20 % de daño del equipo y +10 % de PV.",
+   "pasiva": {
+    "dano": 0.2,
+    "pv": 1.1
+   },
+   "desbloqueo": {
+    "desafios": 3
+   },
+   "escala": 1.0
+  },
+  {
+   "id": "nada",
+   "nombre": "Nada",
+   "titulo": "Manipula el Anivis",
+   "desc": "Afín al Anivis: +10 % de daño del equipo y +10 % de experiencia.",
+   "pasiva": {
+    "dano": 0.1,
+    "xp": 1.1
+   },
+   "desbloqueo": {
+    "misiones": 12
+   },
+   "escala": 1.0,
+   "habilidad": "anivis",
+   "habilidad_desc": "Manipular Anivis: da forma al Anivis con cualquier poder elemental; activa los objetos del mapa cercanos sin el poder de su tipo y lanza una onda que daña y empuja."
+  }
  ],
  "misiones": {
   "campo": [
-   {"id": "c_derrotados", "nombre": "Calentamiento", "desc": "Derrota 300 Animon en una partida.", "tipo": "derrotados", "cantidad": 300, "dinero": 60},
-   {"id": "c_sobrevivir", "nombre": "Aguante", "desc": "Sobrevive 10 minutos.", "tipo": "sobrevivir", "cantidad": 10, "dinero": 80},
-   {"id": "c_evoluciones", "nombre": "Crecer juntos", "desc": "Consigue 2 evoluciones en una partida.", "tipo": "evoluciones", "cantidad": 2, "dinero": 80}
+   {
+    "id": "c_derrotados",
+    "nombre": "Calentamiento",
+    "desc": "Derrota 300 Animon en una partida.",
+    "tipo": "derrotados",
+    "cantidad": 300,
+    "dinero": 60
+   },
+   {
+    "id": "c_sobrevivir",
+    "nombre": "Aguante",
+    "desc": "Sobrevive 10 minutos.",
+    "tipo": "sobrevivir",
+    "cantidad": 10,
+    "dinero": 80
+   },
+   {
+    "id": "c_evoluciones",
+    "nombre": "Crecer juntos",
+    "desc": "Consigue 2 evoluciones en una partida.",
+    "tipo": "evoluciones",
+    "cantidad": 2,
+    "dinero": 80
+   }
   ],
   "ruta1": [
-   {"id": "r1_smellwing", "nombre": "Bribones de la basura", "desc": "Los Smellwing están robando la basura de Pueblo Iris: derrota 40 en una partida.", "tipo": "derrotar", "especie": "smellwing", "cantidad": 40, "dinero": 100},
-   {"id": "r1_perdido", "nombre": "Animon perdido", "desc": "Un hombre afirma que hay un Animon distinto al resto de los de su especie: derrota o captura un Animon perdido en la Zona 01.", "tipo": "perdido", "cantidad": 1, "dinero": 120}, {"id": "r1_capturas", "nombre": "Primer equipo", "desc": "Captura 3 Animon en una partida.", "tipo": "capturas", "cantidad": 3, "dinero": 60},
-   {"id": "r1_sobrevivir", "nombre": "Puentes del centro", "desc": "Sobrevive 8 minutos en la Zona 01.", "tipo": "sobrevivir", "cantidad": 8, "dinero": 80},
-   {"id": "r1_jefe", "nombre": "Señor del río", "desc": "Derrota a un jefe en la Zona 01.", "tipo": "jefe", "cantidad": 1, "dinero": 120},
-   {"id": "r1_sin_objetos", "nombre": "Sin ayuda", "desc": "Supera el desafío «Sin objetos» en la Zona 01.", "tipo": "desafio", "desafio": "sin_objetos", "dinero": 160}
+   {
+    "id": "r1_smellwing",
+    "nombre": "Bribones de la basura",
+    "desc": "Los Smellwing están robando la basura de Pueblo Iris: derrota 40 en una partida.",
+    "tipo": "derrotar",
+    "especie": "smellwing",
+    "cantidad": 40,
+    "dinero": 100
+   },
+   {
+    "id": "r1_perdido",
+    "nombre": "Animon perdido",
+    "desc": "Un hombre afirma que hay un Animon distinto al resto de los de su especie: derrota o captura un Animon perdido en la Zona 01.",
+    "tipo": "perdido",
+    "cantidad": 1,
+    "dinero": 120
+   },
+   {
+    "id": "r1_capturas",
+    "nombre": "Primer equipo",
+    "desc": "Captura 3 Animon en una partida.",
+    "tipo": "capturas",
+    "cantidad": 3,
+    "dinero": 60
+   },
+   {
+    "id": "r1_sobrevivir",
+    "nombre": "Puentes del centro",
+    "desc": "Sobrevive 8 minutos en la Zona 01.",
+    "tipo": "sobrevivir",
+    "cantidad": 8,
+    "dinero": 80
+   },
+   {
+    "id": "r1_jefe",
+    "nombre": "Señor del río",
+    "desc": "Derrota a un jefe en la Zona 01.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 120
+   },
+   {
+    "id": "r1_sin_objetos",
+    "nombre": "Sin ayuda",
+    "desc": "Supera el desafío «Sin objetos» en la Zona 01.",
+    "tipo": "desafio",
+    "desafio": "sin_objetos",
+    "dinero": 160
+   }
   ],
   "ruta5": [
-   {"id": "r5_capturas", "nombre": "Reclutamiento", "desc": "Captura 6 Animon en una partida en la Zona 05.", "tipo": "capturas", "cantidad": 6, "dinero": 120},
-   {"id": "r5_derrotados", "nombre": "Defensa de la plaza", "desc": "Derrota 800 Animon en una partida.", "tipo": "derrotados", "cantidad": 800, "dinero": 120},
-   {"id": "r5_nivel", "nombre": "Lumen experto", "desc": "Llega al nivel 20 de Lumen en una partida.", "tipo": "nivel", "cantidad": 20, "dinero": 120},
-   {"id": "r5_contrarreloj", "nombre": "Contra el reloj", "desc": "Supera el desafío «Contrarreloj» en la Zona 05.", "tipo": "desafio", "desafio": "contrarreloj", "dinero": 180}
+   {
+    "id": "r5_capturas",
+    "nombre": "Reclutamiento",
+    "desc": "Captura 6 Animon en una partida en la Zona 05.",
+    "tipo": "capturas",
+    "cantidad": 6,
+    "dinero": 120
+   },
+   {
+    "id": "r5_derrotados",
+    "nombre": "Defensa de la plaza",
+    "desc": "Derrota 800 Animon en una partida.",
+    "tipo": "derrotados",
+    "cantidad": 800,
+    "dinero": 120
+   },
+   {
+    "id": "r5_nivel",
+    "nombre": "Lumen experto",
+    "desc": "Llega al nivel 20 de Lumen en una partida.",
+    "tipo": "nivel",
+    "cantidad": 20,
+    "dinero": 120
+   },
+   {
+    "id": "r5_contrarreloj",
+    "nombre": "Contra el reloj",
+    "desc": "Supera el desafío «Contrarreloj» en la Zona 05.",
+    "tipo": "desafio",
+    "desafio": "contrarreloj",
+    "dinero": 180
+   }
   ],
   "ruta18": [
-   {"id": "r18_jefes", "nombre": "Cazajefes del norte", "desc": "Derrota a 2 jefes en una partida.", "tipo": "jefe", "cantidad": 2, "dinero": 160},
-   {"id": "r18_ganar", "nombre": "Praderas conquistadas", "desc": "Gana en la Zona 18.", "tipo": "ganar", "cantidad": 1, "dinero": 200},
-   {"id": "r18_monotipo", "nombre": "Pureza", "desc": "Supera el desafío «Monotipo» en la Zona 18.", "tipo": "desafio", "desafio": "monotipo", "dinero": 200},
-   {"id": "r18_evoluciones", "nombre": "Evolución en la nieve", "desc": "Consigue 3 evoluciones en una partida.", "tipo": "evoluciones", "cantidad": 3, "dinero": 120}
+   {
+    "id": "r18_jefes",
+    "nombre": "Cazajefes del norte",
+    "desc": "Derrota a 2 jefes en una partida.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 160
+   },
+   {
+    "id": "r18_ganar",
+    "nombre": "Praderas conquistadas",
+    "desc": "Gana en la Zona 18.",
+    "tipo": "ganar",
+    "cantidad": 1,
+    "dinero": 200
+   },
+   {
+    "id": "r18_monotipo",
+    "nombre": "Pureza",
+    "desc": "Supera el desafío «Monotipo» en la Zona 18.",
+    "tipo": "desafio",
+    "desafio": "monotipo",
+    "dinero": 200
+   },
+   {
+    "id": "r18_evoluciones",
+    "nombre": "Evolución en la nieve",
+    "desc": "Consigue 3 evoluciones en una partida.",
+    "tipo": "evoluciones",
+    "cantidad": 3,
+    "dinero": 120
+   }
   ],
   "ruta14": [
-   {"id": "r14_sobrevivir", "nombre": "Playa ardiente", "desc": "Sobrevive 10 minutos en la Zona 14 con ★★★★ o más.", "tipo": "sobrevivir", "cantidad": 10, "estrellas": 4, "dinero": 200},
-   {"id": "r14_horda", "nombre": "La marea", "desc": "Aguanta 12 minutos en el desafío «Horda infinita» en la Zona 14.", "tipo": "desafio", "desafio": "horda", "dinero": 240},
-   {"id": "r14_derrotados", "nombre": "Arrasar la costa", "desc": "Derrota 1500 Animon en una partida.", "tipo": "derrotados", "cantidad": 1500, "dinero": 200},
-   {"id": "r14_fragil", "nombre": "Cristal", "desc": "Supera el desafío «Trey frágil» en la Zona 14.", "tipo": "desafio", "desafio": "fragil", "dinero": 240}
+   {
+    "id": "r14_sobrevivir",
+    "nombre": "Playa ardiente",
+    "desc": "Sobrevive 10 minutos en la Zona 14 con ★★★★ o más.",
+    "tipo": "sobrevivir",
+    "cantidad": 10,
+    "estrellas": 4,
+    "dinero": 200
+   },
+   {
+    "id": "r14_horda",
+    "nombre": "La marea",
+    "desc": "Aguanta 12 minutos en el desafío «Horda infinita» en la Zona 14.",
+    "tipo": "desafio",
+    "desafio": "horda",
+    "dinero": 240
+   },
+   {
+    "id": "r14_derrotados",
+    "nombre": "Arrasar la costa",
+    "desc": "Derrota 1500 Animon en una partida.",
+    "tipo": "derrotados",
+    "cantidad": 1500,
+    "dinero": 200
+   },
+   {
+    "id": "r14_fragil",
+    "nombre": "Cristal",
+    "desc": "Supera el desafío «Trey frágil» en la Zona 14.",
+    "tipo": "desafio",
+    "desafio": "fragil",
+    "dinero": 240
+   }
+  ],
+  "magnolia1": [
+   {
+    "id": "mg1_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 6 Animon en una partida en Magnolia · Plaza.",
+    "tipo": "capturas",
+    "cantidad": 6,
+    "dinero": 140
+   },
+   {
+    "id": "mg1_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 800 Animon en una partida en Magnolia · Plaza.",
+    "tipo": "derrotados",
+    "cantidad": 800,
+    "dinero": 140
+   },
+   {
+    "id": "mg1_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 20 de Lumen en una partida en Magnolia · Plaza.",
+    "tipo": "nivel",
+    "cantidad": 20,
+    "dinero": 140
+   },
+   {
+    "id": "mg1_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · Plaza.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 200
+   }
+  ],
+  "magnolia2": [
+   {
+    "id": "mg2_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 7 Animon en una partida en Magnolia · Periferia.",
+    "tipo": "capturas",
+    "cantidad": 7,
+    "dinero": 160
+   },
+   {
+    "id": "mg2_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 900 Animon en una partida en Magnolia · Periferia.",
+    "tipo": "derrotados",
+    "cantidad": 900,
+    "dinero": 160
+   },
+   {
+    "id": "mg2_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 21 de Lumen en una partida en Magnolia · Periferia.",
+    "tipo": "nivel",
+    "cantidad": 21,
+    "dinero": 160
+   },
+   {
+    "id": "mg2_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · Periferia.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 220
+   }
+  ],
+  "magnolia3": [
+   {
+    "id": "mg3_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 8 Animon en una partida en Magnolia · Rústico.",
+    "tipo": "capturas",
+    "cantidad": 8,
+    "dinero": 180
+   },
+   {
+    "id": "mg3_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1000 Animon en una partida en Magnolia · Rústico.",
+    "tipo": "derrotados",
+    "cantidad": 1000,
+    "dinero": 180
+   },
+   {
+    "id": "mg3_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 22 de Lumen en una partida en Magnolia · Rústico.",
+    "tipo": "nivel",
+    "cantidad": 22,
+    "dinero": 180
+   },
+   {
+    "id": "mg3_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 1 jefe en una partida en Magnolia · Rústico.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 240
+   }
+  ],
+  "magnolia4": [
+   {
+    "id": "mg4_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 9 Animon en una partida en Magnolia · Comercial.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 200
+   },
+   {
+    "id": "mg4_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1100 Animon en una partida en Magnolia · Comercial.",
+    "tipo": "derrotados",
+    "cantidad": 1100,
+    "dinero": 200
+   },
+   {
+    "id": "mg4_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 23 de Lumen en una partida en Magnolia · Comercial.",
+    "tipo": "nivel",
+    "cantidad": 23,
+    "dinero": 200
+   },
+   {
+    "id": "mg4_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 2 jefes en una partida en Magnolia · Comercial.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 260
+   }
+  ],
+  "magnolia5": [
+   {
+    "id": "mg5_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 10 Animon en una partida en Magnolia · Club Lumen.",
+    "tipo": "capturas",
+    "cantidad": 10,
+    "dinero": 220
+   },
+   {
+    "id": "mg5_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1200 Animon en una partida en Magnolia · Club Lumen.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 220
+   },
+   {
+    "id": "mg5_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 24 de Lumen en una partida en Magnolia · Club Lumen.",
+    "tipo": "nivel",
+    "cantidad": 24,
+    "dinero": 220
+   },
+   {
+    "id": "mg5_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 2 jefes en una partida en Magnolia · Club Lumen.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 280
+   }
+  ],
+  "magnolia6": [
+   {
+    "id": "mg6_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 11 Animon en una partida en Magnolia · Estadio.",
+    "tipo": "capturas",
+    "cantidad": 11,
+    "dinero": 240
+   },
+   {
+    "id": "mg6_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1300 Animon en una partida en Magnolia · Estadio.",
+    "tipo": "derrotados",
+    "cantidad": 1300,
+    "dinero": 240
+   },
+   {
+    "id": "mg6_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Magnolia · Estadio.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 240
+   },
+   {
+    "id": "mg6_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 2 jefes en una partida en Magnolia · Estadio.",
+    "tipo": "jefe",
+    "cantidad": 2,
+    "dinero": 300
+   }
+  ],
+  "magnolia7": [
+   {
+    "id": "mg7_capturas",
+    "nombre": "Reclutamiento local",
+    "desc": "Captura 12 Animon en una partida en Magnolia · AARI.",
+    "tipo": "capturas",
+    "cantidad": 12,
+    "dinero": 260
+   },
+   {
+    "id": "mg7_derrotados",
+    "nombre": "Limpieza de zona",
+    "desc": "Derrota 1400 Animon en una partida en Magnolia · AARI.",
+    "tipo": "derrotados",
+    "cantidad": 1400,
+    "dinero": 260
+   },
+   {
+    "id": "mg7_nivel",
+    "nombre": "Lumen veterano",
+    "desc": "Llega al nivel 26 de Lumen en una partida en Magnolia · AARI.",
+    "tipo": "nivel",
+    "cantidad": 26,
+    "dinero": 260
+   },
+   {
+    "id": "mg7_jefe",
+    "nombre": "Cazajefes",
+    "desc": "Derrota a 3 jefes en una partida en Magnolia · AARI.",
+    "tipo": "jefe",
+    "cantidad": 3,
+    "dinero": 320
+   }
   ]
  },
  "desafios": [
-  {"id": "sin_objetos", "nombre": "Sin objetos", "desc": "No aparecen ni se pueden usar consumibles.", "objetivo": "Gana la partida.", "dinero_mult": 1.4, "primera": 120},
-  {"id": "monotipo", "nombre": "Monotipo", "desc": "Solo puedes capturar Animon del mismo tipo elemental que tu inicial, y no se llevan Animon del Aniespacio.", "objetivo": "Gana la partida.", "dinero_mult": 1.5, "primera": 140},
-  {"id": "contrarreloj", "nombre": "Contrarreloj", "desc": "Derrota 500 Animon antes de 8 minutos. Si no llegas, pierdes.", "objetivo": "500 derrotados en 8 min.", "derrotados": 500, "minutos": 8, "dinero_mult": 1.3, "primera": 120},
-  {"id": "horda", "nombre": "Horda infinita", "desc": "Sin jefe final ni Segador: la horda crece sin fin. Termina cuando cae Trey.", "objetivo": "Aguanta 12 minutos.", "minutos": 12, "dinero_mult": 1.2, "primera": 160},
-  {"id": "fragil", "nombre": "Trey frágil", "desc": "Trey juega con solo el 40 % de su vida máxima.", "objetivo": "Gana la partida.", "pv_mult": 0.4, "dinero_mult": 1.8, "primera": 180},
-  {"id": "sin_holoken", "nombre": "Sin Holoken", "desc": "El Holoken no se puede lanzar: todo depende de tus Animon.", "objetivo": "Gana la partida.", "dinero_mult": 1.4, "primera": 140}
+  {
+   "id": "sin_objetos",
+   "nombre": "Sin objetos",
+   "desc": "No aparecen ni se pueden usar consumibles.",
+   "objetivo": "Gana la partida.",
+   "dinero_mult": 1.4,
+   "primera": 120
+  },
+  {
+   "id": "monotipo",
+   "nombre": "Monotipo",
+   "desc": "Solo puedes capturar Animon del mismo tipo elemental que tu inicial, y no se llevan Animon del Aniespacio.",
+   "objetivo": "Gana la partida.",
+   "dinero_mult": 1.5,
+   "primera": 140
+  },
+  {
+   "id": "contrarreloj",
+   "nombre": "Contrarreloj",
+   "desc": "Derrota 500 Animon antes de 8 minutos. Si no llegas, pierdes.",
+   "objetivo": "500 derrotados en 8 min.",
+   "derrotados": 500,
+   "minutos": 8,
+   "dinero_mult": 1.3,
+   "primera": 120
+  },
+  {
+   "id": "horda",
+   "nombre": "Horda infinita",
+   "desc": "Sin jefe final ni Segador: la horda crece sin fin. Termina cuando cae Trey.",
+   "objetivo": "Aguanta 12 minutos.",
+   "minutos": 12,
+   "dinero_mult": 1.2,
+   "primera": 160
+  },
+  {
+   "id": "fragil",
+   "nombre": "Trey frágil",
+   "desc": "Trey juega con solo el 40 % de su vida máxima.",
+   "objetivo": "Gana la partida.",
+   "pv_mult": 0.4,
+   "dinero_mult": 1.8,
+   "primera": 180
+  },
+  {
+   "id": "sin_holoken",
+   "nombre": "Sin Holoken",
+   "desc": "El Holoken no se puede lanzar: todo depende de tus Animon.",
+   "objetivo": "Gana la partida.",
+   "dinero_mult": 1.4,
+   "primera": 140
+  }
  ]
 }

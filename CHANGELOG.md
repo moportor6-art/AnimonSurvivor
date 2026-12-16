@@ -1,5 +1,11 @@
 # Changelog de Animon Survivor
 
+## 1.1.6 — Misiones y logro de Magnolia (llega como parche)
+- **28 misiones nuevas**: 4 por cada uno de los 7 mapas de Magnolia (capturas, derrotados, nivel de Lumen y jefes), con recompensa creciente.
+- **Logro «Bienvenido a Magnolia»**: completa el capítulo 2 de la historia.
+- Las misiones secundarias originales (basadas en hablar con NPC) no se portan tal cual: se sustituyen por misiones de partida al estilo survivor.
+- Con esto se cierra la región de Magnolia.
+
 ## 1.1.5 — Club Lumen, Estadio Lumen y Mazmorra AARI (llega como parche)
 - **3 mapas nuevos de Magnolia**, horneados de los originales: **Club Lumen** (sala con alfombra central), **Estadio Lumen** (plataforma de arena con puentes en cruz sobre el vacío) y **Mazmorra AARI** (pasillos de laboratorio). Se desbloquean en cadena tras el distrito comercial (5 min en cada uno).
 - Todos con tienda y campamento de Magnolia, rivales Lumen de la región y dificultad creciente.
