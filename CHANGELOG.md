@@ -5,6 +5,7 @@
 - Cada escena pertenece a un mapa (el de su fondo; las de interiores van al mapa principal de la ciudad). Al acabar las escenas de ese mapa la historia avisa en qué mapa continúa («La historia continúa en …») y vuelve al mapa de Talea.
 - El botón «Historia» del menú y del mapa de Talea sigue la historia seguida de siempre.
 - Prueba nueva `nivel_historia_prueba.gd` (9 comprobaciones).
+- Prueba nueva `historia_completa_prueba.gd`: recorre los 10 capítulos (230 escenas) por el flujo real, con 81 combates jugados como partida cada uno en el mapa de su ciudad (≈10 min con las escenas saltadas).
 
 ## 1.12 — Historia integrada en el Survivor + rocas del 3D (llega como parche)
 - **Historia dentro del Survivor**: el mapa de Talea trae el botón «Historia: Cap. N Ciudad (progreso)», marca con ★ la ciudad del capítulo actual y cada ficha de mapa dice a qué capítulo pertenece. La historia abre los mapas de cada ciudad al llegar a su capítulo (en orden: Pueblo Iris → Magnolia → … → Memorenia); el requisito de desbloqueo también acepta la vía clásica de sobrevivir minutos. Los combates ya se jugaban como partidas survivor en el mapa de su ciudad y las cinemáticas usan ese mapa como fondo.
