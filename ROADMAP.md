@@ -354,3 +354,11 @@ No se toman: casino, temporadas ni modo clásico MMO, porque no encajan con Lume
 - 10 min: primer jefe.
 - 10–20 min: más densidad y segundo jefe en el minuto 20.
 - 20–30 min: oleadas avanzadas y jefe final en el minuto 30.
+
+## Meta final: historia original jugable dentro del Survivor
+Al terminar todos los capítulos y mapas, integrar el **modo historia completo** en el propio juego:
+- Los mapas se juegan **en el orden obligatorio de la historia original**, capítulo por capítulo, sin saltos.
+- Cada mapa trae sus **cinemáticas y diálogos originales** en el punto exacto de la historia (antes, durante y después de cada combate o jefe).
+- La partida survivor es el combate de cada nodo; el avance, las escenas y los desbloqueos siguen la historia.
+- El modo libre sigue aparte, sin cinemáticas, para jugar cualquier mapa suelto.
+- Requisitos: capítulos 5 en adelante (Paradine, Speranova, Voltar, Altipetra), todos sus mapas y Animon, y revisión de la secuencia contra el juego original.
