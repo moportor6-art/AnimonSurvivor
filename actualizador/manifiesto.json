@@ -1,13 +1,13 @@
 {
- "version": "1.8",
+ "version": "1.9",
  "base_apk": "0.12",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-15",
- "notas": "Capítulo 7 Voltar + parque",
+ "notas": "Capítulo 8 Altipetra + 2 mapas",
  "parche": {
-  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.8.pck",
-  "tam": 706519808,
-  "sha256": "03a4a6b4c91eee4e388edacfa7425b0127eaea105a3a12c91a41856df374bd7d"
+  "url": "https://media.githubusercontent.com/media/moportor6-art/AnimonSurvivor/builds/actualizador/parche-1.9.pck",
+  "tam": 736240912,
+  "sha256": "9d296b055b7a7b0467c13d3abd5d72fc070a8832b79e9a68f96d18278b7a95af"
  },
  "apk": {
   "version": "0.12",
