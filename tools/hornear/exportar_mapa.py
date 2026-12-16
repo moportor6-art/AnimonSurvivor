@@ -114,6 +114,7 @@ colisiones = []
 col_tris = []  # triángulos de mundo de los colliders sólidos (no triggers)
 terrenos = []
 stats = {"mallas": 0, "omitidas": 0}
+OMIT = {}
 
 def add_geom(matkey, tex, uvsc, uvof, color, V, UV, I):
     g = grupos.setdefault(matkey, {"pos": [], "uv": [], "idx": [], "tex": tex, "color": color, "n": 0})
@@ -139,11 +140,22 @@ def walk(t, M_parent, activo):
         mf = comp(g, "MeshFilter"); mr = comp(g, "MeshRenderer")
         if mf and mr and mr.m_Enabled and mf.m_Mesh.path_id:
             try:
-                mesh = mf.m_Mesh.read()
-                h = MeshHandler(mesh); h.process()
-                V = np.array(h.m_Vertices, dtype=np.float64)
-                UV = np.array(h.m_UV0 if h.m_UV0 else [(0, 0)] * len(V), dtype=np.float64)
-                tris = h.get_triangles()
+                try:
+                    mesh = mf.m_Mesh.read()
+                    h = MeshHandler(mesh); h.process()
+                    V = np.array(h.m_Vertices, dtype=np.float64)
+                    UV = np.array(h.m_UV0 if h.m_UV0 else [(0, 0)] * len(V), dtype=np.float64)
+                    tris = h.get_triangles()
+                except Exception as ex0:
+                    if "default resources" not in str(ex0):
+                        raise
+                    # 1.4.2: malla integrada de Unity (Cube) que no viene en los bundles: se reconstruye (cubo 1x1x1, UV por cara)
+                    cu = [(-.5,-.5,-.5),(.5,-.5,-.5),(.5,.5,-.5),(-.5,.5,-.5),(-.5,-.5,.5),(.5,-.5,.5),(.5,.5,.5),(-.5,.5,.5)]
+                    caras = [(0,3,2,1),(4,5,6,7),(0,1,5,4),(3,7,6,2),(0,4,7,3),(1,2,6,5)]
+                    V = np.array([cu[i] for c_ in caras for i in c_], dtype=np.float64)
+                    UV = np.array([(0,0),(0,1),(1,1),(1,0)] * 6, dtype=np.float64)
+                    tris = [[k * 4 + d for k in range(6) for d in (0, 1, 2, 0, 2, 3)]]
+                    print("cubo de sustitución", g.m_Name)
                 W = (M[:3, :3] @ V.T).T + M[:3, 3]
                 flip = np.linalg.det(M[:3, :3]) < 0
                 for si, tri in enumerate(tris):
@@ -154,7 +166,7 @@ def walk(t, M_parent, activo):
                     except Exception:
                         continue
                     if any(s in mat.m_Name for s in SKIP_MAT):
-                        stats["omitidas"] += 1; continue
+                        stats["omitidas"] += 1; OMIT.setdefault(mat.m_Name,[0,g.m_Name])[0]+=1; continue
                     I = np.array(tri, dtype=np.int64).reshape(-1, 3)
                     if flip:
                         I = I[:, ::-1]
@@ -215,6 +227,7 @@ def walk(t, M_parent, activo):
 
 root = env.container[guid].read()
 walk(comp(root, "Transform"), np.eye(4), True)
+print("OMITIDAS", OMIT)
 print("mallas", stats, "grupos", len(grupos), "colisiones", len(colisiones), "terrenos", len(terrenos))
 
 # ---------------------------------------------------------------- terrenos (heightmap + splat original)
