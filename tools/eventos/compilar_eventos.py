@@ -92,7 +92,7 @@ def sustituta(nombre):
 LUMEN = {l['_guid']: l for l in json.load(open('/home/claude/extract/db/LumenData.json'))}
 APID = {a['_pid']: a['m_Name'].lower() for a in json.load(open('/home/claude/extract/db/AnimonData.json'))}
 RIVAL = {'7.3': 'Rezza', '13.1': 'Rezza', '13.2': 'Berta', '13.3': 'Iena', '13.4': 'Liza', '13.5': 'Vela', '13.6': 'Cinque', '13.7': 'Timo', '13.8': 'Pepper', '13.9': 'Noemi'}
-NOMBRES = {'MatchLumen1a': 'Rival del torneo', 'MatchLumen1b': 'Rival del torneo', 'MatchLumen2': 'Rival del torneo', 'MatchLumen3': 'Rival del torneo', 'MS MatchLumen 1': 'Rival del torneo', 'MS MatchLumen 2': 'Rival del torneo', 'MS MatchLumen 3': 'Rival del torneo', 'CL MatchLumen 1a': 'Rival del torneo', 'CL MatchLumen 1b': 'Rival del torneo', 'CL MatchLumen 2': 'Rival del torneo', 'CL MatchLumen 3': 'Rival del torneo', 'MG AARI Grunt 26': 'Grunt de AARI', 'MG Stadium Grunt': 'Grunt del estadio', 'MG Eman': 'Eman', 'MG Kines': 'Kines'}
+NOMBRES = {'SP MatchLumen 1': 'Rival del torneo', 'SP MatchLumen 2': 'Rival del torneo', 'SP MatchLumen 3': 'Rival del torneo', 'SP Scienziato 1': 'Científico', 'MatchLumen1a': 'Rival del torneo', 'MatchLumen1b': 'Rival del torneo', 'MatchLumen2': 'Rival del torneo', 'MatchLumen3': 'Rival del torneo', 'MS MatchLumen 1': 'Rival del torneo', 'MS MatchLumen 2': 'Rival del torneo', 'MS MatchLumen 3': 'Rival del torneo', 'CL MatchLumen 1a': 'Rival del torneo', 'CL MatchLumen 1b': 'Rival del torneo', 'CL MatchLumen 2': 'Rival del torneo', 'CL MatchLumen 3': 'Rival del torneo', 'MG AARI Grunt 26': 'Grunt de AARI', 'MG Stadium Grunt': 'Grunt del estadio', 'MG Eman': 'Eman', 'MG Kines': 'Kines'}
 GRAFO_ACTUAL = ['']
 def lumen_combate(n):
     l = LUMEN.get((n.get('Opponent') or {}).get('LumenGUID', ''))
@@ -104,7 +104,7 @@ def lumen_combate(n):
     jefe, nv = conocidas[-1]
     m = re.search(r'(?:MG|CL|MS|PD)_Main_(\d+\.\d+)', GRAFO_ACTUAL[0])
     nombre = es_corto(l.get('Name') or '') or RIVAL.get(m.group(1) if m else '', '') or l['m_Name'].replace('_', ' ')
-    nombre = NOMBRES.get(nombre, re.sub(r'^(MG|CL|MS|PD) ', '', nombre))
+    nombre = NOMBRES.get(nombre, re.sub(r'^(MG|CL|MS|PD|SP) ', '', nombre))
     mx = max(nv for _, nv in conocidas)
     return {'t': 'combate', 'tipo': 'jefe', 'jefe': jefe, 'nombre': nombre, 'sustituto': False, 'nivel': max(6, min(16, mx // 5)),
             'especies': sorted({e for e, _ in conocidas}), 'lumen': True, 'musica': musica(n.get('CustomBGM'))}
@@ -249,8 +249,13 @@ if __name__ == '__main__':
     cap5 = ['PD_Main_1_EnteringCity', 'PD_Main_2_Tour1', 'PD_Main_3_Tour2', 'PD_Main_4_Tour3', 'PD_Main_5_Tour4', 'PD_Main_6_OutsideLumenClub', 'PD_Main_7_Match1', 'NEW_PD_Main_7.5_Barracks',
             'NEW_PD_Main_7.5_Shakes', 'PD_Main_8_RescuingResidential', 'PD_Main_8_RescuingAgriculture', 'PD_Main_8_RescuingIndustrial', 'PD_Main_9.1_RescuedAll', 'PD_Main_9.2.1_EnterEdenHeart',
             'PD_Main_9.2_InsideEdenHeart', 'PD_Main_9.2b', 'PD_Main_10_Match2']
-    pasos = []; pasos2 = []; pasos3 = []; pasos4 = []; pasos5 = []; quests = set(); tutos = set(); tot = 0
-    for nm in cap1 + cap2 + cap3 + cap4 + cap5:
+    # 1.7: capítulo 6 (Speranova): SP_Main_* en el orden de su numeración
+    def _clave_sp(k):
+        m = re.match(r'SP_Main_(\d+)([a-z]?)', k)
+        return (int(m.group(1)), m.group(2), k)
+    cap6 = [k for k in sorted((k for k in IDX if re.match(r'SP_Main_\d', k) and 'OLD' not in k and k != 'SP_Main_12_ServerRoom'), key=_clave_sp) if len(json.load(open(EV + IDX[k]))['nodos']) > 3]
+    pasos = []; pasos2 = []; pasos3 = []; pasos4 = []; pasos5 = []; pasos6 = []; quests = set(); tutos = set(); tot = 0
+    for nm in cap1 + cap2 + cap3 + cap4 + cap5 + cap6:
         c = compilar(nm)
         fid = re.sub(r'[^a-z0-9_.]', '_', nm.lower())
         json.dump(c, open(G + 'data/eventos/%s.json' % fid, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -258,7 +263,7 @@ if __name__ == '__main__':
         for v in c['n'].values():
             if v['t'] == 'mision': quests.add(v['q'])
             if v['t'] == 'tutorial': tutos.add(v['k'])
-        (pasos5 if nm in cap5 else pasos4 if nm in cap4 else pasos3 if nm in cap3 else pasos2 if nm in cap2 else pasos).append(fid)
+        (pasos6 if nm in cap6 else pasos5 if nm in cap5 else pasos4 if nm in cap4 else pasos3 if nm in cap3 else pasos2 if nm in cap2 else pasos).append(fid)
     # misiones originales (QuestNodeGraph)
     Q = {}
     for q in sorted(quests):
@@ -294,4 +299,4 @@ if __name__ == '__main__':
     finales = {k: img('Assets/UI/Arts/%s.png' % k, 'final') for k in ['Game_Ending_Good', 'Game_Ending_Neutral', 'Game_Ending_Neutral_wKapan']}
     ui = {'caja': img('Assets/UI/HUD/TextBox/BG.png', 'ui'), 'nombre': img('Assets/UI/HUD/TextBox/NameField.png', 'ui'), 'mug_fondo': img('Assets/UI/Dialogue_mugshot_Background.png', 'ui', 512), 'mug_interior': img('Assets/UI/Dialogue_mugshot_interior.png', 'ui', 512), 'mision': img('Assets/UI/Main quest Icon.png', 'ui', 128)}
     print('sin traducir %d de %d líneas' % tuple(sin_trad), 'nodos', tot, 'mugshots', len(MUG), 'misiones', len(Q), 'tutoriales sin datos', sorted(tutos - set(TUT)))
-    json.dump({'pasos': pasos, 'cap2': {'nombre': 'Magnolia', 'pasos': pasos2}, 'cap3': {'nombre': 'Costa Linda', 'pasos': pasos3}, 'cap4': {'nombre': 'Mirasilva', 'pasos': pasos4}, 'cap5': {'nombre': 'Paradine', 'pasos': pasos5}, 'misiones': Q, 'tutoriales': TUT, 'intro': intro, 'finales': finales, 'ui': ui}, open(G + 'data/historia_datos.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump({'pasos': pasos, 'cap2': {'nombre': 'Magnolia', 'pasos': pasos2}, 'cap3': {'nombre': 'Costa Linda', 'pasos': pasos3}, 'cap4': {'nombre': 'Mirasilva', 'pasos': pasos4}, 'cap5': {'nombre': 'Paradine', 'pasos': pasos5}, 'cap6': {'nombre': 'Speranova', 'pasos': pasos6}, 'misiones': Q, 'tutoriales': TUT, 'intro': intro, 'finales': finales, 'ui': ui}, open(G + 'data/historia_datos.json', 'w'), ensure_ascii=False, indent=1)

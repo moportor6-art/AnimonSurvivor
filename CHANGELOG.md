@@ -1,5 +1,11 @@
 # Changelog de Animon Survivor
 
+## 1.7 — Capítulo 6: Speranova (llega como parche)
+- **Capítulo 6 (Speranova)**: 22 escenas originales en orden (llegada, Pepper, laboratorio secreto, sala de servidores, catedral, Kines, partido Lumen, Zero), con 9 combates como partidas survivor (incl. Arct-Rex, Kines y Kentaress como jefes, sustitutos por especie).
+- **Mapa nuevo: Speranova · Exterior** (ciudad blanca semicircular con sus hipervías, 3D y vegetación holográfica originales) con 4 misiones. Sus escenas usan su captura como fondo.
+- Hornero: los materiales de grafo sin textura (hipervías, degradados) salen con su color en vez de blanco.
+- Los interiores de Speranova (catedral, laboratorio, salas) se saltan con la cinemática.
+
 ## 1.6.1 — Zonas exteriores de Paradine (llega como parche)
 - **3 mapas nuevos**: Zona agrícola, Zona industrial y Zona residencial de Paradine (plataformas flotantes con 3D y vegetación original), en cadena tras la Zona central. 12 misiones nuevas.
 - Las escenas de rescate del capítulo 5 usan el fondo de su zona.

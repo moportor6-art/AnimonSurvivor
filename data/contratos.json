@@ -1192,6 +1192,40 @@
     "cantidad": 1,
     "dinero": 280
    }
+  ],
+  "speranova1": [
+   {
+    "id": "sp1_capturas",
+    "nombre": "Reclutamiento helado",
+    "desc": "Captura 9 Animon en una partida en Speranova.",
+    "tipo": "capturas",
+    "cantidad": 9,
+    "dinero": 240
+   },
+   {
+    "id": "sp1_derrotados",
+    "nombre": "Limpieza de Speranova",
+    "desc": "Derrota 1200 Animon en una partida en Speranova.",
+    "tipo": "derrotados",
+    "cantidad": 1200,
+    "dinero": 240
+   },
+   {
+    "id": "sp1_nivel",
+    "nombre": "Lumen de la ciudad blanca",
+    "desc": "Llega al nivel 25 de Lumen en una partida en Speranova.",
+    "tipo": "nivel",
+    "cantidad": 25,
+    "dinero": 240
+   },
+   {
+    "id": "sp1_jefe",
+    "nombre": "Cazajefes de Speranova",
+    "desc": "Derrota a 1 jefe en una partida en Speranova.",
+    "tipo": "jefe",
+    "cantidad": 1,
+    "dinero": 240
+   }
   ]
  },
  "desafios": [

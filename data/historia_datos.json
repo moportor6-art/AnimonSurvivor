@@ -140,6 +140,33 @@
    "pd_main_10_match2"
   ]
  },
+ "cap6": {
+  "nombre": "Speranova",
+  "pasos": [
+   "sp_main_1_enteringcity",
+   "sp_main_2a",
+   "sp_main_2b",
+   "sp_main_3_pepper",
+   "sp_main_6_system1",
+   "sp_main_6b_lumenoutsidecathedral",
+   "sp_main_6c",
+   "sp_main_7_frozenfangentrance",
+   "sp_main_8_meetdarda",
+   "sp_main_9_findsecretlab",
+   "sp_main_10_generatorroom",
+   "sp_main_10a_generatorroom1",
+   "sp_main_10b_generatorroom2",
+   "sp_main_11_lockeddoor",
+   "sp_main_12_serverroom_new",
+   "sp_main_13_cathedralbackentrance",
+   "sp_main_14_insidecathedral",
+   "sp_main_15a_kinesintro",
+   "sp_main_15b_fightkines",
+   "sp_main_18_match",
+   "sp_main_20_zero",
+   "sp_main_20_zerorebuilding"
+  ]
+ },
  "misiones": {
   "CL_MAIN": {
    "nombre": "Ciudad del Sol",
@@ -215,6 +242,20 @@
     "PD_MAIN_INDUSTRIAL": "¡Rescata a los civiles!",
     "PD_MAIN_RESIDENTIAL": "¡Rescata a los civiles!",
     "PD_MAIN_AGRICULTURE": "¡Rescata a los civiles!"
+   }
+  },
+  "SP_Main": {
+   "nombre": "La ciudad del progreso",
+   "desc": "La capital de Logos está consagrada al progreso y a expandir sus horizontes, quizá por eso mismo su escuadrón sea tan fuerte. Cuando pelean juntos, sus Lumen son imbatibles. ¡No bajes la guardia!",
+   "dinero": 5000,
+   "objetivos": {
+    "SP_MAIN": "Parla con Zero, il Luminare di Speranova",
+    "PepperTrials": "Pasa las pruebas de Pepper",
+    "GENERATORE1": "Enciende los generadores",
+    "GENERATORE2": "Enciende los generadores",
+    "TerminaleSx": "Reactiva el teletransporte",
+    "TerminaleDx": "Reactiva el teletransporte",
+    "TerminaleUp": "Reactiva el teletransporte"
    }
   },
   "The Rising Star": {

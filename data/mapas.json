@@ -1660,6 +1660,67 @@
    "lumen_region": "paradine",
    "lumen_camp": "Paradine",
    "lugar": "Paradine"
+  },
+  {
+   "id": "speranova1",
+   "nombre": "Speranova",
+   "sub": "Ciudad de hielo · Exterior",
+   "carpeta": "res://assets/mapas/speranova1/",
+   "pin": [
+    0.62,
+    0.16
+   ],
+   "especies": [
+    "lopyuna",
+    "toypette",
+    "silverus",
+    "alpaguet",
+    "blizzbull",
+    "canabble",
+    "melotica",
+    "patround",
+    "therapix",
+    "ferroll",
+    "luxecko",
+    "nefandle",
+    "lobstrike",
+    "dracumar",
+    "garbasilisk",
+    "scaraburst",
+    "sphytter",
+    "majetsune",
+    "phumowl",
+    "impetoad",
+    "quidvil",
+    "fulgaze",
+    "konbian",
+    "sapsy"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "paradine4",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 5,
+   "nivel_extra": 12,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "speranova",
+   "campamento": "P12",
+   "lumen_region": "speranova",
+   "lumen_camp": "Speranova",
+   "lugar": "Speranova"
   }
  ],
  "dificultades": [

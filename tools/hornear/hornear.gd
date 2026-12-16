@@ -181,6 +181,20 @@ func _materiales_originales(n: Node) -> void:
 						uvt = Vector4(e[0], e[1], e[2], e[3])
 						break
 				if f == "":
+					# 1.7: shaders de grafo sin textura (carreteras/degradados de Speranova): color plano del material
+					var nm := String(nombre)
+					var fl := StandardMaterial3D.new()
+					fl.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					fl.cull_mode = BaseMaterial3D.CULL_DISABLED
+					var cc := Color(0.62, 0.74, 0.80)
+					if "Hyperstrada" in nm:
+						cc = _c(info, "_Mask_02_Color_A", Color(0.54, 0.81, 0.93)).lerp(Color(0.35, 0.45, 0.50), 0.5)
+					elif "Gradient" in nm or "Emission" in nm or "Emissive" in nm:
+						cc = _c(info, "_Gradient_Color_01", cc) if info["colores"].has("_Gradient_Color_01") else cc
+						if cc.r + cc.g + cc.b < 0.2:
+							cc = Color(0.62, 0.74, 0.80)
+					fl.albedo_color = cc
+					mi.set_surface_override_material(i, fl)
 					continue
 				sm.shader = _sh(BASICO)
 				sm.set_shader_parameter("tx", _tex(dir, f))
