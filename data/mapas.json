@@ -1903,6 +1903,67 @@
    "lumen_region": "altipetra",
    "lumen_camp": "Geodron",
    "lugar": "Altipetra"
+  },
+  {
+   "id": "arsilia1",
+   "nombre": "Arsilia",
+   "sub": "Ciudad del río · Exterior",
+   "carpeta": "res://assets/mapas/arsilia1/",
+   "pin": [
+    0.36,
+    0.5
+   ],
+   "especies": [
+    "chompuff",
+    "cocopa",
+    "smellwing",
+    "canabble",
+    "melotica",
+    "lampecko",
+    "rainxy",
+    "owaxle",
+    "mollupom",
+    "nanafin",
+    "lopyuna",
+    "patround",
+    "knequital",
+    "toypette",
+    "sapsy",
+    "quidvil",
+    "kerocrack",
+    "rushog",
+    "babalure",
+    "ogiemask",
+    "fulgaze",
+    "therapix",
+    "ferroll",
+    "lobstrike"
+   ],
+   "climas": [
+    "clear",
+    "fog"
+   ],
+   "dia_noche": false,
+   "desbloqueo": {
+    "mapa": "altipetra2",
+    "minutos": 5
+   },
+   "region": "sur",
+   "dificultad": 6,
+   "nivel_extra": 18,
+   "pv_mult": 1.0,
+   "suelo": {
+    "verde": [
+     0.457,
+     0.551,
+     0.157
+    ]
+   },
+   "tienda": "arsilia",
+   "campamento": "P15",
+   "lumen_region": "arsilia",
+   "lumen_camp": "Arsilia",
+   "lugar": "Arsilia"
   }
  ],
  "dificultades": [

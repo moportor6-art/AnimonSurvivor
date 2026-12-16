@@ -1,5 +1,10 @@
 # Changelog de Animon Survivor
 
+## 1.10 — Capítulo 9: Arsilia (llega como parche)
+- **Capítulo 9 (Arsilia)**: 37 escenas originales en orden (persecución de Ban, museo, Perpetuum, archivo, prisión, tribunal, partido Lumen), con 8 combates como partidas survivor (Knequital como jefe).
+- **Mapa nuevo: Arsilia · Exterior** (ciudad a ambos lados del río con su puente, 3D y vegetación originales) con 4 misiones. El río es agua con shader y se bloquea.
+- **Corrección**: en 1.9 el mar de Altipetra se marcó caminable por error (invertí el valor de `colision.png`); ahora se bloquea. Puntos de inicio de Speranova, Voltar, Altipetra y Arsilia recalculados sobre la zona caminable principal.
+
 ## 1.9 — Capítulo 8: Altipetra (llega como parche)
 - **Capítulo 8 (Altipetra)**: 16 escenas originales en orden (Lacuna, ciudad interior, rito, Morsiver, partido Lumen, final), con 7 combates como partidas survivor (Morsiver como jefe).
 - **2 mapas nuevos**: Altipetra · Ciudad exterior (montaña con nieve, 3D y vegetación) y Altipetra · Ciudad interior (pasarelas de la cueva). 8 misiones. El mar se bloquea (no se camina sobre agua).

@@ -213,7 +213,70 @@
    "ap_main_15_postmatch"
   ]
  },
+ "cap9": {
+  "nombre": "Arsilia",
+  "pasos": [
+   "al_main_1_entercity",
+   "al_main_2_pickpocket",
+   "al_main_3_catchban",
+   "al_main_3.1_chasingban",
+   "al_main_4.1_startgizmo",
+   "al_main_4.2_merchant",
+   "al_main_4.3_ban",
+   "al_main_5.1_dinner",
+   "al_main_5.2_afterdinner",
+   "al_main_6_entermuseum",
+   "al_main_7.1_train",
+   "al_main_7.2_bridge",
+   "al_main_7.3_lift",
+   "al_main_7.4_gearandhelix",
+   "al_main_7.5_perpetuum",
+   "al_main_8.1_finishedarchive",
+   "al_main_8.2_minaoutsidearchive",
+   "al_main_9.0.1_prisonlocate",
+   "al_main_9.1_council",
+   "al_main_9.2_court_1",
+   "al_main_9.2.0_prisonguard",
+   "al_main_9.2.1_prisonstart",
+   "al_main_9.2.2_prisonconsole",
+   "al_main_9.2.3_prisonarriveleftside",
+   "al_main_9.2.4_prisonovercamewall",
+   "al_main_9.2.5_prisonlaststand",
+   "al_main_9.2.6_prisonbancell",
+   "al_main_9.2.7_gosaveban",
+   "al_main_9.2.8_lastprisonconsole",
+   "al_main_9.3_court_2",
+   "al_main_9.4_court_3",
+   "al_main_9.5_court_4",
+   "al_main_9.6_leavingcourt",
+   "al_main_9.6b_malice",
+   "al_main_9.7_outofcourt",
+   "al_main_10.1_match",
+   "al_main_10.2_postmatch"
+  ]
+ },
  "misiones": {
+  "AL_MAIN": {
+   "nombre": "Ciudad de inventores",
+   "desc": "Ciudad Arsilia tiene uno de los escuadrones Lumen más fuertes de Logos. ¡Vencerlos es el primer paso para labrarte una reputación en Talea del Norte!",
+   "dinero": 5000,
+   "objetivos": {
+    "AL_MAIN_MISC": "Participa en el combate",
+    "TRAIN": "Explora los Archivos",
+    "BRIDGE": "Explora los Archivos",
+    "ARENA": "Explora los Archivos",
+    "GEARandHELIX": "Explora los Archivos",
+    "PERPETUUM": "Explora los Archivos"
+   }
+  },
+  "AL_Q1_GizmoGalore": {
+   "nombre": "Recambio",
+   "desc": "Ayuda a Ban a conseguir la pieza de repuesto para el invento de su hermana.",
+   "dinero": 1250,
+   "objetivos": {
+    "GIZMO_MISC": "Persigue a Chompuff y recupera las piezas de repuesto"
+   }
+  },
   "AP_Main": {
    "nombre": "Ciudad en llamas",
    "desc": "Altipetra, que está construida en el Pico Suvio, es una de las ciudades más antiguas de Mythos. ¡Vencer a su escuadrón sería un gran paso para el nuevo escuadrón de Pueblo Iris!",
